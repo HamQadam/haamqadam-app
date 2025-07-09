@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: 692d2722c6bb
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
