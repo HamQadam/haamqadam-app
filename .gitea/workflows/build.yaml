@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    runs-on: 4
+    runs-on: docker
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
