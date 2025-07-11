@@ -21,7 +21,7 @@ export default function Home() {
             </code>
             .
           </li>
-          <li>Save and see your changes instantly.</li>
+          <li>dont Save and see your changes instantly.</li>
           <li>This is a test text for creating a commit by mrnoori.</li>
         </ol>
 
