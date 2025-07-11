@@ -46,3 +46,7 @@ jobs:
           tags: registry.cityscape.ir/hamqadam-website:${{ steps.vars.outputs.TAG }}
           build-args: |
             NEXT_PUBLIC_APP_ENV=${{ steps.vars.outputs.TAG }}
+          # Add the following lines to re-authenticate
+          registry: registry.cityscape.ir
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
