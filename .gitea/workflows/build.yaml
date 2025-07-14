@@ -48,3 +48,8 @@ jobs:
             NEXT_PUBLIC_APP_ENV=${{ steps.vars.outputs.TAG }}
           cache-from: type=registry,ref=registry.cityscape.ir/hamqadam-website:buildcache
           cache-to: type=registry,ref=registry.cityscape.ir/hamqadam-website:buildcache,mode=max
+
+          # Add the following lines to re-authenticate
+          registry: registry.cityscape.ir
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
