@@ -40,6 +40,7 @@ jobs:
 
       - name: Build and Push Docker Image
         uses: docker/build-push-action@v5
+        timeout-minutes: 20
         with:
           context: .
           push: true
@@ -49,7 +50,3 @@ jobs:
           cache-from: type=registry,ref=registry.cityscape.ir/hamqadam-website:buildcache
           cache-to: type=registry,ref=registry.cityscape.ir/hamqadam-website:buildcache,mode=max
 
-          # Add the following lines to re-authenticate
-          registry: registry.cityscape.ir
-          username: ${{ secrets.REGISTRY_USERNAME }}
-          password: ${{ secrets.REGISTRY_PASSWORD }}
