@@ -11,7 +11,7 @@ export default function HomePage() {
   // const [status, setStatus] = useState({ loading: false, message: '', error: false });
 
   useEffect(() => {
-    fetch('/api/public/get-env').then(console.log)
+    fetch('/api/v1/public/get-env').then(console.log)
   }, []);
 
   // const handleSubmit = async (e) => {
