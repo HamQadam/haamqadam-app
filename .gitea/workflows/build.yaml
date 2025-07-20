@@ -32,10 +32,13 @@ jobs:
 
           if [[ "$BRANCH_NAME" == "main" ]]; then
             echo "TAG=latest" >> $GITHUB_OUTPUT
+            echo "ENV=production" >> $GITHUB_OUTPUT
           elif [[ "$BRANCH_NAME" == "develop" ]]; then
             echo "TAG=staging" >> $GITHUB_OUTPUT
+            echo "ENV=staging" >> $GITHUB_OUTPUT
           else
             echo "TAG=dev" >> $GITHUB_OUTPUT
+            echo "ENV=staging" >> $GITHUB_OUTPUT
           fi
 
       - name: Build and Push Docker Image
@@ -46,7 +49,7 @@ jobs:
           push: true
           tags: registry.cityscape.ir/hamqadam-website:${{ steps.vars.outputs.TAG }}
           build-args: |
-            NEXT_PUBLIC_APP_ENV=${{ steps.vars.outputs.TAG }}
+            NEXT_PUBLIC_APP_ENV=${{ steps.vars.outputs.ENV }}
           cache-from: type=registry,ref=registry.cityscape.ir/hamqadam-website:buildcache
           cache-to: type=registry,ref=registry.cityscape.ir/hamqadam-website:buildcache,mode=max
 
