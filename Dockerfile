@@ -16,7 +16,7 @@ ARG NEXT_PUBLIC_APP_ENV=production
 ENV NEXT_PUBLIC_APP_ENV=$NEXT_PUBLIC_APP_ENV
 
 # Build the Next.js app
-RUN npm run build:${NEXT_PUBLIC_APP_ENV}
+RUN npm run build
 
 # ---------- Production Image ----------
 FROM node:20-alpine AS runner
