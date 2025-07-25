@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { Inter, Vazirmatn } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
-// import { NextIntlClientProvider } from 'next-intl';
-// import { getMessages } from 'next-intl/server';
+import { NextIntlClientProvider } from 'next-intl';
+import {getLocale, getMessages} from 'next-intl/server';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const vazirmatn = Vazirmatn({ subsets: ['arabic'], variable: '--font-vazirmatn' });
@@ -15,17 +15,17 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({
                                              children,
-                                             params: { locale },
                                          }: {
     children: React.ReactNode;
-    params: { locale: string };
 }) {
-    // const messages = await getMessages({locale}); // Pass the locale here
+    const locale = await getLocale();
+
+    const messages = await getMessages({locale}); // Pass the locale here
 
     return (
         <html lang={locale} dir={locale === 'fa' ? 'rtl' : 'ltr'} suppressHydrationWarning>
         <body className={`${inter.variable} ${vazirmatn.variable}`}>
-        {/*<NextIntlClientProvider locale={locale} messages={messages}>*/}
+        <NextIntlClientProvider locale={locale} messages={messages}>
             <ThemeProvider
                 attribute="data-theme"
                 defaultTheme="dark"
@@ -39,7 +39,7 @@ export default async function RootLayout({
                 </div>
                 {children}
             </ThemeProvider>
-        {/*</NextIntlClientProvider>*/}
+        </NextIntlClientProvider>
         </body>
         </html>
     );
