@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', sans-serif;
+  --font-vazirmatn: 'Vazirmatn', sans-serif;
+
+  /* Light Theme Variables */
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f1f5f9;
+  --border-color: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --accent-primary: #8b5cf6;
+  --accent-primary-dark: #bf8bff;
+  --accent-secondary: #7c3aed;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #010409;
+  --bg-secondary: #0d1117;
+  --bg-tertiary: #161b22;
+  --border-color: #30363d;
+  --text-primary: #e6edf3;
+  --text-secondary: #7d8590;
+  --accent-primary: #bf8bff;
+  --accent-primary-dark: #8b5cf6;
+  --accent-secondary: #72f;
+}
+
+body {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  overflow: hidden;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+[dir="rtl"] body {
+  font-family: var(--font-vazirmatn);
+}
+[dir="ltr"] body {
+  font-family: var(--font-inter);
+}
+
+/* Background Animation from your original file */
+#background-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.ball {
+  position: absolute;
+  border-radius: 100%;
+  opacity: 0.2;
+  filter: blur(80px);
+  animation: move-ball 25s infinite alternate;
+  transition: background-color 0.5s;
+}
+
+html[data-theme='light'] .ball {
+  opacity: 0.4;
+  filter: blur(100px);
+}
+
+.ball-1 {
+  background: #58a6ff;
+  width: 300px;
+  height: 300px;
+  top: 10%;
+  left: 10%;
+}
+
+.ball-2 {
+  background: #db61a2;
+  width: 400px;
+  height: 400px;
+  top: 60%;
+  left: 70%;
+  animation-duration: 30s;
+}
+
+.ball-3 {
+  background: #d2a8ff;
+  width: 250px;
+  height: 250px;
+  top: 40%;
+  left: 40%;
+  animation-duration: 20s;
+}
+
+@keyframes move-ball {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(100px, -100px) scale(1.2);
+  }
+}
