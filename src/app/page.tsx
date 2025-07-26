@@ -1,9 +1,9 @@
 "use client"; // Add this line at the very top
 
-import {useTranslations} from 'next-intl';
+import {useAppContext} from "@/context/AppContext";
 
 export default function Home() {
-    const t = useTranslations('staticTranslations');
+    const {t} = useAppContext();
 
     return (
         <main className="flex min-h-screen flex-col items-center justify-center p-24">
