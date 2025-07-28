@@ -12,11 +12,14 @@ import { useRouter } from "next/navigation";
 import {createApiClient, Translator} from "@/lib/apiClient";
 import { translations } from "@/lib/translations";
 
-type User = {
+export type User = {
+    id: string;
+    role: string;
+    confirmed: boolean;
     first_name?: string;
     last_name?: string;
-    name?: string;
-    avatar?: string;
+    name: string;
+    avatar: string | null;
 };
 
 type NavItem = {
@@ -208,7 +211,11 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
 
         const fetchInitialData = async () => {
             try {
-                const userProfile = await apiClient.getProfile() as User;
+                // const userProfile = await apiClient.getProfile() as User;
+                const userProfile = {
+                    first_name:"iman",
+                    last_name:"khan"
+                }
                 dispatch({
                     type: "UPDATE_STATE",
                     payload: {

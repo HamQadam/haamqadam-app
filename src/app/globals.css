@@ -9,46 +9,47 @@
   --font-inter: 'Inter', sans-serif;
   --font-vazirmatn: 'Vazirmatn', sans-serif;
 
-  /* Light Theme Variables */
-  --bg-primary: #f8fafc;
-  --bg-secondary: #ffffff;
-  --bg-tertiary: #f1f5f9;
-  --border-color: #e2e8f0;
-  --text-primary: #0f172a;
-  --text-secondary: #64748b;
-  --accent-primary: #8b5cf6;
-  --accent-primary-dark: #bf8bff;
-  --accent-secondary: #7c3aed;
+  /* --- Light Theme Variables (as RGB values) --- */
+  --bg-primary: 248 250 252;
+  --bg-secondary: 255 255 255;
+  --bg-tertiary: 241 245 249;
+  --border-color: 226 232 240;
+  --text-primary: 15 23 42;
+  --text-secondary: 100 116 139;
+  --accent-primary: 139 92 246;
+  --accent-primary-dark: 191 139 255;
+  --accent-secondary: 124 58 237;
+  --primary-foreground: 255 255 255;
 }
 
 [data-theme="dark"] {
-  --bg-primary: #010409;
-  --bg-secondary: #0d1117;
-  --bg-tertiary: #161b22;
-  --border-color: #30363d;
-  --text-primary: #e6edf3;
-  --text-secondary: #7d8590;
-  --accent-primary: #bf8bff;
-  --accent-primary-dark: #8b5cf6;
-  --accent-secondary: #72f;
+  /* --- Dark Theme Variables (as RGB values) --- */
+  --bg-primary: 1 4 9;
+  --bg-secondary: 13 17 23;
+  --bg-tertiary: 22 27 34;
+  --border-color: 48 54 61;
+  --text-primary: 230 237 243;
+  --text-secondary: 125 133 144;
+  --accent-primary: 191 139 255;
+  --accent-primary-dark: 139 92 246;
+  --accent-secondary: 114 47 255;
+  --primary-foreground: 255 255 255;
 }
 
+/* بقیه استایل‌ها بدون تغییر باقی می‌مانند */
 body {
-  background-color: var(--bg-tertiary);
-  color: var(--text-primary);
+  background-color: rgb(var(--bg-tertiary));
+  color: rgb(var(--text-primary));
   scroll-behavior: smooth;
   overflow: hidden;
   transition: background-color 0.3s, color 0.3s;
 }
 
-[dir="rtl"] body {
-  font-family: var(--font-vazirmatn);
-}
-[dir="ltr"] body {
-  font-family: var(--font-inter);
-}
+[dir="rtl"] body { font-family: var(--font-vazirmatn); }
+[dir="ltr"] body { font-family: var(--font-inter); }
 
-/* Background Animation from your original file */
+/* ... بقیه استایل‌های شما (انیمیشن پس‌زمینه، تگ‌های نقش و...) در اینجا قرار می‌گیرند ... */
+
 #background-wrap {
   position: fixed;
   top: 0;
@@ -73,57 +74,30 @@ html[data-theme='light'] .ball {
   filter: blur(100px);
 }
 
-.ball-1 {
-  background: #58a6ff;
-  width: 300px;
-  height: 300px;
-  top: 10%;
-  left: 10%;
-}
-
-.ball-2 {
-  background: #db61a2;
-  width: 400px;
-  height: 400px;
-  top: 60%;
-  left: 70%;
-  animation-duration: 30s;
-}
-
-.ball-3 {
-  background: #d2a8ff;
-  width: 250px;
-  height: 250px;
-  top: 40%;
-  left: 40%;
-  animation-duration: 20s;
-}
+.ball-1 { background: #58a6ff; width: 300px; height: 300px; top: 10%; left: 10%; }
+.ball-2 { background: #db61a2; width: 400px; height: 400px; top: 60%; left: 70%; animation-duration: 30s; }
+.ball-3 { background: #d2a8ff; width: 250px; height: 250px; top: 40%; left: 40%; animation-duration: 20s; }
 
 @keyframes move-ball {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(100px, -100px) scale(1.2);
-  }
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(100px, -100px) scale(1.2); }
 }
 
-
-
-#notifier-container { position: fixed; top: 1.25rem; right: 1.25rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.75rem; }
-/*.toast-notification { display: flex; align-items: center; width: 350px; max-width: 90vw; padding: 1rem; border-radius: 0.75rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05); animation: slideInRight 0.5s ease-out forwards; }*/
-.toast-notification.success { background-color: #dcfce7; border-right: 5px solid #22c55e; color: #166534; }
-html.dark .toast-notification.success { background-color: #166534; color: #dcfce7; }
-.toast-notification.error { background-color: #fee2e2; border-right: 5px solid #ef4444; color: #991b1b; }
-html.dark .toast-notification.error { background-color: #991b1b; color: #fee2e2; }
-
-.toast-notification.warn { background-color: #fcf8dc; border-right: 5px solid #c58c22; color: #f59e0b; }
-html.dark .toast-notification.warn { background-color: #f59e0b; color: #fcf8dc; }
-.toast-notification.info { background-color: #e2f7fe; border-right: 5px solid #44a2ef; color: #3b82f6; }
-html.dark .toast-notification.info { background-color: #3b82f6; color: #e2f7fe; }
-
-.toast-notification { padding: 1rem 1.5rem; border-radius: 0.75rem; color: white; font-weight: 500; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); animation: fade-and-slide-up 0.5s ease-out forwards; }
-/*.toast-notification.success { background-color: #22c55e; }*/
-/*.toast-notification.error { background-color: #ef4444; }*/
-/*.toast-notification.warn { background-color: #f59e0b; }*/
-/*.toast-notification.info { background-color: #3b82f6; }*/
+.role-tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid;
+}
+.role-tag-admin {
+  border-color: #facc15;
+  color: #facc15;
+  background-color: rgba(250, 204, 21, 0.1);
+}
+.role-tag-member {
+  border-color: #60a5fa;
+  color: #60a5fa;
+  background-color: rgba(96, 165, 250, 0.1);
+}

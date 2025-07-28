@@ -6,27 +6,28 @@ const config: Config = {
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
-  darkMode: ["class", '[data-theme="dark"]'], // هماهنگ‌سازی با سیستم تم شما
+  darkMode: ["class", '[data-theme="dark"]'],
   theme: {
     extend: {
       colors: {
-        border: 'var(--border-color)',
-        background: 'var(--bg-primary)',
-        foreground: 'var(--text-primary)',
+        // حالا رنگ‌ها با فرمت مدرن rgb(var(...) / <alpha-value>) تعریف شده‌اند
+        border: 'rgb(var(--border-color) / <alpha-value>)',
+        background: 'rgb(var(--bg-primary) / <alpha-value>)',
+        foreground: 'rgb(var(--text-primary) / <alpha-value>)',
         primary: {
-          DEFAULT: 'var(--accent-secondary)',
-          foreground: '#ffffff',
+          DEFAULT: 'rgb(var(--accent-secondary) / <alpha-value>)',
+          foreground: 'rgb(var(--primary-foreground) / <alpha-value>)',
         },
         secondary: {
-          DEFAULT: 'var(--bg-secondary)',
-          foreground: 'var(--text-primary)',
+          DEFAULT: 'rgb(var(--bg-secondary) / <alpha-value>)',
+          foreground: 'rgb(var(--text-primary) / <alpha-value>)',
         },
-        tertiary: 'var(--bg-tertiary)',
+        tertiary: 'rgb(var(--bg-tertiary) / <alpha-value>)',
         accent: {
-          DEFAULT: 'var(--accent-primary)',
-          dark: 'var(--accent-primary-dark)',
+          DEFAULT: 'rgb(var(--accent-primary) / <alpha-value>)',
+          dark: 'rgb(var(--accent-primary-dark) / <alpha-value>)',
         },
-        'text-secondary': 'var(--text-secondary',
+        'text-secondary': 'rgb(var(--text-secondary) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['var(--font-inter)'],
@@ -37,6 +38,9 @@ const config: Config = {
         md: `calc(0.5rem - 2px)`,
         sm: `calc(0.5rem - 4px)`,
       },
+      backdropBlur: {
+        sm: '4px',
+      }
     },
   },
   plugins: [],
