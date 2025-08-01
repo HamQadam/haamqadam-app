@@ -3,6 +3,7 @@ import { Inter, Vazirmatn } from 'next/font/google';
 import { AppProvider } from "@/context/AppContext";
 
 import './globals.css';
+import {NotifierProvider} from "@/context/NotifierContext";
 
 const vazirmatn = Vazirmatn({
     subsets: ["arabic"],
@@ -27,16 +28,18 @@ export default async function RootLayout({ children }: {
               و بر اساس data-theme که توسط AppContext تنظیم می‌شود، کنترل خواهد شد.
             */}
         <body className={`${inter.variable} ${vazirmatn.variable}`}>
-        <AppProvider>
-            <div id="background-wrap">
-                <div className="ball ball-1"></div>
-                <div className="ball ball-2"></div>
-                <div className="ball ball-3"></div>
-            </div>
-            {children}
-            <div id="modal-container"></div>
-            <div id="notifier-container" className="fixed top-6 right-6 z-[1000] flex flex-col gap-3"></div>
-        </AppProvider>
+        <NotifierProvider>
+            <AppProvider>
+                <div id="background-wrap">
+                    <div className="ball ball-1"></div>
+                    <div className="ball ball-2"></div>
+                    <div className="ball ball-3"></div>
+                </div>
+                {children}
+                <div id="modal-container"></div>
+                <div id="notifier-container" className="fixed top-6 right-6 z-[1000] flex flex-col gap-3"></div>
+            </AppProvider>
+        </NotifierProvider>
         </body>
         </html>
     )
