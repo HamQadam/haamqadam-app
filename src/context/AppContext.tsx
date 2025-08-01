@@ -12,11 +12,14 @@ import { useRouter } from "next/navigation";
 import {createApiClient, Translator} from "@/lib/apiClient";
 import { translations } from "@/lib/translations";
 
-type User = {
+export type User = {
+    id: string;
+    role: string;
+    confirmed?: boolean;
     first_name?: string;
     last_name?: string;
-    name?: string;
-    avatar?: string;
+    name: string;
+    avatar_url: string | null;
 };
 
 type NavItem = {
@@ -208,16 +211,20 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
 
         const fetchInitialData = async () => {
             try {
-                const userProfile = await apiClient.getProfile() as User;
+                // const userProfile = await apiClient.getProfile() as User;
+                // const userProfile = {
+                //     first_name:"iman",
+                //     last_name:"khan"
+                // }
                 dispatch({
                     type: "UPDATE_STATE",
                     payload: {
                         isAuthenticated: true,
-                        user: {
-                            ...userProfile,
-                            name: `${userProfile.first_name || ""} ${userProfile.last_name || ""}`.trim(),
-                            avatar: `https://placehold.co/100x100/6366f1/ffffff?text=${(userProfile.first_name || "U")[0].toUpperCase()}`,
-                        },
+                        // user: {
+                        //     ...userProfile,
+                        //     name: `${userProfile.first_name || ""} ${userProfile.last_name || ""}`.trim(),
+                        //     avatar_url: `https://placehold.co/100x100/6366f1/ffffff?text=${(userProfile.first_name || "U")[0].toUpperCase()}`,
+                        // },
                         isLoading: false,
                     },
                 });

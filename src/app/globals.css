@@ -1,3 +1,4 @@
+/* Tailwind base styles */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
 
@@ -5,125 +6,110 @@
 @tailwind components;
 @tailwind utilities;
 
+/* === Root Variables and Theming === */
 :root {
+  /* Fonts */
   --font-inter: 'Inter', sans-serif;
   --font-vazirmatn: 'Vazirmatn', sans-serif;
 
-  /* Light Theme Variables */
+  /* Light Theme */
   --bg-primary: #f8fafc;
   --bg-secondary: #ffffff;
   --bg-tertiary: #f1f5f9;
+  --bg-header: rgba(241, 245, 249, 0.7);
   --border-color: #e2e8f0;
   --text-primary: #0f172a;
   --text-secondary: #64748b;
   --accent-primary: #8b5cf6;
-  --accent-primary-dark: #bf8bff;
+  --accent-primary-dark: #7c3aed;
   --accent-secondary: #7c3aed;
+  --primary-foreground: #ffffff;
 }
 
 [data-theme="dark"] {
+  /* Dark Theme */
   --bg-primary: #010409;
   --bg-secondary: #0d1117;
   --bg-tertiary: #161b22;
+  --bg-header: rgba(22, 27, 34, 0.7);
   --border-color: #30363d;
   --text-primary: #e6edf3;
   --text-secondary: #7d8590;
   --accent-primary: #bf8bff;
   --accent-primary-dark: #8b5cf6;
   --accent-secondary: #72f;
+  --primary-foreground: #e6edf3;
 }
 
+/* === Base Body Styles === */
 body {
   background-color: var(--bg-tertiary);
   color: var(--text-primary);
   scroll-behavior: smooth;
-  overflow: hidden;
   transition: background-color 0.3s, color 0.3s;
 }
 
-[dir="rtl"] body {
-  font-family: var(--font-vazirmatn);
-}
-[dir="ltr"] body {
-  font-family: var(--font-inter);
-}
+[dir="rtl"] body { font-family: var(--font-vazirmatn); }
+[dir="ltr"] body { font-family: var(--font-inter); }
 
-/* Background Animation from your original file */
-#background-wrap {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  overflow: hidden;
-}
+/* === Background Animation === */
+#background-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
+.ball { position: absolute; border-radius: 100%; opacity: 0.2; filter: blur(80px); animation: move-ball 25s infinite alternate; }
+[data-theme='light'] .ball { opacity: 0.4; filter: blur(100px); }
+.ball-1 { background: #58a6ff; width: 300px; height: 300px; top: 10%; left: 10%; }
+.ball-2 { background: #db61a2; width: 400px; height: 400px; top: 60%; left: 70%; animation-duration: 30s; }
+.ball-3 { background: #d2a8ff; width: 250px; height: 250px; top: 40%; left: 40%; animation-duration: 20s; }
+@keyframes move-ball { 0% { transform: translate(0, 0); } 100% { transform: translate(150px, -150px) scale(1.2); } }
 
-.ball {
-  position: absolute;
-  border-radius: 100%;
-  opacity: 0.2;
-  filter: blur(80px);
-  animation: move-ball 25s infinite alternate;
-  transition: background-color 0.5s;
+/* === Reusable Component Styles from Legacy App === */
+.gradient-text {
+  background: linear-gradient(to right, var(--accent-primary), var(--accent-primary-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
 }
 
-html[data-theme='light'] .ball {
-  opacity: 0.4;
-  filter: blur(100px);
+.section-card {
+  background-color: rgba(22, 27, 34, 0.8);
+  border: 1px solid var(--border-color);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+  backdrop-filter: blur(10px);
+  transition: background-color 0.3s, border-color 0.3s;
+  position: relative;
 }
 
-.ball-1 {
-  background: #58a6ff;
-  width: 300px;
-  height: 300px;
-  top: 10%;
-  left: 10%;
+[data-theme='light'] .section-card {
+  background-color: rgba(255, 255, 255, 0.7);
 }
 
-.ball-2 {
-  background: #db61a2;
-  width: 400px;
-  height: 400px;
-  top: 60%;
-  left: 70%;
-  animation-duration: 30s;
+.member-card {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
-.ball-3 {
-  background: #d2a8ff;
-  width: 250px;
-  height: 250px;
-  top: 40%;
-  left: 40%;
-  animation-duration: 20s;
+.member-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  border-color: var(--accent-primary);
 }
 
-@keyframes move-ball {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(100px, -100px) scale(1.2);
-  }
+.member-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  object-fit: cover;
+  border: 3px solid var(--border-color);
 }
-
-
-
-#notifier-container { position: fixed; top: 1.25rem; right: 1.25rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.75rem; }
-/*.toast-notification { display: flex; align-items: center; width: 350px; max-width: 90vw; padding: 1rem; border-radius: 0.75rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05); animation: slideInRight 0.5s ease-out forwards; }*/
-.toast-notification.success { background-color: #dcfce7; border-right: 5px solid #22c55e; color: #166534; }
-html.dark .toast-notification.success { background-color: #166534; color: #dcfce7; }
-.toast-notification.error { background-color: #fee2e2; border-right: 5px solid #ef4444; color: #991b1b; }
-html.dark .toast-notification.error { background-color: #991b1b; color: #fee2e2; }
-
-.toast-notification.warn { background-color: #fcf8dc; border-right: 5px solid #c58c22; color: #f59e0b; }
-html.dark .toast-notification.warn { background-color: #f59e0b; color: #fcf8dc; }
-.toast-notification.info { background-color: #e2f7fe; border-right: 5px solid #44a2ef; color: #3b82f6; }
-html.dark .toast-notification.info { background-color: #3b82f6; color: #e2f7fe; }
-
-.toast-notification { padding: 1rem 1.5rem; border-radius: 0.75rem; color: white; font-weight: 500; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); animation: fade-and-slide-up 0.5s ease-out forwards; }
-/*.toast-notification.success { background-color: #22c55e; }*/
-/*.toast-notification.error { background-color: #ef4444; }*/
-/*.toast-notification.warn { background-color: #f59e0b; }*/
-/*.toast-notification.info { background-color: #3b82f6; }*/
