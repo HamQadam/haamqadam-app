@@ -17,14 +17,8 @@ const SectionCard = ({ section }: SectionCardProps) => {
     const { state } = useAppContext();
 
     return (
-        // به جای className، از استایل خطی برای تست استفاده می‌کنیم
-        <div
-            className="border border-border rounded-3xl p-10 transition-colors relative group"
-            style={{
-                backgroundColor: 'rgba(22, 27, 34, 0.8)', // رنگ اصلی شما از v0
-                backdropFilter: 'blur(10px)'
-            }}
-        >
+        // استایل‌های خطی با کلاس‌های استاندارد Tailwind جایگزین شدند
+        <div className="bg-tertiary/80 backdrop-blur border border-border rounded-3xl p-10 transition-colors relative group">
             {state.user?.role === 'admin' && (
                 <div className="absolute top-4 left-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <button className="bg-tertiary border border-border rounded-full w-10 h-10 flex items-center justify-center hover:bg-secondary hover:text-primary" title="جابجایی">

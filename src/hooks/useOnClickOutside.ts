@@ -1,20 +1,23 @@
-"use client";
-// --- hooks/useOnClickOutside.ts ---
-// A custom hook to detect clicks outside a specified element.
-import { useEffect, RefObject } from 'react';
+'use client'
 
-type Handler = (event: MouseEvent | TouchEvent) => void;
+import { RefObject, useEffect } from 'react';
 
-export function useOnClickOutside<T extends HTMLElement = HTMLElement>(
-    ref: RefObject<T>,
-    handler: Handler
+type AnyEvent = MouseEvent | TouchEvent;
+
+// تغییر کلیدی: ما به صراحت به هوک می‌گوییم که ref می‌تواند null باشد
+export function useOnClickOutside(
+    ref: RefObject<HTMLElement | null>,
+    handler: (event: AnyEvent) => void,
 ): void {
     useEffect(() => {
-        const listener = (event: MouseEvent | TouchEvent) => {
-            // Do nothing if clicking ref's element or descendent elements
-            if (!ref.current || ref.current.contains(event.target as Node)) {
+        const listener = (event: AnyEvent) => {
+            // ref.current می‌تواند null باشد، پس ما آن را بررسی می‌کنیم
+            const el = ref?.current;
+
+            if (!el || el.contains(event.target as Node)) {
                 return;
             }
+
             handler(event);
         };
 
