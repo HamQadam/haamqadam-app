@@ -18,11 +18,18 @@ const MemberCard = ({ member }: MemberCardProps) => {
     return (
         <div className="member-card">
             <img
-                src={getAvatar(member.avatar_url, member.name)}
+                src={getAvatar(member.avatar, member.name)}
                 alt={`${member.name}'s avatar`}
                 className="member-avatar"
             />
             <h4 className="text-xl font-bold">{member.name}</h4>
+
+            {/* --- این بخش اضافه شد --- */}
+            <div className="mt-2 flex flex-wrap justify-center gap-1">
+                <span className={`role-tag role-tag-${member.role}`}>{member.role}</span>
+            </div>
+            {/* --- پایان بخش اضافه شده --- */}
+
             <div className={`mt-2 text-xs font-bold ${member.confirmed ? 'text-green-400' : 'text-yellow-400'}`}>
                 {member.confirmed ? 'عضویت تایید شده' : 'در انتظار تایید'}
             </div>

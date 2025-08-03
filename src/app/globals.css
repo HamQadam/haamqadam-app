@@ -113,3 +113,107 @@ body {
   object-fit: cover;
   border: 3px solid var(--border-color);
 }
+
+/* === استایل یکپارچه و صحیح برای مودال (با افکت شیشه‌ای) === */
+.modal-glass-effect {
+  border-radius: 1.5rem; /* 24px */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+/* استایل مودال در تم تیره */
+[data-theme="dark"] .modal-glass-effect {
+  background-color: rgba(22, 27, 34, 0.8); /* رنگ پس‌زمینه کارت‌ها با شفافیت */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(48, 54, 61, 0.7); /* بوردر محو */
+}
+
+/* استایل مودال در تم روشن */
+[data-theme="light"] .modal-glass-effect {
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+}
+.role-tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem; /* 4px 12px */
+  border-radius: 9999px; /* rounded-full */
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 500; /* font-medium */
+  border: 1px solid;
+}
+.role-tag-lead, .role-tag-admin {
+  border-color: #facc15;
+  color: #facc15;
+  background-color: rgba(250, 204, 21, 0.1);
+}
+.role-tag-backend {
+  border-color: #34d399;
+  color: #34d399;
+  background-color: rgba(52, 211, 153, 0.1);
+}
+.role-tag-frontend, .role-tag-member {
+  border-color: #60a5fa;
+  color: #60a5fa;
+  background-color: rgba(96, 165, 250, 0.1);
+}
+.role-tag-design {
+  border-color: #c084fc;
+  color: #c084fc;
+  background-color: rgba(192, 132, 252, 0.1);
+}
+.role-tag-bot {
+  border-color: #f472b6;
+  color: #f472b6;
+  background-color: rgba(244, 114, 182, 0.1);
+}
+
+/* === استایل سفارشی برای ستون‌های نقشه هماهنگی === */
+.synergy-column {
+  background-color: rgba(13, 17, 23, 0.5); /* پس‌زمینه تیره‌تر و نیمه‌شفاف */
+  border: 1px solid var(--border-color);
+  border-radius: 1rem; /* 16px */
+  padding: 1.5rem; /* 24px */
+}
+
+/* برای حالت روشن */
+[data-theme="light"] .synergy-column {
+  background-color: var(--bg-secondary); /* پس‌زمینه سفید برای جدا شدن از پس‌زمینه اصلی */
+  border: 1px solid var(--border-color);
+}
+/* === استایل سفارشی برای عنوان ستون‌های نقشه هماهنگی === */
+.synergy-column-title {
+  color: var(--text-primary); /* استفاده از رنگ متن اصلی */
+  font-weight: 700; /* bold */
+  font-size: 1.125rem; /* text-lg */
+  border-bottom: 2px solid var(--border-color); /* بوردر همرنگ با بوردر اصلی */
+  padding-bottom: 0.75rem; /* pb-3 */
+  margin-bottom: 1rem; /* mb-4 */
+  text-align: center;
+}
+
+/* رنگ عنوان در حالت روشن */
+[data-theme="light"] .synergy-column-title {
+  color: var(--text-primary);
+}
+/* === استایل سفارشی برای کارت شخص در نقشه هماهنگی === */
+.synergy-person-card {
+  padding: 0.75rem; /* 12px */
+  border-radius: 0.5rem; /* 8px */
+  transition: all 0.2s ease-in-out;
+  border: 1px solid transparent;
+}
+
+/* استایل هاور برای تم تیره */
+[data-theme="dark"] .synergy-person-card:hover {
+  background-color: var(--bg-secondary); /* پس‌زمینه کمی روشن‌تر می‌شود */
+  border-color: var(--border-color);
+  transform: scale(1.02);
+}
+
+/* استایل هاور برای تم روشن */
+[data-theme="light"] .synergy-person-card:hover {
+  background-color: var(--bg-tertiary); /* پس‌زمینه کمی تیره‌تر (خاکستری ملایم) می‌شود */
+  border-color: var(--border-color);
+  transform: scale(1.02);
+}
