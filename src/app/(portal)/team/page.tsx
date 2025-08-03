@@ -5,7 +5,6 @@ import MemberDetailModal from '@/components/organisms/MemberDetailModal';
 import { useAppContext, User } from "@/context/AppContext";
 import LoadingComponent from "@/components/organisms/LoadingComponent";
 import MemberCard from "@/components/molecules/MemberCard";
-import Icon from "@/components/atoms/Icon";
 import SynergyMap from "@/components/organisms/SynergyMap";
 
 // ... (داده‌های شبیه‌سازی شده شما) ...
