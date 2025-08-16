@@ -1,14 +1,13 @@
 "use client";
 
-// ۱. نیازمندی‌های مودال را وارد می‌کنیم
 import { useState } from 'react';
 import MemberDetailModal from '@/components/organisms/MemberDetailModal';
-
 import { useAppContext, User } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import MemberCard from "@/components/molecules/MemberCard";
 import Link from "next/link";
 import LoadingComponent from "@/components/organisms/LoadingComponent";
+import SectionCard from "@/components/organisms/SectionCard"; // <-- ۱. کامپوننت را وارد می‌کنیم
 
 // --- Mock Data ---
 const mockTeamMembers: User[] = [
@@ -28,8 +27,6 @@ const mockProposalSections = [
 
 const DashboardPage = () => {
     const { t, state } = useAppContext();
-
-    // ۲. یک state برای مدیریت عضو انتخاب شده و وضعیت مودال ایجاد می‌کنیم
     const [selectedMember, setSelectedMember] = useState<User | null>(null);
 
     if (state.isLoading) {
@@ -41,34 +38,33 @@ const DashboardPage = () => {
 
     return (
         <div>
-            {/* Page Header (بدون تغییر) */}
+            {/* Page Header */}
             <div className="flex justify-between items-center mb-8">
                 <h1 className="text-4xl font-black flex items-center gap-2">
                     <span>{t('sidebar.proposal')}</span>
                     <span className="gradient-text">{t('appName')}</span>
                 </h1>
                 {state.user?.role === 'admin' && (
-                    <button className="bg-primary text-primary-foreground font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition-transform hover:scale-105 shadow-[0_0_15px_rgba(114,47,255,0.5)] hover:shadow-[0_0_25px_rgba(114,47,255,0.8)]">
+                    <button className="primary-button flex items-center gap-2 w-auto px-4">
                         <Icon name="Plus" className="w-5 h-5"/> {t('proposalPage.addNewSection')}
                     </button>
                 )}
             </div>
 
-            {/* Dynamic Content Sections (بدون تغییر) */}
-            {proposalSections.map(section => (
-                <div key={section.id} className="section-card">
-                    <h2 className="text-3xl font-bold mb-4">{section.title}</h2>
-                    <div className="prose prose-inver dark:prose-invert max-w-none text-lg leading-relaxed text-secondary" dangerouslySetInnerHTML={{ __html: section.content }} />
-                </div>
-            ))}
+            {/* Dynamic Content Sections */}
+            <div>
+                {proposalSections.map(section => (
+                    // ۲. از کامپوننت آماده استفاده می‌کنیم
+                    <SectionCard key={section.id} section={section} />
+                ))}
+            </div>
 
 
             {/* Team Introduction Section */}
             <div className="section-card">
-                <h2 className="text-2xl font-bold mb-6 text-center">{t('proposalPage.teamIntroTitle')}</h2>
-                <div className="grid grid-cols-1 sm-grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+                <h2 className="text-2xl font-bold mb-6 text-center">{t('teamPage.teamIntroTitle')}</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
                     {teamMembers.map((member) => (
-                        // ۳. به هر کارت یک onClick اضافه می‌کنیم تا مودال باز شود
                         <div key={member.id} onClick={() => setSelectedMember(member)} className="cursor-pointer">
                             <MemberCard member={member} />
                         </div>
@@ -76,20 +72,20 @@ const DashboardPage = () => {
                 </div>
             </div>
 
-            {/* Call to Action Section (بدون تغییر) */}
+            {/* Call to Action Section */}
             <div className="section-card text-center">
                 <h2 className="text-2xl font-bold mb-4 gradient-text">{t('proposalPage.joinSectionTitle')}</h2>
                 <p className="mb-6 max-w-2xl mx-auto text-secondary">{t('proposalPage.joinSectionDesc')}</p>
                 <Link
                     href="/join"
-                    className="bg-primary text-primary-foreground font-bold py-3 px-8 text-lg inline-flex items-center gap-3 rounded-lg transition-transform hover:scale-105 shadow-[0_0_15px_rgba(114,47,255,0.5)] hover:shadow-[0_0_25px_rgba(114,47,255,0.8)]"
+                    className="primary-button inline-flex items-center justify-center gap-3 w-auto px-8 py-3"
                 >
                     <Icon name="ArrowLeft" className="w-6 h-6" />
                     <span>{t('proposalPage.joinButton')}</span>
                 </Link>
             </div>
 
-            {/* ۴. مودال را به صورت شرطی در انتهای صفحه رندر می‌کنیم */}
+            {/* Modal */}
             {selectedMember && (
                 <MemberDetailModal
                     member={selectedMember}
