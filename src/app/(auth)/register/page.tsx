@@ -9,7 +9,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from 'next/navigation';
 
 const RegisterPage = () => {
-    const { t, apiClient, notifier, dispatch } = useAppContext();
+    const { t, apiClient, notifier, dispatch, state } = useAppContext();
     const router = useRouter();
     const searchParams = useSearchParams();
     const tempToken = searchParams.get('token');
@@ -33,7 +33,7 @@ const RegisterPage = () => {
             payload: { isAuthenticated: true, authToken: accessToken, user: user }
         });
         notifier.show(t('loginSuccess'), 'success');
-        router.push('/dashboard/profile');
+        router.push('/profile');
     };
 
     const handleStandardSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -41,7 +41,7 @@ const RegisterPage = () => {
         setIsLoading(true);
         try {
             // Backend expects an I18nString object for fullName
-            const fullNameObj = { default: fullName };
+            const fullNameObj = { [state.language]: fullName };
             await apiClient.signup({ fullName: fullNameObj, email, password });
             notifier.show(t('registerSuccess'), 'success');
             router.push('/login');
