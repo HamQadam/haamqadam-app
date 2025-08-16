@@ -76,25 +76,37 @@ export const createApiClient = (notifier: Notifier, t: Translator) => {
     };
 
     const endpoints: Record<string, EndpointConfig> = {
+        // --- AUTH ---
         login: {
             service: 'CORE',
             path: '/api/v1/auth/login',
             method: 'POST',
-            contentType: 'application/x-www-form-urlencoded'
         },
         signup: {
             service: 'CORE',
-            path: '/api/v1/auth/signup',
+            path: '/api/v1/auth/register', // Corrected path based on backend AuthController
             method: 'POST'
         },
+        verifyTelegramLogin: {
+            service: 'CORE',
+            path: '/api/v1/auth/telegram/login/verify',
+            method: 'GET',
+            useQuery: true
+        },
+        completeTelegramRegister: {
+            service: 'CORE',
+            path: '/api/v1/auth/telegram/register/complete',
+            method: 'POST'
+        },
+        // --- USER ---
         getProfile: {
             service: 'CORE',
-            path: '/api/v1/auth/me',
+            path: '/api/v1/users/me', // Corrected path based on backend UserController
             method: 'GET'
         },
-        updateSubscription: {
+        updateProfile: {
             service: 'CORE',
-            path: '/api/v1/subscription/:business_id',
+            path: '/api/v1/users/me',
             method: 'PUT'
         }
     };

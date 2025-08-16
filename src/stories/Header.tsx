@@ -1,5 +1,5 @@
-import { Button } from './Button';
 import './header.css';
+import {Button} from "@/components/atoms/Button/Button";
 
 type User = {
   name: string;

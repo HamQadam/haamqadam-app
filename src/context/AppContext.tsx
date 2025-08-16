@@ -20,6 +20,10 @@ export type User = {
     last_name?: string;
     name: string;
     avatar: string | null;
+    full_name?: {default: string};
+    skills?: string[];
+    bio?: {default: string};
+    email?: string;
 };
 
 type NavItem = {
