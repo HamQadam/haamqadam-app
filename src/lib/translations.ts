@@ -48,6 +48,8 @@ export const translations: Record<string, Translations> = {
         "registerSuccess": "ثبت‌نام با موفقیت انجام شد. اکنون می‌توانید وارد شوید.",
         "profileUpdateSuccess": "پروفایل با موفقیت به‌روزرسانی شد.",
         "logoutButton": "خروج",
+
+        "sidebar.leaderboard": "جدول امتیازات", // <-- این خط را اضافه کنید
     },
     en: {
         "dir": "ltr",
@@ -92,6 +94,8 @@ export const translations: Record<string, Translations> = {
         "registerSuccess": "Registration successful. You can now log in.",
         "profileUpdateSuccess": "Profile updated successfully.",
         "logoutButton": "Logout",
+        "sidebar.leaderboard": "Leaderboard", // <-- this line
+
     },
     ar: {
         "dir": "rtl",
@@ -136,5 +140,7 @@ export const translations: Record<string, Translations> = {
         "registerSuccess": "تم التسجيل بنجاح. يمكنك الآن تسجيل الدخول.",
         "profileUpdateSuccess": "تم تحديث الملف الشخصي بنجاح.",
         "logoutButton": "تسجيل الخروج",
+        "sidebar.leaderboard": "لوحة الصدارة", // <-- this line
+
     }
 };
