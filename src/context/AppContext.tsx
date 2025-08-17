@@ -21,6 +21,7 @@ export type User = {
     name: string;
     avatar: string | null;
     full_name?: {default: string};
+    fullName?: {[key: string]: string};
     skills?: string[];
     bio?: {default: string};
     email?: string;

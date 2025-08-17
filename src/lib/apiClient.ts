@@ -106,8 +106,13 @@ export const createApiClient = (notifier: Notifier, t: Translator) => {
         },
         updateProfile: {
             service: 'CORE',
-            path: '/api/v1/users/me',
+            path: '/api/v1/identity/me',
             method: 'PUT'
+        },
+        listUsers: {
+            service: 'CORE',
+            path: '/api/v1/identity/users',
+            method: 'GET'
         }
     };
 
