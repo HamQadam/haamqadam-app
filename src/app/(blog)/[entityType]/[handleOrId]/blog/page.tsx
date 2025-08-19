@@ -13,7 +13,7 @@ import { Post } from '@/types';
 import LoadingComponent from "@/components/organisms/LoadingComponent";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
-import SectionCard from "@/components/organisms/SectionCard";
+// import SectionCard from "@/components/organisms/SectionCard";
 
 const BlogHomePage = () => {
     const { apiClient } = useAppContext();
@@ -23,23 +23,23 @@ const BlogHomePage = () => {
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        const fetchBlogData = async () => {
-            if (!entityType || !handleOrId) return;
-            try {
-                setIsLoading(true);
-                // Fetch latest or featured posts for the blog's main page
-                const posts = await apiClient.getPosts({
-                    parentEntityType: entityType,
-                    parentEntityId: handleOrId,
-                    limit: 3 // Example: fetch only 3 featured posts
-                }) as Post[];
-                setFeaturedPosts(posts);
-            } catch (error) {
-                console.error("Failed to fetch blog data:", error);
-            } finally {
-                setIsLoading(false);
-            }
-        };
+        // const fetchBlogData = async () => {
+        //     if (!entityType || !handleOrId) return;
+        //     try {
+        //         setIsLoading(true);
+        //         // Fetch latest or featured posts for the blog's main page
+        //         const posts = await apiClient.getPosts({
+        //             parentEntityType: entityType,
+        //             parentEntityId: handleOrId,
+        //             limit: 3 // Example: fetch only 3 featured posts
+        //         }) as Post[];
+        //         setFeaturedPosts(posts);
+        //     } catch (error) {
+        //         console.error("Failed to fetch blog data:", error);
+        //     } finally {
+        //         setIsLoading(false);
+        //     }
+        // };
 
         // Mocking for now
         setFeaturedPosts([

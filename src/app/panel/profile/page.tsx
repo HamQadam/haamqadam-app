@@ -100,7 +100,7 @@ const ProfilePage = () => {
                             <button type="button" onClick={() => setIsEditMode(false)} className="secondary-button">
                                 {t('cancel')}
                             </button>
-                            <button type="submit" className="primary-button">
+                            <button type="submit" className="btn-special">
                                 {t('save')}
                             </button>
                         </div>

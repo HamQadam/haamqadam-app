@@ -2,148 +2,185 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
-import {useAppContext, User} from "@/context/AppContext";
+import { useState, useEffect, ChangeEvent } from 'react';
+import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import { useRouter, useSearchParams } from 'next/navigation';
+import {motion, Variants} from 'framer-motion';
+import {User} from "@/types";
+
+// Animation Variants for Framer Motion
+const containerVariants: Variants = {
+    hidden: { opacity: 0, scale: 0.98 },
+    visible: {
+        opacity: 1,
+        scale: 1,
+        transition: {
+            duration: 0.5,
+            ease: "easeInOut",
+            staggerChildren: 0.1,
+        }
+    }
+};
+
+const itemVariants: Variants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+};
 
 const LoginPage = () => {
     const { t, state, toggleTheme, changeLanguage, dispatch, apiClient, notifier } = useAppContext();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [isLoading, setIsLoading] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const router = useRouter();
     const searchParams = useSearchParams();
 
-    // Handle authentication logic
-    const handleAuthSuccess = (data: {accessToken: string, user: User}) => {
+    const handleAuthSuccess = (data: { accessToken: string, user: User }) => {
         const { accessToken, user } = data;
         localStorage.setItem('authToken', accessToken);
         dispatch({
             type: 'UPDATE_STATE',
             payload: { isAuthenticated: true, authToken: accessToken, user: user }
         });
-        notifier.show(t('loginSuccess'), 'success');
-        router.push('/panel/profile'); // Redirect to profile after login
+        notifier.show(t('auth.loginSuccess'), 'success');
+        router.push('/panel/home'); // Redirect to home after login
     };
 
-    // Handle Telegram login via token in URL
     useEffect(() => {
         const token = searchParams.get('token');
         if (token) {
             const verifyToken = async () => {
-                setIsLoading(true);
+                setIsSubmitting(true);
                 try {
                     const response = await apiClient.verifyTelegramLogin({ tempToken: token });
-                    handleAuthSuccess(response as {accessToken: string, user: User});
+                    handleAuthSuccess(response as { accessToken: string, user: User });
                 } catch (error) {
                     console.error("Telegram login failed:", error);
-                    // Notifier will show the error from the API client
-                    router.push('/login'); // Clear token from URL
+                    router.push('/login');
                 } finally {
-                    setIsLoading(false);
+                    setIsSubmitting(false);
                 }
             };
             verifyToken();
         }
-    }, [searchParams, apiClient, router]);
+    }, [searchParams, apiClient, router, dispatch, notifier, t]);
 
-    // Handle standard form submission
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        setIsLoading(true);
+        setIsSubmitting(true);
         try {
-            const response = await apiClient.login({email, password});
-            handleAuthSuccess(response as {accessToken: string, user: User});
+            const response = await apiClient.login({ email, password });
+            handleAuthSuccess(response as { accessToken: string, user: User });
         } catch (error) {
             console.error("Login failed:", error);
         } finally {
-            setIsLoading(false);
+            setIsSubmitting(false);
         }
     };
 
-    // If processing a token, show a loading indicator
+    const handleLanguageChange = (e: ChangeEvent<HTMLSelectElement>) => {
+        changeLanguage(e.target.value as 'fa' | 'en' | 'ar');
+    };
+
     if (searchParams.get('token')) {
         return (
-            <main className="flex min-h-screen flex-col items-center justify-center p-4">
+            <main className="flex min-h-screen flex-col items-center justify-center p-4 bg-background">
                 <Icon name="Loader" className="animate-spin h-12 w-12 text-primary" />
-                <p className="mt-4 text-foreground/80">{t('telegramLoginProcessing')}</p>
+                <p className="mt-4 text-muted-foreground">{t('auth.telegramLoginProcessing')}</p>
             </main>
         );
     }
 
     return (
-        <main className="flex min-h-screen flex-col items-center justify-center p-4 relative">
-            <div className="absolute top-4 right-4 flex items-center gap-2">
-                <button
-                    onClick={toggleTheme}
-                    className="p-2 rounded-full text-text-secondary hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
-                    aria-label="Toggle theme"
-                >
-                    <Icon name={state.theme === 'dark' ? 'Sun' : 'Moon'} size={24} />
-                </button>
-                <div className="relative">
-                    <select
-                        value={state.language}
-                        onChange={changeLanguage}
-                        className="cursor-pointer appearance-none rounded-full bg-transparent p-2 text-center font-medium text-text-secondary hover:bg-black/10 dark:hover:bg-white/10 transition-colors focus:outline-none"
-                        aria-label="Change language"
-                    >
-                        <option className="font-bold dark:bg-secondary" value="fa">FA</option>
-                        <option className="font-bold dark:bg-secondary" value="en">EN</option>
-                        <option className="font-bold dark:bg-secondary" value="ar">AR</option>
-                    </select>
-                    <Icon name="ChevronDown" className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary"/>
-                </div>
+        <main className="flex min-h-screen w-full items-center justify-center p-4 relative overflow-hidden bg-background">
+            {/* Live Animated Background */}
+            <div id="background-wrap">
+                <div className="ball ball-1"></div>
+                <div className="ball ball-2"></div>
+                <div className="ball ball-3"></div>
             </div>
 
-            <div className="login-card">
-                <div className="text-center">
-                    <Icon name="Rocket" className="mx-auto h-12 w-12 text-primary" />
-                    <h1 className="text-4xl font-black mt-4 gradient-text">{t('appName')}</h1>
-                    <p className="mt-2 text-foreground/80">{t('loginTitle')}</p>
-                </div>
+            {/* Top Right Controls */}
+            <div className="absolute top-4 right-4 flex items-center gap-2 z-10">
+                <motion.button
+                    whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}
+                    onClick={toggleTheme}
+                    className="p-2 rounded-full text-muted-foreground hover:bg-muted/50 transition-colors"
+                    aria-label={t('theme.toggleTheme') as string}
+                >
+                    <Icon name={state.theme === 'dark' ? 'Sun' : 'Moon'} size={20} />
+                </motion.button>
+                <select
+                    value={state.language}
+                    onChange={handleLanguageChange}
+                    className="cursor-pointer appearance-none rounded-full bg-muted/50 py-2 px-4 text-sm font-semibold text-muted-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring"
+                    aria-label={t('language.changeLanguage') as string}
+                >
+                    <option className="font-bold text-black" value="fa">FA</option>
+                    <option className="font-bold text-black" value="en">EN</option>
+                    <option className="font-bold text-black" value="ar">AR</option>
+                </select>
+            </div>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
-                    <input
-                        name="email"
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="form-input"
-                        placeholder={t('emailPlaceholder')}
-                    />
-                    <input
-                        name="password"
-                        type="password"
-                        required
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        className="form-input"
-                        placeholder={t('passwordPlaceholder')}
-                    />
-                    <button
-                        type="submit"
-                        disabled={isLoading}
-                        className="primary-button w-full"
-                    >
-                        {isLoading ? (
-                            <Icon name="Loader" className="animate-spin mx-auto" />
-                        ) : (
-                            t('loginButton')
-                        )}
-                    </button>
+            <motion.div
+                variants={containerVariants}
+                initial="hidden"
+                animate="visible"
+                className="login-card z-10 flex flex-col gap-6"
+            >
+                <motion.div variants={itemVariants} className="text-center">
+                    <Icon name="SquareKanban" className="mx-auto h-12 w-12 text-primary" />
+                    <h1 className="text-4xl font-black mt-4 gradient-text">{t('appName')}</h1>
+                    <p className="mt-2 text-muted-foreground">{t('auth.loginTitle')}</p>
+                </motion.div>
+
+                <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                    <motion.div variants={itemVariants}>
+                        <input
+                            name="email" type="email" required value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            className="form-input" placeholder={t('auth.emailPlaceholder') as string}
+                        />
+                    </motion.div>
+                    <motion.div variants={itemVariants}>
+                        <input
+                            name="password" type="password" required value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            className="form-input" placeholder={t('auth.passwordPlaceholder') as string}
+                        />
+                    </motion.div>
+                    <motion.div variants={itemVariants} className="mt-2">
+                        <button type="submit" disabled={isSubmitting} className="btn-special w-full">
+                            {isSubmitting ? (
+                                <Icon name="Loader" className="animate-spin mx-auto" />
+                            ) : (
+                                t('auth.loginButton')
+                            )}
+                        </button>
+                    </motion.div>
                 </form>
 
-                <div className="text-center text-sm text-text-secondary">
-                    {t('dontHaveAccount')}{' '}
+                <motion.div variants={itemVariants}>
+                    <div className="relative flex items-center">
+                        <div className="flex-grow border-t border-border"></div>
+                        <span className="flex-shrink mx-4 text-xs text-muted-foreground">{t('auth.orSignInWith')}</span>
+                        <div className="flex-grow border-t border-border"></div>
+                    </div>
+                    <a href={`${process.env.NEXT_PUBLIC_API_URL}/auth/telegram/login`} className="btn-secondary w-full mt-4 flex items-center justify-center gap-2">
+                        <Icon name="Send" className="w-5 h-5" />
+                        {t('auth.telegramLogin')}
+                    </a>
+                </motion.div>
+
+                <motion.p variants={itemVariants} className="text-center text-sm text-muted-foreground">
+                    {t('auth.dontHaveAccount')}{' '}
                     <Link href="/register" className="font-semibold hover:underline text-primary transition">
-                        {t('registerLink')}
+                        {t('auth.registerLink')}
                     </Link>
-                </div>
-            </div>
+                </motion.p>
+            </motion.div>
         </main>
     );
 }

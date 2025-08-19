@@ -9,9 +9,9 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { useAppContext } from "@/context/AppContext";
-import { Post, Comment } from '@/types';
+import { Post } from '@/types';
 import LoadingComponent from "@/components/organisms/LoadingComponent";
-import Icon from "@/components/atoms/Icon";
+// import Icon from "@/components/atoms/Icon";
 import SectionCard from "@/components/organisms/SectionCard";
 
 const SinglePostPage = () => {
@@ -20,24 +20,24 @@ const SinglePostPage = () => {
     const { postSlug } = params;
 
     const [post, setPost] = useState<Post | null>(null);
-    const [comments, setComments] = useState<Comment[]>([]);
+    // const [comments, setComments] = useState<Comment[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        const fetchPostData = async () => {
-            if (!postSlug) return;
-            try {
-                setIsLoading(true);
-                const postData = await apiClient.getPost(postSlug) as Post;
-                setPost(postData);
-                // const postComments = await apiClient.getComments({ parentEntityType: 'POST', parentEntityId: postSlug });
-                // setComments(postComments);
-            } catch (error) {
-                console.error("Failed to fetch post data:", error);
-            } finally {
-                setIsLoading(false);
-            }
-        };
+        // const fetchPostData = async () => {
+        //     if (!postSlug) return;
+        //     try {
+        //         setIsLoading(true);
+        //         const postData = await apiClient.getPost(postSlug) as Post;
+        //         setPost(postData);
+        //         // const postComments = await apiClient.getComments({ parentEntityType: 'POST', parentEntityId: postSlug });
+        //         // setComments(postComments);
+        //     } catch (error) {
+        //         console.error("Failed to fetch post data:", error);
+        //     } finally {
+        //         setIsLoading(false);
+        //     }
+        // };
         // fetchPostData();
         // Mocking for now
         setPost({ id: '1', title: { fa: 'معرفی قابلیت‌های جدید پلتفرم', en: '', ar: '' }, contentBody: '<h2>این یک عنوان تستی است</h2><p>اینجا محتوای کامل مقاله قرار می‌گیرد. این محتوا می‌تواند شامل تگ‌های HTML مختلفی باشد که از یک ویرایشگر متن غنی (Rich Text Editor) تولید شده است.</p>', author: { fullName: { fa: 'سارا رضایی' } }, createdAt: new Date().toISOString() } as Post);

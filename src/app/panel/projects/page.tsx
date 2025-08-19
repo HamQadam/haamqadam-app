@@ -11,7 +11,6 @@ import { useAppContext } from "@/context/AppContext";
 import { Project } from '@/types'; // Assuming a basic Project type exists
 import Icon from '@/components/atoms/Icon';
 import LoadingComponent from '@/components/organisms/LoadingComponent';
-import Link from 'next/link';
 
 // Mock data - Replace with an API call to fetch user's projects
 const mockProjects: Project[] = [
@@ -21,7 +20,7 @@ const mockProjects: Project[] = [
 
 
 const ProjectsPage = () => {
-    const { t, apiClient, state, setActiveContext } = useAppContext();
+    const { t, apiClient, setActiveContext } = useAppContext();
     const [projects, setProjects] = useState<Project[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
@@ -80,7 +79,7 @@ const ProjectsPage = () => {
                     </div>
                 ))}
                 <div className="section-card !p-6 flex flex-col items-center justify-center border-2 border-dashed border-border-color hover:border-primary transition-colors cursor-pointer">
-                    <Icon name="PlusCircle" className="w-12 h-12 text-text-secondary mb-4"/>
+                    <Icon name="CirclePlus" className="w-12 h-12 text-text-secondary mb-4"/>
                     <h3 className="text-xl font-bold">ایجاد پروژه جدید</h3>
                 </div>
             </div>

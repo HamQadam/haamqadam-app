@@ -36,19 +36,29 @@
     --card: 0 0% 100%;               /* Card, modal, sidebar background (white) */
     --card-foreground: 224 71% 4%;   /* Text color on cards */
     --header: 0 0% 100%;             /* Header background color */
-    --primary: 262 84% 59%;          /* Primary accent/button color (vibrant violet) */
+    /*--primary: 262 84% 59%;          !* Primary accent/button color (vibrant violet) *!*/
     --primary-foreground: 210 20% 98%; /* Text on primary buttons */
     --secondary: 210 20% 96%;        /* Secondary buttons, hover states (light gray) */
     --secondary-foreground: 224 71% 4%; /* Text on secondary buttons */
     --muted: 210 20% 96%;            /* Muted backgrounds (same as secondary) */
     --muted-foreground: 220 9% 46%;  /* Muted text (secondary text) */
-    --accent: 210 20% 96%;           /* Accents for specific UI elements */
+    /*--accent: 210 20% 96%;           !* Accents for specific UI elements *!*/
     --accent-foreground: 224 71% 4%; /* Text on accents */
     --destructive: 0 84% 60%;        /* Destructive actions (e.g., delete) */
     --destructive-foreground: 210 20% 98%;
     --border: 215 20% 90%;           /* Borders and dividers */
     --input: 215 20% 90%;            /* Input field borders */
-    --ring: 262 84% 59%;             /* Focus rings */
+    /*--ring: 262 84% 59%;             !* Focus rings *!*/
+
+    /* === NEW: Brand Colors based on your selection === */
+    --brand-start: 212 100% 67%;  /* #58a6ff */
+    --brand-end: 276 100% 80%;    /* #d2a8ff */
+
+    /* Update primary/accent to use these for consistency */
+    --primary: var(--brand-start);
+    --accent: var(--brand-end);
+    --ring: var(--brand-start);
+
     /* Animation Background Colors */
     --bg-animation-1: 199 89% 60%;
     --bg-animation-2: 328 92% 69%;
@@ -61,19 +71,27 @@
     --card: 222 84% 6%;              /* Dark charcoal */
     --card-foreground: 210 20% 98%;
     --header: 222 84% 6%;
-    --primary: 265 91% 76%;          /* Light, vibrant purple */
+    /*--primary: 265 91% 76%;          !* Light, vibrant purple *!*/
     --primary-foreground: 222 84% 4%;
     --secondary: 215 28% 17%;        /* Lighter charcoal for hover */
     --secondary-foreground: 210 20% 98%;
     --muted: 215 28% 17%;
     --muted-foreground: 215 20% 65%;
-    --accent: 215 28% 17%;
+    /*--accent: 215 28% 17%;*/
     --accent-foreground: 210 20% 98%;
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 20% 98%;
     --border: 215 28% 17%;
     --input: 215 28% 17%;
-    --ring: 265 91% 76%;
+    /*--ring: 265 91% 76%;*/
+    /* === NEW: Dark Theme Brand Colors === */
+    --brand-start: 212 100% 70%;
+    --brand-end: 276 100% 85%;
+
+    /* Update primary/accent for dark theme */
+    --primary: var(--brand-start);
+    --accent: var(--brand-end);
+    --ring: var(--brand-start);
     /* Animation Background Colors */
     --bg-animation-1: 199 89% 40%;
     --bg-animation-2: 328 92% 49%;
@@ -1549,22 +1567,80 @@
   }
 
   .btn-special {
-    @apply btn px-8 py-3 font-bold text-primary-foreground;
-    background-image: linear-gradient(to right, hsl(var(--primary)), hsl(var(--accent)));
-    box-shadow: 0 4px 15px 0 hsl(var(--primary) / 0.45);
+    @apply btn relative px-8 py-3 font-bold text-primary-foreground overflow-hidden isolation-auto;
+    /* The base is a darker, solid color for contrast */
+    background-color: hsl(var(--primary) / 0.8);
+    border: 1px solid hsl(var(--primary) / 0.9);
+    transition: all 0.3s ease-out;
+
+    /* A deep, glowing aura using multiple layered box-shadows */
+    box-shadow:
+            0 0 10px hsl(var(--accent) / 0.5),
+            0 0 20px hsl(var(--primary) / 0.4),
+            inset 0 0 5px hsl(var(--primary-foreground) / 0.3);
   }
+
+  /* 1. The Animated Aurora Background (Pseudo-element) */
+  .btn-special::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    z-index: -1; /* Sits behind the text but above the solid background */
+    background:
+            radial-gradient(circle at 25% 25%, hsl(var(--accent)), transparent 40%),
+            radial-gradient(circle at 75% 75%, hsl(var(--primary)), transparent 40%);
+    animation: aurora-spin 12s linear infinite;
+    transition: opacity 0.4s ease;
+  }
+
+  /* 2. The Interactive Shine Effect on Hover (Pseudo-element) */
+  .btn-special::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: -50%;
+    width: 200%;
+    height: 400%;
+    z-index: 2; /* Sits above the aurora but below the text */
+    background-image: linear-gradient(
+            to right,
+            transparent,
+            hsl(var(--primary-foreground) / 0.2),
+            transparent
+    );
+    transform: rotate(25deg);
+    transition: top 0.6s ease-out;
+  }
+
+  /* 3. The Hover State - Combining all effects */
   .btn-special:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px 0 hsl(var(--primary) / 0.6);
+    transform: translateY(-4px) scale(1.05); /* A more pronounced lift */
+    box-shadow:
+            0 0 20px hsl(var(--accent) / 0.7),
+            0 0 40px hsl(var(--primary) / 0.6),
+            inset 0 0 8px hsl(var(--primary-foreground) / 0.4);
+  }
+
+  .btn-special:hover::after {
+    top: 50%; /* Sweeps the shine effect across the button */
+  }
+
+  /* Define the keyframes for the aurora background */
+  @keyframes aurora-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
   }
 
   /* --- Forms --- */
-  .form-input {
-    @apply w-full rounded-md border border-input bg-background px-4 py-3 text-sm
-    ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium
-    placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2
-    focus-visible:ring-ring focus-visible:ring-offset-2 transition-all duration-200;
-  }
+  /*.form-input {*/
+  /*  @apply w-full rounded-md border border-input bg-background px-4 py-3 text-sm*/
+  /*  ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium*/
+  /*  placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2*/
+  /*  focus-visible:ring-ring focus-visible:ring-offset-2 transition-all duration-200;*/
+  /*}*/
 
   /* --- Cards & Layout --- */
   .section-card {
@@ -1585,10 +1661,23 @@
     @apply w-20 h-20 rounded-full mb-4 object-cover border-4 border-border;
   }
 
+  /* --- Refined Login Card --- */
   .login-card {
-    @apply w-full max-w-lg p-10 flex flex-col gap-8 rounded-lg border bg-card text-card-foreground shadow-xl;
-    background-color: hsl(var(--card) / 0.8);
-    backdrop-filter: blur(10px);
+    @apply w-full max-w-md rounded-2xl border border-border bg-card/60 p-8 shadow-2xl backdrop-blur-xl;
+    /* A stronger shadow for a "floating" effect */
+    box-shadow: 0 25px 50px -12px hsl(var(--primary) / 0.25);
+  }
+
+  /* --- Interactive Form Input --- */
+  .form-input {
+    @apply w-full rounded-lg border border-border bg-background/50 px-4 py-3 text-foreground transition-all duration-300 ease-in-out;
+    /* Add a subtle inner shadow for depth */
+    box-shadow: inset 0 2px 4px 0 hsl(var(--background) / 0.05);
+  }
+  .form-input:focus {
+    @apply outline-none ring-2 ring-ring border-transparent;
+    /* Add a glow effect on focus */
+    box-shadow: 0 0 15px hsl(var(--ring) / 0.3);
   }
 
   /* --- Role Tags --- */
@@ -1646,6 +1735,32 @@
   .chat-composer {
     @apply border-t bg-muted/50 p-4;
   }
+
+
+
+  /* === Sidebar & Menu Styles === */
+  .sidebar-link {
+    @apply flex items-center p-3 rounded-lg text-muted-foreground transition-all duration-200 font-semibold;
+  }
+  .sidebar-link:hover {
+    @apply bg-muted text-foreground;
+  }
+  .sidebar-link.active {
+    @apply bg-primary/10 text-primary;
+    box-shadow: inset 3px 0 0 0 hsl(var(--primary)); /* LTR */
+  }
+  [dir="rtl"] .sidebar-link.active {
+    box-shadow: inset -3px 0 0 0 hsl(var(--primary)); /* RTL */
+  }
+
+  .menu-item {
+    @apply flex items-center w-full p-2 text-sm rounded-md transition-colors;
+    @apply ltr:text-left rtl:text-right;
+  }
+  .menu-item:hover {
+    @apply bg-muted text-foreground;
+  }
+
 }
 
 /*
@@ -1656,11 +1771,28 @@
 */
 @layer utilities {
   .gradient-text {
-    background-image: linear-gradient(to right, hsl(var(--primary)), hsl(var(--accent)));
+    color: hsl(var(--brand-start));
+    /* The vibrant, user-approved gradient */
+    background-image: linear-gradient(
+            to right,
+            hsl(var(--brand-start)),
+            hsl(var(--brand-end)),
+            hsl(var(--brand-start)) /* Loop back to the start color for a seamless animation */
+    );
+    background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     text-fill-color: transparent;
+    animation: gradient-flow-final 8s ease-in-out infinite;
+  }
+
+
+  /* Keyframes for the new vibrant flow */
+  @keyframes gradient-flow-vibrant {
+    0% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+    100% { background-position: 0% center; }
   }
 
   /* Live Background Animation (Now Themeable!) */
@@ -1687,4 +1819,16 @@
     background-color: hsl(var(--bg-animation-3));
     @apply w-60 h-60 top-[40%] left-[40%] [animation-delay:-10s] [animation-duration:20s];
   }
+}
+
+
+/* In your globals.css file, inside @layer components */
+
+.menu-item {
+  @apply flex items-center w-full p-2 text-sm rounded-md transition-colors;
+  /* Automatically handle text alignment based on document direction */
+  @apply ltr:text-left rtl:text-right;
+}
+.menu-item:hover {
+  @apply bg-muted text-foreground;
 }

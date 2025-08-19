@@ -1,7 +1,6 @@
 /**
  * @file User Menu component.
- * Displays user avatar and a dropdown menu with profile actions.
- * @version 2.1.0 (Revised for LTR/RTL positioning)
+ * @version 3.2.0 (Corrected type imports for Variants and Icon)
  */
 "use client";
 
@@ -12,6 +11,27 @@ import { useOnClickOutside } from "@/hooks/useOnClickOutside";
 import ThemeSwitcher from "../ThemeSwitcher";
 import LanguageSwitcher from "../LanguageSwitcher";
 import { I18nString } from "@/types";
+import { motion, AnimatePresence, Variants } from 'framer-motion'; // <-- CORRECTED IMPORT
+import Link from "next/link";
+
+const dropdownVariants: Variants = {
+    hidden: { opacity: 0, scale: 0.95, y: -10 },
+    visible: {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        transition: {
+            duration: 0.2,
+            ease: 'easeOut',
+            staggerChildren: 0.05,
+        }
+    }
+};
+
+const itemVariants: Variants = {
+    hidden: { opacity: 0, x: -10 },
+    visible: { opacity: 1, x: 0 },
+};
 
 const UserMenu = () => {
     const { state, dispatch, t, logout } = useAppContext();
@@ -20,50 +40,73 @@ const UserMenu = () => {
 
     if (!state.user) return null;
 
+    const menuItems = [
+        { href: "/panel/profile", icon: "User", labelKey: "profile" },
+        { href: "/panel/settings", icon: "Settings", labelKey: "settings" }
+    ];
+
     return (
         <div className="relative" ref={menuRef}>
-            <button
+            <motion.button
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={() => dispatch({ type: 'SET_USER_MENU', payload: !state.isUserMenuOpen })}
-                className="transition-transform duration-200 hover:scale-110"
                 aria-label="Open user menu"
             >
                 <img
                     src={state.user.profilePictureUrl || `https://ui-avatars.com/api/?name=${state.user.fullName?.en || 'H'}&background=8b5cf6&color=fff&bold=true`}
                     alt="User Avatar"
-                    className="w-10 h-10 rounded-full border-2 border-primary"
+                    className="w-10 h-10 rounded-full border-2 border-primary ring-2 ring-primary/50"
                 />
-            </button>
+            </motion.button>
 
-            {state.isUserMenuOpen && (
-                <div
-                    className="absolute top-full mt-2 w-64 p-2 rounded-xl shadow-2xl bg-bg-secondary border border-border-color animate-scaleIn
-                                ltr:right-0 rtl:left-0" // <-- **این خط مشکل را حل می‌کند**
-                >
-                    <div className="p-2 border-b border-border-color">
-                        <p className="font-bold text-text-primary truncate">
-                            {state.user.fullName?.[state.language as keyof I18nString]}
-                        </p>
-                        <p className="text-sm text-text-secondary truncate">{state.user.email}</p>
-                    </div>
-                    <div className="py-2 space-y-1">
-                        <a href="/panel/profile" className="menu-item">
-                            <Icon name="User" className="w-4 h-4 me-2"/>{t('profile')}
-                        </a>
-                        <a href="/panel/settings" className="menu-item">
-                            <Icon name="Settings" className="w-4 h-4 me-2"/>{t('settings')}
-                        </a>
-                    </div>
-                    <div className="py-2 space-y-1 border-t border-border-color">
-                        <ThemeSwitcher />
-                        <LanguageSwitcher />
-                    </div>
-                    <div className="py-2 border-t border-border-color">
-                        <button onClick={() => logout()} className="menu-item text-red-500 w-full">
-                            <Icon name="LogOut" className="w-4 h-4 me-2"/>{t('auth.logout')}
-                        </button>
-                    </div>
-                </div>
-            )}
+            <AnimatePresence>
+                {state.isUserMenuOpen && (
+                    <motion.div
+                        variants={dropdownVariants}
+                        initial="hidden"
+                        animate="visible"
+                        exit="hidden"
+                        className="absolute top-full mt-3 w-64 p-2 rounded-xl shadow-2xl bg-card border border-border origin-top-right ltr:right-0 rtl:left-0"
+                    >
+                        {/* User Info Section */}
+                        <motion.div variants={itemVariants} className="p-2 border-b border-border ltr:text-left rtl:text-right">
+                            <p className="font-bold text-foreground truncate">
+                                {state.user.fullName?.[state.language as keyof I18nString]}
+                            </p>
+                            <p className="text-sm text-muted-foreground truncate">{state.user.email}</p>
+                        </motion.div>
+
+                        {/* Navigation Links */}
+                        <div className="py-2 space-y-1">
+                            {menuItems.map(item => (
+                                <motion.div variants={itemVariants} key={item.href}>
+                                    <Link href={item.href} className="menu-item">
+                                        <Icon name={item.icon as never} className="w-4 h-4 ltr:me-2 rtl:ms-2"/>
+                                        {t(item.labelKey)}
+                                    </Link>
+                                </motion.div>
+                            ))}
+                        </div>
+
+                        {/* Settings */}
+                        <div className="py-2 space-y-1 border-t border-border">
+                            <motion.div variants={itemVariants}><ThemeSwitcher /></motion.div>
+                            <motion.div variants={itemVariants}><LanguageSwitcher /></motion.div>
+                        </div>
+
+                        {/* Logout */}
+                        <div className="py-2 border-t border-border">
+                            <motion.div variants={itemVariants}>
+                                <button onClick={() => logout()} className="menu-item text-destructive w-full">
+                                    <Icon name="LogOut" className="w-4 h-4 ltr:me-2 rtl:ms-2"/>
+                                    {t('auth.logout')}
+                                </button>
+                            </motion.div>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </div>
     );
 }

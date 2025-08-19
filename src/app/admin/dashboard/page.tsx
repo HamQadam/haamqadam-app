@@ -6,12 +6,25 @@
 
 "use client";
 
-import { useAppContext } from "@/context/AppContext";
+// import { useAppContext } from "@/context/AppContext";
 import SectionCard from "@/components/organisms/SectionCard";
-import { StatCard } from "../../panel/analysis/page"; // Re-using the StatCard component
+import Icon from "@/components/atoms/Icon";
+
+const StatCard = ({ title, value, icon, iconColor }: { title: string; value: string; icon: React.ComponentProps<typeof Icon>['name']; iconColor: string; }) => (
+    <div className="bg-bg-secondary p-6 rounded-2xl flex items-center gap-4 border border-border-color">
+        <div className={`w-12 h-12 rounded-full flex items-center justify-center shrink-0 ${iconColor}`}>
+            <Icon name={icon} className="w-6 h-6 text-white" />
+        </div>
+        <div>
+            <p className="text-text-secondary font-semibold">{title}</p>
+            <p className="text-3xl font-bold text-text-primary">{value}</p>
+        </div>
+    </div>
+);
+
 
 const AdminDashboardPage = () => {
-    const { t } = useAppContext();
+    // const { t } = useAppContext();
 
     return (
         <div>

@@ -8,7 +8,7 @@
 
 import { useEffect, useState } from 'react';
 import { useAppContext } from "@/context/AppContext";
-import { Timeline } from '@/types';
+// import { Timeline } from '@/types';
 import Icon from '@/components/atoms/Icon';
 import LoadingComponent from '@/components/organisms/LoadingComponent';
 import SectionCard from '@/components/organisms/SectionCard';
@@ -24,28 +24,28 @@ const mockPhases = [
 
 const TimelinesPage = () => {
     const { t, apiClient, state } = useAppContext();
-    const [timelines, setTimelines] = useState<Timeline[]>([]);
+    // const [timelines, setTimelines] = useState<Timeline[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        const fetchTimelines = async () => {
-            if (!state.activeContext.id) {
-                setIsLoading(false);
-                return;
-            }
-            try {
-                setIsLoading(true);
-                const fetchedData = await apiClient.getTimelines({
-                    ownerType: state.activeContext.type,
-                    ownerId: state.activeContext.id,
-                }) as Timeline[];
-                setTimelines(fetchedData);
-            } catch (error) {
-                console.error("Failed to fetch timelines:", error);
-            } finally {
-                setIsLoading(false);
-            }
-        };
+        // const fetchTimelines = async () => {
+        //     if (!state.activeContext.id) {
+        //         setIsLoading(false);
+        //         return;
+        //     }
+        //     try {
+        //         setIsLoading(true);
+        //         const fetchedData = await apiClient.getTimelines({
+        //             ownerType: state.activeContext.type,
+        //             ownerId: state.activeContext.id,
+        //         }) as Timeline[];
+        //         setTimelines(fetchedData);
+        //     } catch (error) {
+        //         console.error("Failed to fetch timelines:", error);
+        //     } finally {
+        //         setIsLoading(false);
+        //     }
+        // };
 
         // For now we use mock data as the API isn't fully connected
         // fetchTimelines();

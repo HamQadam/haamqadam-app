@@ -9,7 +9,7 @@
 import { useEffect, useState } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import { UserScore } from '@/types'; // Assuming UserScore is defined in types
-import Icon from '@/components/atoms/Icon';
+// import Icon from '@/components/atoms/Icon';
 import LoadingComponent from '@/components/organisms/LoadingComponent';
 import SectionCard from '@/components/organisms/SectionCard';
 import Image from "next/image";
@@ -26,34 +26,34 @@ const LeaderboardPage = () => {
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        const fetchLeaderboard = async () => {
-            if (!state.activeContext.id) {
-                setIsLoading(false);
-                return;
-            }
-            try {
-                setIsLoading(true);
-                const leaderboardData = await apiClient.getLeaderboard({
-                    scopeType: state.activeContext.type,
-                    scopeId: state.activeContext.id,
-                }) as UserScore[];
-
-                // Add rank and mock badges for display
-                const rankedUsers = leaderboardData
-                    .sort((a, b) => b.points - a.points)
-                    .map((user, index) => ({
-                        ...user,
-                        rank: index + 1,
-                        badges: [], // In a real app, you'd fetch this data
-                    }));
-
-                setUsers(rankedUsers);
-            } catch (error) {
-                console.error("Failed to fetch leaderboard:", error);
-            } finally {
-                setIsLoading(false);
-            }
-        };
+        // const fetchLeaderboard = async () => {
+        //     if (!state.activeContext.id) {
+        //         setIsLoading(false);
+        //         return;
+        //     }
+        //     try {
+        //         setIsLoading(true);
+        //         const leaderboardData = await apiClient.getLeaderboard({
+        //             scopeType: state.activeContext.type,
+        //             scopeId: state.activeContext.id,
+        //         }) as UserScore[];
+        //
+        //         // Add rank and mock badges for display
+        //         const rankedUsers = leaderboardData
+        //             .sort((a, b) => b.points - a.points)
+        //             .map((user, index) => ({
+        //                 ...user,
+        //                 rank: index + 1,
+        //                 badges: [], // In a real app, you'd fetch this data
+        //             }));
+        //
+        //         setUsers(rankedUsers);
+        //     } catch (error) {
+        //         console.error("Failed to fetch leaderboard:", error);
+        //     } finally {
+        //         setIsLoading(false);
+        //     }
+        // };
 
         // For now, using a mock as the API might not be ready
         // fetchLeaderboard();

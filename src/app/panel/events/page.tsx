@@ -12,11 +12,11 @@ import Icon from '@/components/atoms/Icon';
 import SectionCard from '@/components/organisms/SectionCard';
 
 // Mock data for demonstration - Replace with API call
-const mockEvents = [
-    { id: 'evt1', title: 'جلسه برنامه‌ریزی اسپرینت', date: '2025-07-01T10:00:00', location: 'اتاق جلسات پروژه' },
-    { id: 'evt2', title: 'دموی هفتگی به مشتری', date: '2025-07-04T14:30:00', location: 'لینک گوگل میت' },
-    { id: 'evt3', title: 'ددلاین انتشار نسخه آلفا', date: '2025-07-15T23:59:00', location: 'Production Server' },
-];
+// const mockEvents = [
+//     { id: 'evt1', title: 'جلسه برنامه‌ریزی اسپرینت', date: '2025-07-01T10:00:00', location: 'اتاق جلسات پروژه' },
+//     { id: 'evt2', title: 'دموی هفتگی به مشتری', date: '2025-07-04T14:30:00', location: 'لینک گوگل میت' },
+//     { id: 'evt3', title: 'ددلاین انتشار نسخه آلفا', date: '2025-07-15T23:59:00', location: 'Production Server' },
+// ];
 
 const EventsPage = () => {
     const { t } = useAppContext();

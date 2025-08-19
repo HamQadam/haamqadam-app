@@ -7,6 +7,8 @@
 
 // --- Foundational & Internationalization Types ---
 
+import {MotionValue} from "motion-dom";
+
 /**
  * Represents the internationalized string structure used across the application.
  * This ensures that all user-facing text can be translated.
@@ -327,6 +329,8 @@ export interface AppState {
     isSidebarCollapsed: boolean;
     isUserMenuOpen: boolean;
     isMobileMenuOpen: boolean;
+    isMobileView: boolean;
+    swipeDragX: MotionValue<number> | null;
     activeContext: AppContextT;
     userRoles: Role[];
     userPermissions: Permission[];

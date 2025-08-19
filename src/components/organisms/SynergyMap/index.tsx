@@ -1,7 +1,8 @@
 "use client";
 
-import { useAppContext, User } from "@/context/AppContext";
+import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
+import {User} from "@/types";
 
 const getAvatar = (url: string | null, name: string) => {
     if (url) return url;

@@ -8,12 +8,12 @@
 
 import { useState, useEffect } from 'react';
 import { useAppContext } from "@/context/AppContext";
-import { Conversation, Message } from '@/types';
+import { Message } from '@/types';
 import LoadingComponent from "@/components/organisms/LoadingComponent";
 import Icon from "@/components/atoms/Icon";
 
 const CommunicationPage = () => {
-    const { t, state, apiClient } = useAppContext();
+    const { t, apiClient } = useAppContext();
     const [conversations, setConversations] = useState<any[]>([]); // Using 'any' for mock data flexibility
     const [messages, setMessages] = useState<Message[]>([]);
     const [activeConversationId, setActiveConversationId] = useState<string | null>(null);

@@ -13,23 +13,23 @@ import Icon from '@/components/atoms/Icon';
 import LoadingComponent from '@/components/organisms/LoadingComponent';
 
 const ContentPage = () => {
-    const { t, apiClient, state } = useAppContext();
+    const { t, apiClient } = useAppContext();
     const [posts, setPosts] = useState<Post[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        const fetchPosts = async () => {
-            try {
-                setIsLoading(true);
-                // Fetch all posts regardless of context for a CMS view
-                const fetchedData = await apiClient.getPosts({ postType: 'ARTICLE' }) as Post[];
-                setPosts(fetchedData);
-            } catch (error) {
-                console.error("Failed to fetch posts:", error);
-            } finally {
-                setIsLoading(false);
-            }
-        };
+        // const fetchPosts = async () => {
+        //     try {
+        //         setIsLoading(true);
+        //         // Fetch all posts regardless of context for a CMS view
+        //         const fetchedData = await apiClient.getPosts({ postType: 'ARTICLE' }) as Post[];
+        //         setPosts(fetchedData);
+        //     } catch (error) {
+        //         console.error("Failed to fetch posts:", error);
+        //     } finally {
+        //         setIsLoading(false);
+        //     }
+        // };
         // fetchPosts();
         // Using mock data for now
         setPosts([

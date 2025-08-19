@@ -18,7 +18,7 @@ const ChartPlaceholder = ({ title }: { title: string }) => (
     </div>
 );
 
-export const StatCard = ({ title, value, icon, iconColor }: { title: string; value: string; icon: React.ComponentProps<typeof Icon>['name']; iconColor: string; }) => (
+const StatCard = ({ title, value, icon, iconColor }: { title: string; value: string; icon: React.ComponentProps<typeof Icon>['name']; iconColor: string; }) => (
     <div className="bg-bg-secondary p-6 rounded-2xl flex items-center gap-4 border border-border-color">
         <div className={`w-12 h-12 rounded-full flex items-center justify-center shrink-0 ${iconColor}`}>
             <Icon name={icon} className="w-6 h-6 text-white" />

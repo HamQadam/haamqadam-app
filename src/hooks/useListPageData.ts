@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import {AppState, useAppContext} from "@/context/AppContext";
+import {useAppContext} from "@/context/AppContext";
+import {AppState} from "@/types";
 
 export function useListPageData<T = Record<string, unknown>>(
     fetchAction: keyof ReturnType<typeof useAppContext>["apiClient"],

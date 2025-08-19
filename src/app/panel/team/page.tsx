@@ -7,8 +7,8 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { useAppContext, User } from "@/context/AppContext";
-import { Team } from '@/types';
+import { useAppContext } from "@/context/AppContext";
+import {Team, User} from '@/types';
 import LoadingComponent from "@/components/organisms/LoadingComponent";
 import MemberCard from "@/components/molecules/MemberCard";
 import SynergyMap from "@/components/organisms/SynergyMap";
@@ -23,22 +23,22 @@ const TeamPage = () => {
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        const fetchTeamData = async () => {
-            if (!state.activeContext.id || state.activeContext.type !== 'TEAM') {
-                setIsLoading(false);
-                // Optionally show a message to select a team context
-                return;
-            }
-            try {
-                setIsLoading(true);
-                const fetchedTeam = await apiClient.getTeam(state.activeContext.id) as Team;
-                setTeam(fetchedTeam);
-            } catch (error) {
-                console.error("Failed to fetch team data:", error);
-            } finally {
-                setIsLoading(false);
-            }
-        };
+        // const fetchTeamData = async () => {
+        //     if (!state.activeContext.id || state.activeContext.type !== 'TEAM') {
+        //         setIsLoading(false);
+        //         // Optionally show a message to select a team context
+        //         return;
+        //     }
+        //     try {
+        //         setIsLoading(true);
+        //         const fetchedTeam = await apiClient.getTeam(state.activeContext.id) as Team;
+        //         setTeam(fetchedTeam);
+        //     } catch (error) {
+        //         console.error("Failed to fetch team data:", error);
+        //     } finally {
+        //         setIsLoading(false);
+        //     }
+        // };
         // fetchTeamData();
         // Using mock data for now
         setTeam({

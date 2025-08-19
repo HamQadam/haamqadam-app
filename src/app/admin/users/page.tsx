@@ -13,22 +13,22 @@ import Icon from '@/components/atoms/Icon';
 import LoadingComponent from '@/components/organisms/LoadingComponent';
 
 const AdminUsersPage = () => {
-    const { t, apiClient } = useAppContext();
+    const { apiClient } = useAppContext();
     const [users, setUsers] = useState<User[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        const fetchUsers = async () => {
-            try {
-                // This is a protected admin route
-                const userList = await apiClient.listUsers() as User[];
-                setUsers(userList);
-            } catch (error) {
-                console.error("Failed to fetch users:", error);
-            } finally {
-                setIsLoading(false);
-            }
-        };
+        // const fetchUsers = async () => {
+        //     try {
+        //         // This is a protected admin route
+        //         const userList = await apiClient.listUsers() as User[];
+        //         setUsers(userList);
+        //     } catch (error) {
+        //         console.error("Failed to fetch users:", error);
+        //     } finally {
+        //         setIsLoading(false);
+        //     }
+        // };
         // fetchUsers();
         setUsers([
             { id: '1', fullName: { fa: 'کاربر ادمین', en: 'Admin User', ar: '' }, email: 'admin@example.com', role: 'admin', accountStatus: 'ACTIVE' },

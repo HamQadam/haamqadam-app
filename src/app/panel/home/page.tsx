@@ -24,7 +24,7 @@ const mockUpcomingEvents = [
 ];
 
 const HomePage = () => {
-    const { t, state } = useAppContext();
+    const { state } = useAppContext();
 
     if (!state.user) {
         return null; // Or a loading state
@@ -48,7 +48,7 @@ const HomePage = () => {
                                     <Icon name="Circle" className="w-5 h-5 text-text-secondary" />
                                     <p className="flex-1 mx-4 font-semibold">{task.title.fa}</p>
                                     <button className="p-2 rounded-full hover:bg-bg-secondary">
-                                        <Icon name="MoreHorizontal" className="w-5 h-5" />
+                                        <Icon name="MessageSquareMore" className="w-5 h-5" />
                                     </button>
                                 </div>
                             ))}

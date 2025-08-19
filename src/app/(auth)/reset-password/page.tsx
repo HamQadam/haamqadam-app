@@ -10,11 +10,11 @@ import { useState, useEffect, FormEvent } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 
 const ResetPasswordPage = () => {
     const { t, apiClient } = useAppContext();
-    const router = useRouter();
+    // const router = useRouter();
     const searchParams = useSearchParams();
 
     const [password, setPassword] = useState('');
@@ -62,7 +62,7 @@ const ResetPasswordPage = () => {
         return (
             <main className="flex min-h-screen flex-col items-center justify-center p-4">
                 <div className="login-card text-center">
-                    <Icon name="CheckCircle" className="mx-auto h-12 w-12 text-green-400" />
+                    <Icon name="CircleCheck" className="mx-auto h-12 w-12 text-green-400" />
                     <h1 className="text-3xl font-bold mt-4">رمز عبور تغییر کرد</h1>
                     <p className="mt-2 text-foreground/80">رمز عبور شما با موفقیت تغییر یافت. اکنون می‌توانید با رمز جدید وارد شوید.</p>
                     <Link href="/login" className="special-button mt-6 inline-block">

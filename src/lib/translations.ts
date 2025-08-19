@@ -41,9 +41,9 @@ export const translations: Record<string, Translations> = {
 
         // Context Switcher
         context: {
-            myWorkspace: 'فضای کار من',
-            projects: 'پروژه‌ها',
-            teams: 'تیم‌ها',
+            myworkspace: 'فضای کار من',
+            project: 'پروژه‌ها',
+            team: 'تیم‌ها',
             organizations: 'سازمان‌ها',
             selectContext: 'انتخاب فضا...',
         },
@@ -67,6 +67,13 @@ export const translations: Record<string, Translations> = {
             join: 'عضویت',
             analysis: 'تحلیل',
             eventing: 'روی‌دادها',
+            expand: 'باز کردن سایدبار',
+            collapse: 'بستن سایدبار',
+
+            projects: 'پروژه‌ها',
+            teams: 'تیم‌ها',
+            profile: 'پروفایل',
+            settings: 'تنظیمات',
         },
 
         // Authentication Pages
@@ -90,6 +97,18 @@ export const translations: Record<string, Translations> = {
             registerSuccess: 'ثبت‌نام با موفقیت انجام شد. لطفاً وارد شوید.',
             sessionExpired: 'نشست شما منقضی شده است. لطفاً دوباره وارد شوید.',
             networkError: 'خطای شبکه. لطفاً اتصال خود را بررسی کنید.',
+
+            emailPlaceholder: 'آدرس ایمیل',
+            passwordPlaceholder: 'رمز عبور',
+            telegramLogin: 'ورود با تلگرام',
+            telegramLoginProcessing: 'در حال پردازش ورود با تلگرام...',
+            orSignInWith: 'یا وارد شوید با',
+
+            fullNamePlaceholder: 'نام و نام خانوادگی',
+            usernamePlaceholder: 'نام کاربری',
+            telegramRegisterTitle: 'تکمیل ثبت‌نام با تلگرام',
+            telegramRegisterButton: 'تکمیل و ورود',
+            loginLink: 'وارد شوید',
         },
 
         // Header & User Menu
@@ -163,9 +182,9 @@ export const translations: Record<string, Translations> = {
 
         // Context Switcher
         context: {
-            myWorkspace: 'My Workspace',
-            projects: 'Projects',
-            teams: 'Teams',
+            myworkspace: 'My Workspace',
+            project: 'Projects',
+            team: 'Teams',
             organizations: 'Organizations',
             selectContext: 'Select a context...',
         },
@@ -189,6 +208,13 @@ export const translations: Record<string, Translations> = {
             join: 'Join',
             analysis: 'Analysis',
             eventing: 'Eventing',
+            expand: 'Expand Sidebar',
+            collapse: 'Collapse Sidebar',
+
+            projects: 'Projects',
+            teams: 'Teams',
+            profile: 'Profile',
+            settings: 'Settings',
         },
 
         // Authentication Pages
@@ -212,6 +238,18 @@ export const translations: Record<string, Translations> = {
             registerSuccess: 'Registration successful. Please log in.',
             sessionExpired: 'Your session has expired. Please log in again.',
             networkError: 'Network error. Please check your connection.',
+
+            emailPlaceholder: 'Email Address',
+            passwordPlaceholder: 'Password',
+            telegramLogin: 'Sign in with Telegram',
+            telegramLoginProcessing: 'Processing Telegram login...',
+            orSignInWith: 'Or sign in with',
+
+            fullNamePlaceholder: 'Full Name',
+            usernamePlaceholder: 'Username',
+            telegramRegisterTitle: 'Complete Telegram Sign-up',
+            telegramRegisterButton: 'Complete & Sign In',
+            loginLink: 'Log in',
         },
 
         // Header & User Menu
@@ -285,9 +323,9 @@ export const translations: Record<string, Translations> = {
 
         // Context Switcher
         context: {
-            myWorkspace: 'مساحة العمل الخاصة بي',
-            projects: 'المشاريع',
-            teams: 'الفرق',
+            myworkspace: 'مساحة العمل الخاصة بي',
+            project: 'المشاريع',
+            team: 'الفرق',
             organizations: 'المنظمات',
             selectContext: 'اختر مساحة...',
         },
@@ -311,6 +349,13 @@ export const translations: Record<string, Translations> = {
             join: 'انضم',
             analysis: 'التحليل',
             eventing: 'الفعاليات',
+            expand: 'توسيع الشريط الجانبي',
+            collapse: 'طي الشريط الجانبي',
+
+            projects: 'المشاريع',
+            teams: 'الفِرَق',
+            profile: 'الملف الشخصي',
+            settings: 'الإعدادات'
         },
 
         // Authentication Pages
@@ -334,6 +379,18 @@ export const translations: Record<string, Translations> = {
             registerSuccess: 'تم التسجيل بنجاح. الرجاء تسجيل الدخول.',
             sessionExpired: 'انتهت صلاحية جلستك. الرجاء تسجيل الدخول مرة أخرى.',
             networkError: 'خطأ في الشبكة. يرجى التحقق من اتصالك.',
+
+            emailPlaceholder: 'البريد الإلكتروني',
+            passwordPlaceholder: 'كلمة المرور',
+            telegramLogin: 'تسجيل الدخول عبر تليجرام',
+            telegramLoginProcessing: 'جاري معالجة تسجيل الدخول عبر تليجرام...',
+            orSignInWith: 'أو سجل الدخول باستخدام',
+
+            fullNamePlaceholder: 'الاسم الكامل',
+            usernamePlaceholder: 'اسم المستخدم',
+            telegramRegisterTitle: 'إكمال التسجيل عبر تليجرام',
+            telegramRegisterButton: 'إكمال وتسجيل الدخول',
+            loginLink: 'تسجيل الدخول',
         },
 
         // Header & User Menu

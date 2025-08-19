@@ -50,7 +50,7 @@ const PartnershipsPage = () => {
                             <div className="flex items-center gap-4">
                                 {getStatusBadge(p.status)}
                                 <button className="p-2 rounded-md hover:bg-bg-secondary">
-                                    <Icon name="MoreVertical" className="w-5 h-5" />
+                                    <Icon name="MessageSquareMore" className="w-5 h-5" />
                                 </button>
                             </div>
                         </div>

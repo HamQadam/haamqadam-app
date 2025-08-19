@@ -1,9 +1,10 @@
 'use client';
 
 import { useRef } from 'react';
-import { useAppContext, User } from "@/context/AppContext";
+import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import { useOnClickOutside } from '@/hooks/useOnClickOutside';
+import {User} from "@/types";
 
 type MemberDetailModalProps = {
     member: User;

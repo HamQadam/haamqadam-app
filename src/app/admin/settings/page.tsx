@@ -5,11 +5,11 @@
  */
 "use client";
 
-import { useAppContext } from "@/context/AppContext";
+// import { useAppContext } from "@/context/AppContext";
 import SectionCard from "@/components/organisms/SectionCard";
 
 const AdminSettingsPage = () => {
-    const { t } = useAppContext();
+    // const { t } = useAppContext();
 
     return (
         <div>

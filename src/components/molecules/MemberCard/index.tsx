@@ -1,5 +1,5 @@
 import React from 'react';
-import { User } from '@/context/AppContext'; // Adjust path as needed
+import {User} from "@/types";
 
 interface MemberCardProps {
     member: User;

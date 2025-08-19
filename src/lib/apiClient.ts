@@ -8,7 +8,7 @@
 'use client';
 
 // --- Type Imports ---
-import { I18nString, User } from '@/types'; // Assuming types are in src/types/index.ts
+// import { I18nString, User } from '@/types'; // Assuming types are in src/types/index.ts
 
 // --- Interfaces ---
 
@@ -265,7 +265,7 @@ export const createApiClient = (notifier: Notifier, t: Translator) => {
                 return Promise.reject(new Error(errorMsg));
             }
 
-            let fullUrl = `${serviceUrl}${path}${_buildQueryString(queryParams)}`;
+            const fullUrl = `${serviceUrl}${path}${_buildQueryString(queryParams)}`;
 
             // Set body for non-GET requests
             if (body) {

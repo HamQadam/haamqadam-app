@@ -9,15 +9,15 @@
 
 import { useEffect, useState } from 'react';
 import { useAppContext } from "@/context/AppContext";
-import { Task, User } from '@/types';
+import {Task, User, UserSummary} from '@/types';
 import Icon from '@/components/atoms/Icon';
 import LoadingComponent from '@/components/organisms/LoadingComponent';
 
 // A placeholder for team members to show avatars on task cards
-const mockTeamMembers: User[] = [
-    { id: '1', name: 'سارا رضایی', avatar: null, confirmed: true, role: 'admin', fullName: { en: 'Sara Rezaei', fa: 'سارا رضایی', ar: 'سارا رضایی' }, email: 'sara@example.com', bio: null, skills: null, profilePictureUrl: null, accountStatus: 'ACTIVE', createdAt: '' },
-    { id: '2', name: 'علی محمدی', avatar: 'https://i.pravatar.cc/150?u=ali', confirmed: true, role: 'member', fullName: { en: 'Ali Mohammadi', fa: 'علی محمدی', ar: 'علي محمدي' }, email: 'ali@example.com', bio: null, skills: null, profilePictureUrl: 'https://i.pravatar.cc/150?u=ali', accountStatus: 'ACTIVE', createdAt: '' },
-];
+// const mockTeamMembers: User[] = [
+//     { id: '1', name: 'سارا رضایی', avatar: null, confirmed: true, role: 'admin', fullName: { en: 'Sara Rezaei', fa: 'سارا رضایی', ar: 'سارا رضایی' }, email: 'sara@example.com', bio: null, skills: null, profilePictureUrl: null, accountStatus: 'ACTIVE', createdAt: '' },
+//     { id: '2', name: 'علی محمدی', avatar: 'https://i.pravatar.cc/150?u=ali', confirmed: true, role: 'member', fullName: { en: 'Ali Mohammadi', fa: 'علی محمدی', ar: 'علي محمدي' }, email: 'ali@example.com', bio: null, skills: null, profilePictureUrl: 'https://i.pravatar.cc/150?u=ali', accountStatus: 'ACTIVE', createdAt: '' },
+// ];
 
 
 const TaskBoardPage = () => {
@@ -55,7 +55,7 @@ const TaskBoardPage = () => {
         return <LoadingComponent />;
     }
 
-    const getAssigneeAvatar = (assignee: User | null | undefined) => {
+    const getAssigneeAvatar = (assignee: User | null | undefined | UserSummary) => {
         if (!assignee?.profilePictureUrl) {
             return `https://ui-avatars.com/api/?name=${assignee?.fullName?.en || '?'}&background=161b22&color=bf8bff&bold=true`;
         }

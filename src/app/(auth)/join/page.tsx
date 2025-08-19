@@ -39,7 +39,7 @@ const JoinPage = () => {
         return (
             <main className="flex min-h-screen flex-col items-center justify-center p-4">
                 <div className="login-card text-center">
-                    <Icon name="CheckCircle" className="mx-auto h-12 w-12 text-green-400" />
+                    <Icon name="CircleCheck" className="mx-auto h-12 w-12 text-green-400" />
                     <h1 className="text-3xl font-bold mt-4">درخواست ارسال شد</h1>
                     <p className="mt-2 text-foreground/80">درخواست شما با موفقیت ثبت شد و پس از بررسی با شما تماس گرفته خواهد شد.</p>
                     <Link href="/" className="font-semibold hover:underline text-primary transition mt-6 block">بازگشت به صفحه اصلی</Link>

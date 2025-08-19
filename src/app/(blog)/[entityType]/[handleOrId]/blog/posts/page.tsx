@@ -11,7 +11,7 @@ import { useParams } from "next/navigation";
 import { useAppContext } from "@/context/AppContext";
 import { Post } from '@/types';
 import LoadingComponent from "@/components/organisms/LoadingComponent";
-import Icon from "@/components/atoms/Icon";
+// import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 
 const PostListPage = () => {
@@ -22,21 +22,21 @@ const PostListPage = () => {
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        const fetchAllPosts = async () => {
-            if (!entityType || !handleOrId) return;
-            try {
-                setIsLoading(true);
-                const allPosts = await apiClient.getPosts({
-                    parentEntityType: entityType,
-                    parentEntityId: handleOrId,
-                }) as Post[];
-                setPosts(allPosts);
-            } catch (error) {
-                console.error("Failed to fetch all posts:", error);
-            } finally {
-                setIsLoading(false);
-            }
-        };
+        // const fetchAllPosts = async () => {
+        //     if (!entityType || !handleOrId) return;
+        //     try {
+        //         setIsLoading(true);
+        //         const allPosts = await apiClient.getPosts({
+        //             parentEntityType: entityType,
+        //             parentEntityId: handleOrId,
+        //         }) as Post[];
+        //         setPosts(allPosts);
+        //     } catch (error) {
+        //         console.error("Failed to fetch all posts:", error);
+        //     } finally {
+        //         setIsLoading(false);
+        //     }
+        // };
         // fetchAllPosts();
         setPosts([
             { id: '1', title: { fa: 'معرفی قابلیت‌های جدید پلتفرم', en: '', ar: '' }, contentBody: '...', author: { fullName: { fa: 'سارا رضایی' } }, createdAt: new Date().toISOString() } as Post,

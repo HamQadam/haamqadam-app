@@ -21,6 +21,7 @@ import { useRouter } from "next/navigation";
 import { createApiClient } from "@/lib/apiClient";
 import { translations } from "@/lib/translations";
 import { User, AppContextT, AppState } from '@/types';
+import {MotionValue} from "motion-dom";
 
 // --- Action Types ---
 
@@ -34,7 +35,10 @@ type Action =
     | { type: "TOGGLE_SIDEBAR_COLLAPSE" }
     | { type: "SET_USER_MENU"; payload: boolean }
     | { type: "SET_MOBILE_MENU"; payload: boolean }
-    | { type: "LOGOUT" };
+    | { type: "SET_MOBILE_VIEW"; payload: boolean }
+    | { type: "LOGOUT" }
+    | { type: "SET_SWIPE_DRAG_X"; payload: MotionValue<number> | null }
+
 
 
 // --- Notifier & API Client Type Definitions ---
@@ -94,6 +98,10 @@ const appReducer = (state: AppState, action: Action): AppState => {
             return { ...state, isUserMenuOpen: action.payload };
         case "SET_MOBILE_MENU":
             return { ...state, isMobileMenuOpen: action.payload };
+        case "SET_MOBILE_VIEW":
+            return { ...state, isMobileView: action.payload };
+        case "SET_SWIPE_DRAG_X":
+            return { ...state, swipeDragX: action.payload };
         case "LOGOUT":
             return {
                 ...state,
@@ -122,6 +130,8 @@ const initialState: AppState = {
     isSidebarCollapsed: false,
     isUserMenuOpen: false,
     isMobileMenuOpen: false,
+    isMobileView: false,
+    swipeDragX: null,
     activeContext: { type: 'MY_WORKSPACE', id: null, name: { en: 'My Workspace', fa: 'فضای کار من', ar: 'مساحة العمل الخاصة بي' } },
     userRoles: [],
     userPermissions: [],
@@ -258,11 +268,16 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         const handleResize = () => {
             if (window.innerWidth >= 640) { // sm breakpoint
                 dispatch({ type: 'SET_MOBILE_MENU', payload: false });
+                dispatch({ type: 'SET_MOBILE_VIEW', payload: false });
+            } else {
+                dispatch({ type: 'SET_MOBILE_VIEW', payload: true });
             }
         };
+        handleResize();
         window.addEventListener('resize', handleResize);
         return () => window.removeEventListener('resize', handleResize);
     }, []);
+
 
     const value: AppContextType = {
         state,

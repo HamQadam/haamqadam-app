@@ -19,26 +19,26 @@ const DocsPage = () => {
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        const fetchDocsData = async () => {
-            if (!state.activeContext.id) {
-                setIsLoading(false);
-                return;
-            }
-            try {
-                setIsLoading(true);
-                const sections = await apiClient.getPosts({
-                    parentEntityType: 'PROJECT',
-                    parentEntityId: state.activeContext.id,
-                    postType: 'DOCUMENTATION' // A hypothetical post type for docs
-                }) as Post[];
-                setDocsSections(sections);
-
-            } catch (error) {
-                console.error("Failed to fetch documentation:", error);
-            } finally {
-                setIsLoading(false);
-            }
-        };
+        // const fetchDocsData = async () => {
+        //     if (!state.activeContext.id) {
+        //         setIsLoading(false);
+        //         return;
+        //     }
+        //     try {
+        //         setIsLoading(true);
+        //         const sections = await apiClient.getPosts({
+        //             parentEntityType: 'PROJECT',
+        //             parentEntityId: state.activeContext.id,
+        //             postType: 'DOCUMENTATION' // A hypothetical post type for docs
+        //         }) as Post[];
+        //         setDocsSections(sections);
+        //
+        //     } catch (error) {
+        //         console.error("Failed to fetch documentation:", error);
+        //     } finally {
+        //         setIsLoading(false);
+        //     }
+        // };
 
         // Mock data for now
         setDocsSections([

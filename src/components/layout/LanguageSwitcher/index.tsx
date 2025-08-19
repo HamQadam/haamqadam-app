@@ -3,6 +3,7 @@
  * Provides a dropdown menu to select the application language.
  * @version 2.0.0
  */
+// src/components/layout/LanguageSwitcher.tsx
 "use client";
 import { useAppContext } from "@/context/AppContext";
 import Icon from "../../atoms/Icon";
@@ -17,7 +18,7 @@ const LanguageSwitcher = () => {
 
     return (
         <div className="relative flex items-center w-full menu-item">
-            <Icon name="Languages" className="w-4 h-4 me-2" />
+            <Icon name="Languages" className="w-4 h-4 ltr:me-2 rtl:ms-2" />
             <select
                 value={state.language}
                 onChange={handleLangChange}
