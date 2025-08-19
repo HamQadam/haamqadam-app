@@ -1,25 +1,66 @@
+/**
+ * @file This file contains the API client for the Ham-Qadam application.
+ * It is responsible for all communication with the backend server.
+ * It dynamically creates methods for all endpoints defined in the blueprint.
+ * @version 2.0.0
+ */
+
 'use client';
 
+// --- Type Imports ---
+import { I18nString, User } from '@/types'; // Assuming types are in src/types/index.ts
+
+// --- Interfaces ---
+
+/**
+ * Defines the contract for the notifier service used to show user-facing messages.
+ * @interface Notifier
+ */
 interface Notifier {
-    show: (message: string, type: 'error' | 'success' | 'info' | 'warning') => void;
+    show: (message: string, type?: 'error' | 'success' | 'info' | 'warning', duration?: number) => void;
 }
 
+/**
+ * Defines the contract for the translation function.
+ * @type Translator
+ */
 export type Translator = (key: string, params?: Record<string, string | number>) => string;
 
+/**
+ * Defines the structure for an API endpoint's configuration.
+ * @interface EndpointConfig
+ */
 interface EndpointConfig {
     service: keyof typeof BASE_URLS;
     path: string;
     method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
-    contentType?: string;
-    isFormData?: boolean;
-    useQuery?: boolean;
+    useQuery?: boolean; // If true, sends payload as query params even for POST/PUT
 }
 
+// --- Constants ---
+
+/**
+ * Base URLs for different microservices.
+ */
 const BASE_URLS = {
-    CORE: "/core"
+    CORE: "/core/api/v1" // Assuming a proxy is set up to point /api to the backend
 };
 
+// --- API Client Factory ---
+
+/**
+ * Creates a fully-featured API client.
+ * @param {Notifier} notifier - An instance of a notifier to show messages.
+ * @param {Translator} t - The translation function.
+ * @returns {Record<string, (...args: any[]) => Promise<any>>} The API client object.
+ */
 export const createApiClient = (notifier: Notifier, t: Translator) => {
+
+    /**
+     * A private helper function to build a query string from a parameters object.
+     * @param {Record<string, unknown>} params - The parameters to serialize.
+     * @returns {string} The generated query string (e.g., "?key=value").
+     */
     const _buildQueryString = (params: Record<string, unknown>): string => {
         const usp = new URLSearchParams();
         for (const key in params) {
@@ -36,96 +77,185 @@ export const createApiClient = (notifier: Notifier, t: Translator) => {
         return queryString ? `?${queryString}` : '';
     };
 
-    const _call = async (url: string, options: RequestInit = {}): Promise<unknown> => {
+    /**
+     * A private helper function to perform the actual fetch call.
+     * It handles headers, authentication, error handling, and response parsing.
+     * @param {string} url - The full URL to fetch.
+     * @param {RequestInit} options - The options for the fetch call.
+     * @returns {Promise<any>} The parsed JSON response.
+     */
+    const _call = async (url: string, options: RequestInit = {}): Promise<any> => {
         const headers: HeadersInit = { ...options.headers };
 
-        if (!(options.body instanceof FormData) && !(headers as {'Content-Type': string})['Content-Type']) {
-            (headers as {'Content-Type': string})['Content-Type'] = 'application/json';
+        // Set Content-Type if not a FormData request
+        if (!(options.body instanceof FormData) && !(headers as Record<string, string>)['Content-Type']) {
+            (headers as Record<string, string>)['Content-Type'] = 'application/json';
         }
 
+        // Attach auth token if available
         if (typeof window !== 'undefined') {
             const currentToken = localStorage.getItem('authToken');
             if (currentToken) {
-                (headers as {Authorization: string})['Authorization'] = `Bearer ${currentToken}`;
+                (headers as Record<string, string>)['Authorization'] = `Bearer ${currentToken}`;
             }
         }
 
         try {
             const response = await fetch(url, { ...options, headers });
 
+            // Handle session expiry
             if (response.status === 401) {
-                notifier.show('sessionExpired', 'error');
+                notifier.show(t('auth.sessionExpired'), 'error');
+                // In a real app, you would trigger a logout action here
+                window.location.href = '/login';
                 throw new Error('Unauthorized');
             }
 
+            // Handle other non-successful responses
             if (!response.ok) {
                 const errorData = await response.json().catch(() => ({ detail: response.statusText }));
-                const errorMessage = t(errorData.detail as string) || `HTTP error ${response.status}`;
+                const errorMessage = t(errorData.detail || `HTTP error ${response.status}`)
                 notifier.show(errorMessage, 'error');
                 throw new Error(errorMessage);
             }
 
+            // Handle empty responses
             return response.status === 204 ? null : response.json();
         } catch (error) {
             console.error('API Call Error:', error);
             if ((error as Error).message !== 'Unauthorized') {
-                notifier.show('networkError', 'error');
+                notifier.show(t('auth.networkError'), 'error');
             }
             throw error;
         }
     };
 
+    /**
+     * A comprehensive mapping of all API endpoints as defined in the blueprint.
+     */
     const endpoints: Record<string, EndpointConfig> = {
-        // --- AUTH ---
-        login: {
-            service: 'CORE',
-            path: '/api/v1/auth/login',
-            method: 'POST',
-        },
-        signup: {
-            service: 'CORE',
-            path: '/api/v1/auth/register', // Corrected path based on backend AuthController
-            method: 'POST'
-        },
-        verifyTelegramLogin: {
-            service: 'CORE',
-            path: '/api/v1/auth/telegram/login/verify',
-            method: 'GET',
-            useQuery: true
-        },
-        completeTelegramRegister: {
-            service: 'CORE',
-            path: '/api/v1/auth/telegram/register/complete',
-            method: 'POST'
-        },
-        // --- USER ---
-        getProfile: {
-            service: 'CORE',
-            path: '/api/v1/users/me', // Corrected path based on backend UserController
-            method: 'GET'
-        },
-        updateProfile: {
-            service: 'CORE',
-            path: '/api/v1/identity/me',
-            method: 'PUT'
-        },
-        listUsers: {
-            service: 'CORE',
-            path: '/api/v1/identity/users',
-            method: 'GET'
-        }
+        // --- Authentication Subsystem ---
+        login: { service: 'CORE', path: '/auth/login', method: 'POST' },
+        register: { service: 'CORE', path: '/auth/register', method: 'POST' },
+        verifyEmail: { service: 'CORE', path: '/auth/verify-email', method: 'GET', useQuery: true },
+        forgotPassword: { service: 'CORE', path: '/auth/password/forgot', method: 'POST' },
+        resetPassword: { service: 'CORE', path: '/auth/password/reset', method: 'POST' },
+
+        // --- Identity Subsystem ---
+        getMe: { service: 'CORE', path: '/identity/me', method: 'GET' },
+        updateMe: { service: 'CORE', path: '/identity/me', method: 'PUT' },
+        getProfile: { service: 'CORE', path: '/identity/profiles/:entityType/:handleOrId', method: 'GET' },
+        createTeam: { service: 'CORE', path: '/identity/teams', method: 'POST' },
+        getTeam: { service: 'CORE', path: '/identity/teams/:id', method: 'GET' },
+        updateTeam: { service: 'CORE', path: '/identity/teams/:id', method: 'PUT' },
+        inviteTeamMember: { service: 'CORE', path: '/identity/teams/:id/members', method: 'POST' },
+        updateTeamMember: { service: 'CORE', path: '/identity/teams/:id/members/:userId', method: 'PUT' },
+        removeTeamMember: { service: 'CORE', path: '/identity/teams/:id/members/:userId', method: 'DELETE' },
+        createOrganization: { service: 'CORE', path: '/identity/organizations', method: 'POST' },
+        getOrganization: { service: 'CORE', path: '/identity/organizations/:id', method: 'GET' },
+        listUsers: { service: 'CORE', path: '/admin/users', method: 'GET' }, // From Admin Subsystem
+
+        // --- RBAC Subsystem ---
+        listRoles: { service: 'CORE', path: '/rbac/roles', method: 'GET' },
+        assignRole: { service: 'CORE', path: '/rbac/assignments', method: 'POST' },
+        revokeRole: { service: 'CORE', path: '/rbac/assignments/:id', method: 'DELETE' },
+        createMembershipRequest: { service: 'CORE', path: '/rbac/requests', method: 'POST' },
+        listMembershipRequests: { service: 'CORE', path: '/rbac/requests', method: 'GET', useQuery: true },
+        acceptMembershipRequest: { service: 'CORE', path: '/rbac/requests/:id/accept', method: 'POST' },
+        rejectMembershipRequest: { service: 'CORE', path: '/rbac/requests/:id/reject', method: 'POST' },
+
+        // --- Content Management Subsystem ---
+        createPost: { service: 'CORE', path: '/content/posts', method: 'POST' },
+        getPosts: { service: 'CORE', path: '/content/posts', method: 'GET', useQuery: true },
+        getPost: { service: 'CORE', path: '/content/posts/:id', method: 'GET' },
+        updatePost: { service: 'CORE', path: '/content/posts/:id', method: 'PUT' },
+        deletePost: { service: 'CORE', path: '/content/posts/:id', method: 'DELETE' },
+        addComment: { service: 'CORE', path: '/content/comments', method: 'POST' },
+        getComments: { service: 'CORE', path: '/content/comments', method: 'GET', useQuery: true },
+        addReaction: { service: 'CORE', path: '/content/reactions', method: 'POST' },
+        uploadFile: { service: 'CORE', path: '/files/upload', method: 'POST' }, // isFormData will be handled in the call
+        downloadFile: { service: 'CORE', path: '/files/download/:id', method: 'GET' },
+        createTheme: { service: 'CORE', path: '/content/themes', method: 'POST' },
+        getTheme: { service: 'CORE', path: '/content/themes', method: 'GET', useQuery: true },
+
+
+        // --- Workflow Subsystem ---
+        createProject: { service: 'CORE', path: '/workflow/projects', method: 'POST' },
+        getProject: { service: 'CORE', path: '/workflow/projects/:id', method: 'GET' },
+        getTasksForContext: { service: 'CORE', path: '/workflow/tasks', method: 'GET', useQuery: true },
+        createTask: { service: 'CORE', path: '/workflow/tasks', method: 'POST' },
+        updateTask: { service: 'CORE', path: '/workflow/tasks/:id', method: 'PUT' },
+        createTimeline: { service: 'CORE', path: '/workflow/timelines', method: 'POST' },
+        getTimelines: { service: 'CORE', path: '/workflow/timelines', method: 'GET', useQuery: true },
+        getAggregateTimeline: { service: 'CORE', path: '/workflow/timelines/aggregate', method: 'GET', useQuery: true },
+        addTimelineEntry: { service: 'CORE', path: '/workflow/timeline-entries', method: 'POST' },
+
+        // --- Communication Subsystem ---
+        getConversation: { service: 'CORE', path: '/communication/conversations', method: 'GET', useQuery: true },
+        getMessages: { service: 'CORE', path: '/communication/conversations/:id/messages', method: 'GET' },
+        postMessage: { service: 'CORE', path: '/communication/conversations/:id/messages', method: 'POST' },
+        createPoll: { service: 'CORE', path: '/communication/polls', method: 'POST' },
+        createQuestion: { service: 'CORE', path: '/communication/questions', method: 'POST' },
+        createEvent: { service: 'CORE', path: '/communication/events', method: 'POST' },
+        getEvents: { service: 'CORE', path: '/communication/events', method: 'GET', useQuery: true },
+
+        // --- Gamification Subsystem ---
+        giveKudos: { service: 'CORE', path: '/gamification/kudos', method: 'POST' },
+        getLeaderboard: { service: 'CORE', path: '/gamification/leaderboard', method: 'GET', useQuery: true },
+        getStory: { service: 'CORE', path: '/gamification/stories', method: 'GET', useQuery: true },
+
+        // --- Financial Subsystem ---
+        createExpense: { service: 'CORE', path: '/financials/expenses', method: 'POST' },
+        approveExpense: { service: 'CORE', path: '/financials/expenses/:id/approve', method: 'PATCH' },
+        listExpenses: { service: 'CORE', path: '/financials/expenses', method: 'GET', useQuery: true },
+        createBudget: { service: 'CORE', path: '/financials/budgets', method: 'POST' },
+        getBudgets: { service: 'CORE', path: '/financials/budgets', method: 'GET', useQuery: true },
+
+        // --- Reporting Subsystem ---
+        submitWorklog: { service: 'CORE', path: '/reporting/worklogs', method: 'POST' },
+        submitTeamPulse: { service: 'CORE', path: '/reporting/team-pulses', method: 'POST' },
+        getDashboardData: { service: 'CORE', path: '/reporting/dashboard', method: 'GET', useQuery: true },
+
+        // --- Partnership Subsystem ---
+        createPartnership: { service: 'CORE', path: '/partnerships', method: 'POST' },
+        listPartnerships: { service: 'CORE', path: '/partnerships', method: 'GET' },
+        getPartnership: { service: 'CORE', path: '/partnerships/:id', method: 'GET' },
+        acceptPartnership: { service: 'CORE', path: '/partnerships/:id/accept', method: 'POST' },
+
+        // --- Admin Subsystem ---
+        sendTelegramMessage: { service: 'CORE', path: '/admin/notify/telegram', method: 'POST' },
+        getSettings: { service: 'CORE', path: '/admin/settings', method: 'GET' },
+        updateSettings: { service: 'CORE', path: '/admin/settings', method: 'PUT' },
     };
 
-    const client: Record<string, (...args: unknown[]) => Promise<unknown>> = {};
+    // Dynamically build the client object
+    const client: Record<string, (...args: any[]) => Promise<any>> = {};
 
     for (const [name, config] of Object.entries(endpoints)) {
-        client[name] = (...args: unknown[]): Promise<unknown> => {
+        client[name] = (...args: any[]): Promise<any> => {
             let path = config.path;
-            const body = args[args.length - 1];
             const options: RequestInit = { method: config.method };
-            let urlArgsIndex = 0;
+            let urlArgs: any[] = [];
+            let body: any = null;
+            let queryParams: Record<string, unknown> = {};
 
-            path = path.replace(/:(\w+)/g, () => String(args[urlArgsIndex++]));
+            // Differentiate between path params, query params, and body
+            if (args.length > 0) {
+                const pathParamCount = (path.match(/:/g) || []).length;
+                urlArgs = args.slice(0, pathParamCount);
+                const remainingArgs = args.slice(pathParamCount);
+
+                if (config.method === 'GET' || config.method === 'DELETE' || config.useQuery) {
+                    queryParams = remainingArgs[0] || {};
+                } else {
+                    body = remainingArgs[0];
+                }
+            }
+
+
+            // Replace path parameters
+            let urlArgIndex = 0;
+            path = path.replace(/:(\w+)/g, () => String(urlArgs[urlArgIndex++]));
 
             const serviceUrl = BASE_URLS[config.service];
             if (!serviceUrl) {
@@ -135,30 +265,17 @@ export const createApiClient = (notifier: Notifier, t: Translator) => {
                 return Promise.reject(new Error(errorMsg));
             }
 
-            const url = `${serviceUrl}${path}`;
-            const queryParamsObject = (['GET', 'DELETE'].includes(config.method) || config.useQuery)
-                ? (body as Record<string, unknown> || args[0] as Record<string, unknown>)
-                : {};
+            let fullUrl = `${serviceUrl}${path}${_buildQueryString(queryParams)}`;
 
-            if (
-                ['GET', 'DELETE'].includes(config.method) ||
-                (config.useQuery && ['POST', 'PUT', 'PATCH'].includes(config.method))
-            ) {
-                return _call(`${url}${_buildQueryString(queryParamsObject)}`, options);
-            } else {
-                if (config.contentType === 'application/x-www-form-urlencoded') {
-                    const formData = new URLSearchParams();
-                    formData.append('username', String(args[0]));
-                    formData.append('password', String(args[1]));
-                    options.body = formData;
-                    options.headers = { 'Content-Type': 'application/x-www-form-urlencoded' };
-                } else if (config.isFormData) {
-                    options.body = args[urlArgsIndex] as FormData;
+            // Set body for non-GET requests
+            if (body) {
+                if (body instanceof FormData) {
+                    options.body = body;
                 } else {
-                    options.body = JSON.stringify(args[urlArgsIndex]);
+                    options.body = JSON.stringify(body);
                 }
-                return _call(url, options);
             }
+            return _call(fullUrl, options);
         };
     }
 

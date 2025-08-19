@@ -33,7 +33,7 @@ const RegisterPage = () => {
             payload: { isAuthenticated: true, authToken: accessToken, user: user }
         });
         notifier.show(t('loginSuccess'), 'success');
-        router.push('/profile');
+        router.push('/panel/profile');
     };
 
     const handleStandardSubmit = async (event: React.FormEvent<HTMLFormElement>) => {

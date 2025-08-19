@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Vazirmatn } from 'next/font/google';
+import {Cairo, Inter, Vazirmatn} from 'next/font/google';
 import { AppProvider } from "@/context/AppContext";
 
 import './globals.css';
@@ -9,9 +9,12 @@ const vazirmatn = Vazirmatn({
     subsets: ["arabic"],
     display: 'swap',
     weight: ['300', '400', '500', '700'],
-    variable: '--font-vazirmatn'
+    variable: '--font-persian'
 });
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
+
+const cairo = Cairo({ subsets: ['latin'], variable: '--font-arabic' });
+
 
 export const metadata: Metadata = {
     title: 'هم‌قدم',
@@ -27,7 +30,7 @@ export default async function RootLayout({ children }: {
               حالا رنگ پس‌زمینه و متن توسط استایل‌های body در globals.css
               و بر اساس data-theme که توسط AppContext تنظیم می‌شود، کنترل خواهد شد.
             */}
-        <body className={`${inter.variable} ${vazirmatn.variable}`}>
+        <body className={`${inter.variable} ${vazirmatn.variable} ${cairo.variable}`}>
         <NotifierProvider>
             <AppProvider>
                 <div id="background-wrap">

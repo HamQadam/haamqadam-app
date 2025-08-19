@@ -1,146 +1,379 @@
-// --- lib/translations.ts ---
-// Centralized translation strings for the application.
+/**
+ * @file This file contains all static UI translations for the Ham-Qadam application.
+ * It supports Persian (fa), English (en), and Arabic (ar).
+ * No static text should exist in the components; everything must be sourced from this file.
+ * @version 2.0.0
+ */
+
 export interface Translations {
-    [key: string]: string;
+    [key: string]: string | Translations;
 }
 
 export const translations: Record<string, Translations> = {
     fa: {
-        "dir": "rtl",
-        "networkError": "خطا در ارتباط با سرور.",
-        "appName": "هم‌قدم",
-        "appDescription": "پلتفرم مدیریت و توسعه پروژه شما",
-        "static.appName": "هم‌قدم",
-        "static.appDescription": "پلتفرم مدیریت و توسعه پروژه شما",
-        "static.backToMainPage": "بازگشت به صفحه اصلی",
-        "static.loadingText": "در حال بارگذاری اطلاعات...",
-        "static.loginButton": "ورود به پلتفرم",
-        "static.logoutButton": "خروج",
-        "sidebar.proposal": "پروپوزال",
-        "sidebar.team": "تیم پروژه",
-        "timelinePage.deleteItem": "حذف آیتم",
-        "joinPage.submitRequest": "ارسال درخواست",
+        dir: 'rtl',
+        // General UI
+        appName: 'هم‌قدم',
+        appDescription: 'پلتفرم یکپارچه شما برای کار تیمی و مدیریت پروژه',
+        loading: 'در حال بارگذاری...',
+        error: 'خطایی رخ داد',
+        save: 'ذخیره',
+        cancel: 'انصراف',
+        close: 'بستن',
+        edit: 'ویرایش',
+        delete: 'حذف',
+        confirm: 'تایید',
+        profile: 'پروفایل',
+        settings: 'تنظیمات',
 
-        "sessionExpired": "نشست شما منقضی شده است. لطفاً دوباره وارد شوید.",
-        "loginTitle": "ورود به حساب کاربری",
-        "loginButton": "ورود",
-        "usernamePlaceholder": "نام کاربری",
-        "emailPlaceholder": "ایمیل",
-        "passwordPlaceholder": "رمز عبور",
-        "fullNamePlaceholder": "نام کامل",
-        "backToMainPage": "بازگشت به صفحه اصلی",
-        "dontHaveAccount": "حساب کاربری ندارید؟",
-        "registerLink": "ثبت‌نام کنید",
-        "registerTitle": "ایجاد حساب کاربری جدید",
-        "registerButton": "ثبت‌نام",
-        "alreadyHaveAccount": "قبلاً ثبت‌نام کرده‌اید؟",
-        "loginLink": " وارد شوید",
-        "telegramLoginProcessing": "در حال پردازش ورود با تلگرام...",
-        "telegramRegisterTitle": "تکمیل ثبت‌نام از طریق تلگرام",
-        "telegramRegisterButton": "تکمیل و ورود",
-        "profileTitle": "پروفایل کاربری",
-        "editProfileButton": "ویرایش پروفایل",
-        "saveChangesButton": "ذخیره تغییرات",
-        "cancelButton": "انصراف",
-        "bioPlaceholder": "بیوگرافی خود را وارد کنید...",
-        "skillsPlaceholder": "مهارت‌ها (با کاما جدا کنید)",
-        "loginSuccess": "با موفقیت وارد شدید!",
-        "registerSuccess": "ثبت‌نام با موفقیت انجام شد. اکنون می‌توانید وارد شوید.",
-        "profileUpdateSuccess": "پروفایل با موفقیت به‌روزرسانی شد.",
-        "logoutButton": "خروج",
+        // Theme & Language
+        theme: {
+            lightMode: 'حالت روشن',
+            darkMode: 'حالت تاریک',
+            toggleTheme: 'تغییر تم',
+        },
+        language: {
+            changeLanguage: 'تغییر زبان',
+            persian: 'فارسی',
+            english: 'English',
+            arabic: 'العربية',
+        },
 
-        "sidebar.leaderboard": "جدول امتیازات", // <-- این خط را اضافه کنید
+        // Context Switcher
+        context: {
+            myWorkspace: 'فضای کار من',
+            projects: 'پروژه‌ها',
+            teams: 'تیم‌ها',
+            organizations: 'سازمان‌ها',
+            selectContext: 'انتخاب فضا...',
+        },
+
+        // Sidebar Navigation
+        sidebar: {
+            home: 'خانه',
+            proposal: 'پروپوزال',
+            team: 'تیم پروژه',
+            timeline: 'تایم‌لاین‌ها',
+            board: 'بورد تسک‌ها',
+            tasks: 'لیست وظایف',
+            communication: 'ارتباطات',
+            events: 'رویدادها',
+            leaderboard: 'جدول امتیازات',
+            reports: 'گزارشات',
+            financials: 'مالی',
+            partnerships: 'مشارکت‌ها',
+            content: 'مدیریت محتوا',
+            docs: 'مستندات',
+            join: 'عضویت',
+            analysis: 'تحلیل',
+            eventing: 'روی‌دادها',
+        },
+
+        // Authentication Pages
+        auth: {
+            login: 'ورود',
+            loginTitle: 'به حساب کاربری خود وارد شوید',
+            loginButton: 'ورود به پلتفرم',
+            register: 'ثبت‌نام',
+            registerTitle: 'یک حساب کاربری جدید بسازید',
+            registerLink: 'ثبت‌نام کنید',
+            registerButton: 'ایجاد حساب',
+            logout: 'خروج',
+            forgotPassword: 'فراموشی رمز عبور',
+            resetPassword: 'بازیابی رمز عبور',
+            email: 'ایمیل',
+            password: 'رمز عبور',
+            fullName: 'نام کامل',
+            dontHaveAccount: 'حساب کاربری ندارید؟',
+            alreadyHaveAccount: 'از قبل حساب کاربری دارید؟',
+            loginSuccess: 'ورود با موفقیت انجام شد!',
+            registerSuccess: 'ثبت‌نام با موفقیت انجام شد. لطفاً وارد شوید.',
+            sessionExpired: 'نشست شما منقضی شده است. لطفاً دوباره وارد شوید.',
+            networkError: 'خطای شبکه. لطفاً اتصال خود را بررسی کنید.',
+        },
+
+        // Header & User Menu
+        header: {
+            notifications: 'اعلانات',
+        },
+
+        // Proposal & Docs Pages
+        proposalPage: {
+            addNewSection: 'افزودن بخش جدید',
+            teamIntroTitle: 'معرفی تیم پروژه',
+            joinSectionTitle: 'علاقه‌مند به همکاری هستید؟',
+            joinSectionDesc: 'ما همیشه به دنبال افراد بااستعداد برای پیوستن به تیم‌های هم‌قدم هستیم. اگر چشم‌انداز ما برای شما جذاب است، درخواست خود را ارسال کنید.',
+            joinButton: 'به تیم ما بپیوندید',
+            editContent: 'ویرایش محتوا',
+            saveContent: 'ذخیره تغییرات',
+        },
+
+        // Team & Member Details
+        teamPage: {
+            membersTitle: 'اعضای کلیدی تیم',
+            synergyMapTitle: 'نقشه هماهنگی تیم',
+            synergyLead: 'مدیریت',
+            synergyBackend: 'بک‌اند',
+            synergyFrontend: 'فرانت‌اند',
+            synergyBot: 'ربات',
+            synergyDesign: 'طراحی',
+        },
+        memberModal: {
+            responsibilities: 'حوزه مسئولیت‌ها:',
+            confirmRole: 'تایید عضویت و پذیرش مسئولیت‌ها',
+            roleConfirmed: 'عضویت تایید شده',
+            waitingConfirm: 'در انتظار تایید',
+            uploadAvatar: 'آپلود آواتار',
+        },
+
+        // Communication Page
+        communicationPage: {
+            messagePlaceholder: 'پیام خود را اینجا بنویسید...',
+            selectConversation: 'یک گفتگو را برای شروع انتخاب کنید',
+        },
     },
     en: {
-        "dir": "ltr",
-        "networkError": "Network error.",
-        "appName": "Ham-Qadam",
-        "appDescription": "Your Project Management & Development Platform",
-        "static.appName": "Ham-Qadam",
-        "static.appDescription": "Your Project Management & Development Platform",
-        "static.backToMainPage": "Back To The Main Page",
-        "static.loadingText": "Loading data...",
-        "static.loginButton": "Enter Platform",
-        "static.logoutButton": "Logout",
-        "sidebar.proposal": "Proposal",
-        "sidebar.team": "Project Team",
-        "timelinePage.deleteItem": "Delete Item",
-        "joinPage.submitRequest": "Submit Request",
+        dir: 'ltr',
+        // General UI
+        appName: 'Ham-Qadam',
+        appDescription: 'Your integrated platform for teamwork and project management.',
+        loading: 'Loading...',
+        error: 'An error occurred',
+        save: 'Save',
+        cancel: 'Cancel',
+        close: 'Close',
+        edit: 'Edit',
+        delete: 'Delete',
+        confirm: 'Confirm',
+        profile: 'Profile',
+        settings: 'Settings',
 
-        "sessionExpired": "Your session has expired. Please log in again.",
-        "loginTitle": "Login to your account",
-        "loginButton": "Login",
-        "usernamePlaceholder": "Username",
-        "emailPlaceholder": "Email",
-        "passwordPlaceholder": "Password",
-        "fullNamePlaceholder": "Full Name",
-        "backToMainPage": "Back To The Main Page",
-        "dontHaveAccount": "Don't have an account?",
-        "registerLink": "Register here",
-        "registerTitle": "Create a New Account",
-        "registerButton": "Register",
-        "alreadyHaveAccount": "Already have an account?",
-        "loginLink": "Login",
-        "telegramLoginProcessing": "Processing Telegram login...",
-        "telegramRegisterTitle": "Complete Registration via Telegram",
-        "telegramRegisterButton": "Complete & Login",
-        "profileTitle": "User Profile",
-        "editProfileButton": "Edit Profile",
-        "saveChangesButton": "Save Changes",
-        "cancelButton": "Cancel",
-        "bioPlaceholder": "Enter your biography...",
-        "skillsPlaceholder": "Skills (comma-separated)",
-        "loginSuccess": "Successfully logged in!",
-        "registerSuccess": "Registration successful. You can now log in.",
-        "profileUpdateSuccess": "Profile updated successfully.",
-        "logoutButton": "Logout",
-        "sidebar.leaderboard": "Leaderboard", // <-- this line
+        // Theme & Language
+        theme: {
+            lightMode: 'Light Mode',
+            darkMode: 'Dark Mode',
+            toggleTheme: 'Toggle Theme',
+        },
+        language: {
+            changeLanguage: 'Change Language',
+            persian: 'فارسی',
+            english: 'English',
+            arabic: 'العربية',
+        },
 
+        // Context Switcher
+        context: {
+            myWorkspace: 'My Workspace',
+            projects: 'Projects',
+            teams: 'Teams',
+            organizations: 'Organizations',
+            selectContext: 'Select a context...',
+        },
+
+        // Sidebar Navigation
+        sidebar: {
+            home: 'Home',
+            proposal: 'Proposal',
+            team: 'Project Team',
+            timeline: 'Timelines',
+            board: 'Task Board',
+            tasks: 'Task List',
+            communication: 'Communication',
+            events: 'Events',
+            leaderboard: 'Leaderboard',
+            reports: 'Reports',
+            financials: 'Financials',
+            partnerships: 'Partnerships',
+            content: 'Content',
+            docs: 'Docs',
+            join: 'Join',
+            analysis: 'Analysis',
+            eventing: 'Eventing',
+        },
+
+        // Authentication Pages
+        auth: {
+            login: 'Login',
+            loginTitle: 'Sign in to your account',
+            loginButton: 'Enter Platform',
+            register: 'Register',
+            registerTitle: 'Create a new account',
+            registerLink: 'Sign up',
+            registerButton: 'Create Account',
+            logout: 'Logout',
+            forgotPassword: 'Forgot Password',
+            resetPassword: 'Reset Password',
+            email: 'Email',
+            password: 'Password',
+            fullName: 'Full Name',
+            dontHaveAccount: "Don't have an account?",
+            alreadyHaveAccount: 'Already have an account?',
+            loginSuccess: 'Login successful!',
+            registerSuccess: 'Registration successful. Please log in.',
+            sessionExpired: 'Your session has expired. Please log in again.',
+            networkError: 'Network error. Please check your connection.',
+        },
+
+        // Header & User Menu
+        header: {
+            notifications: 'Notifications',
+        },
+
+        // Proposal & Docs Pages
+        proposalPage: {
+            addNewSection: 'Add New Section',
+            teamIntroTitle: 'Meet the Project Team',
+            joinSectionTitle: 'Interested in Collaborating?',
+            joinSectionDesc: "We're always looking for talented people to join the Ham-Qadam teams. If our vision resonates with you, submit your application.",
+            joinButton: 'Join Our Team',
+            editContent: 'Edit Content',
+            saveContent: 'Save Changes',
+        },
+
+        // Team & Member Details
+        teamPage: {
+            membersTitle: 'Key Team Members',
+            synergyMapTitle: 'Team Synergy Map',
+            synergyLead: 'Leadership',
+            synergyBackend: 'Backend',
+            synergyFrontend: 'Frontend',
+            synergyBot: 'Bot',
+            synergyDesign: 'Design',
+        },
+        memberModal: {
+            responsibilities: 'Areas of Responsibility:',
+            confirmRole: 'Confirm Membership & Accept Responsibilities',
+            roleConfirmed: 'Membership Confirmed',
+            waitingConfirm: 'Waiting For Confirmation',
+            uploadAvatar: 'Upload Avatar',
+        },
+
+        // Communication Page
+        communicationPage: {
+            messagePlaceholder: 'Write your message here...',
+            selectConversation: 'Select a conversation to begin',
+        },
     },
     ar: {
-        "dir": "rtl",
-        "networkError": "خطأ في الاتصال بالخادم.",
-        "appName": "هم‌قدم",
-        "appDescription": "منصة لإدارة وتطوير مشاريعك",
-        "static.appName": "هم‌قدم",
-        "static.appDescription": "منصة لإدارة وتطوير مشاريعك",
-        "static.backToMainPage": "العودة إلى الصفحة الرئيسية",
-        "static.loadingText": "جاري تحميل البيانات...",
-        "static.loginButton": "تسجيل الدخول إلى المنصة",
-        "static.logoutButton": "تسجيل الخروج",
-        "sidebar.proposal": "الاقتراح",
-        "sidebar.team": "فريق المشروع",
-        "timelinePage.deleteItem": "حذف العنصر",
-        "joinPage.submitRequest": "إرسال الطلب",
+        dir: 'rtl',
+        // General UI
+        appName: 'هم‌قدم',
+        appDescription: 'منصتك المتكاملة للعمل الجماعي وإدارة المشاريع',
+        loading: 'جار التحميل...',
+        error: 'حدث خطأ',
+        save: 'حفظ',
+        cancel: 'إلغاء',
+        close: 'إغلاق',
+        edit: 'تعديل',
+        delete: 'حذف',
+        confirm: 'تأكيد',
+        profile: 'الملف الشخصي',
+        settings: 'الإعدادات',
 
-        "sessionExpired": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
-        "loginTitle": "تسجيل الدخول إلى حسابك",
-        "loginButton": "تسجيل الدخول",
-        "usernamePlaceholder": "اسم المستخدم",
-        "emailPlaceholder": "البريد الإلكتروني",
-        "passwordPlaceholder": "كلمة المرور",
-        "fullNamePlaceholder": "الاسم الكامل",
-        "backToMainPage": "العودة إلى الصفحة الرئيسية",
-        "dontHaveAccount": "ليس لديك حساب؟",
-        "registerLink": "سجل هنا",
-        "registerTitle": "إنشاء حساب جديد",
-        "registerButton": "تسجيل",
-        "alreadyHaveAccount": "هل لديك حساب بالفعل؟",
-        "loginLink": "تسجيل الدخول",
-        "telegramLoginProcessing": "جاري معالجة تسجيل الدخول عبر تليجرام...",
-        "telegramRegisterTitle": "إكمال التسجيل عبر تليجرام",
-        "telegramRegisterButton": "إكمال وتسجيل الدخول",
-        "profileTitle": "الملف الشخصي للمستخدم",
-        "editProfileButton": "تعديل الملف الشخصي",
-        "saveChangesButton": "حفظ التغييرات",
-        "cancelButton": "إلغاء",
-        "bioPlaceholder": "أدخل سيرتك الذاتية...",
-        "skillsPlaceholder": "المهارات (مفصولة بفاصلة)",
-        "loginSuccess": "تم تسجيل الدخول بنجاح!",
-        "registerSuccess": "تم التسجيل بنجاح. يمكنك الآن تسجيل الدخول.",
-        "profileUpdateSuccess": "تم تحديث الملف الشخصي بنجاح.",
-        "logoutButton": "تسجيل الخروج",
-        "sidebar.leaderboard": "لوحة الصدارة", // <-- this line
+        // Theme & Language
+        theme: {
+            lightMode: 'الوضع الفاتح',
+            darkMode: 'الوضع الداكن',
+            toggleTheme: 'تبديل السمة',
+        },
+        language: {
+            changeLanguage: 'تغيير اللغة',
+            persian: 'فارسی',
+            english: 'English',
+            arabic: 'العربية',
+        },
 
-    }
+        // Context Switcher
+        context: {
+            myWorkspace: 'مساحة العمل الخاصة بي',
+            projects: 'المشاريع',
+            teams: 'الفرق',
+            organizations: 'المنظمات',
+            selectContext: 'اختر مساحة...',
+        },
+
+        // Sidebar Navigation
+        sidebar: {
+            home: 'الرئيسية',
+            proposal: 'الاقتراح',
+            team: 'فريق المشروع',
+            timeline: 'الجداول الزمنية',
+            board: 'لوحة المهام',
+            tasks: 'قائمة المهام',
+            communication: 'التواصل',
+            events: 'الأحداث',
+            leaderboard: 'لوحة الصدارة',
+            reports: 'التقارير',
+            financials: 'المالية',
+            partnerships: 'الشراكات',
+            content: 'المحتوى',
+            docs: 'المستندات',
+            join: 'انضم',
+            analysis: 'التحليل',
+            eventing: 'الفعاليات',
+        },
+
+        // Authentication Pages
+        auth: {
+            login: 'تسجيل الدخول',
+            loginTitle: 'سجل الدخول إلى حسابك',
+            loginButton: 'الدخول إلى المنصة',
+            register: 'تسجيل',
+            registerTitle: 'إنشاء حساب جديد',
+            registerLink: 'سجل الآن',
+            registerButton: 'إنشاء حساب',
+            logout: 'تسجيل الخروج',
+            forgotPassword: 'هل نسيت كلمة المرور',
+            resetPassword: 'إعادة تعيين كلمة المرور',
+            email: 'البريد الإلكتروني',
+            password: 'كلمة المرور',
+            fullName: 'الاسم الكامل',
+            dontHaveAccount: 'ليس لديك حساب؟',
+            alreadyHaveAccount: 'هل لديك حساب بالفعل؟',
+            loginSuccess: 'تم تسجيل الدخول بنجاح!',
+            registerSuccess: 'تم التسجيل بنجاح. الرجاء تسجيل الدخول.',
+            sessionExpired: 'انتهت صلاحية جلستك. الرجاء تسجيل الدخول مرة أخرى.',
+            networkError: 'خطأ في الشبكة. يرجى التحقق من اتصالك.',
+        },
+
+        // Header & User Menu
+        header: {
+            notifications: 'الإشعارات',
+        },
+
+        // Proposal & Docs Pages
+        proposalPage: {
+            addNewSection: 'إضافة قسم جديد',
+            teamIntroTitle: 'تعرف على فريق المشروع',
+            joinSectionTitle: 'هل أنت مهتم بالتعاون؟',
+            joinSectionDesc: 'نبحث دائمًا عن الموهوبين للانضمام إلى فرق هم‌قدم. إذا كانت رؤيتنا تروق لك، فقدم طلبك.',
+            joinButton: 'انضم إلى فريقنا',
+            editContent: 'تعديل المحتوى',
+            saveContent: 'حفظ التغييرات',
+        },
+
+        // Team & Member Details
+        teamPage: {
+            membersTitle: 'أعضاء الفريق الرئيسيون',
+            synergyMapTitle: 'خريطة تآزر الفريق',
+            synergyLead: 'القيادة',
+            synergyBackend: 'الخلفية',
+            synergyFrontend: 'الواجهة الأمامية',
+            synergyBot: 'البوت',
+            synergyDesign: 'التصميم',
+        },
+        memberModal: {
+            responsibilities: 'مجالات المسؤولية:',
+            confirmRole: 'تأكيد العضوية وقبول المسؤوليات',
+            roleConfirmed: 'تم تأكيد العضوية',
+            waitingConfirm: 'في انتظار التأكيد',
+            uploadAvatar: 'تحميل الصورة الرمزية',
+        },
+
+        // Communication Page
+        communicationPage: {
+            messagePlaceholder: 'اكتب رسالتك هنا...',
+            selectConversation: 'اختر محادثة للبدء',
+        },
+    },
 };

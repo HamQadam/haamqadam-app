@@ -1,0 +1,333 @@
+/**
+ * @file This file contains all the core TypeScript types and interfaces for the Ham-Qadam application.
+ * It is designed to align with the backend's Kotlin data models and the API specification.
+ * @version 2.0.0
+ * @author Your Name <your.email@example.com>
+ */
+
+// --- Foundational & Internationalization Types ---
+
+/**
+ * Represents the internationalized string structure used across the application.
+ * This ensures that all user-facing text can be translated.
+ * @interface I18nString
+ */
+export interface I18nString {
+    en: string | null;
+    fa: string | null;
+    ar: string | null;
+}
+
+// --- Identity Subsystem Types ---
+
+/**
+ * Represents the core User entity, holding all profile and account information.
+ * @interface User
+ */
+export interface User {
+    id: string;
+    fullName: I18nString;
+    email: string | null;
+    bio: I18nString | null;
+    skills: string[] | null;
+    profilePictureUrl: string | null;
+    accountStatus: 'ACTIVE' | 'INACTIVE' | 'SUSPENDED' | 'PENDING_VERIFICATION';
+    createdAt: string; // ISO Date String
+    // Frontend-specific additions
+    role?: 'admin' | 'member' | 'backend' | 'frontend' | 'design' | 'bot';
+    confirmed?: boolean;
+    name?: string; // for mock data compatibility
+    avatar?: string | null; // for mock data compatibility
+}
+
+/**
+ * Represents a summary of a user, used for embedding in other types to avoid circular dependencies.
+ * @interface UserSummary
+ */
+export interface UserSummary {
+    id: string;
+    fullName: I18nString;
+    profilePictureUrl: string | null;
+}
+
+/**
+ * Represents a Team, a collaborative group of users.
+ * @interface Team
+ */
+export interface Team {
+    id: string;
+    handle: string;
+    name: I18nString;
+    logoUrl: string | null;
+    members: TeamMember[];
+    createdAt: string; // ISO Date String
+    updatedAt: string; // ISO Date String
+}
+
+/**
+ * Represents the link between a User and a Team, defining their membership.
+ * @interface TeamMember
+ */
+export interface TeamMember {
+    user: UserSummary;
+    roles: string[];
+    joinDate: string; // ISO Date String
+    statusInTeam: 'INVITED' | 'ACTIVE' | 'INACTIVE';
+}
+
+/**
+ * Represents a top-level organization in the platform.
+ * @interface Organization
+ */
+export interface Organization {
+    id: string;
+    // Add other organization properties as defined in your backend model
+    name: I18nString;
+}
+
+
+// --- RBAC (Role-Based Access Control) Subsystem Types ---
+
+/**
+ * Represents a permission string (e.g., "task:create", "team:add_member").
+ * @type Permission
+ */
+export type Permission = string;
+
+/**
+ * Represents a Role, which is a collection of permissions.
+ * @interface Role
+ */
+export interface Role {
+    id: string;
+    name: string;
+    description: string;
+    permissions: Permission[];
+}
+
+/**
+ * Represents a request for membership, either an invitation or a join request.
+ * @interface MembershipRequest
+ */
+export interface MembershipRequest {
+    id: string;
+    targetEntityId: string;
+    targetEntityType: 'PROJECT' | 'TEAM' | 'EVENT';
+    requester: UserSummary | null;
+    invitee: UserSummary | null;
+    status: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'CANCELED';
+    type: 'INVITATION' | 'JOIN_REQUEST';
+    message: string | null;
+    createdAt: string; // ISO Date String
+}
+
+
+// --- Content Management Subsystem Types ---
+
+/**
+ * A versatile polymorphic content entity for blogs, proposals, etc.
+ * @interface Post
+ */
+export interface Post {
+    id: string;
+    title: I18nString;
+    contentBody: string; // This might contain multiple sections in a serialized format like Markdown or HTML
+    author: UserSummary;
+    postType: 'ARTICLE' | 'PROJECT_PROPOSAL' | 'TEAM_INTRODUCTION' | 'EVENT_DETAILS' | 'ROUTINE_DEFINITION' | 'ANNOUNCEMENT';
+    status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
+    parentEntityType: string | null;
+    parentEntityId: string | null;
+    createdAt: string; // ISO Date String
+    updatedAt: string; // ISO Date String
+}
+
+/**
+ * Represents a user-generated comment, attachable to any entity.
+ * @interface Comment
+ */
+export interface Comment {
+    id: string;
+    content: string;
+    author: UserSummary;
+    parentEntityId: string;
+    parentEntityType: string;
+    parentCommentId: string | null; // For threading
+    createdAt: string; // ISO Date String
+}
+
+/**
+ * Represents a file or document uploaded to the system.
+ * @interface Document
+ */
+export interface Document {
+    id: string;
+    fileName: string;
+    fileUrl: string;
+    mimeType: string | null;
+    sizeInBytes: number | null;
+    uploader: UserSummary;
+    parentEntityId: string;
+    parentEntityType: string;
+    createdAt: string; // ISO Date String
+}
+
+
+// --- Workflow Subsystem Types ---
+
+/**
+ * Represents a project, the central entity for work management.
+ * @interface Project
+ */
+export interface Project {
+    id: string;
+    name: I18nString;
+    descriptivePostId: string; // ID of the Post entity describing the project
+    status: 'PLANNING' | 'ACTIVE' | 'COMPLETED' | 'ON_HOLD' | 'CANCELED';
+    createdAt: string; // ISO Date String
+    updatedAt: string; // ISO Date String
+}
+
+/**
+ * Represents a single task within a project.
+ * @interface Task
+ */
+export interface Task {
+    id: string;
+    title: I18nString;
+    status: 'TODO' | 'IN_PROGRESS' | 'IN_REVIEW' | 'DONE';
+    project: { id: string, name: I18nString }; // Embedded project summary
+    assignee: UserSummary | null;
+    createdAt: string; // ISO Date String
+    updatedAt: string; // ISO Date String
+}
+
+/**
+ * Represents a timeline, which is a container for a sequence of entries.
+ * @interface Timeline
+ */
+export interface Timeline {
+    id: string;
+    name: string;
+    description: string | null;
+    ownerId: string;
+    ownerType: 'USER' | 'PROJECT' | 'TEAM';
+    visibility: 'PRIVATE' | 'MEMBERS_ONLY' | 'PUBLIC';
+    createdAt: string; // ISO Date String
+}
+
+/**
+ * Represents a single entry on a Timeline (e.g., a Task, Event, Sprint).
+ * @interface TimelineEntry
+ */
+export interface TimelineEntry {
+    id: string;
+    timelineId: string;
+    entryEntityId: string;
+    entryEntityType: 'TASK' | 'EVENT' | 'SPRINT' | 'ACHIEVEMENT';
+    titleOverride: string | null;
+    startTime: string; // ISO Date String
+    endTime: string | null; // ISO Date String
+    displayOrder: number;
+}
+
+
+// --- Communication Subsystem Types ---
+
+/**
+ * Represents a conversation thread that can be attached to any entity.
+ * @interface Conversation
+ */
+export interface Conversation {
+    id: string;
+    topicEntityId: string;
+    topicEntityType: 'PROJECT' | 'TASK' | 'QUESTION';
+    messages: Message[];
+    createdAt: string; // ISO Date String
+}
+
+/**
+ * Represents a single message within a Conversation.
+ * @interface Message
+ */
+export interface Message {
+    id: string;
+    conversationId: string;
+    sender: UserSummary;
+    content: string;
+    replyToEntityId: string | null;
+    replyToEntityType: string | null;
+    createdAt: string; // ISO Date String
+}
+
+/**
+ * Represents a scheduled event like a meeting or a deadline.
+ * @interface Event
+ */
+export interface Event {
+    id: string;
+    title: string;
+    description: string | null;
+    startTime: string; // ISO Date String
+    endTime: string; // ISO Date String
+    location: string | null; // Physical address or virtual meeting link
+    creator: UserSummary;
+}
+
+
+// --- Gamification Subsystem Types ---
+
+/**
+ * Stores a user's gamification points within a specific context.
+ * @interface UserScore
+ */
+export interface UserScore {
+    id: string;
+    user: UserSummary;
+    scopeType: 'PROJECT' | 'TEAM' | 'SYSTEM';
+    scopeId: string;
+    points: number;
+}
+
+/**
+ * Represents an achievable badge or medal.
+ * @interface Badge
+ */
+export interface Badge {
+    id: string;
+    name: string;
+    description: string;
+    iconUrl: string;
+}
+
+// --- App Context & State Management ---
+
+/**
+ * Defines the structure for the active operational context (workspace).
+ * This is a critical concept for the UI.
+ * @interface AppContextT
+ */
+export interface AppContextT {
+    type: 'MY_WORKSPACE' | 'PROJECT' | 'TEAM' | 'ORGANIZATION';
+    id: string | null; // Null for MY_WORKSPACE
+    name: I18nString;
+}
+
+/**
+ * Defines the shape of the global application state managed by AppContext.
+ * @interface AppState
+ */
+export interface AppState {
+    theme: 'light' | 'dark';
+    language: 'fa' | 'en' | 'ar';
+    isAuthenticated: boolean;
+    authToken: string | null;
+    user: User | null;
+    isLoading: boolean;
+    isSidebarOpen: boolean;
+    isSidebarCollapsed: boolean;
+    isUserMenuOpen: boolean;
+    isMobileMenuOpen: boolean;
+    activeContext: AppContextT;
+    userRoles: Role[];
+    userPermissions: Permission[];
+}

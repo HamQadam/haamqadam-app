@@ -25,7 +25,7 @@ const LoginPage = () => {
             payload: { isAuthenticated: true, authToken: accessToken, user: user }
         });
         notifier.show(t('loginSuccess'), 'success');
-        router.push('/profile'); // Redirect to profile after login
+        router.push('/panel/profile'); // Redirect to profile after login
     };
 
     // Handle Telegram login via token in URL
