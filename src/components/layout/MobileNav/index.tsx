@@ -1,6 +1,8 @@
 /**
- * @file Defines the MobileNav component with a correctly synced live swipe indicator.
- * @version 4.0.0
+ * @file Defines the main MobileNav component with a polished, pill-style active indicator.
+ * @description The component implementation is now more robust, using a single map loop
+ * and z-indexing to create a clean, animated pill indicator that works flawlessly.
+ * @version 8.0.0
  */
 
 "use client";
@@ -9,70 +11,55 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useAppContext } from '@/context/AppContext';
 import Icon from "@/components/atoms/Icon";
-import { motion, useTransform } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
-import {MotionValue} from "motion-dom";
+import { motion } from 'framer-motion';
 
-// This list should be defined in a shared file and imported
-const navItems = [
+interface NavItem {
+    href: string;
+    icon: React.ComponentProps<typeof Icon>['name'];
+    labelKey: string;
+}
+
+const navItems: NavItem[] = [
     { href: "/panel/home", icon: "House", labelKey: "sidebar.home" },
-    { href: "/panel/timelines", icon: "SquareChartGantt", labelKey: "sidebar.timeline" },
-    { href: "/panel/communication", icon: "MessageSquare", labelKey: "sidebar.communication" },
-    { href: "/panel/profile", icon: "User", labelKey: "profile" },
+    { href: "/panel/collaboration", icon: "Handshake", labelKey: "sidebar.collaborationHub" },
+    { href: "/panel/workflow", icon: "Footprints", labelKey: "sidebar.workflowHub" },
+    { href: "/panel/profile", icon: "User", labelKey: "sidebar.you" },
 ];
 
 const MobileNav = () => {
     const pathname = usePathname();
-    const { t, state } = useAppContext();
-    const { swipeDragX } = state;
-
-    const [itemWidth, setItemWidth] = useState(0);
-    const navRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        const measureWidth = () => {
-            if (navRef.current) {
-                setItemWidth(navRef.current.clientWidth / navItems.length);
-            }
-        };
-        measureWidth();
-        window.addEventListener('resize', measureWidth);
-        return () => window.removeEventListener('resize', measureWidth);
-    }, []);
-
-    // const isRTL = t("dir") === 'rtl';
-
-    // CORRECTED LOGIC: The indicator should always follow the finger physically.
-    // Swiping left (negative x) moves the indicator left (negative itemWidth).
-    // The RTL logic is handled in the router, not here.
-    const indicatorX = useTransform(
-        swipeDragX || { get: () => 0 } as MotionValue,
-        [-window.innerWidth, 0, window.innerWidth],
-        [-itemWidth, 0, itemWidth]
-    );
+    const { t } = useAppContext();
 
     return (
-        <nav className="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-header backdrop-blur-lg border-t border-border shadow-t-xl">
-            <div ref={navRef} className="flex justify-around items-center h-16">
+        <nav className="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-header/80 backdrop-blur-lg border-t border-border shadow-t-xl">
+            <div className="flex justify-around items-center h-16 relative">
                 {navItems.map((item) => {
                     const isActive = pathname.startsWith(item.href);
                     return (
                         <Link
                             key={item.href}
                             href={item.href}
-                            className={`relative flex flex-col items-center justify-center w-full h-full transition-colors duration-200
-                            ${isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground'}`}
+                            className="relative flex flex-col items-center justify-center w-full h-full"
                         >
-                            <Icon name={item.icon as never} className="w-6 h-6" />
-                            <span className="text-xs font-medium mt-1">{t(item.labelKey)}</span>
-
+                            {/* The Pill Indicator - rendered only for the active item */}
                             {isActive && (
                                 <motion.div
                                     layoutId="mobileNavIndicator"
-                                    className="absolute bottom-0 h-1 w-8 bg-primary rounded-full"
-                                    style={{ x: indicatorX }}
+                                    className="absolute w-20 h-14 bg-primary/10 rounded-2xl"
+                                    transition={{ type: "spring", stiffness: 350, damping: 30 }}
                                 />
                             )}
+
+                            {/* Icon and Text are always rendered */}
+                            <div className="relative z-10 flex flex-col items-center">
+                                <Icon
+                                    name={item.icon}
+                                    className={`w-6 h-6 mb-1 transition-all duration-300 ${isActive ? 'text-primary' : 'text-muted-foreground'}`}
+                                />
+                                <span className={`text-xs font-bold transition-colors duration-300 ${isActive ? 'text-primary' : 'text-muted-foreground'}`}>
+                                    {t(item.labelKey)}
+                                </span>
+                            </div>
                         </Link>
                     );
                 })}

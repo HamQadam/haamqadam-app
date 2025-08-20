@@ -13,7 +13,7 @@ const ThemeSwitcher = () => {
             className="flex items-center w-full menu-item"
             aria-label={t('theme.toggleTheme') as string}
         >
-            <Icon name={isDark ? 'Sun' : 'Moon'} className="w-4 h-4 ltr:me-2 rtl:ms-2" />
+            <Icon name={isDark ? 'Sun' : 'Moon'} className="w-4 h-4 mx-2" />
             <span>{isDark ? t('theme.lightMode') : t('theme.darkMode')}</span>
         </button>
     );

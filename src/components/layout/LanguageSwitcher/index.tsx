@@ -18,7 +18,7 @@ const LanguageSwitcher = () => {
 
     return (
         <div className="relative flex items-center w-full menu-item">
-            <Icon name="Languages" className="w-4 h-4 ltr:me-2 rtl:ms-2" />
+            <Icon name="Languages" className="w-4 h-4 mx-2" />
             <select
                 value={state.language}
                 onChange={handleLangChange}

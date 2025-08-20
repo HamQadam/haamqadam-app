@@ -131,7 +131,7 @@ const LoginPage = () => {
                 className="login-card z-10 flex flex-col gap-6"
             >
                 <motion.div variants={itemVariants} className="text-center">
-                    <Icon name="SquareKanban" className="mx-auto h-12 w-12 text-primary" />
+                    <Icon name="Footprints" className="mx-auto h-12 w-12 text-primary" />
                     <h1 className="text-4xl font-black mt-4 gradient-text">{t('appName')}</h1>
                     <p className="mt-2 text-muted-foreground">{t('auth.loginTitle')}</p>
                 </motion.div>

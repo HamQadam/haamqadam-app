@@ -82,7 +82,7 @@ const UserMenu = () => {
                             {menuItems.map(item => (
                                 <motion.div variants={itemVariants} key={item.href}>
                                     <Link href={item.href} className="menu-item">
-                                        <Icon name={item.icon as never} className="w-4 h-4 ltr:me-2 rtl:ms-2"/>
+                                        <Icon name={item.icon as never} className="w-4 h-4 mx-2"/>
                                         {t(item.labelKey)}
                                     </Link>
                                 </motion.div>
@@ -99,7 +99,7 @@ const UserMenu = () => {
                         <div className="py-2 border-t border-border">
                             <motion.div variants={itemVariants}>
                                 <button onClick={() => logout()} className="menu-item text-destructive w-full">
-                                    <Icon name="LogOut" className="w-4 h-4 ltr:me-2 rtl:ms-2"/>
+                                    <Icon name="LogOut" className="w-4 h-4 mx-2"/>
                                     {t('auth.logout')}
                                 </button>
                             </motion.div>

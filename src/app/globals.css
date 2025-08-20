@@ -1832,3 +1832,7 @@
 .menu-item:hover {
   @apply bg-muted text-foreground;
 }
+
+.touch-action-pan-y {
+  touch-action: pan-y;
+}

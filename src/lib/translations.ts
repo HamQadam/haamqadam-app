@@ -74,6 +74,10 @@ export const translations: Record<string, Translations> = {
             teams: 'تیم‌ها',
             profile: 'پروفایل',
             settings: 'تنظیمات',
+
+            collaborationHub: 'همکاری',
+            workflowHub: 'جریان کار',
+            you: 'شما',
         },
 
         // Authentication Pages
@@ -215,6 +219,10 @@ export const translations: Record<string, Translations> = {
             teams: 'Teams',
             profile: 'Profile',
             settings: 'Settings',
+
+            collaborationHub: 'Collaboration',
+            workflowHub: 'Workflow',
+            you: 'You',
         },
 
         // Authentication Pages
@@ -355,7 +363,11 @@ export const translations: Record<string, Translations> = {
             projects: 'المشاريع',
             teams: 'الفِرَق',
             profile: 'الملف الشخصي',
-            settings: 'الإعدادات'
+            settings: 'الإعدادات',
+
+            collaborationHub: 'التعاون',
+            workflowHub: 'سير العمل',
+            you: 'أنت',
         },
 
         // Authentication Pages

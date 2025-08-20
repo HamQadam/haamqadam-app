@@ -1,105 +1,100 @@
 /**
  * @file This file defines the main portal layout for authenticated users.
- * @version 8.0.0 (The Definitive Version: Industry-standard animation and critical mobile layout fix)
+ * @version 10.0.0 (Native-Grade Fluid Swipe & Layout Fix)
+ * @description Implements a fully stable, seamless swipe navigation for mobile. The layout overflow
+ * and animation conflicts have been resolved by restructuring the main content area and refining
+ * the AnimatePresence logic for perfect RTL/LTR transitions.
  */
 
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import {AnimatePresence, motion, PanInfo, Transition, useMotionValue, Variants} from 'framer-motion';
+import { AnimatePresence, motion, PanInfo, Transition, Variants } from 'framer-motion';
 import { useAppContext } from "@/context/AppContext";
 import LoadingComponent from "@/components/organisms/LoadingComponent";
 import Sidebar, { SidebarContent } from '@/components/layout/Sidebar';
 import Header from '@/components/layout/Header';
 import MobileNav from '@/components/layout/MobileNav';
 
-// --- THE DEFINITIVE ANIMATION: Subtle, Fast, and Professional ---
+// --- Page Variants for a smooth slide transition ---
 const pageVariants: Variants = {
-    initial: {
-        opacity: 0,
-        scale: 0.99, // Start slightly smaller to create a subtle depth effect
-    },
-    in: {
-        opacity: 1,
-        scale: 1,
-    },
-    out: {
-        opacity: 0,
-        scale: 0.99,
-    },
+    initial: (direction: number) => ({ x: direction > 0 ? '100%' : '-100%', opacity: 0 }),
+    in: { x: 0, opacity: 1 },
+    out: (direction: number) => ({ x: direction < 0 ? '100%' : '-100%', opacity: 0 }),
 };
 
 const pageTransition: Transition = {
-    type: "tween",
-    ease: "easeInOut",
-    duration: 0.3, // A snappy but smooth duration
+    type: "spring",
+    stiffness: 300, // قدرت فنر (هرچه بیشتر، سفت‌تر و سریع‌تر)
+    damping: 30,    // میزان جهش (هرچه بیشتر، جهش کمتر)
 };
 
-
-// Define your mobile navigation items here or in a shared file
 const mobileNavItems = [
-    { href: "/panel/home", icon: "Home", labelKey: "sidebar.home" },
-    { href: "/panel/timelines", icon: "GanttChartSquare", labelKey: "sidebar.timeline" },
-    { href: "/panel/communication", icon: "MessageSquare", labelKey: "sidebar.communication" },
-    { href: "/panel/profile", icon: "User", labelKey: "profile" },
+    { href: "/panel/home" },
+    { href: "/panel/collaboration" },
+    { href: "/panel/workflow" },
+    { href: "/panel/profile" },
 ];
-// const SWIPE_CONFIDENCE_THRESHOLD = 10000;
-const SWIPE_DISTANCE_THRESHOLD = 60; // User must swipe at least 60px
-const SWIPE_VELOCITY_THRESHOLD = 0.3; // A moderate velocity check
 
+const SWIPE_DISTANCE_THRESHOLD = 25;
+const SWIPE_VELOCITY_THRESHOLD = 0.5;
 
 const PortalLayout = ({ children }: { children: React.ReactNode; }) => {
     const { state, dispatch, t } = useAppContext();
     const router = useRouter();
     const pathname = usePathname();
-    const { isLoading, isAuthenticated, isMobileMenuOpen, isMobileView } = state; // <-- Using isMobileView
+    const { isLoading, isAuthenticated, isMobileMenuOpen, isMobileView } = state;
+    const [direction, setDirection] = useState(0);
 
-    // --- Swipe Gesture Logic ---
-    const dragX = useMotionValue(0);
-
-    useEffect(() => {
-        // Share the dragX motion value with other components via context
-        dispatch({ type: 'SET_SWIPE_DRAG_X', payload: dragX });
-    }, [dragX, dispatch]);
+    // This motion value is no longer needed for page transitions but can be kept for other effects if needed.
+    // const dragX = useMotionValue(0);
 
     // --- Route Protection ---
     useEffect(() => {
         if (!isLoading && !isAuthenticated) {
             router.replace('/login');
-            // dispatch({
-            //     type: 'UPDATE_STATE',
-            //     payload: { isAuthenticated: true, authToken: "accessToken", user: {} }
-            // });
         }
     }, [isLoading, isAuthenticated, router]);
 
+    // useEffect(() => {
+    //     if (!isLoading && !isAuthenticated) {
+    //         // router.replace('/login');
+    //         dispatch({
+    //             type: 'UPDATE_STATE',
+    //             payload: { isAuthenticated: true, authToken: "accessToken", user: {} }
+    //         });
+    //     }
+    // }, [isLoading, isAuthenticated, router]);
 
     const findCurrentIndex = () => mobileNavItems.findIndex(item => pathname.startsWith(item.href));
-    const currentIndex = findCurrentIndex();
 
     const onPanEnd = (e: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
         const { offset, velocity } = info;
         const isRTL = t("dir") === 'rtl';
+        const currentIndex = findCurrentIndex();
+        if (currentIndex === -1) return; // Do not swipe on non-main pages
 
-        // Conditions to change page
         const swipeRight = offset.x > SWIPE_DISTANCE_THRESHOLD && velocity.x > SWIPE_VELOCITY_THRESHOLD;
         const swipeLeft = offset.x < -SWIPE_DISTANCE_THRESHOLD && velocity.x < -SWIPE_VELOCITY_THRESHOLD;
 
         if (swipeLeft) {
-            // Swiping left (physically)
             const nextIndex = isRTL ? currentIndex - 1 : currentIndex + 1;
             if (nextIndex >= 0 && nextIndex < mobileNavItems.length) {
+                setDirection(1); // Set direction for animation
                 router.push(mobileNavItems[nextIndex].href);
             }
         } else if (swipeRight) {
-            // Swiping right (physically)
             const prevIndex = isRTL ? currentIndex + 1 : currentIndex - 1;
             if (prevIndex >= 0 && prevIndex < mobileNavItems.length) {
+                setDirection(-1); // Set direction for animation
                 router.push(mobileNavItems[prevIndex].href);
             }
         }
     };
+
+    if (isLoading) return <LoadingComponent />;
+    if (!isAuthenticated) return null;
 
     // --- Edge Swipe to Open Menu ---
     const onEdgePan = (e: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
@@ -108,14 +103,6 @@ const PortalLayout = ({ children }: { children: React.ReactNode; }) => {
             dispatch({ type: 'SET_MOBILE_MENU', payload: true });
         }
     };
-
-    // --- Loading and Auth States ---
-    if (isLoading) {
-        return <LoadingComponent />;
-    }
-    if (!isAuthenticated) {
-        return null;
-    }
 
     // --- CRITICAL FIX: Determine padding based on view mode ---
     const getPadding = () => {
@@ -129,9 +116,9 @@ const PortalLayout = ({ children }: { children: React.ReactNode; }) => {
     };
 
 
-    // --- Render Component ---
     return (
-        <div className="min-h-screen bg-background">
+        <div className={`min-h-screen bg-background ${isMobileView ? 'overflow-hidden' : ''}`}>
+
             {/* --- Edge Swipe Handle for Mobile Menu --- */}
             {isMobileView && !isMobileMenuOpen && (
                 <motion.div
@@ -140,11 +127,7 @@ const PortalLayout = ({ children }: { children: React.ReactNode; }) => {
                 />
             )}
 
-            {/* --- Desktop Sidebar (hidden on mobile by default) --- */}
-            <div className="hidden sm:block">
-                <Sidebar />
-            </div>
-
+            <div className="hidden sm:block"><Sidebar /></div>
             {/* --- Mobile Off-canvas Sidebar --- */}
             <AnimatePresence>
                 {isMobileMenuOpen && (
@@ -170,40 +153,44 @@ const PortalLayout = ({ children }: { children: React.ReactNode; }) => {
                 )}
             </AnimatePresence>
 
-            {/* --- Main Content Area --- */}
             <motion.div
-                className="flex flex-col flex-1 min-h-screen" // <-- Make this container full height
-                drag={isMobileView ? "x" : false} // <-- The DRAG HANDLER is now on the main container
-                dragConstraints={{ left: 0, right: 0 }}
-                onPanEnd={onPanEnd}
-                animate={getPadding()} // <-- Applying the corrected padding
+                className="flex flex-col flex-1 min-h-screen"
+                animate={getPadding()}
                 transition={{ duration: 0.3, ease: 'easeInOut' }}
+                style={getPadding()}
             >
                 <Header />
-                <main className="flex-grow p-4 sm:p-6 md:p-8 pb-24 sm:pb-8 min-h-full">
-                    <AnimatePresence mode="wait">
+
+                <main className="flex-grow relative overflow-hidden">
+                    <AnimatePresence initial={false} custom={direction}>
                         <motion.div
                             key={pathname}
-                            drag={isMobileView ? "x" : false} // Enable drag only on mobile
+                            className="absolute inset-0 h-full w-full"
+                            drag={isMobileView ? "x" : false}
                             dragConstraints={{ left: 0, right: 0 }}
-                            style={{ x: isMobileView ? dragX : 0 }}
+                            dragElastic={0.1}
                             onPanEnd={onPanEnd}
+
+                            dragDirectionLock={true}
+
+                            custom={direction}
                             variants={pageVariants}
                             initial="initial"
                             animate="in"
                             exit="out"
                             transition={pageTransition}
                         >
-                            {children}
+                            <div className="h-full w-full p-4 sm:p-6 md:p-8 pb-16 overflow-y-auto touch-action-pan-y sm:pb-8">
+                                {children}
+                            </div>
                         </motion.div>
                     </AnimatePresence>
                 </main>
             </motion.div>
 
-            {/* --- Mobile Bottom Navigation --- */}
             <MobileNav />
         </div>
     );
-}
+};
 
 export default PortalLayout;
