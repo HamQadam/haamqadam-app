@@ -14,8 +14,8 @@ import {motion, AnimatePresence, Variants} from 'framer-motion';
 
 // --- Animation Variants (unchanged but essential) ---
 const textVariant: Variants = {
-    hidden: { opacity: 0, width: 0, transition: { duration: 0.2, ease: 'easeOut' } },
-    visible: { opacity: 1, width: 'auto', transition: { duration: 0.2, delay: 0.15, ease: 'easeIn' } },
+    hidden: { opacity: 0, x: -10, transition: { duration: 0.2, ease: 'easeOut' } },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.2, delay: 0.15, ease: 'easeIn' } },
 };
 
 const navContainerVariant = {
@@ -87,7 +87,13 @@ export const SidebarContent = () => {
                     <Icon name={item.icon} className="w-5 h-5 shrink-0" />
                     <AnimatePresence>
                         {!isSidebarCollapsed && (
-                            <motion.span variants={textVariant} className="font-semibold whitespace-nowrap">
+                            <motion.span
+                                variants={textVariant}
+                                initial="hidden"
+                                animate="visible"
+                                exit="hidden"
+                                className="font-semibold whitespace-nowrap"
+                            >
                                 {t(item.labelKey)}
                             </motion.span>
                         )}
@@ -136,7 +142,7 @@ export const SidebarContent = () => {
 
             <motion.nav
                 variants={navContainerVariant} initial="hidden" animate="visible"
-                className="flex-grow px-3 py-4 space-y-1 overflow-y-auto"
+                className="flex-grow px-3 py-4 space-y-1 overflow-y-auto overflow-x-hidden"
             >
                 {navItems.map((item, index) => (
                     <motion.div variants={navItemVariant} key={index}>

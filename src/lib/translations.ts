@@ -33,7 +33,8 @@ export const translations: Record<string, Translations> = {
             "searchPlaceholder": "جستجوی تم...",
             "lightMode": "حالت روشن",
             "darkMode": "حالت تاریک",
-            "customize": "شخصی‌سازی"
+            "customize": "شخصی‌سازی",
+            noResultsFound: "هیچ نتیجه‌ای یافت نشد"
         },
         "themes": {
             "light": { "name": "روشن", "description": "تم کلاسیک و خوانا برای استفاده در روز." },
@@ -249,7 +250,8 @@ export const translations: Record<string, Translations> = {
 
         // Header & User Menu
         header: {
-            notifications: 'اعلانات',
+            openMenu: "باز کردن منوی کناری",
+            notifications: "مشاهده اعلان‌ها"
         },
 
         // Proposal & Docs Pages
@@ -327,7 +329,9 @@ export const translations: Record<string, Translations> = {
             "searchPlaceholder": "Search for a theme...",
             "lightMode": "Light Mode",
             "darkMode": "Dark Mode",
-            "customize": "Customize"
+            "customize": "Customize",
+
+            noResultsFound: "No results found",
         },
         "themes": {
             "light": { "name": "Light", "description": "The classic, readable theme for daytime use." },
@@ -542,7 +546,8 @@ export const translations: Record<string, Translations> = {
 
         // Header & User Menu
         header: {
-            notifications: 'Notifications',
+            openMenu: "Open sidebar menu",
+            notifications: "View notifications"
         },
 
         // Proposal & Docs Pages
@@ -622,7 +627,8 @@ export const translations: Record<string, Translations> = {
             "searchPlaceholder": "ابحث عن سمة...",
             "lightMode": "الوضع الفاتح",
             "darkMode": "الوضع الداكن",
-            "customize": "تخصيص"
+            "customize": "تخصيص",
+            noResultsFound: "لم يتم العثور على أي نتائج"
         },
         "themes": {
             "light": { "name": "فاتح", "description": "السمة الكلاسيكية سهلة القراءة للاستخدام النهاري." },
@@ -839,7 +845,8 @@ export const translations: Record<string, Translations> = {
 
         // Header & User Menu
         header: {
-            notifications: 'الإشعارات',
+            openMenu: "فتح القائمة الجانبية",
+            notifications: "عرض الإشعارات"
         },
 
         // Proposal & Docs Pages

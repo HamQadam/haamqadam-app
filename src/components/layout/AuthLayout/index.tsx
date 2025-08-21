@@ -18,9 +18,11 @@ const AuthLayout = ({ children }: { children: React.ReactNode }) => {
             </div>
 
             {/* Top Right Controls */}
-            <div className="absolute top-4 right-4 flex items-center gap-2 z-10">
+            <div className="absolute w-full flex items-center justify-center gap-2 z-10 top-8">
+                <div className="w-40">
+                    <LanguageSwitcher />
+                </div>
                 <ThemeSwitcher variant="compact" />
-                <LanguageSwitcher />
             </div>
 
             {/* Page content (e.g., Login, Register form) is rendered here */}

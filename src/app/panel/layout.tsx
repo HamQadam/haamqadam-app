@@ -57,6 +57,10 @@ const PortalLayout = ({ children }: { children: React.ReactNode; }) => {
         if (!isLoading && !isAuthenticated) {
             // The previous logic was a security risk. This correctly redirects unauthenticated users.
             router.replace('/login');
+            // dispatch({
+            //     type: 'HYDRATE_STATE',
+            //     payload: { isAuthenticated: true, authToken: "accessToken", user: {} }
+            // });
         }
     }, [isLoading, isAuthenticated, router]);
 
@@ -75,13 +79,13 @@ const PortalLayout = ({ children }: { children: React.ReactNode; }) => {
 
         if (swipeLeft) {
             const nextIndex = isRTL ? currentIndex - 1 : currentIndex + 1;
-            if (nextIndex < MOBILE_NAV_ITEMS.length) {
+            if ((!isRTL && nextIndex < MOBILE_NAV_ITEMS.length) || (isRTL && nextIndex >= 0 )) {
                 setAnimationDirection(1);
                 router.push(MOBILE_NAV_ITEMS[nextIndex].href);
             }
         } else if (swipeRight) {
             const prevIndex = isRTL ? currentIndex + 1 : currentIndex - 1;
-            if (prevIndex >= 0) {
+            if ((!isRTL && prevIndex >= 0) || (isRTL && prevIndex < MOBILE_NAV_ITEMS.length)) {
                 setAnimationDirection(-1);
                 router.push(MOBILE_NAV_ITEMS[prevIndex].href);
             }
@@ -115,7 +119,7 @@ const PortalLayout = ({ children }: { children: React.ReactNode; }) => {
     const isWorkflowPage = pathname.startsWith('/panel/workflow');
 
     return (
-        <div className={`min-h-screen bg-transparent ${isMobileView ? 'overflow-x-hidden' : ''}`}>
+        <div className={`min-h-screen bg- transparent bg-background ${isMobileView ? 'overflow-x-hidden' : ''}`}>
             {/* Desktop-only Sidebar */}
             <div className="hidden sm:block"><Sidebar /></div>
 

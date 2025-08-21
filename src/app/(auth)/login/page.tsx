@@ -48,7 +48,7 @@ const LoginPage = () => {
                     <input name="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="form-input" placeholder={t('auth.passwordPlaceholder')} />
                 </motion.div>
 
-                <motion.div variants={itemVariants} className="text-right -mt-2">
+                <motion.div variants={itemVariants} className="text-right ms-2">
                     <Link href="/forgot-password" className="text-xs font-semibold text-primary hover:underline">
                         {t('auth.forgotPasswordLink')}
                     </Link>

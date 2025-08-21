@@ -6,7 +6,7 @@
 
 import { useAppContext } from "@/context/AppContext";
 import Icon from "../../atoms/Icon";
-import { useRef } from "react";
+import {useRef, useState} from "react";
 import { useOnClickOutside } from "@/hooks/useOnClickOutside";
 import LanguageSwitcher from "../LanguageSwitcher";
 import { I18nString } from "@/types";
@@ -36,7 +36,12 @@ const itemVariants: Variants = {
 const UserMenu = () => {
     const { state, dispatch, t, logout } = useAppContext();
     const menuRef = useRef<HTMLDivElement>(null);
-    useOnClickOutside(menuRef, () => dispatch({ type: 'SET_USER_MENU', payload: false }));
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    useOnClickOutside(menuRef, () => {
+        if (!isModalOpen) {
+            dispatch({ type: 'SET_USER_MENU', payload: false })
+        }
+    });
 
     if (!state.user) return null;
 
@@ -91,7 +96,7 @@ const UserMenu = () => {
 
                         {/* Settings */}
                         <div className="py-2 space-y-1 border-t border-border">
-                            <motion.div variants={itemVariants}><ThemeSwitcher /></motion.div>
+                            <motion.div variants={itemVariants}><ThemeSwitcher onModalChange={setIsModalOpen} /></motion.div>
                             <motion.div variants={itemVariants}><LanguageSwitcher /></motion.div>
                         </div>
 

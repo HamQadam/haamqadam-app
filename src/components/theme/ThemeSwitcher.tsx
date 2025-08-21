@@ -8,7 +8,7 @@
 
 "use client";
 
-import { useState, useCallback, Fragment } from 'react';
+import {useState, useCallback, Fragment, Dispatch} from 'react';
 import { useAppContext } from "@/context/AppContext";
 import Icon from "../atoms/Icon";
 import ThemeCustomizerModal from './ThemeCustomizerModal';
@@ -25,6 +25,8 @@ interface ThemeSwitcherProps {
      * @default 'default'
      */
     variant?: 'default' | 'compact';
+
+    onModalChange?: Dispatch<React.SetStateAction<boolean>>;
 }
 
 // ============================================================================
@@ -35,15 +37,21 @@ interface ThemeSwitcherProps {
  * @description Renders theme switching controls based on the selected variant.
  * @param {ThemeSwitcherProps} props - The component props.
  */
-const ThemeSwitcher = ({ variant = 'default' }: ThemeSwitcherProps) => {
+const ThemeSwitcher = ({ variant = 'default', onModalChange }: ThemeSwitcherProps) => {
     // --- Hooks: State and Context ---
     const { state, setTheme, t } = useAppContext();
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     // --- Memoized Event Handlers ---
 
-    const openModal = useCallback(() => setIsModalOpen(true), []);
-    const closeModal = useCallback(() => setIsModalOpen(false), []);
+    const openModal = useCallback(() => {
+        setIsModalOpen(true);
+        onModalChange?.(true);
+    }, [onModalChange]);
+    const closeModal = useCallback(() => {
+        setIsModalOpen(false);
+        onModalChange?.(false);
+    }, [onModalChange]);
 
     // Explicitly type the theme argument for better type safety with the context function.
     const handleSetTheme = useCallback((theme: 'light' | 'dark') => {
@@ -95,7 +103,11 @@ const ThemeSwitcher = ({ variant = 'default' }: ThemeSwitcherProps) => {
                 </div>
             ) : (
                 // --- Default Variant (for menus/sidebars) ---
-                <div className="flex flex-col items-center w-full p-2 space-y-2">
+                <div className="flex flex-col items-center w-full p-2 pt-0 space-y-2">
+                    <button {...customizeButtonProps} className="flex items-center justify-start w-full menu-item">
+                        <Icon name="Palette" className="w-4 h-4 me-2" />
+                        <span>{t('theme.customize')}</span>
+                    </button>
                     <div className="grid grid-cols-2 gap-2 w-full">
                         <button {...lightButtonProps}>
                             <Icon name="Sun" className="w-5 h-5" />
@@ -104,10 +116,6 @@ const ThemeSwitcher = ({ variant = 'default' }: ThemeSwitcherProps) => {
                             <Icon name="Moon" className="w-5 h-5" />
                         </button>
                     </div>
-                    <button {...customizeButtonProps} className="flex items-center justify-center w-full menu-item">
-                        <Icon name="Palette" className="w-4 h-4 me-2" />
-                        <span>{t('theme.customize')}</span>
-                    </button>
                 </div>
             )}
 
