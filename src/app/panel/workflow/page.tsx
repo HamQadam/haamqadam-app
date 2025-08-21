@@ -1,38 +1,77 @@
 /**
  * @file Workflow Hub Page.
- * @description This page is the user's mission control for all work-related activities.
- * It will feature the "Universal Timeline" concept, allowing users to "travel through time"
- * and view tasks, projects, and reports in a dynamic, context-sensitive manner.
- * @version 1.0.0
+ * @description This page is redesigned as a mobile-first, "infinite reel" timeline.
+ * The entire page is a scrollable canvas of time, allowing users to fluidly navigate
+ * through their work history and future plans.
+ * @version 3.0.0
  */
-
 "use client";
 
 import { useAppContext } from "@/context/AppContext";
-import SectionCard from "@/components/organisms/SectionCard";
 import Icon from "@/components/atoms/Icon";
+import TimeBlock from "@/components/organisms/TimeBlock";
+import { Task } from '@/types';
+
+// --- Mock Data ---
+// In a real app, this data would be fetched dynamically as the user scrolls.
+const today = new Date();
+const yesterday = new Date();
+yesterday.setDate(today.getDate() - 1);
+const tomorrow = new Date();
+tomorrow.setDate(today.getDate() + 1);
+
+const mockTasks: Task[] = [
+    // Yesterday's Tasks
+    { id: '1', title: { fa: 'بازبینی نهایی پروپوزال', en: '', ar: '' }, status: 'DONE', createdAt: yesterday.toISOString() } as Task,
+
+    // Today's Tasks
+    { id: '2', title: { fa: 'جلسه با تیم طراحی', en: '', ar: '' }, status: 'IN_PROGRESS', createdAt: today.toISOString() } as Task,
+    { id: '3', title: { fa: 'پیاده‌سازی انیمیشن‌های صفحه اصلی', en: '', ar: '' }, status: 'IN_PROGRESS', createdAt: today.toISOString() } as Task,
+
+    // Tomorrow's Tasks
+    { id: '4', title: { fa: 'آماده‌سازی دموی هفتگی', en: '', ar: '' }, status: 'TODO', createdAt: tomorrow.toISOString() } as Task,
+];
 
 const WorkflowHubPage = () => {
     const { t } = useAppContext();
 
+    const getTasksForDate = (date: Date): Task[] => {
+        return mockTasks.filter(task =>
+            new Date(task.createdAt).toDateString() === date.toDateString()
+        );
+    };
+
+    const timeBlocks = [
+        { date: yesterday, tasks: getTasksForDate(yesterday) },
+        { date: today, tasks: getTasksForDate(today), isToday: true },
+        { date: tomorrow, tasks: getTasksForDate(tomorrow) },
+    ];
+
     return (
-        <div>
-            <div className="flex justify-between items-center mb-8">
-                <h1 className="text-4xl font-black flex items-center gap-3">
-                    <Icon name="Footprints" className="w-10 h-10 text-primary" />
+        <div className="h-full w-full fixed inset-0 flex flex-col">
+            {/* Header */}
+            <header className="flex justify-between items-center p-4 bg-background/80 backdrop-blur-sm z-10 shrink-0">
+                <h1 className="text-2xl font-black flex items-center gap-2">
+                    <Icon name="Footprints" className="w-8 h-8 text-primary" />
                     <span>{t('sidebar.workflowHub')}</span>
                 </h1>
-            </div>
+                {/* TimelineControls will go here in the next step */}
+                <button className="p-2 rounded-full hover:bg-muted">
+                    <Icon name="CalendarDays" />
+                </button>
+            </header>
 
-            <SectionCard>
-                <div className="text-center py-16">
-                    <Icon name="Construction" className="w-16 h-16 mx-auto text-yellow-500" />
-                    <h2 className="text-2xl font-bold mt-4">این فضا در حال ساخت است</h2>
-                    <p className="text-text-secondary mt-2">
-                        به زودی در اینجا می‌توانید در زمان سفر کرده و تمام جریان‌های کاری خود را مدیریت کنید.
-                    </p>
-                </div>
-            </SectionCard>
+            {/* Infinite Scroll Container */}
+            <main className="flex-1 w-full overflow-y-auto snap-y snap-mandatory">
+                {timeBlocks.map((block, index) => (
+                    <TimeBlock
+                        key={index}
+                        date={block.date}
+                        tasks={block.tasks}
+                        isToday={block.isToday}
+                    />
+                ))}
+            </main>
         </div>
     );
 };

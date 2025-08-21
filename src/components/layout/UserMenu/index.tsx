@@ -8,11 +8,11 @@ import { useAppContext } from "@/context/AppContext";
 import Icon from "../../atoms/Icon";
 import { useRef } from "react";
 import { useOnClickOutside } from "@/hooks/useOnClickOutside";
-import ThemeSwitcher from "../ThemeSwitcher";
 import LanguageSwitcher from "../LanguageSwitcher";
 import { I18nString } from "@/types";
 import { motion, AnimatePresence, Variants } from 'framer-motion'; // <-- CORRECTED IMPORT
 import Link from "next/link";
+import ThemeSwitcher from "@/components/theme/ThemeSwitcher";
 
 const dropdownVariants: Variants = {
     hidden: { opacity: 0, scale: 0.95, y: -10 },

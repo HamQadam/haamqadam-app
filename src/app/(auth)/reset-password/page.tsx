@@ -1,7 +1,8 @@
 /**
- * @file Reset Password Page.
- * Allows a user to set a new password using a token from their email.
- * @version 1.0.0
+ * @file app/(auth)/reset-password/page.tsx
+ * @version 2.0.0
+ * @description A theme-aware and localized page for users to set a new password
+ * using a token from their email. It follows the unified auth component architecture.
  */
 
 "use client";
@@ -11,103 +12,108 @@ import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import { useSearchParams } from 'next/navigation';
+import { motion } from 'framer-motion';
+import AuthCard, { itemVariants } from '@/components/organisms/AuthCard';
 
 const ResetPasswordPage = () => {
-    const { t, apiClient } = useAppContext();
-    // const router = useRouter();
+    const { t, apiClient, notifier } = useAppContext();
     const searchParams = useSearchParams();
 
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
     const [token, setToken] = useState<string | null>(null);
-    const [isLoading, setIsLoading] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
     const [error, setError] = useState('');
 
     useEffect(() => {
-        // Extract token from URL on component mount
         const urlToken = searchParams.get('token');
         if (urlToken) {
             setToken(urlToken);
         } else {
-            setError('توکن بازیابی در آدرس یافت نشد.');
+            setError(t('auth.errors.noResetToken'));
         }
-    }, [searchParams]);
+    }, [searchParams, t]);
 
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         if (password !== confirmPassword) {
-            setError('رمزهای عبور با یکدیگر مطابقت ندارند.');
+            setError(t('auth.errors.passwordsDoNotMatch'));
             return;
         }
         if (!token) {
-            setError('توکن بازیابی نامعتبر است.');
+            setError(t('auth.errors.invalidResetToken'));
             return;
         }
 
         setError('');
-        setIsLoading(true);
+        setIsSubmitting(true);
 
         try {
             await apiClient.resetPassword({ token, password });
             setIsSuccess(true);
+            notifier.show(t('auth.resetPasswordSuccess'), 'success');
         } catch (apiError: any) {
-            setError(apiError.message || 'خطایی در بازیابی رمز عبور رخ داد.');
+            // The notifier will automatically show the error from apiClient,
+            // but we can also set a local error state if needed.
+            setError(apiError.message || t('auth.errors.genericResetError'));
         } finally {
-            setIsLoading(false);
+            setIsSubmitting(false);
         }
     };
 
     if (isSuccess) {
         return (
-            <main className="flex min-h-screen flex-col items-center justify-center p-4">
-                <div className="login-card text-center">
-                    <Icon name="CircleCheck" className="mx-auto h-12 w-12 text-green-400" />
-                    <h1 className="text-3xl font-bold mt-4">رمز عبور تغییر کرد</h1>
-                    <p className="mt-2 text-foreground/80">رمز عبور شما با موفقیت تغییر یافت. اکنون می‌توانید با رمز جدید وارد شوید.</p>
-                    <Link href="/login" className="special-button mt-6 inline-block">
-                        رفتن به صفحه ورود
+            <AuthCard>
+                <motion.div variants={itemVariants} className="text-center p-4">
+                    <Icon name="CircleCheck" className="mx-auto h-12 w-12 text-success" />
+                    <h1 className="text-2xl font-bold mt-4 text-foreground">{t('auth.resetPasswordSuccessTitle')}</h1>
+                    <p className="mt-2 text-muted-foreground">{t('auth.resetPasswordSuccessDesc')}</p>
+                    <Link href="/login" className="btn-primary mt-6 inline-block">
+                        {t('auth.backToLogin')}
                     </Link>
-                </div>
-            </main>
+                </motion.div>
+            </AuthCard>
         );
     }
 
     return (
-        <main className="flex min-h-screen flex-col items-center justify-center p-4">
-            <div className="login-card">
-                <div className="text-center">
-                    <Icon name="KeyRound" className="mx-auto h-12 w-12 text-primary" />
-                    <h1 className="text-3xl font-bold mt-4">{t('auth.resetPassword')}</h1>
-                    <p className="mt-2 text-foreground/80">رمز عبور جدید خود را وارد کنید.</p>
-                </div>
+        <AuthCard>
+            <motion.div variants={itemVariants} className="text-center">
+                <Icon name="KeyRound" className="mx-auto h-12 w-12 text-primary" />
+                <h1 className="text-3xl font-bold mt-4 text-foreground">{t('auth.resetPassword')}</h1>
+                <p className="mt-2 text-muted-foreground">{t('auth.resetPasswordInstruction')}</p>
+            </motion.div>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                <motion.div variants={itemVariants}>
                     <input
-                        name="password"
-                        type="password"
-                        required
-                        value={password}
+                        name="password" type="password" required value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className="form-input"
-                        placeholder="رمز عبور جدید"
+                        className="form-input" placeholder={t('auth.newPasswordPlaceholder')}
                     />
+                </motion.div>
+                <motion.div variants={itemVariants}>
                     <input
-                        name="confirmPassword"
-                        type="password"
-                        required
-                        value={confirmPassword}
+                        name="confirmPassword" type="password" required value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
-                        className="form-input"
-                        placeholder="تکرار رمز عبور جدید"
+                        className="form-input" placeholder={t('auth.confirmPasswordPlaceholder')}
                     />
-                    {error && <p className="text-red-500 text-sm">{error}</p>}
-                    <button type="submit" disabled={isLoading || !token} className="primary-button w-full">
-                        {isLoading ? <Icon name="Loader" className="animate-spin mx-auto" /> : 'تغییر رمز عبور'}
+                </motion.div>
+
+                {error && (
+                    <motion.p variants={itemVariants} className="text-sm text-destructive text-center">
+                        {error}
+                    </motion.p>
+                )}
+
+                <motion.div variants={itemVariants} className="mt-2">
+                    <button type="submit" disabled={isSubmitting || !token} className="btn-primary w-full">
+                        {isSubmitting ? <Icon name="Loader" className="animate-spin mx-auto" /> : t('auth.resetPasswordButton')}
                     </button>
-                </form>
-            </div>
-        </main>
+                </motion.div>
+            </form>
+        </AuthCard>
     );
 };
 

@@ -1,9 +1,11 @@
 /**
- * @file This file defines the global AppContext for the Ham-Qadam application.
- * It uses React's Context API and useReducer hook for robust state management.
- * It provides state and functions for authentication, theming, internationalization,
- * and context switching to all components wrapped within the AppProvider.
- * @version 2.2.0 (Revised for robust translation, API calls, and state hydration)
+ * @file AppContext.tsx
+ * @version 3.0.0
+ * @description This file establishes the global application context for Ham-Qadam.
+ * It leverages React's Context and useReducer hook for centralized, predictable state
+ * management. The AppProvider component supplies state and memoized functions for
+ * authentication, UI (theme, layout), internationalization (i18n), and API interactions
+ * to its entire component tree.
  */
 
 "use client";
@@ -16,35 +18,19 @@ import {
     useMemo,
     useCallback,
     ReactNode,
+    Dispatch,
 } from "react";
 import { useRouter } from "next/navigation";
 import { createApiClient } from "@/lib/apiClient";
 import { translations } from "@/lib/translations";
 import { User, AppContextT, AppState } from '@/types';
-import {MotionValue} from "motion-dom";
 
-// --- Action Types ---
-
-/**
- * Defines the possible actions that can be dispatched to the appReducer.
- */
-
-type Action =
-    | { type: "UPDATE_STATE"; payload: Partial<AppState> }
-    | { type: "SET_STATE"; payload: { key: keyof AppState; value: any } }
-    | { type: "TOGGLE_SIDEBAR_COLLAPSE" }
-    | { type: "SET_USER_MENU"; payload: boolean }
-    | { type: "SET_MOBILE_MENU"; payload: boolean }
-    | { type: "SET_MOBILE_VIEW"; payload: boolean }
-    | { type: "LOGOUT" }
-    | { type: "SET_SWIPE_DRAG_X"; payload: MotionValue<number> | null }
-
-
-
-// --- Notifier & API Client Type Definitions ---
+// ============================================================================
+// SECTION: Type Definitions
+// ============================================================================
 
 /**
- * Defines the shape of the notifier object for showing user feedback.
+ * @description Defines the shape of the notifier utility for user feedback.
  */
 type Notifier = {
     show: (
@@ -54,54 +40,102 @@ type Notifier = {
     ) => void;
 };
 
-// --- Context Type Definition ---
 /**
- * The main type for the AppContext, defining all state and functions it provides.
+ * @description A union of all possible action types for the app reducer.
+ * This ensures type safety when dispatching actions.
  */
-type AppContextType = {
+type AppAction =
+    | { type: "HYDRATE_STATE"; payload: Partial<AppState> }
+    | { type: "SET_STATE"; payload: { key: keyof AppState; value: AppState[keyof AppState] } }
+    | { type: "TOGGLE_SIDEBAR_COLLAPSE" }
+    | { type: "SET_USER_MENU"; payload: boolean }
+    | { type: "SET_MOBILE_MENU"; payload: boolean }
+    | { type: "SET_THEME"; payload: "light" | "dark" }
+    | { type: "LOGIN_SUCCESS"; payload: { user: User; token: string } }
+    | { type: "LOGOUT" };
+
+/**
+ * @description Defines the complete shape of the value provided by the AppContext.
+ * This includes the application state and all actions that can be performed on it.
+ */
+type AppContextValue = {
     state: AppState;
-    dispatch: React.Dispatch<Action>;
+    dispatch: Dispatch<AppAction>;
     apiClient: ReturnType<typeof createApiClient>;
+    notifier: Notifier;
     t: (key: string, params?: Record<string, string | number>) => string;
     logout: () => void;
     changeLanguage: (newLang: 'fa' | 'en' | 'ar') => void;
     toggleTheme: () => void;
+    setTheme: (theme: "light" | "dark") => void;
     setActiveContext: (context: AppContextT) => void;
-    notifier: Notifier;
+    toggleSidebar: () => void;
 };
 
-
-// --- Context & Reducer ---
-
-const AppContext = createContext<AppContextType | null>(null);
-
+// ============================================================================
+// SECTION: Initial State and Reducer
+// ============================================================================
 
 /**
- * The reducer function to manage state transitions for the AppContext.
+ * @description The initial state of the application.
+ */
+const initialState: AppState = {
+    // UI State
+    theme: "dark",
+    language: "fa",
+    isLoading: true, // App is loading/hydrating initial data
+    isSidebarCollapsed: false,
+    isUserMenuOpen: false,
+    isMobileMenuOpen: false,
+    isMobileView: false,
+    isSidebarOpen: false,
+
+    // Authentication & User State
+    isAuthenticated: false,
+    authToken: null,
+    user: null,
+    userRoles: [],
+    userPermissions: [],
+
+    // Context & Other State
+    activeContext: { type: 'MY_WORKSPACE', id: null, name: { en: 'My Workspace', fa: 'فضای کار من', ar: 'مساحة العمل الخاصة بي' } },
+    swipeDragX: null, // For mobile swipe gestures
+};
+
+/**
+ * @description A pure function that handles state transitions based on dispatched actions.
  * @param {AppState} state - The current state.
- * @param {Action} action - The dispatched action.
+ * @param {AppAction} action - The action to process.
  * @returns {AppState} The new state.
  */
-const appReducer = (state: AppState, action: Action): AppState => {
+const appReducer = (state: AppState, action: AppAction): AppState => {
     switch (action.type) {
-        case "UPDATE_STATE":
+        case "HYDRATE_STATE":
             return { ...state, ...action.payload };
+
         case "SET_STATE":
             return { ...state, [action.payload.key]: action.payload.value };
+
+        case "SET_THEME":
+            return { ...state, theme: action.payload };
+
         case "TOGGLE_SIDEBAR_COLLAPSE":
-            const isCollapsed = !state.isSidebarCollapsed;
-            if (typeof window !== "undefined") {
-                localStorage.setItem('sidebarCollapsed', String(isCollapsed));
-            }
-            return { ...state, isSidebarCollapsed: isCollapsed };
+            return { ...state, isSidebarCollapsed: !state.isSidebarCollapsed };
+
         case "SET_USER_MENU":
             return { ...state, isUserMenuOpen: action.payload };
+
         case "SET_MOBILE_MENU":
             return { ...state, isMobileMenuOpen: action.payload };
-        case "SET_MOBILE_VIEW":
-            return { ...state, isMobileView: action.payload };
-        case "SET_SWIPE_DRAG_X":
-            return { ...state, swipeDragX: action.payload };
+
+        case "LOGIN_SUCCESS":
+            return {
+                ...state,
+                isAuthenticated: true,
+                user: action.payload.user,
+                authToken: action.payload.token,
+            };
+
         case "LOGOUT":
             return {
                 ...state,
@@ -110,47 +144,50 @@ const appReducer = (state: AppState, action: Action): AppState => {
                 user: null,
                 userRoles: [],
                 userPermissions: [],
-                isUserMenuOpen: false,
-            }
+                isUserMenuOpen: false, // Close menu on logout
+            };
+
         default:
+            // This is a type-safe way to ensure all cases are handled.
+            // If a new action is added without a case, TypeScript will error.
+            // const exhaustiveCheck: never = action;
             return state;
     }
 };
 
-// --- Initial State Definition ---
-
-const initialState: AppState = {
-    theme: "dark",
-    language: "fa",
-    isAuthenticated: false,
-    authToken: null,
-    user: null,
-    isLoading: true,
-    isSidebarOpen: true,
-    isSidebarCollapsed: false,
-    isUserMenuOpen: false,
-    isMobileMenuOpen: false,
-    isMobileView: false,
-    swipeDragX: null,
-    activeContext: { type: 'MY_WORKSPACE', id: null, name: { en: 'My Workspace', fa: 'فضای کار من', ar: 'مساحة العمل الخاصة بي' } },
-    userRoles: [],
-    userPermissions: [],
-};
-
-// --- AppProvider Component ---
+// ============================================================================
+// SECTION: Context Definition
+// ============================================================================
 
 /**
- * The provider component that wraps the application and makes the context available.
- * @param {{ children: ReactNode }} props - The child components.
+ * @description The React Context object for the application.
+ * Initialized to null and checked for existence in the `useAppContext` hook.
+ */
+const AppContext = createContext<AppContextValue | null>(null);
+
+// ============================================================================
+// SECTION: Provider Component
+// ============================================================================
+
+/**
+ * @description The main provider component that wraps the application.
+ * It initializes the state, defines action handlers, and provides the
+ * context value to all children.
+ * @param {{ children: ReactNode }} props - The props object.
+ * @param {ReactNode} props.children - The child components to be rendered.
  */
 export const AppProvider = ({ children }: { children: ReactNode }) => {
     const router = useRouter();
     const [state, dispatch] = useReducer(appReducer, initialState);
 
-    // --- Memoized & Callback Functions for Performance ---
+    // --- Memoized Callbacks for Actions & Translations ---
 
+    /**
+     * @description Translation function. Retrieves a string from the translation
+     * library based on the current language and interpolates parameters.
+     */
     const t = useCallback((key: string, params: Record<string, string | number> = {}): string => {
-        const lang = state.language || "fa";
+        const lang = state.language;
         const keys = key.split('.');
         let text: any = translations[lang];
 
@@ -158,73 +195,117 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
             if (text && typeof text === 'object' && text.hasOwnProperty(k)) {
                 text = text[k];
             } else {
-                return key;
+                return key; // Return the key if translation is not found
             }
         }
 
         if (typeof text !== 'string') return key;
 
+        // Replace placeholders like {name} with values from params
         return Object.entries(params).reduce(
-            (acc, [k, v]) => acc.replace(new RegExp(`{${k}}`, "g"), String(v)),
+            (acc, [paramKey, paramValue]) => acc.replace(new RegExp(`{${paramKey}}`, "g"), String(paramValue)),
             text
         );
     }, [state.language]);
 
-    const notifier: Notifier = useMemo(() => ({
-        show: (message, type = "success", duration = 4000) => {
-            const container = document.getElementById("notifier-container");
-            if (!container) return;
-
-            const toast = document.createElement("div");
-            // Add classes for styling, assuming TailwindCSS is used
-            toast.className = `p-4 rounded-lg shadow-lg text-white ${
-                type === 'success' ? 'bg-green-500' :
-                    type === 'error' ? 'bg-red-500' :
-                        type === 'info' ? 'bg-blue-500' : 'bg-yellow-500'
-            }`;
-            toast.textContent = t(message) || message;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.remove();
-            }, duration);
-        },
-    }), [t]);
-
-    const apiClient = useMemo(() => createApiClient(notifier, t), [notifier, t]);
-
+    /**
+     * @description Logs the user out, clears session data, and redirects to the login page.
+     */
     const logout = useCallback(() => {
         localStorage.removeItem("authToken");
         dispatch({ type: "LOGOUT" });
         router.replace("/login");
     }, [router]);
 
+    /**
+     * @description Changes the application language and persists it.
+     */
     const changeLanguage = useCallback((newLang: 'fa' | 'en' | 'ar') => {
         localStorage.setItem("language", newLang);
         dispatch({ type: "SET_STATE", payload: { key: "language", value: newLang } });
     }, []);
 
+    /**
+     * @description Sets the application theme and persists it.
+     */
+    const setTheme = useCallback((theme: "light" | "dark") => {
+        localStorage.setItem("theme", theme);
+        document.documentElement.setAttribute('data-theme', theme);
+        dispatch({ type: 'SET_THEME', payload: theme });
+    }, []);
+
+    /**
+     * @description Toggles the application theme between light and dark.
+     */
     const toggleTheme = useCallback(() => {
         const newTheme = state.theme === "dark" ? "light" : "dark";
-        localStorage.setItem("theme", newTheme);
-        dispatch({ type: "SET_STATE", payload: { key: "theme", value: newTheme } });
-    }, [state.theme]);
+        setTheme(newTheme);
+    }, [state.theme, setTheme]);
 
+    /**
+     * @description Toggles the sidebar collapsed state and persists it.
+     */
+    const toggleSidebar = useCallback(() => {
+        const newCollapsedState = !state.isSidebarCollapsed;
+        localStorage.setItem('sidebarCollapsed', String(newCollapsedState));
+        dispatch({ type: 'TOGGLE_SIDEBAR_COLLAPSE' });
+    }, [state.isSidebarCollapsed]);
+
+    /**
+     * @description Sets the active context (e.g., workspace, project).
+     */
     const setActiveContext = useCallback((context: AppContextT) => {
         dispatch({ type: 'SET_STATE', payload: { key: 'activeContext', value: context } });
     }, []);
 
+    // --- Memoized Values for Performance ---
 
-    // --- useEffect Hooks for Side Effects ---
+    /**
+     * @description Notifier utility to show toast messages.
+     * Memoized to prevent re-creation on every render.
+     */
+    const notifier: Notifier = useMemo(() => ({
+        show: (message, type = "success", duration = 4000) => {
+            const container = document.getElementById("notifier-container");
+            if (!container) return;
 
-    // Effect for initializing state from localStorage and validating session
+            const toast = document.createElement("div");
+            const typeClasses = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                info: 'bg-blue-500',
+                warning: 'bg-yellow-500',
+            };
+
+            toast.className = `p-4 rounded-lg shadow-lg text-white ${typeClasses[type]}`;
+            toast.textContent = t(message) || message; // Translate the message
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, duration);
+        },
+    }), [t]);
+
+    /**
+     * @description API client instance.
+     * Memoized and recreated only when dependencies change.
+     */
+    const apiClient = useMemo(() => createApiClient(notifier, t), [notifier, t, logout]);
+
+    // --- Side Effects ---
+
+    /**
+     * @description Effect for one-time initialization.
+     * Hydrates state from localStorage and validates the user's session token.
+     */
     useEffect(() => {
-        // Initialize state from localStorage on first load
         const storedTheme = (localStorage.getItem("theme") as 'light' | 'dark') || "dark";
         const storedLanguage = (localStorage.getItem("language") as 'fa' | 'en' | 'ar') || "fa";
         const storedSidebarCollapse = localStorage.getItem('sidebarCollapsed') === 'true';
 
         dispatch({
-            type: "UPDATE_STATE",
+            type: "HYDRATE_STATE",
             payload: {
                 theme: storedTheme,
                 language: storedLanguage,
@@ -234,52 +315,62 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
 
         const token = localStorage.getItem("authToken");
         if (token) {
-            const fetchInitialData = async () => {
+            const validateSession = async () => {
                 try {
-                    const userProfile = await apiClient.getMe() as User;
+                    const userProfile = await apiClient.getMe();
                     dispatch({
-                        type: "UPDATE_STATE",
-                        payload: { isAuthenticated: true, user: userProfile, authToken: token },
+                        type: "LOGIN_SUCCESS",
+                        payload: { user: userProfile, token },
                     });
-                } catch (e) {
-                    console.error("Session validation failed.", e);
+                } catch (error) {
+                    console.error("Session validation failed:", error);
                     logout();
                 } finally {
                     dispatch({ type: 'SET_STATE', payload: { key: 'isLoading', value: false } });
                 }
             };
-            fetchInitialData();
+            validateSession();
         } else {
             dispatch({ type: 'SET_STATE', payload: { key: 'isLoading', value: false } });
         }
-    }, []); // Removed dependencies to run only once
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []); // This effect should only run once on mount.
 
-
-    // Effect for applying theme and language direction to the document
-
+    /**
+     * @description Effect to apply global attributes to the document
+     * whenever theme or language changes.
+     */
     useEffect(() => {
         document.documentElement.setAttribute("data-theme", state.theme);
         document.documentElement.lang = state.language;
-        document.documentElement.dir = translations[state.language]?.dir as string || 'rtl';
-    }, [state.theme, state.language]);
+        document.documentElement.dir = t('dir') ?? 'rtl';
+    }, [state.theme, state.language, t]);
 
-    // Effect to close mobile menu on window resize
+    /**
+     * @description Effect to handle responsive view changes.
+     * Sets a flag for mobile view and closes menus on resize.
+     */
     useEffect(() => {
         const handleResize = () => {
-            if (window.innerWidth >= 640) { // sm breakpoint
+            const isNowMobile = window.innerWidth < 640; // Example: sm breakpoint in Tailwind
+            if (state.isMobileView !== isNowMobile) {
+                dispatch({ type: 'SET_STATE', payload: { key: 'isMobileView', value: isNowMobile } });
+            }
+            if (!isNowMobile && state.isMobileMenuOpen) {
                 dispatch({ type: 'SET_MOBILE_MENU', payload: false });
-                dispatch({ type: 'SET_MOBILE_VIEW', payload: false });
-            } else {
-                dispatch({ type: 'SET_MOBILE_VIEW', payload: true });
             }
         };
-        handleResize();
+
+        handleResize(); // Run on initial mount
         window.addEventListener('resize', handleResize);
         return () => window.removeEventListener('resize', handleResize);
-    }, []);
+    }, [state.isMobileView, state.isMobileMenuOpen]);
 
-
-    const value: AppContextType = {
+    /**
+     * @description The context value is memoized to prevent unnecessary re-renders
+     * of consumer components that depend on the context.
+     */
+    const contextValue = useMemo(() => ({
         state,
         dispatch,
         apiClient,
@@ -288,23 +379,32 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         logout,
         changeLanguage,
         toggleTheme,
+        setTheme,
         setActiveContext,
-    };
+        toggleSidebar,
+    }), [state, apiClient, t, notifier, logout, changeLanguage, toggleTheme, setTheme, setActiveContext, toggleSidebar]);
 
     return (
-        <AppContext.Provider value={value}>
+        <AppContext.Provider value={contextValue}>
             {children}
+            {/* Portals for modals and notifiers */}
             <div id="modal-container"></div>
             <div id="notifier-container" className="fixed top-6 right-6 z-[1000] flex flex-col gap-3"></div>
         </AppContext.Provider>
     );
 };
 
+// ============================================================================
+// SECTION: Custom Hook
+// ============================================================================
+
 /**
- * A custom hook to easily access the AppContext.
- * @returns {AppContextType} The context value.
+ * @description A custom hook for easily accessing the AppContext value.
+ * Provides a cleaner API and throws an error if used outside of an AppProvider.
+ * @returns {AppContextValue} The context value.
+ * @throws {Error} If the hook is used outside of an `AppProvider`.
  */
-export const useAppContext = (): AppContextType => {
+export const useAppContext = (): AppContextValue => {
     const context = useContext(AppContext);
     if (!context) {
         throw new Error("useAppContext must be used within an AppProvider");

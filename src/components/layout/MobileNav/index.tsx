@@ -28,7 +28,8 @@ const navItems: NavItem[] = [
 
 const MobileNav = () => {
     const pathname = usePathname();
-    const { t } = useAppContext();
+    const { t, state } = useAppContext();
+    const { language } = state;
 
     return (
         <nav className="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-header/80 backdrop-blur-lg border-t border-border shadow-t-xl">
@@ -45,7 +46,7 @@ const MobileNav = () => {
                             {isActive && (
                                 <motion.div
                                     layoutId="mobileNavIndicator"
-                                    className="absolute w-20 h-14 bg-primary/10 rounded-2xl"
+                                    className={`absolute ${item.labelKey === 'sidebar.collaborationHub' && language === 'en' ? 'w-24' : 'w-20'} h-14 bg-primary/10 rounded-2xl`}
                                     transition={{ type: "spring", stiffness: 350, damping: 30 }}
                                 />
                             )}

@@ -1,7 +1,8 @@
 /**
- * @file Join Request Page.
- * A public form for users to apply for membership in a project or team.
- * @version 1.0.0
+ * @file app/(auth)/join/page.tsx
+ * @version 2.0.0
+ * @description A public, theme-aware, and localized form for users to apply for
+ * membership in a project or team, following the unified auth architecture.
  */
 
 "use client";
@@ -10,63 +11,81 @@ import { useState, FormEvent } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
+import { motion } from 'framer-motion';
+import AuthCard, { itemVariants } from '@/components/organisms/AuthCard';
 
 const JoinPage = () => {
     const { t, apiClient } = useAppContext();
     const [formData, setFormData] = useState({ name: '', contact: '', skills: '', message: '' });
-    const [isLoading, setIsLoading] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
+
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({ ...prev, [name]: value }));
+    };
 
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        setIsLoading(true);
+        setIsSubmitting(true);
         try {
-            // In a real app, you'd get the target project/team ID from URL params or a default
+            // In a real app, you'd get the target project/team ID from URL params.
             await apiClient.createMembershipRequest({
                 ...formData,
                 targetEntityType: 'PROJECT',
-                targetEntityId: 'default-project-id' // Replace with dynamic ID
+                targetEntityId: 'default-project-id' // Placeholder
             });
             setIsSubmitted(true);
         } catch (error) {
             console.error("Join request failed:", error);
+            // The notifier from apiClient should handle showing the error to the user.
         } finally {
-            setIsLoading(false);
+            setIsSubmitting(false);
         }
     };
 
     if (isSubmitted) {
         return (
-            <main className="flex min-h-screen flex-col items-center justify-center p-4">
-                <div className="login-card text-center">
-                    <Icon name="CircleCheck" className="mx-auto h-12 w-12 text-green-400" />
-                    <h1 className="text-3xl font-bold mt-4">درخواست ارسال شد</h1>
-                    <p className="mt-2 text-foreground/80">درخواست شما با موفقیت ثبت شد و پس از بررسی با شما تماس گرفته خواهد شد.</p>
-                    <Link href="/" className="font-semibold hover:underline text-primary transition mt-6 block">بازگشت به صفحه اصلی</Link>
-                </div>
-            </main>
+            <AuthCard>
+                <motion.div variants={itemVariants} className="text-center p-4">
+                    <Icon name="CircleCheck" className="mx-auto h-12 w-12 text-success" />
+                    <h1 className="text-2xl font-bold mt-4 text-foreground">{t('auth.joinSuccessTitle')}</h1>
+                    <p className="mt-2 text-muted-foreground">{t('auth.joinSuccessDescription')}</p>
+                    <Link href="/" className="font-semibold hover:underline text-primary transition mt-6 block">
+                        {t('auth.backToHome')}
+                    </Link>
+                </motion.div>
+            </AuthCard>
         );
     }
 
     return (
-        <main className="flex min-h-screen flex-col items-center justify-center p-4">
-            <div className="login-card">
-                <div className="text-center">
-                    <Icon name="UserPlus" className="mx-auto h-12 w-12 text-primary" />
-                    <h1 className="text-3xl font-bold mt-4">{t('joinPage.formTitle', { ns: 'fa' })}</h1>
-                </div>
+        <AuthCard>
+            <motion.div variants={itemVariants} className="text-center">
+                <Icon name="UserPlus" className="mx-auto h-12 w-12 text-primary" />
+                <h1 className="text-3xl font-bold mt-4 text-foreground">{t('joinPage.formTitle')}</h1>
+            </motion.div>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
-                    <input name="name" required onChange={(e) => setFormData({...formData, name: e.target.value})} className="form-input" placeholder={t('joinPage.fullName', { ns: 'fa' })} />
-                    <input name="contact" required onChange={(e) => setFormData({...formData, contact: e.target.value})} className="form-input" placeholder={t('joinPage.contactInfo', { ns: 'fa' })} />
-                    <input name="skills" required onChange={(e) => setFormData({...formData, skills: e.target.value})} className="form-input" placeholder={t('joinPage.skillsPlaceholder', { ns: 'fa' })} />
-                    <textarea name="message" onChange={(e) => setFormData({...formData, message: e.target.value})} className="form-input h-24" placeholder={t('joinPage.yourMessage', { ns: 'fa' })}></textarea>
-                    <button type="submit" disabled={isLoading} className="primary-button w-full">
-                        {isLoading ? <Icon name="Loader" className="animate-spin mx-auto" /> : t('joinPage.submitRequest', { ns: 'fa' })}
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                <motion.div variants={itemVariants}>
+                    <input name="name" required onChange={handleInputChange} className="form-input" placeholder={t('joinPage.fullName')} />
+                </motion.div>
+                <motion.div variants={itemVariants}>
+                    <input name="contact" required onChange={handleInputChange} className="form-input" placeholder={t('joinPage.contactInfo')} />
+                </motion.div>
+                <motion.div variants={itemVariants}>
+                    <input name="skills" required onChange={handleInputChange} className="form-input" placeholder={t('joinPage.skillsPlaceholder')} />
+                </motion.div>
+                <motion.div variants={itemVariants}>
+                    <textarea name="message" onChange={handleInputChange} className="form-input h-24 resize-none" placeholder={t('joinPage.yourMessage')}></textarea>
+                </motion.div>
+                <motion.div variants={itemVariants} className="mt-2">
+                    <button type="submit" disabled={isSubmitting} className="btn-primary w-full">
+                        {isSubmitting ? <Icon name="Loader" className="animate-spin mx-auto" /> : t('joinPage.submitRequest')}
                     </button>
-                </form>
-            </div>
-        </main>
+                </motion.div>
+            </form>
+        </AuthCard>
     );
 };
 

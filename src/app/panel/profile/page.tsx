@@ -53,7 +53,7 @@ const ProfilePage = () => {
         e.preventDefault();
         try {
             const updatedProfile = await apiClient.updateMe(formData) as User;
-            dispatch({ type: 'UPDATE_STATE', payload: { user: updatedProfile } });
+            dispatch({ type: 'HYDRATE_STATE', payload: { user: updatedProfile } });
             // notifier.show(t('profileUpdateSuccess'), 'success'); // Assuming notifier is in context
             alert(t('profileUpdateSuccess', { ns: 'fa' }));
             setIsEditMode(false);

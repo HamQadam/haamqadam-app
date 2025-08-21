@@ -1,0 +1,1525 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+================================================================================
+  1. BASE LAYER & THEME DEFINITIONS
+================================================================================
+  - This layer defines all CSS Custom Properties for our design system.
+  - Colors are defined in HSL format for easy manipulation.
+  - The :root selector contains the default (light) theme.
+  - Subsequent [data-theme="..."] selectors override these variables to create new themes.
+*/
+@layer base {
+    :root {
+        /* === Fonts === */
+        --font-sans: 'Inter', sans-serif;
+        --font-persian: 'Vazirmatn', sans-serif;
+        --font-arabic: 'Cairo', sans-serif;
+
+        /* === Sizing & Radius === */
+        --radius: 1.5rem; /* Base border radius for large elements like cards */
+
+        /* === Light Theme (Default) === */
+        /* Naming convention based on shadcn/ui for predictability */
+        --background: 210 20% 98%; /* Main page background (almost white) */
+        --foreground: 224 71% 4%; /* Primary text color (dark slate) */
+        --card: 0 0% 100%; /* Card, modal, sidebar background (white) */
+        --card-foreground: 224 71% 4%; /* Text color on cards */
+        --header: 0 0% 100%; /* Header background color */
+        /*--primary: 262 84% 59%;          !* Primary accent/button color (vibrant violet) *!*/
+        --primary-foreground: 210 20% 98%; /* Text on primary buttons */
+        --secondary: 210 20% 96%; /* Secondary buttons, hover states (light gray) */
+        --secondary-foreground: 224 71% 4%; /* Text on secondary buttons */
+        --muted: 210 20% 96%; /* Muted backgrounds (same as secondary) */
+        --muted-foreground: 220 9% 46%; /* Muted text (secondary text) */
+        /*--accent: 210 20% 96%;           !* Accents for specific UI elements *!*/
+        --accent-foreground: 224 71% 4%; /* Text on accents */
+        --destructive: 0 84% 60%; /* Destructive actions (e.g., delete) */
+        --destructive-foreground: 210 20% 98%;
+        --border: 215 20% 90%; /* Borders and dividers */
+        --input: 215 20% 90%; /* Input field borders */
+        /*--ring: 262 84% 59%;             !* Focus rings *!*/
+
+        /* === NEW: Brand Colors based on your selection === */
+        --brand-start: 212 100% 67%; /* #58a6ff */
+        --brand-end: 276 100% 80%; /* #d2a8ff */
+
+        /* Update primary/accent to use these for consistency */
+        --primary: var(--brand-start);
+        --accent: var(--brand-end);
+        --ring: var(--brand-start);
+
+        /* Animation Background Colors */
+        --bg-animation-1: 199 89% 60%;
+        --bg-animation-2: 328 92% 69%;
+        --bg-animation-3: 262 84% 65%;
+
+
+        --success: 140 80% 45%; /* Green */
+        --success-foreground: 140 80% 98%;
+        --info: 210 90% 50%; /* Blue */
+        --info-foreground: 210 90% 98%;
+        --warning: 45 90% 55%; /* Yellow/Gold */
+        --warning-foreground: 45 90% 10%;
+        --special: 260 70% 65%; /* Purple/Special */
+        --special-foreground: 260 70% 98%;
+    }
+
+    [data-theme="dark"] {
+        --background: 222 84% 4%; /* Near black */
+        --foreground: 210 20% 98%; /* Off-white */
+        --card: 222 84% 6%; /* Dark charcoal */
+        --card-foreground: 210 20% 98%;
+        --header: 222 84% 6%;
+        /*--primary: 265 91% 76%;          !* Light, vibrant purple *!*/
+        --primary-foreground: 222 84% 4%;
+        --secondary: 215 28% 17%; /* Lighter charcoal for hover */
+        --secondary-foreground: 210 20% 98%;
+        --muted: 215 28% 17%;
+        --muted-foreground: 215 20% 65%;
+        /*--accent: 215 28% 17%;*/
+        --accent-foreground: 210 20% 98%;
+        --destructive: 0 63% 31%;
+        --destructive-foreground: 210 20% 98%;
+        --border: 215 28% 17%;
+        --input: 215 28% 17%;
+        /*--ring: 265 91% 76%;*/
+        /* === NEW: Dark Theme Brand Colors === */
+        --brand-start: 212 100% 70%;
+        --brand-end: 276 100% 85%;
+
+        /* Update primary/accent for dark theme */
+        --primary: var(--brand-start);
+        --accent: var(--brand-end);
+        --ring: var(--brand-start);
+        /* Animation Background Colors */
+        --bg-animation-1: 199 89% 40%;
+        --bg-animation-2: 328 92% 49%;
+        --bg-animation-3: 262 84% 55%;
+
+
+        --success: 140 70% 40%;
+        --success-foreground: 140 70% 95%;
+        --info: 210 80% 65%;
+        --info-foreground: 210 80% 10%;
+        --warning: 45 80% 60%;
+        --warning-foreground: 45 80% 10%;
+        --special: 260 60% 70%;
+        --special-foreground: 260 60% 95%;
+    }
+
+    /* === SAMPLE THEME 1: Cyberpunk Neon === */
+    [data-theme="cyberpunk"] {
+        --background: 236 56% 6%; /* Deep space blue */
+        --foreground: 188 100% 88%; /* Cyan-white text */
+        --card: 240 43% 10%; /* Dark indigo */
+        --card-foreground: 188 100% 88%;
+        --header: 240 43% 10%;
+        --primary: 312 100% 58%; /* Hot pink */
+        --primary-foreground: 0 0% 0%;
+        --secondary: 188 100% 27%; /* Teal */
+        --secondary-foreground: 188 100% 88%;
+        --muted: 240 43% 15%;
+        --muted-foreground: 240 10% 60%;
+        --accent: 312 100% 58%;
+        --accent-foreground: 0 0% 0%;
+        --border: 188 100% 27%;
+        --input: 240 43% 15%;
+        --ring: 312 100% 58%;
+        --radius: 0.5rem; /* Sharper edges */
+    }
+
+    /* === SAMPLE THEME 2: Forest Whisper === */
+    [data-theme="forest"] {
+        --background: 100 21% 12%; /* Very dark green */
+        --foreground: 92 30% 85%; /* Pale moss green */
+        --card: 105 19% 18%; /* Darker, earthy green */
+        --card-foreground: 92 30% 85%;
+        --header: 105 19% 18%;
+        --primary: 40 88% 59%; /* Amber gold */
+        --primary-foreground: 100 21% 12%;
+        --secondary: 85 11% 25%; /* Muted olive */
+        --secondary-foreground: 92 30% 85%;
+        --muted: 85 11% 25%;
+        --muted-foreground: 92 15% 65%;
+        --border: 85 11% 25%;
+        --input: 85 11% 25%;
+        --ring: 40 88% 59%;
+        --radius: 1.75rem; /* Softer, organic shapes */
+    }
+
+    /* === SAMPLE THEME 3: Oceanic Depth === */
+    [data-theme="oceanic"] {
+        --background: 210 40% 98%; /* Light sand */
+        --foreground: 212 94% 21%; /* Deep ocean blue */
+        --card: 0 0% 100%; /* White */
+        --card-foreground: 212 94% 21%;
+        --header: 0 0% 100%;
+        --primary: 190 80% 45%; /* Seafoam green/teal */
+        --primary-foreground: 210 40% 98%;
+        --secondary: 190 30% 92%; /* Very light teal */
+        --secondary-foreground: 190 80% 35%;
+        --muted: 190 30% 92%;
+        --muted-foreground: 212 50% 45%;
+        --border: 190 20% 88%;
+        --input: 190 20% 88%;
+        --ring: 190 80% 45%;
+    }
+
+    /* === SAMPLE THEME 4: Monochrome Classic === */
+    [data-theme="monochrome"] {
+        --background: 0 0% 100%;
+        --foreground: 0 0% 7%;
+        --card: 0 0% 98%;
+        --card-foreground: 0 0% 7%;
+        --header: 0 0% 98%;
+        --primary: 0 0% 9%; /* Black */
+        --primary-foreground: 0 0% 98%;
+        --secondary: 0 0% 94%; /* Light gray */
+        --secondary-foreground: 0 0% 9%;
+        --muted: 0 0% 94%;
+        --muted-foreground: 0 0% 40%;
+        --border: 0 0% 90%;
+        --input: 0 0% 90%;
+        --ring: 0 0% 9%;
+        --radius: 0.25rem; /* Very sharp */
+    }
+
+    /* === SAMPLE THEME 5: Solarized Tone === */
+    [data-theme="solarized"] {
+        --background: 200 100% 6%; /* Solarized Dark Base03 */
+        --foreground: 198 15% 66%; /* Solarized Base1 */
+        --card: 197 68% 9%; /* Solarized Base02 */
+        --card-foreground: 198 15% 66%;
+        --header: 197 68% 9%;
+        --primary: 38 72% 52%; /* Solarized Yellow */
+        --primary-foreground: 200 100% 6%;
+        --secondary: 187 98% 37%; /* Solarized Cyan */
+        --secondary-foreground: 200 100% 6%;
+        --muted: 197 68% 12%;
+        --muted-foreground: 196 9% 44%;
+        --border: 197 68% 12%;
+        --input: 197 68% 12%;
+        --ring: 38 72% 52%;
+    }
+
+    /* ... Add up to 45 more themes here following the same pattern ... */
+    /* e.g., [data-theme="retro"], [data-theme="pastel"], [data-theme="vampire"] etc. */
+    /*
+    ================================================================================
+      ADDITIONAL THEMES (45 VARIANTS)
+    ================================================================================
+      - Copy and paste these theme blocks into your globals.css file.
+      - Each theme is designed to evoke a specific mood or aesthetic.
+    */
+    /* === THEME 6: Desert Dunes === */
+    [data-theme="desert"] {
+        --background: 45 50% 94%; /* Light Sand */
+        --foreground: 30 30% 25%; /* Earthy Brown */
+        --card: 45 40% 98%; /* Sun-bleached White */
+        --primary: 200 85% 55%; /* Oasis Blue */
+        --primary-foreground: 210 40% 10%;
+        --secondary: 35 35% 88%; /* Darker Sand */
+        --muted-foreground: 30 20% 50%;
+        --border: 35 30% 85%;
+        --input: 35 30% 85%;
+        --ring: 200 85% 55%;
+    }
+
+    /* === THEME 7: Lavender Field === */
+    [data-theme="lavender"] {
+        --background: 255 40% 96%; /* Pale Lavender */
+        --foreground: 250 25% 20%; /* Deep Purple */
+        --card: 255 50% 99%; /* Almost White */
+        --primary: 260 70% 65%; /* Vibrant Lavender */
+        --primary-foreground: 250 25% 20%;
+        --secondary: 90 20% 92%; /* Soft Sage Green */
+        --secondary-foreground: 90 25% 25%;
+        --border: 255 30% 90%;
+        --input: 255 30% 90%;
+        --ring: 260 70% 65%;
+        --radius: 2rem;
+    }
+
+    /* === THEME 8: Autumn Grove === */
+    [data-theme="autumn"] {
+        --background: 30 25% 95%; /* Creamy Beige */
+        --foreground: 25 60% 20%; /* Dark Brown */
+        --card: 30 30% 99%;
+        --primary: 20 90% 55%; /* Burnt Orange */
+        --primary-foreground: 30 40% 98%;
+        --secondary: 40 50% 60%; /* Muted Gold */
+        --secondary-foreground: 40 60% 15%;
+        --destructive: 0 70% 50%; /* Deep Red */
+        --border: 30 20% 88%;
+        --input: 30 20% 88%;
+        --ring: 20 90% 55%;
+    }
+
+    /* === THEME 9: Winter Frost === */
+    [data-theme="winter"] {
+        --background: 210 60% 98%; /* Icy Blue-White */
+        --foreground: 215 30% 25%; /* Slate Gray */
+        --card: 210 50% 100%;
+        --primary: 200 80% 70%; /* Frost Blue */
+        --primary-foreground: 215 40% 15%;
+        --secondary: 220 20% 90%; /* Light Gray */
+        --border: 210 40% 88%;
+        --input: 210 40% 88%;
+        --ring: 200 80% 70%;
+    }
+
+    /* === THEME 10: Volcanic Ash === */
+    [data-theme="volcano"] {
+        --background: 240 10% 8%; /* Near Black */
+        --foreground: 0 0% 90%;
+        --card: 240 5% 12%;
+        --primary: 15 100% 55%; /* Molten Lava Orange */
+        --primary-foreground: 0 0% 0%;
+        --secondary: 0 80% 45%; /* Fiery Red */
+        --secondary-foreground: 0 0% 100%;
+        --border: 240 5% 20%;
+        --input: 240 5% 20%;
+        --ring: 15 100% 55%;
+        --radius: 0.25rem;
+    }
+
+    /* === THEME 11: Matrix Code === */
+    [data-theme="matrix"] {
+        --background: 120 100% 2%; /* Pitch Black */
+        --foreground: 120 100% 75%; /* Bright Green */
+        --card: 120 80% 5%;
+        --card-foreground: 120 100% 75%;
+        --primary: 120 100% 60%; /* Hacker Green */
+        --primary-foreground: 0 0% 0%;
+        --secondary: 120 20% 15%;
+        --muted-foreground: 120 60% 40%;
+        --border: 120 60% 20%;
+        --input: 120 30% 10%;
+        --ring: 120 100% 60%;
+        --radius: 0rem;
+    }
+
+    /* === THEME 12: Rose Gold === */
+    [data-theme="rose-gold"] {
+        --background: 25 80% 97%; /* Pale Pink */
+        --foreground: 20 30% 30%; /* Muted Brown */
+        --card: 25 70% 99%;
+        --primary: 0 60% 75%; /* Rose Gold */
+        --primary-foreground: 0 50% 20%;
+        --secondary: 30 20% 92%; /* Light Beige */
+        --border: 20 40% 90%;
+        --input: 20 40% 90%;
+        --ring: 0 60% 75%;
+    }
+
+    /* === THEME 13: Deep Sea === */
+    [data-theme="deep-sea"] {
+        --background: 220 40% 10%; /* Midnight Blue */
+        --foreground: 210 30% 85%;
+        --card: 220 35% 15%;
+        --primary: 180 90% 45%; /* Bioluminescent Teal */
+        --primary-foreground: 220 40% 10%;
+        --secondary: 260 30% 25%; /* Dark Purple */
+        --border: 220 30% 22%;
+        --input: 220 30% 22%;
+        --ring: 180 90% 45%;
+    }
+
+    /* === THEME 14: Sunset Glow === */
+    [data-theme="sunset"] {
+        --background: 25 100% 96%; /* Pale Orange */
+        --foreground: 340 30% 25%; /* Deep Magenta */
+        --card: 20 100% 98%;
+        --primary: 330 90% 65%; /* Hot Pink */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 30 100% 70%; /* Vibrant Orange */
+        --border: 25 100% 90%;
+        --input: 25 100% 90%;
+        --ring: 330 90% 65%;
+    }
+
+    /* === THEME 15: Matcha Green === */
+    [data-theme="matcha"] {
+        --background: 80 20% 96%; /* Light Greenish White */
+        --foreground: 90 40% 20%; /* Dark Matcha Green */
+        --card: 0 0% 100%;
+        --primary: 85 40% 55%; /* Matcha Latte Green */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 40 20% 90%; /* Creamy Beige */
+        --border: 80 15% 88%;
+        --input: 80 15% 88%;
+        --ring: 85 40% 55%;
+    }
+
+    /* === THEME 16: Royal Purple === */
+    [data-theme="royal"] {
+        --background: 240 5% 15%; /* Dark Slate */
+        --foreground: 40 50% 85%; /* Pale Gold */
+        --card: 240 5% 20%;
+        --primary: 270 60% 60%; /* Royal Purple */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 45 80% 65%; /* Rich Gold */
+        --secondary-foreground: 45 90% 15%;
+        --border: 240 5% 28%;
+        --input: 240 5% 28%;
+        --ring: 270 60% 60%;
+    }
+
+    /* === THEME 17: Candy Pop === */
+    [data-theme="candy"] {
+        --background: 0 0% 100%;
+        --foreground: 240 50% 30%;
+        --card: 330 100% 97%; /* Light Pink */
+        --primary: 190 90% 60%; /* Bubblegum Blue */
+        --primary-foreground: 190 90% 25%;
+        --secondary: 350 100% 80%; /* Pastel Pink */
+        --border: 340 100% 92%;
+        --input: 340 100% 92%;
+        --ring: 190 90% 60%;
+        --radius: 2.5rem;
+    }
+
+    /* === THEME 18: Sepia Tone === */
+    [data-theme="sepia"] {
+        --background: 40 25% 90%; /* Faded Paper */
+        --foreground: 35 40% 25%; /* Dark Brown Ink */
+        --card: 40 30% 95%;
+        --primary: 35 30% 50%; /* Muted Brown */
+        --primary-foreground: 40 30% 95%;
+        --secondary: 40 15% 85%;
+        --border: 35 20% 80%;
+        --input: 35 20% 80%;
+        --ring: 35 30% 50%;
+    }
+
+    /* === THEME 19: Steampunk === */
+    [data-theme="steampunk"] {
+        --background: 30 15% 30%; /* Dark Wood */
+        --foreground: 30 20% 85%; /* Aged Paper */
+        --card: 30 20% 35%;
+        --primary: 35 100% 55%; /* Polished Brass */
+        --primary-foreground: 35 100% 10%;
+        --secondary: 200 20% 50%; /* Verdigris (oxidized copper) */
+        --secondary-foreground: 200 30% 95%;
+        --border: 30 15% 45%;
+        --input: 30 15% 45%;
+        --ring: 35 100% 55%;
+    }
+
+    /* === THEME 20: 8-Bit Arcade === */
+    [data-theme="8bit"] {
+        --background: 240 50% 10%; /* Dark Blue */
+        --foreground: 0 0% 100%;
+        --card: 250 40% 18%;
+        --primary: 330 100% 55%; /* Magenta */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 180 100% 50%; /* Cyan */
+        --secondary-foreground: 0 0% 0%;
+        --border: 260 50% 30%;
+        --input: 260 50% 30%;
+        --ring: 60 100% 50%; /* Yellow */
+        --radius: 0rem;
+    }
+
+    /* === THEME 21: Nebula === */
+    [data-theme="nebula"] {
+        --background: 260 60% 5%; /* Deep Space */
+        --foreground: 250 40% 90%;
+        --card: 265 50% 10%;
+        --primary: 310 90% 65%; /* Gaseous Pink */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 230 90% 70%; /* Electric Blue */
+        --secondary-foreground: 0 0% 100%;
+        --border: 260 40% 20%;
+        --input: 260 40% 20%;
+        --ring: 310 90% 65%;
+    }
+
+    /* === THEME 22: Ghostly === */
+    [data-theme="ghost"] {
+        --background: 180 10% 98%; /* Ethereal White */
+        --foreground: 190 15% 40%; /* Faded Gray */
+        --card: 0 0% 100%;
+        --primary: 180 25% 80%; /* Pale Aqua */
+        --primary-foreground: 190 20% 30%;
+        --secondary: 180 5% 94%;
+        --border: 180 10% 90%;
+        --input: 180 10% 90%;
+        --ring: 180 25% 80%;
+        --bg-animation-1: 180 20% 80%;
+        --bg-animation-2: 180 10% 85%;
+        --bg-animation-3: 180 15% 75%;
+    }
+
+    /* === THEME 23: Coffee House === */
+    [data-theme="coffee"] {
+        --background: 30 25% 20%; /* Dark Roast Brown */
+        --foreground: 35 30% 88%; /* Cream */
+        --card: 30 25% 25%;
+        --primary: 25 60% 50%; /* Caramel */
+        --primary-foreground: 25 60% 98%;
+        --secondary: 30 15% 80%; /* Steamed Milk */
+        --secondary-foreground: 30 40% 20%;
+        --border: 30 25% 35%;
+        --input: 30 25% 35%;
+        --ring: 25 60% 50%;
+    }
+
+    /* === THEME 24: Strawberry Cream === */
+    [data-theme="strawberry"] {
+        --background: 350 100% 98%; /* Lightest Pink */
+        --foreground: 345 50% 30%; /* Dark Strawberry */
+        --card: 0 0% 100%;
+        --primary: 350 90% 70%; /* Strawberry Pink */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 90 40% 95%; /* Hint of Mint Green */
+        --border: 350 100% 92%;
+        --input: 350 100% 92%;
+        --ring: 350 90% 70%;
+    }
+
+    /* === THEME 25: Spooky Halloween === */
+    [data-theme="spooky"] {
+        --background: 25 10% 5%; /* Pitch Black */
+        --foreground: 35 100% 85%; /* Pumpkin Orange */
+        --card: 25 5% 10%;
+        --primary: 35 100% 60%; /* Jack-o'-lantern Orange */
+        --primary-foreground: 0 0% 0%;
+        --secondary: 270 50% 40%; /* Witch Purple */
+        --secondary-foreground: 270 30% 90%;
+        --border: 30 5% 20%;
+        --input: 30 5% 20%;
+        --ring: 35 100% 60%;
+    }
+
+    /* === THEME 26: Festive Christmas === */
+    [data-theme="festive"] {
+        --background: 120 20% 96%; /* Snowy White */
+        --foreground: 120 60% 15%; /* Pine Green */
+        --card: 0 0% 100%;
+        --primary: 0 80% 55%; /* Santa Red */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 45 90% 60%; /* Gold Ornament */
+        --secondary-foreground: 45 90% 15%;
+        --border: 120 10% 90%;
+        --input: 120 10% 90%;
+        --ring: 0 80% 55%;
+    }
+
+    /* === THEME 27: Corporate Blue === */
+    [data-theme="corporate"] {
+        --background: 210 25% 98%; /* Very Light Gray-Blue */
+        --foreground: 215 50% 25%; /* Professional Dark Blue */
+        --card: 0 0% 100%;
+        --primary: 210 90% 50%; /* Strong Blue */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 210 20% 92%;
+        --muted-foreground: 215 20% 55%;
+        --border: 210 20% 88%;
+        --input: 210 20% 88%;
+        --ring: 210 90% 50%;
+        --radius: 0.5rem;
+    }
+
+    /* === THEME 28: Graphite === */
+    [data-theme="graphite"] {
+        --background: 220 15% 20%; /* Dark Gray */
+        --foreground: 220 10% 88%;
+        --card: 220 15% 25%;
+        --primary: 210 10% 60%; /* Medium Gray */
+        --primary-foreground: 220 15% 10%;
+        --secondary: 220 15% 35%;
+        --border: 220 15% 30%;
+        --input: 220 15% 30%;
+        --ring: 210 10% 60%;
+        --radius: 0.75rem;
+    }
+
+    /* === THEME 29: Clay Pottery === */
+    [data-theme="clay"] {
+        --background: 25 30% 80%; /* Terracotta */
+        --foreground: 25 30% 20%; /* Dark Clay */
+        --card: 25 35% 85%;
+        --primary: 190 30% 60%; /* Glazed Blue */
+        --primary-foreground: 190 40% 15%;
+        --secondary: 30 15% 95%; /* Off-white */
+        --secondary-foreground: 25 30% 20%;
+        --border: 25 25% 75%;
+        --input: 25 25% 75%;
+        --ring: 190 30% 60%;
+    }
+
+    /* === THEME 30: Marble Statue === */
+    [data-theme="marble"] {
+        --background: 0 0% 97%; /* Off-White */
+        --foreground: 240 5% 20%; /* Dark Vein */
+        --card: 0 0% 100%;
+        --primary: 220 10% 50%; /* Cool Gray */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 220 5% 92%;
+        --border: 220 8% 88%;
+        --input: 220 8% 88%;
+        --ring: 220 10% 50%;
+    }
+
+    /* ... Continue with 20 more distinct themes ... */
+    /* === THEME 31: Retro Wave === */
+    [data-theme="retro-wave"] {
+        --background: 260 50% 8%;
+        --foreground: 330 80% 90%;
+        --card: 265 45% 12%;
+        --primary: 180 100% 50%; /* Bright Cyan */
+        --primary-foreground: 0 0% 0%;
+        --secondary: 330 100% 60%; /* Electric Pink */
+        --border: 270 40% 25%;
+        --input: 270 40% 25%;
+        --ring: 180 100% 50%;
+    }
+
+    /* === THEME 32: Cotton Candy === */
+    [data-theme="cotton-candy"] {
+        --background: 210 100% 98%;
+        --foreground: 330 50% 40%;
+        --card: 0 0% 100%;
+        --primary: 340 100% 85%; /* Pastel Pink */
+        --primary-foreground: 340 60% 30%;
+        --secondary: 200 100% 85%; /* Pastel Blue */
+        --border: 340 100% 93%;
+        --input: 340 100% 93%;
+        --ring: 200 100% 75%;
+    }
+
+    /* === THEME 33: Verdant Jungle === */
+    [data-theme="jungle"] {
+        --background: 110 30% 15%; /* Deep Jungle Green */
+        --foreground: 90 40% 90%;
+        --card: 115 25% 20%;
+        --primary: 50 80% 60%; /* Exotic Yellow Flower */
+        --primary-foreground: 50 90% 10%;
+        --secondary: 10 60% 55%; /* Bright Orange-Red */
+        --border: 110 20% 28%;
+        --input: 110 20% 28%;
+        --ring: 50 80% 60%;
+    }
+
+    /* === THEME 34: Arctic Night === */
+    [data-theme="arctic-night"] {
+        --background: 210 30% 12%; /* Polar Night Blue */
+        --foreground: 190 50% 90%; /* Aurora Cyan */
+        --card: 215 28% 18%;
+        --primary: 270 70% 80%; /* Aurora Violet */
+        --primary-foreground: 270 70% 10%;
+        --secondary: 190 50% 50%;
+        --border: 210 25% 25%;
+        --input: 210 25% 25%;
+        --ring: 270 70% 80%;
+    }
+
+    /* === THEME 35: Old Manuscript === */
+    [data-theme="manuscript"] {
+        --background: 45 40% 88%; /* Aged Parchment */
+        --foreground: 35 35% 22%; /* Faded Ink */
+        --card: 45 45% 92%;
+        --primary: 0 50% 45%; /* Wax Seal Red */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 35 15% 82%;
+        --border: 40 25% 80%;
+        --input: 40 25% 80%;
+        --ring: 0 50% 45%;
+    }
+
+    /* === THEME 36: Sakura Blossom === */
+    [data-theme="sakura"] {
+        --background: 330 100% 99%; /* Pale Pink Sky */
+        --foreground: 335 25% 30%; /* Dark Cherry Wood */
+        --card: 0 0% 100%;
+        --primary: 340 80% 80%; /* Cherry Blossom Pink */
+        --primary-foreground: 340 60% 20%;
+        --secondary: 340 30% 95%;
+        --border: 340 50% 92%;
+        --input: 340 50% 92%;
+        --ring: 340 80% 80%;
+    }
+
+    /* === THEME 37: Slate Modern === */
+    [data-theme="slate"] {
+        --background: 220 13% 95%;
+        --foreground: 220 20% 15%;
+        --card: 0 0% 100%;
+        --primary: 220 14% 46%; /* Slate Gray */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 220 10% 85%;
+        --border: 220 10% 88%;
+        --input: 220 10% 88%;
+        --ring: 220 14% 46%;
+        --radius: 0.5rem;
+    }
+
+    /* === THEME 38: Honeycomb === */
+    [data-theme="honeycomb"] {
+        --background: 40 10% 10%; /* Dark Hive */
+        --foreground: 45 90% 85%; /* Light Honey */
+        --card: 40 15% 15%;
+        --primary: 45 100% 60%; /* Golden Honey */
+        --primary-foreground: 45 100% 10%;
+        --secondary: 35 50% 30%; /* Amber */
+        --border: 40 10% 25%;
+        --input: 40 10% 25%;
+        --ring: 45 100% 60%;
+    }
+
+    /* === THEME 39: Redwood Forest === */
+    [data-theme="redwood"] {
+        --background: 20 20% 25%; /* Forest Floor */
+        --foreground: 30 50% 90%; /* Sunbeam */
+        --card: 20 22% 30%;
+        --primary: 10 60% 50%; /* Redwood Bark */
+        --primary-foreground: 10 40% 95%;
+        --secondary: 100 25% 45%; /* Moss Green */
+        --border: 20 18% 40%;
+        --input: 20 18% 40%;
+        --ring: 10 60% 50%;
+    }
+
+    /* === THEME 40: Blueberry Pie === */
+    [data-theme="blueberry"] {
+        --background: 230 30% 20%; /* Dark Blueberry */
+        --foreground: 225 40% 95%; /* Cream Filling */
+        --card: 230 35% 25%;
+        --primary: 250 60% 60%; /* Ripe Blueberry */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 40 40% 85%; /* Pie Crust */
+        --secondary-foreground: 40 50% 20%;
+        --border: 230 25% 35%;
+        --input: 230 25% 35%;
+        --ring: 250 60% 60%;
+    }
+
+    /* === THEME 41: Mint Chocolate === */
+    [data-theme="mint-choco"] {
+        --background: 30 25% 22%; /* Dark Chocolate */
+        --foreground: 150 50% 92%; /* Light Mint */
+        --card: 30 28% 28%;
+        --primary: 150 55% 65%; /* Mint Green */
+        --primary-foreground: 150 60% 10%;
+        --secondary: 30 15% 85%; /* White Chocolate */
+        --border: 30 20% 38%;
+        --input: 30 20% 38%;
+        --ring: 150 55% 65%;
+    }
+
+    /* === THEME 42: Peachy Keen === */
+    [data-theme="peachy"] {
+        --background: 25 100% 97%; /* Light Peach */
+        --foreground: 20 60% 35%;
+        --card: 0 0% 100%;
+        --primary: 20 95% 70%; /* Ripe Peach */
+        --primary-foreground: 20 80% 15%;
+        --secondary: 120 30% 90%; /* Mint Leaf accent */
+        --border: 20 100% 90%;
+        --input: 20 100% 90%;
+        --ring: 20 95% 70%;
+    }
+
+    /* === THEME 43: Noir Cinema === */
+    [data-theme="noir"] {
+        --background: 0 0% 5%;
+        --foreground: 0 0% 85%;
+        --card: 0 0% 10%;
+        --primary: 0 0% 90%; /* White Highlight */
+        --primary-foreground: 0 0% 0%;
+        --secondary: 0 0% 25%;
+        --destructive: 0 100% 50%; /* Splash of Red */
+        --border: 0 0% 18%;
+        --input: 0 0% 18%;
+        --ring: 0 0% 90%;
+    }
+
+    /* === THEME 44: Lilac Dreams === */
+    [data-theme="lilac"] {
+        --background: 275 25% 15%; /* Deep Purple-Gray */
+        --foreground: 275 40% 92%;
+        --card: 275 22% 20%;
+        --primary: 280 70% 75%; /* Soft Lilac */
+        --primary-foreground: 280 70% 10%;
+        --secondary: 275 15% 35%;
+        --border: 275 18% 30%;
+        --input: 275 18% 30%;
+        --ring: 280 70% 75%;
+    }
+
+    /* === THEME 45: Emerald City === */
+    [data-theme="emerald"] {
+        --background: 150 15% 96%; /* Light Gray-Green */
+        --foreground: 160 80% 15%; /* Deep Emerald */
+        --card: 0 0% 100%;
+        --primary: 155 70% 40%; /* Rich Emerald */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 50 80% 70%; /* Gold Accent */
+        --secondary-foreground: 50 90% 15%;
+        --border: 150 10% 90%;
+        --input: 150 10% 90%;
+        --ring: 155 70% 40%;
+    }
+
+    /* === THEME 46: Nautical === */
+    [data-theme="nautical"] {
+        --background: 0 0% 100%;
+        --foreground: 220 40% 20%; /* Navy Blue */
+        --card: 220 20% 98%;
+        --primary: 0 70% 50%; /* Signal Red */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 220 20% 92%;
+        --secondary-foreground: 220 40% 20%;
+        --border: 220 20% 85%;
+        --input: 220 20% 85%;
+        --ring: 0 70% 50%;
+    }
+
+    /* === THEME 47: Radioactive === */
+    [data-theme="radioactive"] {
+        --background: 70 15% 15%; /* Grimy Dark Green */
+        --foreground: 75 100% 80%; /* Glowing Green */
+        --card: 70 20% 20%;
+        --primary: 75 100% 55%; /* Uranium Green */
+        --primary-foreground: 0 0% 0%;
+        --secondary: 50 90% 55%; /* Hazard Yellow */
+        --border: 70 10% 30%;
+        --input: 70 10% 30%;
+        --ring: 75 100% 55%;
+    }
+
+    /* === THEME 48: Tropical Paradise === */
+    [data-theme="tropical"] {
+        --background: 180 30% 95%; /* Sandy Beach */
+        --foreground: 190 70% 25%; /* Deep Teal Water */
+        --card: 0 0% 100%;
+        --primary: 340 90% 60%; /* Hibiscus Pink */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 130 50% 60%; /* Palm Leaf Green */
+        --border: 180 25% 88%;
+        --input: 180 25% 88%;
+        --ring: 340 90% 60%;
+    }
+
+    /* === THEME 49: Concrete Jungle === */
+    [data-theme="concrete"] {
+        --background: 210 10% 35%; /* Dark Concrete */
+        --foreground: 210 15% 90%;
+        --card: 210 12% 40%;
+        --primary: 50 100% 55%; /* Caution Yellow */
+        --primary-foreground: 0 0% 0%;
+        --secondary: 0 80% 60%; /* Warning Red */
+        --border: 210 10% 50%;
+        --input: 210 10% 50%;
+        --ring: 50 100% 55%;
+        --radius: 0.375rem;
+    }
+
+    /* === THEME 50: Vintage Vinyl === */
+    [data-theme="vinyl"] {
+        --background: 30 10% 12%; /* Dark, Warm Gray */
+        --foreground: 30 20% 85%; /* Off-white */
+        --card: 30 8% 18%;
+        --primary: 190 60% 65%; /* Retro Teal */
+        --primary-foreground: 190 70% 10%;
+        --secondary: 10 70% 60%; /* Retro Orange */
+        --border: 30 5% 25%;
+        --input: 30 5% 25%;
+        --ring: 190 60% 65%;
+    }
+
+
+    /*
+  ================================================================================
+    NARRATIVE THEMES (50 VARIANTS, 51-100)
+  ================================================================================
+    - Themes inspired by film, gaming, history, sports, and art.
+  */
+    /* === THEME 51: Peaky Blinders (Garrison Tavern) === */
+    [data-theme="peaky-blinders"] {
+        --background: 210 5% 15%; /* Grimy Industrial Black */
+        --foreground: 30 15% 80%; /* Newsprint White */
+        --card: 210 5% 20%; /* Dark, Smoky Room */
+        --primary: 35 30% 60%; /* Whiskey Gold */
+        --primary-foreground: 35 40% 10%;
+        --secondary: 0 0% 40%; /* Steel Gray */
+        --destructive: 0 40% 35%; /* Dried Blood Red */
+        --border: 210 5% 28%;
+        --input: 210 5% 18%;
+        --ring: 35 30% 60%;
+        --radius: 0.25rem;
+    }
+
+    /* === THEME 52: GTA Vice City === */
+    [data-theme="gta-vice-city"] {
+        --background: 260 50% 10%; /* 80s Night Sky */
+        --foreground: 0 0% 100%;
+        --card: 275 45% 15%;
+        --primary: 320 100% 65%; /* Neon Pink */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 185 100% 55%; /* Electric Blue */
+        --secondary-foreground: 0 0% 0%;
+        --border: 300 50% 30%;
+        --input: 275 45% 15%;
+        --ring: 320 100% 65%;
+        --radius: 0.5rem;
+    }
+
+    /* === THEME 53: Star Wars - Jedi Order === */
+    [data-theme="jedi-order"] {
+        --background: 40 20% 90%; /* Temple Stone */
+        --foreground: 30 25% 25%; /* Brown Robe */
+        --card: 0 0% 100%;
+        --primary: 210 100% 70%; /* Blue Lightsaber */
+        --primary-foreground: 210 100% 10%;
+        --secondary: 130 50% 60%; /* Green Lightsaber */
+        --border: 40 15% 85%;
+        --input: 40 15% 85%;
+        --ring: 210 100% 70%;
+    }
+
+    /* === THEME 54: Star Wars - Sith Empire === */
+    [data-theme="sith-empire"] {
+        --background: 0 0% 8%; /* Obsidian Black */
+        --foreground: 0 0% 90%;
+        --card: 0 0% 12%;
+        --primary: 0 100% 55%; /* Red Lightsaber */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 240 10% 30%; /* Imperial Gray */
+        --border: 0 0% 25%;
+        --input: 0 0% 15%;
+        --ring: 0 100% 55%;
+        --radius: 0.125rem;
+    }
+
+    /* === THEME 55: Game of Thrones - House Stark === */
+    [data-theme="house-stark"] {
+        --background: 210 15% 25%; /* Winterfell Stone */
+        --foreground: 200 20% 90%; /* Snow White */
+        --card: 210 12% 32%;
+        --primary: 200 10% 70%; /* Valyrian Steel */
+        --primary-foreground: 0 0% 0%;
+        --secondary: 30 15% 45%; /* Weirwood Bark */
+        --destructive: 0 50% 55%; /* Red Wedding */
+        --border: 210 10% 45%;
+        --input: 210 10% 28%;
+        --ring: 200 10% 70%;
+    }
+
+    /* === THEME 56: Game of Thrones - House Lannister === */
+    [data-theme="house-lannister"] {
+        --background: 10 30% 20%; /* Casterly Rock Interior */
+        --foreground: 45 60% 85%; /* Pale Gold */
+        --card: 10 35% 25%;
+        --primary: 0 70% 50%; /* Crimson Banner */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 45 100% 60%; /* Lannister Gold */
+        --secondary-foreground: 45 100% 10%;
+        --border: 10 25% 35%;
+        --input: 10 25% 22%;
+        --ring: 45 100% 60%;
+    }
+
+    /* === THEME 57: Game of Thrones - House Targaryen === */
+    [data-theme="house-targaryen"] {
+        --background: 0 0% 10%; /* Dragonstone Black */
+        --foreground: 0 10% 90%; /* Valyrian White Hair */
+        --card: 0 5% 15%;
+        --primary: 0 80% 58%; /* Dragonfire Red */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 0 0% 35%; /* Black Scales */
+        --border: 0 5% 28%;
+        --input: 0 5% 18%;
+        --ring: 0 80% 58%;
+    }
+
+    /* === THEME 58: Interstellar (Endurance) === */
+    [data-theme="interstellar"] {
+        --background: 220 20% 10%; /* Deep Space */
+        --foreground: 210 25% 90%; /* HUD White */
+        --card: 220 15% 15%;
+        --primary: 40 90% 65%; /* Wormhole Gold */
+        --primary-foreground: 0 0% 0%;
+        --secondary: 190 80% 70%; /* Cryosleep Blue */
+        --border: 220 15% 25%;
+        --input: 220 15% 12%;
+        --ring: 40 90% 65%;
+        --radius: 0.375rem;
+    }
+
+    /* === THEME 59: Greek Mythology (Olympus) === */
+    [data-theme="greek-mythology"] {
+        --background: 200 30% 96%; /* Aegean Sky */
+        --foreground: 30 20% 25%; /* Aged Papyrus */
+        --card: 0 0% 100%; /* Marble Temple */
+        --primary: 50 100% 60%; /* Olympic Gold */
+        --primary-foreground: 50 100% 10%;
+        --secondary: 120 25% 45%; /* Olive Branch Green */
+        --border: 50 20% 88%;
+        --input: 50 20% 88%;
+        --ring: 50 100% 60%;
+    }
+
+    /* === THEME 60: Islamic Golden Age === */
+    [data-theme="islamic-golden-age"] {
+        --background: 35 40% 92%; /* Desert Sand */
+        --foreground: 210 50% 20%; /* Lapis Lazuli Dark Blue */
+        --card: 35 30% 98%;
+        --primary: 185 70% 45%; /* Turquoise Mosaic */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 45 90% 55%; /* Gold Calligraphy */
+        --border: 35 25% 85%;
+        --input: 35 25% 85%;
+        --ring: 185 70% 45%;
+    }
+
+    /* === THEME 61: The Crusades === */
+    [data-theme="crusades"] {
+        --background: 40 20% 85%; /* Worn Parchment */
+        --foreground: 30 30% 20%; /* Dark Leather */
+        --card: 40 25% 90%;
+        --primary: 0 65% 45%; /* Templar Cross Red */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 210 10% 55%; /* Chainmail Steel */
+        --secondary-foreground: 0 0% 0%;
+        --border: 30 15% 75%;
+        --input: 30 15% 75%;
+        --ring: 0 65% 45%;
+    }
+
+    /* === THEME 62: Red Dead Redemption 2 === */
+    [data-theme="red-dead"] {
+        --background: 30 20% 30%; /* Dusty Saloon Wood */
+        --foreground: 35 40% 90%; /* Faded Newspaper */
+        --card: 30 25% 35%;
+        --primary: 15 70% 45%; /* Worn Leather Brown */
+        --primary-foreground: 35 40% 95%;
+        --secondary: 190 20% 50%; /* Gunmetal Blue */
+        --destructive: 0 90% 40%; /* Blood Money */
+        --border: 30 15% 45%;
+        --input: 30 15% 28%;
+        --ring: 15 70% 45%;
+    }
+
+    /* === THEME 63: The Witcher 3 (Kaer Morhen) === */
+    [data-theme="witcher-3"] {
+        --background: 220 8% 25%; /* Fortress Stone */
+        --foreground: 30 20% 85%; /* Wolf Medallion Silver */
+        --card: 220 8% 30%;
+        --primary: 25 70% 55%; /* Igni Sign Fire */
+        --primary-foreground: 0 0% 0%;
+        --secondary: 150 25% 50%; /* Aard Sign Teal */
+        --border: 220 5% 40%;
+        --input: 220 5% 28%;
+        --ring: 25 70% 55%;
+    }
+
+    /* === THEME 64: Blade Runner 2049 === */
+    [data-theme="blade-runner"] {
+        --background: 210 30% 8%; /* Dystopian Night */
+        --foreground: 35 100% 80%; /* Hologram Orange */
+        --card: 215 25% 12%;
+        --primary: 190 100% 65%; /* Joi's Cyan */
+        --primary-foreground: 0 0% 0%;
+        --secondary: 310 70% 60%; /* K's Magenta */
+        --border: 210 20% 25%;
+        --input: 210 20% 10%;
+        --ring: 190 100% 65%;
+        --radius: 0.125rem;
+    }
+
+    /* === THEME 65: Dune (Arrakis) === */
+    [data-theme="dune-arrakis"] {
+        --background: 30 40% 40%; /* Desert Rock */
+        --foreground: 35 60% 90%; /* Bright Sand */
+        --card: 30 45% 45%;
+        --primary: 200 80% 60%; /* Spice Blue Eyes */
+        --primary-foreground: 0 0% 0%;
+        --secondary: 30 90% 70%; /* Setting Sun Orange */
+        --border: 30 35% 55%;
+        --input: 30 35% 38%;
+        --ring: 200 80% 60%;
+    }
+
+    /* === THEME 66: Juventus FC (Bianconeri) === */
+    [data-theme="juventus"] {
+        --background: 0 0% 92%; /* Light Gray */
+        --foreground: 0 0% 0%; /* Black */
+        --card: 0 0% 100%; /* White */
+        --primary: 0 0% 12%; /* Black Stripe */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 50 100% 60%; /* Gold Crest */
+        --secondary-foreground: 0 0% 0%;
+        --border: 0 0% 88%;
+        --input: 0 0% 88%;
+        --ring: 50 100% 60%;
+    }
+
+    /* === THEME 67: FC Barcelona (Blaugrana) === */
+    [data-theme="barcelona"] {
+        --background: 240 50% 30%; /* Deep Blue */
+        --foreground: 0 0% 100%;
+        --card: 245 45% 35%;
+        --primary: 0 65% 50%; /* Garnet Red */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 240 80% 65%; /* Royal Blue */
+        --border: 240 40% 45%;
+        --input: 240 40% 28%;
+        --ring: 50 90% 60%; /* Catalan Gold */
+    }
+
+    /* === THEME 68: Real Madrid CF (Los Blancos) === */
+    [data-theme="real-madrid"] {
+        --background: 240 10% 94%; /* Pristine White */
+        --foreground: 250 30% 20%; /* Royal Purple Accent */
+        --card: 0 0% 100%;
+        --primary: 50 100% 62%; /* Champions League Gold */
+        --primary-foreground: 50 100% 10%;
+        --secondary: 250 50% 55%; /* Royal Purple */
+        --border: 240 15% 90%;
+        --input: 240 15% 90%;
+        --ring: 250 50% 55%;
+    }
+
+    /* === THEME 69: Liverpool FC (The Reds) === */
+    [data-theme="liverpool-fc"] {
+        --background: 0 70% 40%; /* Anfield Red */
+        --foreground: 0 0% 100%;
+        --card: 0 75% 45%;
+        --primary: 0 0% 95%; /* White Crest */
+        --primary-foreground: 0 0% 0%;
+        --secondary: 100 50% 45%; /* Green Accent */
+        --border: 0 60% 55%;
+        --input: 0 60% 38%;
+        --ring: 0 0% 95%;
+    }
+
+    /* === THEME 70: Manchester City FC (Sky Blues) === */
+    [data-theme="man-city"] {
+        --background: 195 100% 95%; /* Etihad Sky */
+        --foreground: 210 60% 20%; /* Dark Blue */
+        --card: 0 0% 100%;
+        --primary: 195 80% 60%; /* Sky Blue */
+        --primary-foreground: 210 60% 10%;
+        --secondary: 270 40% 40%; /* Maroon Accent */
+        --border: 195 60% 88%;
+        --input: 195 60% 88%;
+        --ring: 270 40% 40%;
+    }
+
+    /* === THEME 71: Elden Ring (The Lands Between) === */
+    [data-theme="elden-ring"] {
+        --background: 35 20% 20%; /* Crumbling Ruins */
+        --foreground: 45 80% 85%; /* Grace Gold */
+        --card: 35 22% 25%;
+        --primary: 45 100% 65%; /* Erdtree Gold */
+        --primary-foreground: 45 100% 10%;
+        --secondary: 200 15% 55%; /* Carian Steel */
+        --border: 35 18% 35%;
+        --input: 35 18% 22%;
+        --ring: 45 100% 65%;
+    }
+
+    /* === THEME 72: The Legend of Zelda (Hyrule) === */
+    [data-theme="zelda-hyrule"] {
+        --background: 120 20% 92%; /* Hyrule Field Green */
+        --foreground: 100 50% 20%; /* Kokiri Forest Dark Green */
+        --card: 120 25% 98%;
+        --primary: 220 80% 65%; /* Master Sword Blue */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 50 100% 60%; /* Triforce Gold */
+        --border: 120 15% 85%;
+        --input: 120 15% 85%;
+        --ring: 220 80% 65%;
+    }
+
+    /* === THEME 73: Ancient Egypt === */
+    [data-theme="ancient-egypt"] {
+        --background: 40 50% 70%; /* Giza Sand */
+        --foreground: 30 80% 10%; /* Hieroglyph Black */
+        --card: 40 55% 75%;
+        --primary: 210 80% 40%; /* Nile River Blue */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 50 100% 55%; /* Pharaoh's Gold */
+        --border: 40 40% 65%;
+        --input: 40 40% 65%;
+        --ring: 50 100% 55%;
+    }
+
+    /* === THEME 74: Viking Age === */
+    [data-theme="viking-age"] {
+        --background: 210 15% 40%; /* Fjord Water Gray */
+        --foreground: 30 20% 90%; /* Birch White */
+        --card: 210 18% 45%;
+        --primary: 0 50% 50%; /* Blood Eagle Red */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 25 30% 55%; /* Longship Wood */
+        --border: 210 12% 55%;
+        --input: 210 12% 38%;
+        --ring: 0 50% 50%;
+    }
+
+    /* === THEME 75: Feudal Japan (Samurai) === */
+    [data-theme="feudal-japan"] {
+        --background: 10 20% 92%; /* Rice Paper */
+        --foreground: 0 0% 10%; /* Sumi Ink Black */
+        --card: 10 25% 98%;
+        --primary: 0 80% 50%; /* Torii Gate Red */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 200 20% 50%; /* Katana Steel Blue-Gray */
+        --border: 10 15% 85%;
+        --input: 10 15% 85%;
+        --ring: 0 80% 50%;
+    }
+
+    /* === THEME 76: Art Deco === */
+    [data-theme="art-deco"] {
+        --background: 210 10% 20%; /* Midnight Blue */
+        --foreground: 45 50% 85%; /* Pale Gold */
+        --card: 210 12% 25%;
+        --primary: 45 100% 65%; /* Geometric Gold */
+        --primary-foreground: 45 100% 10%;
+        --secondary: 0 0% 15%; /* Lacquer Black */
+        --secondary-foreground: 0 0% 90%;
+        --border: 45 50% 40%;
+        --input: 210 10% 18%;
+        --ring: 45 100% 65%;
+        --radius: 0.125rem;
+    }
+
+    /* === THEME 77: Sherlock Holmes' Study === */
+    [data-theme="sherlock-holmes"] {
+        --background: 30 25% 25%; /* Mahogany Wood */
+        --foreground: 40 30% 80%; /* Gaslight Yellow */
+        --card: 30 28% 30%;
+        --primary: 100 25% 40%; /* Emerald Green Lamp */
+        --primary-foreground: 100 25% 95%;
+        --secondary: 10 40% 50%; /* Burgundy Velvet */
+        --border: 30 20% 40%;
+        --input: 30 20% 22%;
+        --ring: 100 25% 40%;
+    }
+
+    /* === THEME 78: Cosmic Horror (Lovecraft) === */
+    [data-theme="cosmic-horror"] {
+        --background: 260 20% 8%; /* Unknowable Void */
+        --foreground: 140 20% 70%; /* Sickly Green */
+        --card: 260 18% 12%;
+        --primary: 280 40% 45%; /* Maddening Purple */
+        --primary-foreground: 280 30% 90%;
+        --secondary: 30 10% 30%; /* R'lyeh Stone */
+        --destructive: 0 30% 35%; /* Forbidden Tome */
+        --border: 260 15% 22%;
+        --input: 260 15% 10%;
+        --ring: 280 40% 45%;
+    }
+
+    /* === THEME 79: Post-Apocalyptic === */
+    [data-theme="post-apocalyptic"] {
+        --background: 40 15% 30%; /* Rusted Metal */
+        --foreground: 50 10% 75%; /* Bleached Bone */
+        --card: 40 18% 35%;
+        --primary: 80 40% 40%; /* Military Olive Drab */
+        --primary-foreground: 80 40% 95%;
+        --secondary: 20 60% 50%; /* Scavenged Orange */
+        --border: 40 12% 45%;
+        --input: 40 12% 28%;
+        --ring: 80 40% 40%;
+    }
+
+    /* === THEME 80: Fairy Tale Forest === */
+    [data-theme="fairy-tale"] {
+        --background: 130 20% 95%; /* Sun-dappled Leaves */
+        --foreground: 120 60% 20%; /* Deep Forest Green */
+        --card: 130 25% 99%;
+        --primary: 320 70% 80%; /* Pixie Dust Pink */
+        --primary-foreground: 320 80% 15%;
+        --secondary: 50 100% 70%; /* Golden Flower */
+        --border: 130 15% 88%;
+        --input: 130 15% 88%;
+        --ring: 320 70% 80%;
+        --radius: 1.75rem;
+    }
+
+    /* === THEME 81: Vampire (as requested) === */
+    [data-theme="vampire"] {
+        --background: 0 5% 10%; /* Gothic Castle Interior */
+        --foreground: 0 10% 88%; /* Moonlight Silver */
+        --card: 0 8% 14%;
+        --primary: 0 75% 48%; /* Blood Red */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 240 20% 30%; /* Velvet Blue */
+        --secondary-foreground: 240 15% 85%;
+        --border: 0 5% 25%;
+        --input: 0 5% 12%;
+        --ring: 0 75% 48%;
+    }
+
+    /* === THEME 82: Retro (as requested) === */
+    [data-theme="retro"] {
+        --background: 35 30% 85%; /* Avocado Green */
+        --foreground: 25 60% 25%; /* Dark Brown */
+        --card: 35 35% 90%;
+        --primary: 25 80% 60%; /* Harvest Gold */
+        --primary-foreground: 25 80% 10%;
+        --secondary: 15 90% 65%; /* Burnt Orange */
+        --border: 35 25% 80%;
+        --input: 35 25% 80%;
+        --ring: 15 90% 65%;
+        --radius: 0.75rem;
+    }
+
+    /* === THEME 83: Pastel (as requested) === */
+    [data-theme="pastel"] {
+        --background: 200 100% 98%; /* Baby Blue Sky */
+        --foreground: 220 20% 40%; /* Soft Gray */
+        --card: 0 0% 100%;
+        --primary: 340 100% 90%; /* Pastel Pink */
+        --primary-foreground: 340 50% 30%;
+        --secondary: 60 100% 90%; /* Pastel Yellow */
+        --secondary-foreground: 60 50% 30%;
+        --border: 200 50% 92%;
+        --input: 200 50% 92%;
+        --ring: 340 100% 90%;
+        --radius: 2rem;
+    }
+
+    /* === THEME 84: GTA San Andreas === */
+    [data-theme="gta-san-andreas"] {
+        --background: 25 15% 15%; /* Grove Street Night */
+        --foreground: 0 0% 90%;
+        --card: 25 12% 20%;
+        --primary: 110 80% 45%; /* Grove Street Green */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 260 70% 65%; /* Ballas Purple */
+        --secondary-foreground: 0 0% 100%;
+        --border: 25 10% 30%;
+        --input: 25 10% 18%;
+        --ring: 110 80% 45%;
+    }
+
+    /* === THEME 85: Roman Empire === */
+    [data-theme="roman-empire"] {
+        --background: 25 15% 80%; /* Travertine Stone */
+        --foreground: 10 50% 20%; /* Roman Umber */
+        --card: 25 20% 85%;
+        --primary: 0 60% 40%; /* Imperial Red */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 270 30% 35%; /* Tyrian Purple */
+        --secondary-foreground: 0 0% 100%;
+        --border: 25 10% 75%;
+        --input: 25 10% 75%;
+        --ring: 270 30% 35%;
+    }
+
+    /* === THEME 86: Impressionism (Monet) === */
+    [data-theme="impressionism"] {
+        --background: 210 50% 90%; /* Water Lily Pond */
+        --foreground: 250 30% 30%; /* Hazy Violet */
+        --card: 210 40% 98%;
+        --primary: 300 50% 80%; /* Soft Lilac */
+        --primary-foreground: 300 60% 15%;
+        --secondary: 60 100% 85%; /* Dappled Sunlight Yellow */
+        --border: 210 40% 85%;
+        --input: 210 40% 85%;
+        --ring: 300 50% 80%;
+    }
+
+    /* === THEME 87: Psychedelic 60s === */
+    [data-theme="psychedelic"] {
+        --background: 45 90% 65%; /* Groovy Orange */
+        --foreground: 260 70% 25%; /* Deep Purple */
+        --card: 45 85% 70%;
+        --primary: 310 90% 60%; /* Electric Pink */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 180 80% 50%; /* Far Out Teal */
+        --border: 45 80% 60%;
+        --input: 45 80% 60%;
+        --ring: 310 90% 60%;
+        --radius: 3rem;
+    }
+
+    /* === THEME 88: Film Noir Detective === */
+    [data-theme="film-noir"] {
+        --background: 240 5% 5%; /* Rainy Night */
+        --foreground: 0 0% 80%; /* Cigarette Smoke */
+        --card: 240 4% 10%;
+        --primary: 40 20% 85%; /* Trench Coat Beige */
+        --primary-foreground: 0 0% 0%;
+        --secondary: 0 0% 40%; /* Hard Gray */
+        --destructive: 0 80% 45%; /* Femme Fatale Red */
+        --border: 0 0% 20%;
+        --input: 0 0% 8%;
+        --ring: 40 20% 85%;
+        --radius: 0.25rem;
+    }
+
+    /* === THEME 89: Steampunk Inventor === */
+    [data-theme="steampunk-inventor"] {
+        --background: 30 20% 22%; /* Oiled Mahogany */
+        --foreground: 35 40% 85%; /* Blueprint Paper */
+        --card: 30 22% 28%;
+        --primary: 25 80% 55%; /* Polished Copper */
+        --primary-foreground: 25 90% 10%;
+        --secondary: 190 20% 60%; /* Pressure Gauge Teal */
+        --border: 30 15% 38%;
+        --input: 30 15% 25%;
+        --ring: 25 80% 55%;
+    }
+
+    /* === THEME 90: Brutalism Architecture === */
+    [data-theme="brutalism"] {
+        --background: 210 5% 85%; /* Raw Concrete */
+        --foreground: 0 0% 10%;
+        --card: 210 5% 90%;
+        --primary: 0 80% 55%; /* Warning Red */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 0 0% 20%;
+        --secondary-foreground: 0 0% 100%;
+        --border: 210 5% 75%;
+        --input: 0 0% 100%;
+        --ring: 0 80% 55%;
+        --radius: 0;
+    }
+
+    /* === THEME 91: Pop Art (Warhol) === */
+    [data-theme="pop-art"] {
+        --background: 60 100% 60%; /* Bright Yellow */
+        --foreground: 0 0% 0%;
+        --card: 0 0% 100%;
+        --primary: 210 100% 55%; /* Bold Blue */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 340 100% 60%; /* Hot Pink */
+        --border: 0 0% 15%;
+        --input: 0 0% 85%;
+        --ring: 340 100% 60%;
+        --radius: 0.25rem;
+    }
+
+    /* === THEME 92: Industrial Metal === */
+    [data-theme="industrial-metal"] {
+        --background: 210 10% 30%; /* Cold Steel */
+        --foreground: 210 15% 90%;
+        --card: 210 12% 35%;
+        --primary: 30 90% 60%; /* Molten Orange */
+        --primary-foreground: 0 0% 0%;
+        --secondary: 210 5% 55%; /* Diamond Plate */
+        --border: 210 8% 48%;
+        --input: 210 8% 28%;
+        --ring: 30 90% 60%;
+        --radius: 0.125rem;
+    }
+
+    /* === THEME 93: Minimalist Zen === */
+    [data-theme="minimalist-zen"] {
+        --background: 35 15% 96%; /* Sand Garden */
+        --foreground: 30 10% 30%; /* Ink Stone */
+        --card: 0 0% 100%;
+        --primary: 120 25% 45%; /* Bamboo Green */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 0 0% 92%;
+        --border: 35 10% 90%;
+        --input: 35 10% 90%;
+        --ring: 120 25% 45%;
+    }
+
+    /* === THEME 94: Pirate's Cove === */
+    [data-theme="pirate-cove"] {
+        --background: 200 30% 20%; /* Stormy Sea */
+        --foreground: 40 30% 85%; /* Treasure Map */
+        --card: 200 35% 25%;
+        --primary: 45 100% 55%; /* Gold Doubloon */
+        --primary-foreground: 45 100% 10%;
+        --secondary: 30 40% 40%; /* Ship's Teakwood */
+        --destructive: 0 50% 45%; /* Jolly Roger Red */
+        --border: 200 25% 35%;
+        --input: 200 25% 18%;
+        --ring: 45 100% 55%;
+    }
+
+    /* === THEME 95: Wild West Saloon === */
+    [data-theme="wild-west"] {
+        --background: 30 30% 35%; /* Aged Pinewood */
+        --foreground: 35 25% 88%; /* Faded Wanted Poster */
+        --card: 30 35% 40%;
+        --primary: 200 20% 55%; /* Worn Denim Blue */
+        --primary-foreground: 200 25% 95%;
+        --secondary: 15 50% 40%; /* Red Clay Dust */
+        --border: 30 25% 50%;
+        --input: 30 25% 32%;
+        --ring: 200 20% 55%;
+    }
+
+    /* === THEME 96: Cyberpunk Alley === */
+    [data-theme="cyberpunk-alley"] {
+        --background: 240 20% 6%; /* Wet Asphalt */
+        --foreground: 190 80% 85%; /* Neon Sign Cyan */
+        --card: 240 18% 10%;
+        --primary: 300 100% 70%; /* Flickering Magenta */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 60 100% 60%; /* Acid Rain Yellow */
+        --border: 240 15% 25%;
+        --input: 240 15% 8%;
+        --ring: 300 100% 70%;
+        --radius: 0;
+    }
+
+    /* === THEME 97: Atlantis Lost City === */
+    [data-theme="atlantis"] {
+        --background: 190 40% 30%; /* Deep Sea Water */
+        --foreground: 180 100% 90%; /* Bioluminescent Light */
+        --card: 190 45% 35%;
+        --primary: 50 90% 65%; /* Orichalcum Gold */
+        --primary-foreground: 50 95% 10%;
+        --secondary: 180 60% 70%; /* Coral Glow */
+        --border: 190 35% 45%;
+        --input: 190 35% 28%;
+        --ring: 50 90% 65%;
+        --radius: 2.5rem;
+    }
+
+    /* === THEME 98: Mad Max Wasteland === */
+    [data-theme="mad-max"] {
+        --background: 30 50% 55%; /* Desert Sandstorm */
+        --foreground: 25 20% 15%; /* Burnt Metal */
+        --card: 30 55% 70%;
+        --primary: 200 15% 35%; /* Oxidized Steel */
+        --primary-foreground: 200 20% 90%;
+        --secondary: 15 80% 55%; /* War Boy Fire */
+        --border: 30 40% 55%;
+        --input: 30 40% 55%;
+        --ring: 15 80% 55%;
+    }
+
+    /* === THEME 99: King Arthur's Court === */
+    [data-theme="king-arthur"] {
+        --background: 220 15% 30%; /* Camelot Castle Stone */
+        --foreground: 30 20% 90%; /* White Banner */
+        --card: 220 18% 35%;
+        --primary: 240 60% 60%; /* Royal Blue Pendragon */
+        --primary-foreground: 0 0% 100%;
+        --secondary: 0 60% 55%; /* Red Dragon */
+        --border: 220 12% 45%;
+        --input: 220 12% 28%;
+        --ring: 240 60% 60%;
+    }
+
+    /* === THEME 100: The Great Gatsby === */
+    [data-theme="great-gatsby"] {
+        --background: 45 20% 15%; /* Roaring 20s Night */
+        --foreground: 45 50% 88%; /* Champagne Gold */
+        --card: 45 22% 20%;
+        --primary: 0 0% 95%; /* Art Deco White */
+        --primary-foreground: 0 0% 0%;
+        --secondary: 0 0% 10%; /* Black Tuxedo */
+        --secondary-foreground: 0 0% 95%;
+        --border: 45 40% 35%;
+        --input: 45 15% 12%;
+        --ring: 45 50% 88%;
+        --radius: 0.375rem;
+    }
+}

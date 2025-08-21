@@ -319,7 +319,7 @@ export interface AppContextT {
  * @interface AppState
  */
 export interface AppState {
-    theme: 'light' | 'dark';
+    theme: string;
     language: 'fa' | 'en' | 'ar';
     isAuthenticated: boolean;
     authToken: string | null;
