@@ -97,7 +97,7 @@ const mockDashboardData: DashboardData = {
                 priority: 'HIGH',
                 assignee: {
                     fullName: {fa: 'علی محمدی', en: 'Ali Mohammadi', ar: 'علي محمدي'},
-                    profilePictureUrl: 'https://i.pravatar.cc/150?u=ali',
+                    profilePictureUrl: '',
                     id: ''
                 },
                 status: 'TODO',
