@@ -35,7 +35,7 @@ const RegisterPage = () => {
             } else {
                 // Standard registration
                 const fullNameObj = { [state.language]: fullName };
-                await apiClient.signup({ fullName: fullNameObj, email, password });
+                await apiClient.register({ fullName: fullNameObj, email, password });
                 notifier.show(t('auth.registerSuccess'), 'success');
                 router.push('/login');
             }

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
-import { useRouter } from 'next/navigation';
+import {useRouter, useSearchParams} from 'next/navigation';
 import { motion } from 'framer-motion';
 import AuthCard, {itemVariants} from "@/components/organisms/AuthCard";
 import SocialLogins from "@/components/organisms/SocialLogins";
@@ -14,17 +14,26 @@ const LoginPage = () => {
     const [password, setPassword] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const router = useRouter();
+    const searchParams = useSearchParams();
+    const tempToken = searchParams.get('token');
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         setIsSubmitting(true);
         try {
-            const response = await apiClient.login({ email, password });
-            const { accessToken, user } = response;
-            localStorage.setItem('authToken', accessToken);
-            dispatch({ type: 'HYDRATE_STATE', payload: { isAuthenticated: true, authToken: accessToken, user } });
-            notifier.show(t('auth.loginSuccess'), 'success');
-            router.push('/panel/home');
+            if (tempToken) {
+                // Telegram completion
+                const response = await apiClient.verifyTelegramLogin({ tempToken, email, password });
+                console.log(response);
+                // handleAuthSuccess(response); // Handle success
+            } else {
+                const response = await apiClient.login({email, password});
+                const {accessToken, user} = response;
+                localStorage.setItem('authToken', accessToken);
+                dispatch({type: 'HYDRATE_STATE', payload: {isAuthenticated: true, authToken: accessToken, user}});
+                notifier.show(t('auth.loginSuccess'), 'success');
+                router.push('/panel/home');
+            }
         } catch (error) {
             console.error("Login failed:", error);
         } finally {

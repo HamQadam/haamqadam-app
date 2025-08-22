@@ -140,6 +140,9 @@ export const createApiClient = (notifier: Notifier, t: Translator) => {
         verifyEmail: { service: 'CORE', path: '/auth/verify-email', method: 'GET', useQuery: true },
         forgotPassword: { service: 'CORE', path: '/auth/password/forgot', method: 'POST' },
         resetPassword: { service: 'CORE', path: '/auth/password/reset', method: 'POST' },
+        verifyTelegramLogin: { service: 'CORE', path: '/auth/telegram/login/verify', method: 'GET', useQuery: true },
+        completeTelegramRegister: { service: 'CORE', path: '/auth/telegram/register/complete', method: 'POST' },
+
 
         // --- Identity Subsystem ---
         getMe: { service: 'CORE', path: '/identity/me', method: 'GET' },
