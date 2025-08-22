@@ -458,9 +458,11 @@ export const translations: Record<string, Translations> = {
             "cancel": "انصراف",
             "save": "ذخیره تغییرات",
             "edit": "ویرایش",
-            "view": "مشاهده"
+            "view": "مشاهده",
+            "updatePassword": "به‌روزرسانی رمز عبور"
         },
         "profilePage": {
+            "addLink": "افزودن لینک",
             "publicProfile": "پروفایل عمومی",
             "accountSettings": "تنظیمات حساب",
             "dangerZone": "ناحیه خطر",
@@ -559,6 +561,41 @@ export const translations: Record<string, Translations> = {
                 "week": "هفته",
                 "month": "ماه",
                 "year": "سال"
+            }
+        },
+
+
+        "settingsPage": {
+            "tabs": {
+                "profile": "پروفایل عمومی",
+                "account": "حساب کاربری",
+                "dangerZone": "ناحیه خطر"
+            },
+            "profile": {
+                "title": "اطلاعات عمومی",
+                "description": "این اطلاعات در پروفایل شما به صورت عمومی نمایش داده خواهد شد."
+            },
+            "account": {
+                "changePassword": {
+                    "title": "تغییر رمز عبور",
+                    "description": "برای امنیت بیشتر، توصیه می‌شود رمز عبور خود را به صورت دوره‌ای تغییر دهید.",
+                    "current": "رمز عبور فعلی",
+                    "new": "رمز عبور جدید",
+                    "confirm": "تایید رمز عبور جدید"
+                },
+                "preferences": {
+                    "title": "تنظیمات شخصی",
+                    "description": "زبان و ظاهر پلتفرم را مطابق سلیقه خود تغییر دهید.",
+                    "language": "زبان",
+                    "theme": "پوسته ظاهری"
+                }
+            },
+            "danger": {
+                "title": "ناحیه خطر",
+                "description": "اقدامات موجود در این بخش غیرقابل بازگشت هستند. لطفا با احتیاط کامل عمل کنید.",
+                "confirmationPrompt": "برای تایید، لطفاً نام کاربری خود",
+                "confirmationPrompt2": "را در کادر زیر وارد کنید.",
+                "deleteButton": "من حساب کاربری خود را برای همیشه حذف می‌کنم"
             }
         }
     },
@@ -1012,9 +1049,11 @@ export const translations: Record<string, Translations> = {
             "cancel": "Cancel",
             "save": "Save Changes",
             "edit": "Edit",
-            "view": "View"
+            "view": "View",
+            "updatePassword": "Update Password"
         },
         "profilePage": {
+            "addLink": "Add Link",
             "publicProfile": "Public Profile",
             "accountSettings": "Account Settings",
             "dangerZone": "Danger Zone",
@@ -1110,6 +1149,41 @@ export const translations: Record<string, Translations> = {
                 "week": "Week",
                 "month": "Month",
                 "year": "Year"
+            }
+        },
+
+
+        "settingsPage": {
+            "tabs": {
+                "profile": "Public Profile",
+                "account": "Account",
+                "dangerZone": "Danger Zone"
+            },
+            "profile": {
+                "title": "Public Information",
+                "description": "This information will be displayed publicly on your profile."
+            },
+            "account": {
+                "changePassword": {
+                    "title": "Change Password",
+                    "description": "For better security, it is recommended to change your password periodically.",
+                    "current": "Current Password",
+                    "new": "New Password",
+                    "confirm": "Confirm New Password"
+                },
+                "preferences": {
+                    "title": "Preferences",
+                    "description": "Change the language and appearance of the platform to your liking.",
+                    "language": "Language",
+                    "theme": "Theme"
+                }
+            },
+            "danger": {
+                "title": "Danger Zone",
+                "description": "Actions in this section are irreversible. Please proceed with extreme caution.",
+                "confirmationPrompt": "To confirm, please type your username",
+                "confirmationPrompt2": "in the box below.",
+                "deleteButton": "I permanently delete my account"
             }
         }
     },
@@ -1563,9 +1637,11 @@ export const translations: Record<string, Translations> = {
             "cancel": "إلغاء",
             "save": "حفظ التغييرات",
             "edit": "تعديل",
-            "view": "عرض"
+            "view": "عرض",
+            "updatePassword": "تحديث كلمة المرور"
         },
         "profilePage": {
+            "addLink": "إضافة رابط",
             "publicProfile": "الملف الشخصي العام",
             "accountSettings": "إعدادات الحساب",
             "dangerZone": "منطقة الخطر",
@@ -1664,6 +1740,10 @@ export const translations: Record<string, Translations> = {
                 "month": "شهر",
                 "year": "سنة"
             }
+        },
+
+        "settingsPage": {
+
         }
     },
 };
