@@ -102,7 +102,9 @@ const DashboardPage = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
                     {teamMembers.map((member) => (
                         <div key={member.id} onClick={() => setSelectedMember(member)} className="cursor-pointer">
-                            <MemberCard member={member} />
+                            <MemberCard member={member} onClick={function (member: User): void {
+                                console.log(member);
+                            }} />
                         </div>
                     ))}
                 </div>

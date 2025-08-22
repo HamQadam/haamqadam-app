@@ -210,7 +210,7 @@ const ThemeCustomizerModal = ({ isOpen, onClose }: ThemeCustomizerModalProps) =>
                                     })}
                                     {filteredThemes.length === 0 && (
                                         <p className="text-muted-foreground col-span-full text-center py-8">
-                                            {t('themes.noResultsFound')}
+                                            {t('theme.noResultsFound')}
                                         </p>
                                     )}
                                 </div>

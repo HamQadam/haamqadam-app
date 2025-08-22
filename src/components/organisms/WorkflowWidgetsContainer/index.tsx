@@ -1,9 +1,7 @@
 /**
  * @file WorkflowWidgetsContainer component.
- * @description This component is now dynamic. It receives a selectedDate prop and filters
- * the displayed widgets and their content accordingly. It uses AnimatePresence to create
- * fluid transitions as the user "travels through time".
- * @version 2.0.0
+ * @version 2.1.0
+ * @description Fully theme-aware version. Replaced all hardcoded colors with semantic design tokens.
  */
 
 "use client";
@@ -40,25 +38,27 @@ const itemVariants = {
 };
 
 const TaskCard = ({ task }: { task: Task }) => {
+// CHANGED: Replaced hardcoded colors with semantic tokens.
     const statusIcons = {
-        TODO: <Icon name="Circle" className="text-yellow-500" />,
-        IN_PROGRESS: <Icon name="History" className="text-blue-500 animate-spin-slow" />,
-        DONE: <Icon name="CircleCheck" className="text-green-500" />,
+        TODO: <Icon name="Circle" className="text-warning" />,
+        IN_PROGRESS: <Icon name="History" className="text-info animate-spin-slow" />,
+        DONE: <Icon name="CircleCheck" className="text-success" />,
     };
 
     return (
+        // CHANGED: Replaced 'bg-bg-tertiary' with 'bg-muted'.
         <motion.div
             layout
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="flex items-center p-4 bg-bg-tertiary rounded-lg gap-4"
+            className="flex items-center p-4 bg-muted rounded-lg gap-4"
         >
             {statusIcons[task.status]}
-            <p className="flex-1 font-semibold">{task.title.fa}</p>
+            <p className="flex-1 font-semibold text-foreground">{task.title.fa}</p>
             <div className="flex -space-x-2">
-                <img src="https://i.pravatar.cc/150?u=sara" className="w-6 h-6 rounded-full border-2 border-bg-secondary" alt="avatar" />
+                <img src="https://i.pravatar.cc/150?u=sara" className="w-6 h-6 rounded-full border-2 border-background" alt="avatar" />
             </div>
         </motion.div>
     );
@@ -99,7 +99,7 @@ const WorkflowWidgetsContainer = ({ selectedDate }: WorkflowWidgetsContainerProp
                 >
                     {/* Widget: My Tasks (Always visible but content changes) */}
                     <div className="mb-8">
-                        <h2 className="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <h2 className="text-2xl font-bold mb-6 flex items-center gap-3 text-foreground">
                             <Icon name="ListChecks" />
                             {isFuture ? "وظایف آینده" : isPast ? "وظایف انجام‌شده" : "وظایف من"}
                         </h2>
@@ -133,8 +133,9 @@ const WorkflowWidgetsContainer = ({ selectedDate }: WorkflowWidgetsContainerProp
                                     </h2>
                                     <div className="space-y-3">
                                         {filteredAchievements.map(ach => (
-                                            <motion.div key={ach.id} variants={itemVariants} className="flex items-center p-4 bg-yellow-500/10 text-yellow-300 rounded-lg gap-4">
-                                                <Icon name="Star" className="fill-yellow-400" />
+                                            // CHANGED: Replaced hardcoded yellow with 'warning' semantic tokens.
+                                            <motion.div key={ach.id} variants={itemVariants} className="flex items-center p-4 bg-warning/10 text-warning rounded-lg gap-4">
+                                                <Icon name="Star" className="fill-warning" />
                                                 <p className="font-semibold">{ach.title}</p>
                                             </motion.div>
                                         ))}

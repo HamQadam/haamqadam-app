@@ -11,12 +11,6 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      /**
-       * We define our color palette using CSS variables.
-       * This allows for powerful theming capabilities. By using HSL values in our CSS,
-       * we can easily change themes by updating the variables.
-       * The ` / <alpha-value>` syntax enables Tailwind's opacity modifiers (e.g., bg-primary/50).
-       */
       colors: {
         border: 'hsl(var(--border) / <alpha-value>)',
         input: 'hsl(var(--input) / <alpha-value>)',
@@ -47,9 +41,29 @@ const config: Config = {
           DEFAULT: 'hsl(var(--card) / <alpha-value>)',
           foreground: 'hsl(var(--card-foreground) / <alpha-value>)',
         },
+        popover: {
+          DEFAULT: 'hsl(var(--popover) / <alpha-value>)',
+          foreground: 'hsl(var(--popover-foreground) / <alpha-value>)',
+        },
         header: {
           DEFAULT: 'hsl(var(--header) / <alpha-value>)'
-        }
+        },
+        success: {
+          DEFAULT: 'hsl(var(--success) / <alpha-value>)',
+          foreground: 'hsl(var(--success-foreground) / <alpha-value>)',
+        },
+        info: {
+          DEFAULT: 'hsl(var(--info) / <alpha-value>)',
+          foreground: 'hsl(var(--info-foreground) / <alpha-value>)',
+        },
+        warning: {
+          DEFAULT: 'hsl(var(--warning) / <alpha-value>)',
+          foreground: 'hsl(var(--warning-foreground) / <alpha-value>)',
+        },
+        special: {
+          DEFAULT: 'hsl(var(--special) / <alpha-value>)',
+          foreground: 'hsl(var(--special-foreground) / <alpha-value>)',
+        },
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -70,10 +84,7 @@ const config: Config = {
           from: { height: 'var(--radix-accordion-content-height)' },
           to: { height: '0' },
         },
-        'move-ball': {
-          '0%': { transform: 'translate(0, 0) scale(1)' },
-          '100%': { transform: 'translate(150px, -150px) scale(1.2)' },
-        }
+        // The 'move-ball' keyframe is now defined only in globals.css to avoid conflicts.
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -83,7 +94,7 @@ const config: Config = {
     },
   },
   plugins: [
-    require('tailwindcss-animate'), // For simplified animation utilities
+    require('tailwindcss-animate'),
     require('@tailwindcss/typography'),
   ],
 };

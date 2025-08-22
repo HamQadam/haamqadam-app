@@ -75,7 +75,7 @@ const ThemePreviewCard = React.memo(({
             onBlur={onClearPreview}  // A11y: Clear preview when focus leaves
             aria-current={isActive}  // A11y: Informs screen readers this is the current item
             className={`
-                p-4 border rounded-lg w-full min-h-[100px] text-left cursor-pointer transition-all duration-200
+                p-4 border rounded-lg w-full min-h-[100px] text-start cursor-pointer transition-all duration-200
                 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-card
                 ${isActive
                 ? 'border-primary ring-2 ring-primary'

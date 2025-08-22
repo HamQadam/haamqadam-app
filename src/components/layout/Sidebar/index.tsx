@@ -60,6 +60,7 @@ const navItems: NavItem[] = [
     { type: 'link', href: "/panel/timelines", icon: "SquareChartGantt", labelKey: "sidebar.timeline" },
     { type: 'link', href: "/panel/docs", icon: "FileText", labelKey: "sidebar.docs" },
     { type: 'link', href: "/panel/reports", icon: "ChartBar", labelKey: "sidebar.reports" },
+    { type: 'link', href: "/panel/analysis", icon: "ChartBar", labelKey: "sidebar.analysis" },
     { type: 'link', href: "/panel/financials", icon: "Landmark", labelKey: "sidebar.financials" },
     { type: 'divider' },
 

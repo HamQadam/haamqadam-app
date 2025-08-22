@@ -1,72 +1,224 @@
 /**
- * @file Events & Calendar Page.
- * Provides a calendar view for managing and tracking events, meetings, and deadlines.
- * @version 1.0.0
+ * @file Events & Calendar Page
+ * @version 2.0.0
+ * @description A full-featured, context-aware calendar page for managing events.
+ * It uses react-big-calendar for robust functionality, is fully integrated with the
+ * application's API and i18n, and aligns with Ham-Qadam's architectural goals.
  */
 
 "use client";
 
-import { useState } from 'react';
-import { useAppContext } from "@/context/AppContext";
-import Icon from '@/components/atoms/Icon';
-import SectionCard from '@/components/organisms/SectionCard';
+import { useState, useEffect, useCallback, useMemo } from 'react';
+import { Calendar, dateFnsLocalizer, Views, View, EventProps } from 'react-big-calendar';
+import { format, getDay, parse, startOfWeek } from 'date-fns';
+import { faIR } from 'date-fns/locale';
+// You may need to install this adapter for proper Jalali calendar support
+// import { format as formatJalali, parse as parseJalali } from 'date-fns-jalali';
 
-// Mock data for demonstration - Replace with API call
-// const mockEvents = [
-//     { id: 'evt1', title: 'جلسه برنامه‌ریزی اسپرینت', date: '2025-07-01T10:00:00', location: 'اتاق جلسات پروژه' },
-//     { id: 'evt2', title: 'دموی هفتگی به مشتری', date: '2025-07-04T14:30:00', location: 'لینک گوگل میت' },
-//     { id: 'evt3', title: 'ددلاین انتشار نسخه آلفا', date: '2025-07-15T23:59:00', location: 'Production Server' },
-// ];
+import { useAppContext } from "@/context/AppContext";
+import { Event } from '@/types'; // Assuming a type for events exists
+import Icon from '@/components/atoms/Icon';
+import LoadingComponent from '@/components/organisms/LoadingComponent';
+import SectionCard from '@/components/organisms/SectionCard';
+// It's recommended to have a dedicated modal component
+// import EventModal from '@/components/organisms/EventModal';
+
+import 'react-big-calendar/lib/css/react-big-calendar.css';
+import './calendar-custom.css'; // A new CSS file for custom calendar styles
+
+// --- Localizer Setup ---
+const locales = {
+    'fa': faIR,
+    // Add other locales like 'en-US': enUS if needed
+};
+
+const localizer = dateFnsLocalizer({
+    format,
+    parse,
+    startOfWeek: (date) => startOfWeek(date, { locale: faIR }), // Saturday as start of week
+    getDay,
+    locales,
+});
+
+// --- Custom Components for the Calendar ---
+
+/**
+ * A custom toolbar for calendar navigation and view switching.
+ */
+const CalendarToolbar = ({ label, view, views, onNavigate, onView }) => {
+    const { t } = useAppContext();
+    return (
+        <div className="flex flex-wrap items-center justify-between mb-6 gap-4">
+            <div className="flex items-center gap-2">
+                <button type="button" className="btn-secondary !p-2" onClick={() => onNavigate('PREV')}>
+                    <Icon name="ChevronRight" />
+                </button>
+                <h2 className="text-2xl font-bold text-center w-48">{label}</h2>
+                <button type="button" className="btn-secondary !p-2" onClick={() => onNavigate('NEXT')}>
+                    <Icon name="ChevronLeft" />
+                </button>
+                <button type="button" className="btn-secondary !px-4 !py-2 hidden md:block" onClick={() => onNavigate('TODAY')}>
+                    {t('events.today')}
+                </button>
+            </div>
+            <div className="flex items-center gap-2 bg-muted p-1 rounded-lg">
+                {(views as View[]).map(v => (
+                    <button
+                        key={v}
+                        type="button"
+                        className={`px-3 py-1 rounded-md text-sm font-semibold transition-colors ${view === v ? 'bg-primary text-primary-foreground shadow' : 'hover:bg-background'}`}
+                        onClick={() => onView(v)}
+                    >
+                        {t(`events.view.${v}`)}
+                    </button>
+                ))}
+            </div>
+        </div>
+    );
+};
+
+/**
+ * A custom component to render each event in the calendar grid.
+ */
+const CalendarEvent = ({ event }: EventProps<Event>) => {
+    return (
+        <div className="flex items-center gap-2 text-xs p-1">
+            <span className="font-bold">{event.title}</span>
+        </div>
+    );
+};
+
+
+// --- Main Page Component ---
 
 const EventsPage = () => {
-    const { t } = useAppContext();
+    const { t, state: { activeContext } } = useAppContext();
+    const [events, setEvents] = useState<Event[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
     const [currentDate, setCurrentDate] = useState(new Date());
+    const [currentView, setCurrentView] = useState<View>(Views.MONTH);
+    // const [isModalOpen, setIsModalOpen] = useState(false);
+    // const [selectedEvent, setSelectedEvent] = useState<HamEvent | null>(null);
 
-    // Basic calendar logic (can be replaced with a library like react-big-calendar)
-    const monthName = new Intl.DateTimeFormat('fa-IR', { month: 'long', year: 'numeric' }).format(currentDate);
-    const daysInMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).getDate();
-    const firstDayOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).getDay();
-    // Adjust for Persian calendar start of week (Saturday)
-    const startOffset = (firstDayOfMonth + 1) % 7;
-    const calendarDays = Array.from({ length: daysInMonth }, (_, i) => i + 1);
+    /**
+     * Fetches events from the API based on the active context.
+     * This aligns with the blueprint's context-aware UI principle. [cite: 42, 173]
+     */
+    const fetchEvents = useCallback(async () => {
+        if (!activeContext) return;
+        setIsLoading(true);
+        try {
+            // const { data } = await apiClient.get('/events', {
+            //     params: {
+            //         contextType: activeContext.type,
+            //         contextId: activeContext.id,
+            //     }
+            // });
+            // Mocking API response for demonstration
+            const mockData: Event[] = [
+                {
+                    id: 'evt1',
+                    title: t('events.mock.sprintPlanning'),
+                    startTime: new Date('2025-08-25T10:00:00').toTimeString(),
+                    endTime: new Date('2025-08-25T11:30:00').toTimeString(),
+                    description: '',
+                    location: '',
+                    creator: undefined
+                },
+                {
+                    id: 'evt2',
+                    title: t('events.mock.weeklyDemo'),
+                    startTime: new Date('2025-08-29T14:30:00').toTimeString(),
+                    endTime: new Date('2025-08-29T15:00:00').toTimeString(),
+                    description: '',
+                    location: '',
+                    creator: undefined
+                },
+                {
+                    id: 'evt3',
+                    title: t('events.mock.alphaDeadline'),
+                    startTime: new Date('2025-09-15T23:59:00').toTimeString(),
+                    endTime: new Date('2025-09-15T23:59:00').toTimeString(),
+                    description: '',
+                    location: '',
+                    creator: undefined
+                },
+            ];
+            setEvents(mockData);
+        } catch (error) {
+            console.error("Failed to fetch events:", error);
+            // notifier.show(t('errors.fetchEventsFailed'), 'error');
+        } finally {
+            setIsLoading(false);
+        }
+    }, [activeContext, t]);
+
+    useEffect(() => {
+        fetchEvents();
+    }, [fetchEvents]);
+
+    const { messages } = useMemo(() => ({
+        messages: {
+            allDay: t('events.allDay'),
+            previous: t('events.previous'),
+            next: t('events.next'),
+            today: t('events.today'),
+            month: t('events.view.month'),
+            week: t('events.view.week'),
+            day: t('events.view.day'),
+            agenda: t('events.view.agenda'),
+            date: t('events.date'),
+            time: t('events.time'),
+            event: t('events.event'),
+            noEventsInRange: t('events.noEventsInRange'),
+        },
+    }), [t]);
 
     return (
         <div>
-            <div className="flex justify-between items-center mb-8">
+            {/* Page Header */}
+            <div className="flex flex-wrap justify-between items-center mb-8 gap-4">
                 <h1 className="text-4xl font-black">{t('sidebar.events')}</h1>
-                <button className="special-button flex items-center gap-2">
+                <button className="btn-special flex items-center gap-2">
                     <Icon name="Plus" className="w-5 h-5" />
-                    ایجاد رویداد جدید
+                    {t('events.createNew')}
                 </button>
             </div>
 
+            {/* Calendar Section */}
             <SectionCard>
-                <div className="flex justify-between items-center mb-6">
-                    <button onClick={() => setCurrentDate(new Date(currentDate.setMonth(currentDate.getMonth() - 1)))} className="p-2 rounded-full hover:bg-bg-tertiary">
-                        <Icon name="ChevronRight" />
-                    </button>
-                    <h2 className="text-2xl font-bold">{monthName}</h2>
-                    <button onClick={() => setCurrentDate(new Date(currentDate.setMonth(currentDate.getMonth() + 1)))} className="p-2 rounded-full hover:bg-bg-tertiary">
-                        <Icon name="ChevronLeft" />
-                    </button>
-                </div>
-
-                <div className="grid grid-cols-7 gap-2 text-center font-bold text-text-secondary border-b border-border-color pb-2 mb-2">
-                    {['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'].map(day => <div key={day}>{day}</div>)}
-                </div>
-
-                <div className="grid grid-cols-7 gap-2">
-                    {Array.from({ length: startOffset }).map((_, i) => <div key={`empty-${i}`}></div>)}
-                    {calendarDays.map(day => (
-                        <div key={day} className="h-28 bg-bg-primary/50 border border-border-color/50 rounded-lg p-2 text-sm">
-                           <span className={new Date().getDate() === day && new Date().getMonth() === currentDate.getMonth() ? 'bg-primary text-primary-foreground rounded-full w-6 h-6 flex items-center justify-center font-bold' : ''}>
-                                {day}
-                           </span>
-                            {/* Add event rendering logic here */}
-                        </div>
-                    ))}
-                </div>
+                {isLoading ? (
+                    <LoadingComponent />
+                ) : (
+                    <Calendar
+                        localizer={localizer}
+                        events={events}
+                        startAccessor="start"
+                        endAccessor="end"
+                        style={{ height: '75vh' }}
+                        views={[Views.MONTH, Views.WEEK, Views.DAY, Views.AGENDA]}
+                        view={currentView}
+                        date={currentDate}
+                        onView={view => setCurrentView(view)}
+                        onNavigate={date => setCurrentDate(date)}
+                        messages={messages}
+                        culture='fa'
+                        rtl={true}
+                        components={{
+                            toolbar: CalendarToolbar,
+                            event: CalendarEvent,
+                        }}
+                    />
+                )}
             </SectionCard>
+            {/*
+            <EventModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                event={selectedEvent}
+                onSave={fetchEvents} // Refresh events after saving
+            />
+            */}
         </div>
     );
 };

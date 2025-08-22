@@ -1,16 +1,17 @@
 /**
  * @file Workflow Hub Page.
- * @description This page is redesigned as a mobile-first, "infinite reel" timeline.
- * The entire page is a scrollable canvas of time, allowing users to fluidly navigate
- * through their work history and future plans.
- * @version 3.0.0
+ * @description The core of the "time-travel" experience. This page now dynamically
+ * generates time blocks based on the selected zoom level and handles scrolling to the current time period.
+ * @version 3.2.0
  */
 "use client";
 
+import { useState, useCallback, useMemo, useRef } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import TimeBlock from "@/components/organisms/TimeBlock";
 import { Task } from '@/types';
+import TimelineControls, { ZoomLevel } from '@/components/organisms/TimelineControls';
 
 // --- Mock Data ---
 // In a real app, this data would be fetched dynamically as the user scrolls.
@@ -32,8 +33,22 @@ const mockTasks: Task[] = [
     { id: '4', title: { fa: 'آماده‌سازی دموی هفتگی', en: '', ar: '' }, status: 'TODO', createdAt: tomorrow.toISOString() } as Task,
 ];
 
+// --- Helper Functions to Generate Time Ranges ---
+const getDays = (count = 10) => {
+    const days = [];
+    const today = new Date();
+    for (let i = -count; i <= count; i++) {
+        const date = new Date();
+        date.setDate(today.getDate() + i);
+        days.push(date);
+    }
+    return days;
+};
+
 const WorkflowHubPage = () => {
     const { t } = useAppContext();
+    const [zoomLevel, setZoomLevel] = useState<ZoomLevel>('day');
+    const todayRef = useRef<HTMLDivElement>(null); // Ref for the 'today' block
 
     const getTasksForDate = (date: Date): Task[] => {
         return mockTasks.filter(task =>
@@ -41,37 +56,77 @@ const WorkflowHubPage = () => {
         );
     };
 
-    const timeBlocks = [
-        { date: yesterday, tasks: getTasksForDate(yesterday) },
-        { date: today, tasks: getTasksForDate(today), isToday: true },
-        { date: tomorrow, tasks: getTasksForDate(tomorrow) },
-    ];
+    // const getTasksForRange = (startDate: Date, endDate: Date): Task[] => {
+    //     return mockTasks.filter(task => {
+    //         const taskDate = new Date(task.createdAt);
+    //         return taskDate >= startDate && taskDate <= endDate;
+    //     });
+    // };
+
+    const timeBlocks = useMemo(() => {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        switch (zoomLevel) {
+            // Add 'week' and 'month' cases here in the future
+            case 'day':
+            default:
+                const days = getDays(15); // Generate 15 days past and future
+                return days.map(day => {
+                    day.setHours(0, 0, 0, 0);
+                    return {
+                        startDate: day,
+                        endDate: day,
+                        tasks: getTasksForDate(day),
+                        isCurrent: day.getTime() === today.getTime(),
+                    };
+                });
+        }
+    }, [zoomLevel]);
+
+    const handleZoomChange = useCallback((level: ZoomLevel) => {
+        setZoomLevel(level);
+    }, []);
+
+    const handleGoToToday = useCallback(() => {
+        todayRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, []);
+
 
     return (
-        <div className="h-full w-full fixed inset-0 flex flex-col">
+        <div className="h-full w-full fixed inset-0 flex flex-col bg-background">
             {/* Header */}
-            <header className="flex justify-between items-center p-4 bg-background/80 backdrop-blur-sm z-10 shrink-0">
+            <header className="flex justify-between items-center p-4 bg-background/80 backdrop-blur-sm z-10 shrink-0 border-b border-border">
                 <h1 className="text-2xl font-black flex items-center gap-2">
                     <Icon name="Footprints" className="w-8 h-8 text-primary" />
                     <span>{t('sidebar.workflowHub')}</span>
                 </h1>
-                {/* TimelineControls will go here in the next step */}
                 <button className="p-2 rounded-full hover:bg-muted">
-                    <Icon name="CalendarDays" />
+                    <Icon name="Plus" />
                 </button>
             </header>
 
             {/* Infinite Scroll Container */}
             <main className="flex-1 w-full overflow-y-auto snap-y snap-mandatory">
                 {timeBlocks.map((block, index) => (
-                    <TimeBlock
-                        key={index}
-                        date={block.date}
-                        tasks={block.tasks}
-                        isToday={block.isToday}
-                    />
+                    <div key={index} ref={block.isCurrent ? todayRef : null}>
+                        <TimeBlock
+                            startDate={block.startDate}
+                            endDate={block.endDate}
+                            tasks={block.tasks}
+                            zoomLevel={zoomLevel}
+                            isCurrent={block.isCurrent}
+                        />
+                    </div>
                 ))}
             </main>
+
+            {/* Floating Controls */}
+            <TimelineControls
+                currentZoom={zoomLevel}
+                onZoomChange={handleZoomChange}
+                onGoToToday={handleGoToToday}
+            />
         </div>
     );
 };

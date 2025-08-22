@@ -1,72 +1,117 @@
 /**
  * @file Context Switcher component.
- * @version 2.2.0 (Added text truncation for long names)
+ * @version 3.0.0
+ * @description A critical UI component for switching the user's active workspace.
+ * It is fully theme-aware, animated, and now fetches context data dynamically from the AppContext.
  */
 "use client";
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useMemo } from 'react';
 import { useAppContext } from '@/context/AppContext';
 import Icon from '../../atoms/Icon';
 import { I18nString } from "@/types";
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, Variants } from 'framer-motion';
 import { useOnClickOutside } from '@/hooks/useOnClickOutside';
-import {Variants} from "motion-dom";
 
+// Animation variants remain the same
 const dropdownVariants: Variants = {
     hidden: { opacity: 0, scale: 0.95, y: -10 },
     visible: {
         opacity: 1,
         scale: 1,
         y: 0,
-        transition: {
-            duration: 0.2,
-            ease: 'easeOut',
-            staggerChildren: 0.05,
-        }
+        transition: { duration: 0.2, ease: 'easeOut', staggerChildren: 0.05 }
     }
 };
 
-const itemVariants = {
+const itemVariants: Variants = {
     hidden: { opacity: 0, y: -10 },
     visible: { opacity: 1, y: 0 },
 };
 
+// Define a more specific type for a context item
+interface ContextItem {
+    type: 'MY_WORKSPACE' | 'PROJECT' | 'TEAM' | 'ORGANIZATION' | 'COURSE';
+    id: string | null;
+    name: I18nString;
+    icon: React.ComponentProps<typeof Icon>['name'];
+}
+
 const ContextSwitcher = () => {
-    const { t, state } = useAppContext();
-    const { isMobileView } = state;
+    const { t, state, dispatch } = useAppContext();
+    const { isMobileView, activeContext, user } = state;
     const [isOpen, setIsOpen] = useState(false);
     const switcherRef = useRef<HTMLDivElement>(null);
     useOnClickOutside(switcherRef, () => setIsOpen(false));
 
-    const availableContexts = [
-        { type: 'MY_WORKSPACE', id: null, name: { en: 'My Workspace', fa: 'فضای کار من', ar: 'مساحة العمل الخاصة بي' }, icon: "SquareUser" },
-        { type: 'PROJECT', id: 'proj-1', name: { en: 'Project Alpha', fa: 'پروژه آلفا', ar: 'مشروع ألفا' }, icon: "FolderKanban" },
-        { type: 'TEAM', id: 'team-1', name: { en: 'Frontend Team', fa: 'تیم فرانت‌اند', ar: 'فريق الواجهة الأمامية' }, icon: "Users" },
-    ];
+    // --- DYNAMIC DATA ---
+    // CHANGED: Instead of a hardcoded array, contexts are now dynamically generated
+    // from the user's data stored in the global state (AppContext).
+    const availableContexts: ContextItem[] = useMemo(() => {
+        if (!user) return [];
+        const contexts: ContextItem[] = [
+            { type: 'MY_WORKSPACE', id: user.id, name: { en: 'My Workspace', fa: 'فضای کار من', ar: 'مساحة العمل الخاصة بي' }, icon: "SquareUser" },
+        ];
 
-    const handleContextChange = (context: unknown) => {
-        console.log("Context changed to:", context);
+        // user.teams?.forEach(team => contexts.push({
+        //     type: 'TEAM',
+        //     id: team.id,
+        //     name: team.name,
+        //     icon: "Users"
+        // }));
+        //
+        // user.projects?.forEach(project => contexts.push({
+        //     type: 'PROJECT',
+        //     id: project.id,
+        //     name: project.name,
+        //     icon: "FolderKanban"
+        // }));
+        //
+        // user.orgs?.forEach(project => contexts.push({
+        //     type: 'ORGANIZATION',
+        //     id: project.id,
+        //     name: project.name,
+        //     icon: "Building2"
+        // }));
+        //
+        // user.cources?.forEach(project => contexts.push({
+        //     type: 'COURSE',
+        //     id: project.id,
+        //     name: project.name,
+        //     icon: "BookOpen"
+        // }));
+
+        return contexts;
+    }, [user]);
+
+    // --- LOGIC ---
+    // This handler now dispatches an action to update the global state.
+    const handleContextChange = (context: ContextItem) => {
+        dispatch({ type: 'HYDRATE_STATE', payload: { activeContext: context } });
         setIsOpen(false);
-    }
+    };
 
-    const activeContext = availableContexts.find(c => c.type === state.activeContext.type) || availableContexts[0];
+    const currentActiveContext = availableContexts.find(c =>
+        c.type === activeContext.type && c.id === activeContext.id
+    ) || availableContexts[0];
 
     const getTranslatedType = (type: string) => {
         const key = type.toLowerCase().replace('_', '');
         return t(`context.${key}`) || type;
+    };
+
+    if (!currentActiveContext) {
+        return null; // Don't render if there's no context available
     }
 
     return (
         <div className="relative" ref={switcherRef}>
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                // CHANGED: Added max-w-[240px] to limit the button's width
-                className={`flex items-center gap-2 px-3 py-2 rounded-lg bg-secondary text-foreground font-semibold hover:bg-muted transition-colors duration-200 ${isMobileView ? 'max-w-[200px]' : 'max-w-[240px]'} w-full`}
+                className={`flex items-center gap-2 px-3 py-2 rounded-lg bg-secondary text-foreground font-semibold hover:bg-muted transition-colors duration-200 w-full ${isMobileView ? 'max-w-[200px]' : 'max-w-[240px]'}`}
             >
-                {/* CHANGED: Added shrink-0 to prevent the icon from being squashed */}
-                <Icon name={activeContext.icon as never} className="w-5 h-5 text-primary shrink-0" />
-                {/* CHANGED: Added 'truncate' class to enable ellipsis */}
-                <span className="font-bold truncate">{activeContext.name[state.language as keyof I18nString]}</span>
+                <Icon name={currentActiveContext.icon} className="w-5 h-5 text-primary shrink-0" />
+                <span className="font-bold truncate">{currentActiveContext.name[state.language as keyof I18nString]}</span>
                 <motion.div animate={{ rotate: isOpen ? 180 : 0 }}>
                     <Icon name="ChevronsUpDown" className="w-4 h-4 text-muted-foreground" />
                 </motion.div>
@@ -78,7 +123,7 @@ const ContextSwitcher = () => {
                         initial="hidden"
                         animate="visible"
                         exit="hidden"
-                        className="absolute top-full mt-2 w-72 p-2 rounded-xl shadow-2xl bg-card border border-border origin-top-left ltr:left-0 rtl:right-0"
+                        className="absolute top-full mt-2 w-72 p-2 rounded-xl shadow-2xl bg-card border border-border origin-top-left ltr:left-0 rtl:right-0 z-20"
                     >
                         <p className="px-2 py-1 text-xs font-semibold text-muted-foreground ltr:text-left rtl:text-right">
                             {t('context.selectContext')}
@@ -86,15 +131,13 @@ const ContextSwitcher = () => {
                         <div className="mt-1 space-y-1">
                             {availableContexts.map(context => (
                                 <motion.button
-                                    key={context.type + (context.id || '')}
+                                    key={`${context.type}-${context.id}`}
                                     variants={itemVariants}
                                     onClick={() => handleContextChange(context)}
                                     className="w-full flex items-center gap-3 p-2 rounded-md hover:bg-muted transition-colors ltr:text-left rtl:text-right"
                                 >
-                                    <Icon name={context.icon as never} className="w-5 h-5 text-primary shrink-0" />
-                                    {/* CHANGED: Added min-w-0 to the container div to help flexbox truncate correctly */}
+                                    <Icon name={context.icon} className="w-5 h-5 text-primary shrink-0" />
                                     <div className="min-w-0">
-                                        {/* CHANGED: Added 'truncate' class to the name paragraph */}
                                         <p className="font-semibold text-foreground truncate">
                                             {context.name[state.language as keyof I18nString]}
                                         </p>
@@ -102,7 +145,7 @@ const ContextSwitcher = () => {
                                             {getTranslatedType(context.type)}
                                         </p>
                                     </div>
-                                    {activeContext.type === context.type && (
+                                    {activeContext.type === context.type && activeContext.id === context.id && (
                                         <Icon name="Check" className="w-5 h-5 text-primary ltr:ms-auto rtl:me-auto" />
                                     )}
                                 </motion.button>

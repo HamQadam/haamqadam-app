@@ -1,17 +1,15 @@
 /**
  * @file UniversalTimeline component.
- * @description Renders an interactive, vertical timeline. Users can click on different
- * time entries (months) to change the active time period, which triggers a callback
- * to update the content in the main widget panel.
- * @version 2.0.0
+ * @version 2.1.0
+ * @description Renders an interactive, vertical timeline. Now uses standard theme tokens.
  */
 
 "use client";
 
 import { motion } from 'framer-motion';
 import { useState } from 'react';
+import { useAppContext } from "@/context/AppContext";
 
-// Enhanced mock data with date objects for filtering
 export const mockTimelineData = [
     { label: "مهر ۱۴۰۴", date: new Date(2025, 9, 1), type: 'MONTH' },
     { label: "شهریور ۱۴۰۴", date: new Date(2025, 8, 1), type: 'MONTH' },
@@ -25,6 +23,7 @@ interface UniversalTimelineProps {
 }
 
 const UniversalTimeline = ({ onDateChange }: UniversalTimelineProps) => {
+    const {  } = useAppContext();
     const [activeIndex, setActiveIndex] = useState(
         mockTimelineData.findIndex(item => item.type === 'MONTH_CURRENT')
     );
@@ -53,13 +52,15 @@ const UniversalTimeline = ({ onDateChange }: UniversalTimelineProps) => {
                                 absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full border-2 transition-all duration-300
                                 ${activeIndex === index
                                 ? 'bg-primary scale-125 border-primary/50'
-                                : 'bg-bg-tertiary border-border group-hover:bg-primary/50'}
+                                // CHANGED: Replaced 'bg-bg-tertiary' with 'bg-background'
+                                : 'bg-background border-border group-hover:bg-primary/50'}
                             `} />
                             <span className={`
                                 font-bold px-4 py-1 rounded-full text-sm transition-colors duration-300
                                 ${activeIndex === index
                                 ? 'text-primary'
-                                : 'text-text-secondary group-hover:text-foreground'}
+                                // CHANGED: Replaced 'text-text-secondary' with 'text-muted-foreground'
+                                : 'text-muted-foreground group-hover:text-foreground'}
                             `}>
                                 {item.label}
                             </span>

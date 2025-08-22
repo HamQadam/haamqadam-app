@@ -209,6 +209,7 @@ export interface Task {
  */
 export interface Timeline {
     id: string;
+    title: I18nString;
     name: string;
     description: string | null;
     ownerId: string;
@@ -224,8 +225,9 @@ export interface Timeline {
 export interface TimelineEntry {
     id: string;
     timelineId: string;
+    title: I18nString;
     entryEntityId: string;
-    entryEntityType: 'TASK' | 'EVENT' | 'SPRINT' | 'ACHIEVEMENT';
+    entryEntityType: 'TASK' | 'EVENT' | 'SPRINT' | 'ACHIEVEMENT' | 'PHASE';
     titleOverride: string | null;
     startTime: string; // ISO Date String
     endTime: string | null; // ISO Date String
@@ -235,15 +237,65 @@ export interface TimelineEntry {
 
 // --- Communication Subsystem Types ---
 
+
+
+
+
+/**
+ * @file Central type definitions for the Ham-Qadam application.
+ * @version 2.0.0
+ */
+
+// Represents a summarized, linkable version of any major entity in the platform.
+// Used for mentions, search results, and context switchers.
+export type EntityStub = {
+    id: string;
+    type: 'USER' | 'PROJECT' | 'TEAM' | 'TASK' | 'ORGANIZATION';
+    name: string;
+    handle?: string; // e.g., @username
+    avatarUrl?: string;
+};
+
+// Different types of message content
+export type TextContent = {
+    type: 'TEXT';
+    body: string;
+};
+
+export type VoiceContent = {
+    type: 'VOICE';
+    audioUrl: string;
+    duration: number; // in seconds
+};
+
+export type EntityMentionContent = {
+    type: 'ENTITY_MENTION';
+    body: string; // The text part of the message
+    entity: EntityStub; // The mentioned entity
+};
+
+export type PollContent = {
+    type: 'POLL';
+    question: string;
+    options: { id: string; text: string; votes: number }[];
+    totalVotes: number;
+};
+
+
 /**
  * Represents a conversation thread that can be attached to any entity.
  * @interface Conversation
  */
 export interface Conversation {
     id: string;
+    name: string;
     topicEntityId: string;
     topicEntityType: 'PROJECT' | 'TASK' | 'QUESTION';
+    type: 'DIRECT' | 'GROUP' | 'CHANNEL';
     messages: Message[];
+    participants: User[];
+    lastMessage: string;
+    unread: number;
     createdAt: string; // ISO Date String
 }
 
@@ -255,7 +307,7 @@ export interface Message {
     id: string;
     conversationId: string;
     sender: UserSummary;
-    content: string;
+    content: TextContent | VoiceContent | EntityMentionContent | PollContent;
     replyToEntityId: string | null;
     replyToEntityType: string | null;
     createdAt: string; // ISO Date String
@@ -301,6 +353,20 @@ export interface Badge {
     iconUrl: string;
 }
 
+/**
+ * Represents a "kudos" or praise given from one user to another.
+ * @interface Kudos
+ */
+export interface Kudos {
+    id: string;
+    giver: UserSummary;
+    receiver: UserSummary;
+    message: string;
+    scopeType: 'PROJECT' | 'TEAM' | 'SYSTEM';
+    scopeId: string;
+    createdAt: string; // ISO Date String
+}
+
 // --- App Context & State Management ---
 
 /**
@@ -309,7 +375,7 @@ export interface Badge {
  * @interface AppContextT
  */
 export interface AppContextT {
-    type: 'MY_WORKSPACE' | 'PROJECT' | 'TEAM' | 'ORGANIZATION';
+    type: 'MY_WORKSPACE' | 'PROJECT' | 'TEAM' | 'ORGANIZATION' | 'COURSE';
     id: string | null; // Null for MY_WORKSPACE
     name: I18nString;
 }

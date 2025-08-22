@@ -77,7 +77,9 @@ const TeamPage = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
                     {team.members.map((member) => (
                         <div key={member.user.id} onClick={() => setSelectedMember(member.user as User)} className="cursor-pointer">
-                            <MemberCard member={member.user as User} />
+                            <MemberCard member={member.user as User} onClick={function (member: User): void {
+                                console.log("member", member);
+                            }} />
                         </div>
                     ))}
                 </div>
