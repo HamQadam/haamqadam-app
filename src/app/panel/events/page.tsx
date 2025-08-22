@@ -118,7 +118,7 @@ const EventsPage = () => {
             const mockData: Event[] = [
                 {
                     id: 'evt1',
-                    title: t('events.mock.sprintPlanning'),
+                    title: {fa: t('events.mock.sprintPlanning'), en: '', ar: ''},
                     startTime: new Date('2025-08-25T10:00:00').toTimeString(),
                     endTime: new Date('2025-08-25T11:30:00').toTimeString(),
                     description: '',
@@ -127,7 +127,7 @@ const EventsPage = () => {
                 },
                 {
                     id: 'evt2',
-                    title: t('events.mock.weeklyDemo'),
+                    title: {fa: t('events.mock.weeklyDemo'), ar: '', en: ''},
                     startTime: new Date('2025-08-29T14:30:00').toTimeString(),
                     endTime: new Date('2025-08-29T15:00:00').toTimeString(),
                     description: '',
@@ -136,7 +136,7 @@ const EventsPage = () => {
                 },
                 {
                     id: 'evt3',
-                    title: t('events.mock.alphaDeadline'),
+                    title: {fa: t('events.mock.alphaDeadline'), en: '', ar: ''},
                     startTime: new Date('2025-09-15T23:59:00').toTimeString(),
                     endTime: new Date('2025-09-15T23:59:00').toTimeString(),
                     description: '',

@@ -459,9 +459,12 @@ export const translations: Record<string, Translations> = {
             "save": "ذخیره تغییرات",
             "edit": "ویرایش",
             "view": "مشاهده",
-            "updatePassword": "به‌روزرسانی رمز عبور"
+            "updatePassword": "به‌روزرسانی رمز عبور",
+            "viewDetails": "مشاهده جزئیات",
+            "viewAll": "مشاهده همه"
         },
         "profilePage": {
+            "noLinks": "هیچ لینکی ثبت نشده است.",
             "addLink": "افزودن لینک",
             "publicProfile": "پروفایل عمومی",
             "accountSettings": "تنظیمات حساب",
@@ -596,6 +599,32 @@ export const translations: Record<string, Translations> = {
                 "confirmationPrompt": "برای تایید، لطفاً نام کاربری خود",
                 "confirmationPrompt2": "را در کادر زیر وارد کنید.",
                 "deleteButton": "من حساب کاربری خود را برای همیشه حذف می‌کنم"
+            }
+        },
+
+        "dashboard": {
+            "projectSummary": {
+                "title": "خلاصه پروژه‌ها"
+            },
+            "greetings": {
+                "morning": "صبح بخیر",
+                "afternoon": "ظهر بخیر",
+                "evening": "عصر بخیر"
+            },
+            "tagline": "خلاصه فعالیت‌های امروز شما در یک نگاه.",
+            "quickAccess": {
+                "newTask": "تسک جدید",
+                "newPost": "پست جدید",
+                "timelines": "مشاهده تایم‌لاین"
+            },
+            "myDay": {
+                "title": "روز من",
+                "tasks": "تسک‌های پیش رو",
+                "events": "رویدادهای امروز"
+            },
+            "activityFeed": {
+                "title": "فید فعالیت‌ها",
+                "placeholder": "آخرین فعالیت‌های تیم در اینجا نمایش داده می‌شود."
             }
         }
     },
@@ -1050,9 +1079,12 @@ export const translations: Record<string, Translations> = {
             "save": "Save Changes",
             "edit": "Edit",
             "view": "View",
-            "updatePassword": "Update Password"
+            "updatePassword": "Update Password",
+            "viewDetails": "View details",
+            "viewAll": "View All"
         },
         "profilePage": {
+            "noLinks": "No links have been added.",
             "addLink": "Add Link",
             "publicProfile": "Public Profile",
             "accountSettings": "Account Settings",
@@ -1184,6 +1216,31 @@ export const translations: Record<string, Translations> = {
                 "confirmationPrompt": "To confirm, please type your username",
                 "confirmationPrompt2": "in the box below.",
                 "deleteButton": "I permanently delete my account"
+            }
+        },
+        "dashboard": {
+            "projectSummary": {
+                "title": "Project Summary"
+            },
+            "greetings": {
+                "morning": "Good morning",
+                "afternoon": "Good afternoon",
+                "evening": "Good evening"
+            },
+            "tagline": "Here's a summary of your activities for today.",
+            "quickAccess": {
+                "newTask": "New Task",
+                "newPost": "New Post",
+                "timelines": "View Timelines"
+            },
+            "myDay": {
+                "title": "My Day",
+                "tasks": "Upcoming Tasks",
+                "events": "Today's Events"
+            },
+            "activityFeed": {
+                "title": "Activity Feed",
+                "placeholder": "The latest team activities will be displayed here."
             }
         }
     },
@@ -1638,9 +1695,12 @@ export const translations: Record<string, Translations> = {
             "save": "حفظ التغييرات",
             "edit": "تعديل",
             "view": "عرض",
-            "updatePassword": "تحديث كلمة المرور"
+            "updatePassword": "تحديث كلمة المرور",
+            "viewDetails": "عرض التفاصيل",
+            "viewAll": "عرض الكل"
         },
         "profilePage": {
+            "noLinks": "لم تتم إضافة أي روابط.",
             "addLink": "إضافة رابط",
             "publicProfile": "الملف الشخصي العام",
             "accountSettings": "إعدادات الحساب",
@@ -1743,7 +1803,64 @@ export const translations: Record<string, Translations> = {
         },
 
         "settingsPage": {
+            "tabs": {
+                "profile": "الملف الشخصي العام",
+                "account": "الحساب",
+                "dangerZone": "منطقة الخطر"
+            },
+            "profile": {
+                "title": "المعلومات العامة",
+                "description": "سيتم عرض هذه المعلومات بشكل عام في ملفك الشخصي."
+            },
+            "account": {
+                "changePassword": {
+                    "title": "تغيير كلمة المرور",
+                    "description": "لأمان أفضل، يوصى بتغيير كلمة المرور بشكل دوري.",
+                    "current": "كلمة المرور الحالية",
+                    "new": "كلمة المرور الجديدة",
+                    "confirm": "تأكيد كلمة المرور الجديدة"
+                },
+                "preferences": {
+                    "title": "التفضيلات",
+                    "description": "غير لغة ومظهر المنصة حسب رغبتك.",
+                    "language": "اللغة",
+                    "theme": "المظهر"
+                }
+            },
+            "danger": {
+                "title": "منطقة الخطر",
+                "description": "الإجراءات في هذا القسم لا يمكن التراجع عنها. يرجى المتابعة بحذر شديد.",
+                "confirmationPrompt": "للتأكيد، يرجى كتابة اسم المستخدم الخاص بك",
+                "confirmationPrompt2": "في المربع أدناه.",
+                "deleteButton": "أنا أحذف حسابي بشكل دائم"
+            }
+        },
 
+
+        "dashboard": {
+            "projectSummary": {
+                "title": "ملخص المشاريع"
+            },
+            "greetings": {
+                "morning": "صباح الخير",
+                "afternoon": "مساء الخير",
+                "evening": "مساء الخير"
+            },
+            "tagline": "إليك ملخص أنشطتك لهذا اليوم.",
+            "quickAccess": {
+                "newTask": "مهمة جديدة",
+                "newPost": "منشور جديد",
+                "timelines": "عرض الخطوط الزمنية"
+            },
+            "myDay": {
+                "title": "يومي",
+                "tasks": "المهام القادمة",
+                "events": "فعاليات اليوم"
+            },
+            "activityFeed": {
+                "title": "موجز الأنشطة",
+                "placeholder": "سيتم عرض أحدث أنشطة الفريق هنا."
+            }
         }
     },
 };

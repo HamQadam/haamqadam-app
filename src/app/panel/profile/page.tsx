@@ -25,7 +25,7 @@ const ProfilePage = () => {
 
     return (
         <div className="max-w-5xl mx-auto">
-            <h1 className="text-4xl font-black mb-6">{t('sidebar.settings')}</h1>
+            <h1 className="text-4xl font-black mb-6">{t('sidebar.profile')}</h1>
             {/* Tabs */}
             <div className="border-b border-border mb-8">
                 <nav className="flex space-x-6 rtl:space-x-reverse" aria-label="Tabs">

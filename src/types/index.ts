@@ -196,6 +196,7 @@ export interface Project {
 export interface Task {
     id: string;
     title: I18nString;
+    priority: string;
     status: 'TODO' | 'IN_PROGRESS' | 'IN_REVIEW' | 'DONE';
     project: { id: string, name: I18nString }; // Embedded project summary
     assignee: UserSummary | null;
@@ -319,7 +320,7 @@ export interface Message {
  */
 export interface Event {
     id: string;
-    title: string;
+    title: I18nString;
     description: string | null;
     startTime: string; // ISO Date String
     endTime: string; // ISO Date String
@@ -400,4 +401,30 @@ export interface AppState {
     activeContext: AppContextT;
     userRoles: Role[];
     userPermissions: Permission[];
+}
+
+
+
+
+export interface ProjectSummary {
+    id: string;
+    title: I18nString;
+    progress: number; // A number between 0 and 100
+}
+
+// Polymorphic type for the activity feed
+export interface FeedItem {
+    type: 'NEW_KUDOS' | 'NEW_MEMBER' | 'TASK_COMPLETED';
+    data: any;
+}
+
+// The main structure for the dashboard's data
+export interface DashboardData {
+    myDay: {
+        upcomingTasks: Task[];
+        upcomingEvents: Event[];
+    };
+    quickAccess: ('CREATE_TASK' | 'CREATE_POST' | 'VIEW_TIMELINES')[];
+    projectSummaries: ProjectSummary[];
+    activityFeed: FeedItem[];
 }
