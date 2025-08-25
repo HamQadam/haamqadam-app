@@ -17,9 +17,9 @@ const SocialLogins = () => {
     const titleKey = isLogin ? 'auth.orSignInWith' : 'auth.orSignUpWith';
 
     const socialPlatforms = [
-        { name: 'GitHub', icon: 'Github', href: '/core/oauth2/authorization/github' },
-        { name: 'Google', icon: 'Google', href: '/core/oauth2/authorize/google' },
-        { name: 'LinkedIn', icon: 'Linkedin', href: '/core/oauth2/authorization/linkedin' },
+        { name: 'GitHub', icon: 'Github', href: process.env.BACKEND_CORE_API_BASE_URL + '/oauth2/authorize/github' },
+        { name: 'Google', icon: 'Google', href: process.env.BACKEND_CORE_API_BASE_URL + '/oauth2/authorize/google' },
+        { name: 'LinkedIn', icon: 'Linkedin', href: process.env.BACKEND_CORE_API_BASE_URL + '/oauth2/authorize/linkedin' },
     ];
 
     return (
