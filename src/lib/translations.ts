@@ -344,6 +344,7 @@ export const translations: Record<string, Translations> = {
                 passwordsDoNotMatch: "رمزهای عبور با یکدیگر مطابقت ندارند.",
                 invalidResetToken: "توکن بازیابی نامعتبر است یا منقضی شده.",
                 genericResetError: "خطایی در بازیابی رمز عبور رخ داد.",
+                oauthFailed: 'احراز هویت از طریق سرویس بیرونی ناموفق بود. لطفاً دوباره تلاش کنید.' // For fa
             },
 
             forgotPasswordInstruction: "ایمیل حساب کاربری خود را وارد کنید.",
@@ -963,6 +964,7 @@ export const translations: Record<string, Translations> = {
                 passwordsDoNotMatch: "Passwords do not match.",
                 invalidResetToken: "The reset token is invalid or has expired.",
                 genericResetError: "An error occurred while resetting the password.",
+                oauthFailed: 'Authentication via external service failed. Please try again.' // For en
             },
 
             forgotPasswordInstruction: "Enter your account's email address.",
@@ -1580,6 +1582,7 @@ export const translations: Record<string, Translations> = {
                 passwordsDoNotMatch: "كلمتا المرور غير متطابقتين.",
                 invalidResetToken: "رمز إعادة التعيين غير صالح أو انتهت صلاحيته.",
                 genericResetError: "حدث خطأ أثناء إعادة تعيين كلمة المرور.",
+                oauthFailed: 'فشل المصادقة عبر الخدمة الخارجية. يرجى المحاولة مرة أخرى.' // For ar
             },
 
             forgotPasswordInstruction: "أدخل عنوان البريد الإلكتروني لحسابك.",

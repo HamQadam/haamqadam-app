@@ -51,7 +51,7 @@ const JoinPage = () => {
                     <Icon name="CircleCheck" className="mx-auto h-12 w-12 text-success" />
                     <h1 className="text-2xl font-bold mt-4 text-foreground">{t('auth.joinSuccessTitle')}</h1>
                     <p className="mt-2 text-muted-foreground">{t('auth.joinSuccessDescription')}</p>
-                    <Link href="/" className="font-semibold hover:underline text-primary transition mt-6 block">
+                    <Link href="/public" className="font-semibold hover:underline text-primary transition mt-6 block">
                         {t('auth.backToHome')}
                     </Link>
                 </motion.div>

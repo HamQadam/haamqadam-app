@@ -1,8 +1,7 @@
 /**
  * @file This file contains all the core TypeScript types and interfaces for the Ham-Qadam application.
  * It is designed to align with the backend's Kotlin data models and the API specification.
- * @version 2.0.0
- * @author Your Name <your.email@example.com>
+ * @version 3.0.0
  */
 
 // --- Foundational & Internationalization Types ---
@@ -18,6 +17,28 @@ export interface I18nString {
     en: string | null;
     fa: string | null;
     ar: string | null;
+}
+
+// --- NEW: Universal Interaction System Types ---
+
+/**
+ * Represents any entity in the system that can be interacted with.
+ * @interface InteractableEntity
+ */
+export interface InteractableEntity {
+    type: 'USER' | 'PROJECT' | 'TEAM' | 'TASK' | 'POST' | 'COMMENT' | 'DOCUMENT' | 'EVENT' | 'ORGANIZATION';
+    id: string;
+}
+
+
+/**
+ * Defines the state for the universal context menu.
+ * @interface ContextMenuState
+ */
+export interface ContextMenuState {
+    isOpen: boolean;
+    position: { x: number; y: number };
+    entity: InteractableEntity | null;
 }
 
 // --- Identity Subsystem Types ---
@@ -401,6 +422,8 @@ export interface AppState {
     activeContext: AppContextT;
     userRoles: Role[];
     userPermissions: Permission[];
+    // --- NEW: State for the interaction system ---
+    contextMenu: ContextMenuState;
 }
 
 

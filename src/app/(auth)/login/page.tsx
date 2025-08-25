@@ -1,5 +1,5 @@
 "use client";
-import { useState } from 'react';
+import {useEffect, useState} from 'react';
 import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
@@ -16,6 +16,37 @@ const LoginPage = () => {
     const router = useRouter();
     const searchParams = useSearchParams();
     const tempToken = searchParams.get('token');
+
+    // This effect handles the token from the OAuth2 redirect
+    useEffect(() => {
+        const oauthToken = searchParams.get('oauth_token');
+        const error = searchParams.get('error');
+
+        if (oauthToken) {
+            // Store the token immediately
+            localStorage.setItem('authToken', oauthToken);
+
+            // Fetch user profile using the new token to complete the login
+            apiClient.getMe()
+                .then(userProfile => {
+                    dispatch({ type: 'LOGIN_SUCCESS', payload: { user: userProfile, token: oauthToken } });
+                    notifier.show(t('auth.loginSuccess'), 'success');
+                    // Use router.replace to clear the token from the URL
+                    router.replace('/panel/home');
+                })
+                .catch(err => {
+                    console.error("Failed to fetch profile after OAuth login:", err);
+                    notifier.show(t('auth.networkError'), 'error');
+                    router.replace('/login'); // Clear URL params on failure
+                });
+        }
+
+        if (error) {
+            notifier.show(t('auth.errors.oauthFailed', { default: 'Authentication failed. Please try again.' }), 'error');
+            router.replace('/login'); // Clear URL params
+        }
+    }, [searchParams, apiClient, dispatch, notifier, router, t]);
+
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();

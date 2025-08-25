@@ -36,6 +36,7 @@ const FeedCard = ({ item }: FeedCardProps) => {
                         </div>
                     </div>
                 );
+
             case 'NEW_POST':
                 return (
                     <div className="flex flex-col">
@@ -49,6 +50,11 @@ const FeedCard = ({ item }: FeedCardProps) => {
                         </div>
                     </div>
                 );
+
+            case "NEW_EVENT":
+                return (
+                    <div className="flex flex-col"></div>
+                )
 
             case 'NEW_KUDOS':
                 return (

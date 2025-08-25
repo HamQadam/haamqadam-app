@@ -18,8 +18,10 @@ const ForgotPasswordPage = () => {
         try {
             await apiClient.forgotPassword({ email });
             setIsSubmitted(true);
+            // The success message is shown even if the email doesn't exist for security reasons
         } catch (error) {
             console.error("Forgot password request failed:", error);
+            // Notifier already shows the error from apiClient
         } finally {
             setIsSubmitting(false);
         }

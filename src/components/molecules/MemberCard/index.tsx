@@ -1,6 +1,7 @@
 import React from 'react';
 import { User } from "@/types";
 import { useAppContext } from "@/context/AppContext";
+import {useInteractable} from "@/hooks/useInteractable";
 
 interface MemberCardProps {
     member: User;
@@ -16,9 +17,13 @@ const getAvatar = (url: string | null, name: string) => {
 
 const MemberCard = ({ member, onClick }: MemberCardProps) => {
     const { t } = useAppContext();
+    const { wrapperProps } = useInteractable({
+        entity: { type: 'USER', id: member.id }
+    });
 
     return (
-        <div className="member-card" onClick={() => onClick(member)}>
+        <div {...wrapperProps} // Spread the interaction props here
+            className="member-card" onClick={() => onClick(member)}>
             <img
                 src={getAvatar(member.avatar, member.name)}
                 alt={`${member.name}'s avatar`}

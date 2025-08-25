@@ -1,8 +1,8 @@
 /**
  * @file Task Board (Kanban) Page
- * @version 2.0.0
- * @description A full-featured, interactive Kanban board with drag-and-drop
- * functionality, API integration, and a component-based architecture.
+ * @version 2.1.0
+ * @description A full-featured, interactive Kanban board.
+ * Now fetches real task data from the API based on the active context.
  */
 
 "use client";
@@ -96,17 +96,24 @@ const TaskBoardPage = () => {
     useEffect(() => {
         const fetchTasks = async () => {
             if (!state.activeContext?.id) {
+                // If there's no project/team context, don't fetch anything.
+                setColumns({ TODO: [], IN_PROGRESS: [], IN_REVIEW: [], DONE: [] });
                 setIsLoading(false);
                 return;
             }
             try {
                 setIsLoading(true);
-                // const fetchedTasks = await apiClient.get(`/tasks?contextId=${state.activeContext.id}`) as Task[];
-                const fetchedTasks: Task[] = [/* Mock data here if needed */]; // Replace with API call
+                // --- FIXED: Replaced mock data with actual API call ---
+                const fetchedTasks = await apiClient.getTasksForContext({
+                    contextType: state.activeContext.type,
+                    contextId: state.activeContext.id,
+                }) as Task[];
+
 
                 // Group tasks by status
                 const groupedTasks = taskStatuses.reduce((acc, status) => {
-                    acc[status] = fetchedTasks.filter(task => task.status === status);
+                    acc[status] = fetchedTasks.filter(task => task.status === status)
+                        .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
                     return acc;
                 }, {} as Record<TaskStatus, Task[]>);
 
@@ -121,15 +128,43 @@ const TaskBoardPage = () => {
         fetchTasks();
     }, [state.activeContext, apiClient]);
 
-    const onDragEnd = (result: DropResult) => {
+    const onDragEnd = async (result: DropResult) => {
         const { source, destination, draggableId } = result;
         if (!destination) return;
 
-        const startColumn = columns[source.droppableId as TaskStatus];
-        const endColumn = columns[destination.droppableId as TaskStatus];
+
+
+        const startColumnKey = source.droppableId as TaskStatus;
+        const endColumnKey = destination.droppableId as TaskStatus;
+
+        // --- Optimistic UI Update ---
+        const startColumn = Array.from(columns[startColumnKey]);
+        const endColumn = Array.from(columns[endColumnKey]);
         const task = startColumn.find(t => t.id === draggableId);
+        const [movedTask] = startColumn.splice(source.index, 1);
+        const newColumns = { ...columns, [startColumnKey]: startColumn };
+
+
+        if (startColumnKey === endColumnKey) {
+            startColumn.splice(destination.index, 0, movedTask);
+        } else {
+            const endColumn = Array.from(columns[endColumnKey]);
+            endColumn.splice(destination.index, 0, movedTask);
+            newColumns[endColumnKey] = endColumn;
+        }
+
+        setColumns(newColumns);
 
         if (!task) return;
+
+        // --- API Call to Persist Change ---
+        try {
+            await apiClient.updateTask(draggableId, { status: endColumnKey });
+        } catch (error) {
+            console.error("Failed to update task status:", error);
+            // Revert UI on failure
+            setColumns(columns);
+        }
 
         // Optimistic UI update
         if (source.droppableId === destination.droppableId) {

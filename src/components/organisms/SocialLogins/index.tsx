@@ -17,9 +17,9 @@ const SocialLogins = () => {
     const titleKey = isLogin ? 'auth.orSignInWith' : 'auth.orSignUpWith';
 
     const socialPlatforms = [
-        { name: 'GitHub', icon: 'Github', href: '/auth/github/login' },
-        { name: 'Google', icon: 'Google', href: '/auth/google/login' },
-        { name: 'LinkedIn', icon: 'Linkedin', href: '/auth/linkedin/login' },
+        { name: 'GitHub', icon: 'Github', href: '/core/oauth2/authorization/github' },
+        { name: 'Google', icon: 'Google', href: '/core/oauth2/authorize/google' },
+        { name: 'LinkedIn', icon: 'Linkedin', href: '/core/oauth2/authorization/linkedin' },
     ];
 
     return (
@@ -33,7 +33,7 @@ const SocialLogins = () => {
                 {socialPlatforms.map(platform => (
                     <a
                         key={platform.name}
-                        href={`${process.env.NEXT_PUBLIC_API_URL}${platform.href}`}
+                        href={`${platform.href}`}
                         className="btn-secondary flex items-center justify-center !p-3"
                         aria-label={`${t('auth.signInWith')} ${platform.name}`}
                     >

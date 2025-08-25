@@ -1,4 +1,9 @@
-// app/panel/settings/profile/PublicProfile.tsx
+/**
+ * @file app/panel/profile/PublicProfile.tsx
+ * @version 2.0.0
+ * @description A fully functional component for viewing and editing a user's public profile,
+ * including avatar uploads, skill management, and personal details.
+ */
 "use client";
 
 import { useState, useEffect, FormEvent, ChangeEvent, KeyboardEvent } from 'react';
@@ -6,21 +11,23 @@ import { useAppContext } from '@/context/AppContext';
 import Icon from '@/components/atoms/Icon';
 import SectionCard from '@/components/organisms/SectionCard';
 import UserAvatar from '@/components/atoms/UserAvatar';
+import { I18nString } from '@/types';
 
 const PublicProfile = () => {
-    const { t, state, dispatch, apiClient } = useAppContext();
+    const { t, state, dispatch, apiClient, notifier } = useAppContext();
     const [isEditMode, setIsEditMode] = useState(false);
 
     // --- Form State ---
     const [formData, setFormData] = useState({
-        fullName: { fa: '', en: '', ar: '' },
-        bio: { fa: '', en: '', ar: '' },
+        fullName: { fa: '', en: '', ar: '' } as I18nString,
+        bio: { fa: '', en: '', ar: '' } as I18nString,
         skills: [] as string[],
-        socialLinks: [] as { service: string, url: string }[],
+        // socialLinks:  string[]
     });
     const [avatarFile, setAvatarFile] = useState<File | null>(null);
     const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
     const [skillInput, setSkillInput] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     // --- Effects ---
     useEffect(() => {
@@ -29,7 +36,7 @@ const PublicProfile = () => {
                 fullName: state.user.fullName || { fa: '', en: '', ar: '' },
                 bio: state.user.bio || { fa: '', en: '', ar: '' },
                 skills: state.user.skills || [],
-                socialLinks:  []
+                // socialLinks:  []
             });
             setAvatarPreview(state.user.profilePictureUrl || null);
         }
@@ -71,34 +78,51 @@ const PublicProfile = () => {
     };
 
     // Handlers for dynamic social links
-    const handleSocialLinkChange = (index: number, field: 'service' | 'url', value: string) => {
-        const newLinks = [...formData.socialLinks];
-        newLinks[index][field] = value;
-        setFormData(prev => ({ ...prev, socialLinks: newLinks }));
-    };
-    const addSocialLink = () => {
-        setFormData(prev => ({ ...prev, socialLinks: [...prev.socialLinks, { service: '', url: '' }] }));
-    };
-    const removeSocialLink = (index: number) => {
-        const newLinks = formData.socialLinks.filter((_, i) => i !== index);
-        setFormData(prev => ({ ...prev, socialLinks: newLinks }));
-    };
+    // const handleSocialLinkChange = (index: number, field: 'service' | 'url', value: string) => {
+    //     const newLinks = [...formData.socialLinks];
+    //     newLinks[index][field] = value;
+    //     setFormData(prev => ({ ...prev, socialLinks: newLinks }));
+    // };
+    // const addSocialLink = () => {
+    //     setFormData(prev => ({ ...prev, socialLinks: [...prev.socialLinks, { service: '', url: '' }] }));
+    // };
+    // const removeSocialLink = (index: number) => {
+    //     const newLinks = formData.socialLinks.filter((_, i) => i !== index);
+    //     setFormData(prev => ({ ...prev, socialLinks: newLinks }));
+    // };
 
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        const updatedProfileData = { ...formData };
+        setIsSubmitting(true);
         try {
+            let profilePictureUrl = state.user?.profilePictureUrl;
+
             if (avatarFile) {
                 const uploadData = new FormData();
                 uploadData.append('file', avatarFile);
-                const { data: fileData } = await apiClient.post('/files/upload', uploadData);
-                (updatedProfileData as any).profilePictureUrl = fileData.url;
+                // The parent entity for a user's avatar is the user itself
+                uploadData.append('parentEntityType', 'USER');
+                uploadData.append('parentEntityId', state.user!.id);
+                const fileResponse = await apiClient.uploadFile(uploadData);
+                profilePictureUrl = fileResponse.fileUrl;
             }
-            const { data: updatedUser } = await apiClient.put('/me', updatedProfileData);
-            dispatch({ type: 'HYDRATE_STATE', payload: {user: updatedUser} });
+
+            const payload = {
+                fullName: formData.fullName,
+                bio: formData.bio,
+                skills: formData.skills,
+                profilePictureUrl: profilePictureUrl,
+            };
+
+            const updatedUser = await apiClient.updateMe(payload);
+
+            dispatch({ type: "HYDRATE_STATE", payload: { user: updatedUser } });
+            notifier.show(t('profilePage.updateSuccess'), 'success');
             setIsEditMode(false);
         } catch (error) {
             console.error("Failed to update profile", error);
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -193,16 +217,16 @@ const PublicProfile = () => {
                         <div className="space-y-3 mt-2">
                             {isEditMode ? (
                                 <>
-                                    {formData.socialLinks.map((link, index) => (
-                                        <div key={index} className="flex items-center gap-3">
-                                            <input type="text" placeholder="e.g. GitHub" value={link.service} onChange={(e) => handleSocialLinkChange(index, 'service', e.target.value)} className="form-input w-1/3"/>
-                                            <input type="url" placeholder="https://..." value={link.url} onChange={(e) => handleSocialLinkChange(index, 'url', e.target.value)} className="form-input w-2/3"/>
-                                            <button type="button" onClick={() => removeSocialLink(index)} className="btn bg-destructive/10 text-destructive hover:bg-destructive/20 !p-2">
-                                                <Icon name="Trash2" className="w-5 h-5"/>
-                                            </button>
-                                        </div>
-                                    ))}
-                                    <button type="button" onClick={addSocialLink} className="btn-secondary !text-sm !py-1 !px-3">{t('profilePage.addLink')}</button>
+                                    {/*{formData.socialLinks.map((link, index) => (*/}
+                                    {/*    <div key={index} className="flex items-center gap-3">*/}
+                                    {/*        <input type="text" placeholder="e.g. GitHub" value={link.service} onChange={(e) => handleSocialLinkChange(index, 'service', e.target.value)} className="form-input w-1/3"/>*/}
+                                    {/*        <input type="url" placeholder="https://..." value={link.url} onChange={(e) => handleSocialLinkChange(index, 'url', e.target.value)} className="form-input w-2/3"/>*/}
+                                    {/*        <button type="button" onClick={() => removeSocialLink(index)} className="btn bg-destructive/10 text-destructive hover:bg-destructive/20 !p-2">*/}
+                                    {/*            <Icon name="Trash2" className="w-5 h-5"/>*/}
+                                    {/*        </button>*/}
+                                    {/*    </div>*/}
+                                    {/*))}*/}
+                                    {/*<button type="button" onClick={addSocialLink} className="btn-secondary !text-sm !py-1 !px-3">{t('profilePage.addLink')}</button>*/}
                                 </>
                             ) : (
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

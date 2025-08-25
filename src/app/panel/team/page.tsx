@@ -23,34 +23,34 @@ const TeamPage = () => {
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        // const fetchTeamData = async () => {
-        //     if (!state.activeContext.id || state.activeContext.type !== 'TEAM') {
-        //         setIsLoading(false);
-        //         // Optionally show a message to select a team context
-        //         return;
-        //     }
-        //     try {
-        //         setIsLoading(true);
-        //         const fetchedTeam = await apiClient.getTeam(state.activeContext.id) as Team;
-        //         setTeam(fetchedTeam);
-        //     } catch (error) {
-        //         console.error("Failed to fetch team data:", error);
-        //     } finally {
-        //         setIsLoading(false);
-        //     }
-        // };
-        // fetchTeamData();
+        const fetchTeamData = async () => {
+            if (!state.activeContext.id || state.activeContext.type !== 'TEAM') {
+                setIsLoading(false);
+                // Optionally show a message to select a team context
+                return;
+            }
+            try {
+                setIsLoading(true);
+                const fetchedTeam = await apiClient.getTeam(state.activeContext.id) as Team;
+                setTeam(fetchedTeam);
+            } catch (error) {
+                console.error("Failed to fetch team data:", error);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+        fetchTeamData();
         // Using mock data for now
-        setTeam({
-            id: '1',
-            name: { fa: 'تیم اصلی', en: 'Core Team', ar: '' },
-            members: [
-                { user: { fullName: { fa: 'سارا رضایی', en: 'Sara Rezaei', ar: '' } }, role: 'admin', confirmed: true },
-                { user: { fullName: { fa: 'علی محمدی', en: 'Ali Mohammadi', ar: '' } }, role: 'backend', confirmed: true },
-                { user: { fullName: { fa: 'مریم حسینی', en: 'Maryam Hosseini', ar: '' } }, role: 'frontend', confirmed: false },
-            ]
-        } as unknown as Team);
-        setIsLoading(false);
+        // setTeam({
+        //     id: '1',
+        //     name: { fa: 'تیم اصلی', en: 'Core Team', ar: '' },
+        //     members: [
+        //         { user: { fullName: { fa: 'سارا رضایی', en: 'Sara Rezaei', ar: '' } }, role: 'admin', confirmed: true },
+        //         { user: { fullName: { fa: 'علی محمدی', en: 'Ali Mohammadi', ar: '' } }, role: 'backend', confirmed: true },
+        //         { user: { fullName: { fa: 'مریم حسینی', en: 'Maryam Hosseini', ar: '' } }, role: 'frontend', confirmed: false },
+        //     ]
+        // } as unknown as Team);
+        // setIsLoading(false);
 
 
     }, [apiClient, state.activeContext]);

@@ -1,11 +1,9 @@
 /**
  * @file AppContext.tsx
- * @version 3.0.0
- * @description This file establishes the global application context for Ham-Qadam.
- * It leverages React's Context and useReducer hook for centralized, predictable state
- * management. The AppProvider component supplies state and memoized functions for
- * authentication, UI (theme, layout), internationalization (i18n), and API interactions
- * to its entire component tree.
+ * @version 3.1.0
+ * @description This file establishes the global application context.
+ * It now includes state management for the new Universal Interaction System,
+ * allowing any component to open a context menu for any entity.
  */
 
 "use client";
@@ -23,7 +21,7 @@ import {
 import { useRouter } from "next/navigation";
 import { createApiClient } from "@/lib/apiClient";
 import { translations } from "@/lib/translations";
-import { User, AppContextT, AppState } from '@/types';
+import {User, AppContextT, AppState, ContextMenuState} from '@/types';
 
 // ============================================================================
 // SECTION: Type Definitions
@@ -52,7 +50,10 @@ type AppAction =
     | { type: "SET_MOBILE_MENU"; payload: boolean }
     | { type: "SET_THEME"; payload: "light" | "dark" }
     | { type: "LOGIN_SUCCESS"; payload: { user: User; token: string } }
-    | { type: "LOGOUT" };
+    | { type: "LOGOUT" }
+    // --- NEW: Actions for the interaction system ---
+    | { type: "OPEN_CONTEXT_MENU"; payload: Omit<ContextMenuState, 'isOpen'> }
+    | { type: "CLOSE_CONTEXT_MENU" };
 
 /**
  * @description Defines the complete shape of the value provided by the AppContext.
@@ -100,6 +101,13 @@ const initialState: AppState = {
     // Context & Other State
     activeContext: { type: 'MY_WORKSPACE', id: null, name: { en: 'My Workspace', fa: 'فضای کار من', ar: 'مساحة العمل الخاصة بي' } },
     swipeDragX: null, // For mobile swipe gestures
+
+    // --- NEW: Initial state for the context menu ---
+    contextMenu: {
+        isOpen: false,
+        position: { x: 0, y: 0 },
+        entity: null,
+    },
 };
 
 /**
@@ -135,7 +143,24 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
                 user: action.payload.user,
                 authToken: action.payload.token,
             };
-
+        // --- NEW: Reducer cases for the interaction system ---
+        case "OPEN_CONTEXT_MENU":
+            return {
+                ...state,
+                contextMenu: {
+                    isOpen: true,
+                    position: action.payload.position,
+                    entity: action.payload.entity,
+                },
+            };
+        case "CLOSE_CONTEXT_MENU":
+            return {
+                ...state,
+                contextMenu: {
+                    ...state.contextMenu,
+                    isOpen: false,
+                },
+            };
         case "LOGOUT":
             return {
                 ...state,
@@ -145,6 +170,7 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
                 userRoles: [],
                 userPermissions: [],
                 isUserMenuOpen: false, // Close menu on logout
+                contextMenu: initialState.contextMenu, // Reset on logout
             };
 
         default:
