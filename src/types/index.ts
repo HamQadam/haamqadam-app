@@ -8,6 +8,34 @@
 
 import {MotionValue} from "motion-dom";
 
+
+// Add these new interfaces to your types file.
+
+export type PartnershipStatus = 'PENDING' | 'ACTIVE' | 'COMPLETED' | 'REJECTED';
+
+export interface Partner {
+    id: string;
+    // Assuming a partner can be a User or a Team, aligning with your polymorphic design [cite: 369]
+    entityType: 'USER' | 'TEAM';
+    name: I18nString;
+    avatarUrl?: string;
+}
+
+export interface Partnership {
+    id: string;
+    ventureName: I18nString;
+    status: PartnershipStatus;
+    partners: Partner[];
+    equitySplit: {
+        partnerId: string;
+        share: number; // e.g., 0.5 for 50%
+    }[];
+    createdAt: string; // ISO Date String
+    isInitiator: boolean; // Is the current user the one who proposed it?
+}
+
+
+
 /**
  * Represents the internationalized string structure used across the application.
  * This ensures that all user-facing text can be translated.

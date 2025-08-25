@@ -1,62 +1,155 @@
 /**
- * @file Partnerships Management Page.
- * A dashboard for viewing and managing formal business partnerships and ventures.
+ * @file app/panel/partnerships/page.tsx
  * @version 1.0.0
+ * @description Page for managing formal partnerships and ventures.
+ * It fetches and displays a list of partnerships, allowing users to view
+ * details and act on pending proposals, fully integrated with i18n and themes.
+ * Aligns with the Partnership Subsystem defined in the project blueprint [cite: 555-565].
  */
 
 "use client";
 
-import { useAppContext } from "@/context/AppContext";
+import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { useAppContext } from '@/context/AppContext';
+import { Partnership, PartnershipStatus } from '@/types';
 import Icon from '@/components/atoms/Icon';
 import SectionCard from '@/components/organisms/SectionCard';
+import UserAvatar from '@/components/atoms/UserAvatar';
+import LoadingComponent from '@/components/organisms/LoadingComponent';
 
-// Mock data
-const mockPartnerships = [
-    { id: 'p1', name: 'مشارکت استراتژیک با شرکت آلفا', status: 'ACTIVE', type: 'STRATEGIC_ALLIANCE' },
-    { id: 'p2', name: 'سرمایه‌گذاری مشترک برای محصول جدید', status: 'PENDING', type: 'JOINT_VENTURE' },
+// Mock data to simulate API response, replace with actual API call
+const getMockPartnerships = (): Partnership[] => [
+    {
+        id: 'p1', ventureName: { fa: 'پروژه فینیکس', en: 'Project Phoenix', ar: 'مشروع فينيكس' },
+        status: 'PENDING',
+        partners: [{ id: 'u2', entityType: 'USER', name: { fa: 'آریا ستوده', en: 'Arya SOTOODEH', ar: 'آريا ستوده' }, avatarUrl: '/path/to/avatar2.png' }],
+        equitySplit: [{ partnerId: 'u1', share: 0.6 }, { partnerId: 'u2', share: 0.4 }],
+        createdAt: new Date().toISOString(),
+        isInitiator: false, // The other party sent this proposal
+    },
+    {
+        id: 'p2', ventureName: { fa: 'پلتفرم آلفا', en: 'Alpha Platform', ar: 'منصة ألفا' },
+        status: 'ACTIVE',
+        partners: [{ id: 't1', entityType: 'TEAM', name: { fa: 'تیم نوآوران', en: 'Innovators Team', ar: 'فريق المبتكرين' }, avatarUrl: null }],
+        equitySplit: [{ partnerId: 'u1', share: 0.5 }, { partnerId: 't1', share: 0.5 }],
+        createdAt: new Date().toISOString(),
+        isInitiator: true,
+    },
 ];
 
-const PartnershipsPage = () => {
-    const { t } = useAppContext();
 
-    const getStatusBadge = (status: string) => {
-        const styles = {
-            PENDING: 'bg-yellow-500/10 text-yellow-400',
-            ACTIVE: 'bg-green-500/10 text-green-400',
-            DISSOLVED: 'bg-gray-500/10 text-gray-400',
-        };
-        return <span className={`px-3 py-1 text-xs font-semibold rounded-full ${styles[status as keyof typeof styles]}`}>{status}</span>;
+const PartnershipCard = ({ partnership }: { partnership: Partnership }) => {
+    const { t, state } = useAppContext();
+    const currentLang = state.language;
+
+    const getStatusChipClass = (status: PartnershipStatus) => {
+        switch (status) {
+            case 'ACTIVE': return 'bg-success/20 text-success';
+            case 'PENDING': return 'bg-warning/20 text-warning animate-pulse';
+            case 'COMPLETED': return 'bg-blue-500/20 text-blue-500';
+            case 'REJECTED': return 'bg-destructive/20 text-destructive';
+            default: return 'bg-muted text-muted-foreground';
+        }
     };
 
+    const partner = partnership.partners[0]; // Assuming one partner for simplicity in this card view
+
     return (
-        <div>
-            <div className="flex justify-between items-center mb-8">
-                <h1 className="text-4xl font-black">{t('sidebar.partnerships')}</h1>
-                <button className="special-button flex items-center gap-2">
-                    <Icon name="Plus" className="w-5 h-5" />
-                    ایجاد مشارکت جدید
-                </button>
+        <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+            className="bg-card border border-border rounded-xl p-4 flex flex-col gap-4"
+        >
+            <div className="flex justify-between items-start">
+                <div>
+                    <h3 className="font-bold text-lg text-foreground">{partnership.ventureName[currentLang]}</h3>
+                    <p className="text-sm text-muted-foreground">{new Date(partnership.createdAt).toLocaleDateString()}</p>
+                </div>
+                <div className={`px-3 py-1 text-xs font-bold rounded-full ${getStatusChipClass(partnership.status)}`}>
+                    {t(`partnerships.statusValues.${partnership.status}`)}
+                </div>
             </div>
 
-            <SectionCard>
-                <h2 className="text-2xl font-bold mb-6">لیست مشارکت‌ها</h2>
-                <div className="space-y-4">
-                    {mockPartnerships.map(p => (
-                        <div key={p.id} className="bg-bg-tertiary p-4 rounded-xl flex justify-between items-center">
-                            <div>
-                                <p className="font-bold">{p.name}</p>
-                                <p className="text-sm text-text-secondary">{p.type}</p>
-                            </div>
-                            <div className="flex items-center gap-4">
-                                {getStatusBadge(p.status)}
-                                <button className="p-2 rounded-md hover:bg-bg-secondary">
-                                    <Icon name="MessageSquareMore" className="w-5 h-5" />
-                                </button>
-                            </div>
-                        </div>
+            <div className="border-t border-border pt-4">
+                <div className="text-sm font-semibold text-muted-foreground mb-2">{t('partnerships.partner')}</div>
+                <div className="flex items-center gap-3">
+                    <UserAvatar user={{fullName: (partner.name[currentLang] ?? ''), profilePictureUrl: partner.avatarUrl} as any} size="md" />
+                    <span className="font-medium text-card-foreground">{partner.name[currentLang]}</span>
+                </div>
+            </div>
+
+            <div className="flex items-center justify-between text-sm mt-2">
+                {partnership.status === 'PENDING' && !partnership.isInitiator ? (
+                    <div className="flex gap-2 w-full">
+                        <button className="btn-success flex-1"><Icon name="Check" className="w-4 h-4 mr-2" />{t('partnerships.accept')}</button>
+                        <button className="btn-destructive flex-1"><Icon name="X" className="w-4 h-4 mr-2" />{t('partnerships.reject')}</button>
+                    </div>
+                ) : (
+                    <button className="btn-secondary w-full"><Icon name="Eye" className="w-4 h-4 mr-2" />{t('partnerships.viewDetails')}</button>
+                )}
+            </div>
+        </motion.div>
+    );
+};
+
+const PartnershipsPage = () => {
+    const { t, apiClient } = useAppContext();
+    const [partnerships, setPartnerships] = useState<Partnership[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchPartnerships = async () => {
+            setIsLoading(true);
+            try {
+                // In a real scenario, you would call your API:
+                // const data = await apiClient.getPartnerships();
+                // setPartnerships(data);
+
+                // Using mock data for now
+                setPartnerships(getMockPartnerships());
+
+            } catch (error) {
+                console.error("Failed to fetch partnerships:", error);
+                // Here you would use your notifier to show an error
+            } finally {
+                setIsLoading(false);
+            }
+        };
+
+        fetchPartnerships();
+    }, [apiClient]);
+
+    return (
+        <div className="space-y-6">
+            <header className="flex justify-between items-center">
+                <div>
+                    <h1 className="text-3xl font-bold text-foreground">{t('partnerships.title')}</h1>
+                    <p className="text-muted-foreground mt-1">{t('partnerships.description')}</p>
+                </div>
+                <button className="btn-special">
+                    <Icon name="Handshake" className="w-4 h-4 mr-2" />
+                    {t('partnerships.createButton')}
+                </button>
+            </header>
+
+            {isLoading ? (
+                <LoadingComponent />
+            ) : partnerships.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {partnerships.map(p => (
+                        <PartnershipCard key={p.id} partnership={p} />
                     ))}
                 </div>
-            </SectionCard>
+            ) : (
+                <SectionCard>
+                    <div className="text-center py-12">
+                        <Icon name="FileX2" className="mx-auto h-12 w-12 text-muted-foreground" />
+                        <h3 className="mt-4 text-lg font-semibold text-foreground">{t('partnerships.noPartnerships')}</h3>
+                    </div>
+                </SectionCard>
+            )}
         </div>
     );
 };

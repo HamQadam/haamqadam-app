@@ -64,7 +64,7 @@ type AppContextValue = {
     dispatch: Dispatch<AppAction>;
     apiClient: ReturnType<typeof createApiClient>;
     notifier: Notifier;
-    t: (key: string, params?: Record<string, string | number>) => string;
+    t: (key: string, params?: Record<string, string | number>) => any;
     logout: () => void;
     changeLanguage: (newLang: 'fa' | 'en' | 'ar') => void;
     toggleTheme: () => void;
@@ -212,26 +212,30 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
      * @description Translation function. Retrieves a string from the translation
      * library based on the current language and interpolates parameters.
      */
-    const t = useCallback((key: string, params: Record<string, string | number> = {}): string => {
+    const t = useCallback((key: string, params: Record<string, string | number | boolean> = {}): string => {
         const lang = state.language;
         const keys = key.split('.');
-        let text: any = translations[lang];
+        let result: any = translations[lang];
 
         for (const k of keys) {
-            if (text && typeof text === 'object' && text.hasOwnProperty(k)) {
-                text = text[k];
+            if (result && typeof result === 'object' && result.hasOwnProperty(k)) {
+                result = result[k];
             } else {
                 return key; // Return the key if translation is not found
             }
         }
 
-        if (typeof text !== 'string') return key;
+        // If the result is a string, perform parameter replacement
+        if (typeof result === 'string') {
+            return Object.entries(params).reduce(
+                (acc, [paramKey, paramValue]) => acc.replace(new RegExp(`{${paramKey}}`, "g"), String(paramValue)),
+                result
+            );
+        }
 
-        // Replace placeholders like {name} with values from params
-        return Object.entries(params).reduce(
-            (acc, [paramKey, paramValue]) => acc.replace(new RegExp(`{${paramKey}}`, "g"), String(paramValue)),
-            text
-        );
+        // If the result is an object or array, return it directly
+        // This replaces the need for { returnObjects: true }
+        return result;
     }, [state.language]);
 
     /**

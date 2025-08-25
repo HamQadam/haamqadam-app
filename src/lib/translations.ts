@@ -627,7 +627,142 @@ export const translations: Record<string, Translations> = {
                 "title": "فید فعالیت‌ها",
                 "placeholder": "آخرین فعالیت‌های تیم در اینجا نمایش داده می‌شود."
             }
-        }
+        },
+
+        // Inside the 'fa' object:
+        partnerships: {
+            title: 'مشارکت‌ها',
+            description: 'توافق‌نامه‌ها و سرمایه‌گذاری‌های مشترک خود را مدیریت کنید.',
+            createButton: 'ایجاد مشارکت جدید',
+            status: 'وضعیت',
+            partner: 'طرف قرارداد',
+            venture: 'پروژه مشترک',
+            equity: 'سهم',
+            viewDetails: 'مشاهده جزئیات',
+            accept: 'پذیرفتن',
+            reject: 'رد کردن',
+            noPartnerships: 'هیچ مشارکتی یافت نشد.',
+            statusValues: {
+                PENDING: 'در انتظار تایید',
+                ACTIVE: 'فعال',
+                COMPLETED: 'تکمیل شده',
+                REJECTED: 'رد شده'
+            }
+        },
+
+        legal_privacy: {
+            title: 'سیاست حفظ حریم خصوصی',
+            last_updated: 'آخرین بروزرسانی: ۲۵ آگوست ۲۰۲۵',
+            introduction: 'به هم‌قدم خوش آمدید! این سیاست حفظ حریم خصوصی توضیح می‌دهد که چگونه ما اطلاعات شما را هنگام استفاده از پلتفرم مدیریت کار مشارکتی ما ("سرویس") جمع‌آوری، استفاده و افشا می‌کنیم.',
+            sections: {
+                1: {
+                    title: '۱. اطلاعاتی که جمع‌آوری می‌کنیم',
+                    content: `ما اطلاعاتی را که شما مستقیماً به ما ارائه می‌دهید، اطلاعاتی از اشخاص ثالث و اطلاعاتی که به طور خودکار جمع‌آوری می‌کنیم را ذخیره می‌نماییم.
+            <br/><br/><strong>الف. اطلاعاتی که شما ارائه می‌دهید:</strong><br/>
+            - <strong>اطلاعات حساب کاربری:</strong> هنگام ثبت‌نام، نام کامل، آدرس ایمیل و رمز عبور شما را جمع‌آوری می‌کنیم.<br/>
+            - <strong>اطلاعات پروفایل:</strong> شما می‌توانید اطلاعات بیشتری مانند بیوگرافی، تصویر پروفایل و لیست مهارت‌های خود را ارائه دهید.<br/>
+            - <strong>محتوای تولید شده توسط کاربر:</strong> ما محتوایی را که شما در سرویس ایجاد می‌کنید، از جمله پروژه‌ها، وظایف، پست‌ها، نظرات و پیام‌ها، جمع‌آوری می‌کنیم.<br/>
+            - [cite_start]<strong>اطلاعات مالی:</strong> در صورت استفاده از ویژگی‌های مالی، اطلاعاتی در مورد بودجه‌ها و هزینه‌ها جمع‌آوری می‌شود [cite: 531-532].<br/>
+            - [cite_start]<strong>بازخورد و گزارش‌دهی:</strong> اطلاعاتی که از طریق گزارش کار روزانه (WorkLog) و نظرسنجی تیم (TeamPulse) ارائه می‌دهید [cite: 544-545].<br/>
+            - <strong>ارتباطات:</strong> اگر مستقیماً با ما تماس بگیرید، ممکن است اطلاعات بیشتری دریافت کنیم.<br/><br/>
+            <strong>ب. اطلاعات از اشخاص ثالث:</strong><br/>
+            - <strong>ورود از طریق شبکه‌های اجتماعی:</strong> اگر از طریق سرویس‌های دیگر (مانند گوگل یا گیت‌هاب) وارد شوید، اطلاعاتی مانند نام و ایمیل شما را از آن سرویس دریافت می‌کنیم.<br/><br/>
+            <strong>ج. اطلاعاتی که به طور خودکار جمع‌آوری می‌شود:</strong><br/>
+            - <strong>اطلاعات استفاده و لاگ‌ها:</strong> ما اطلاعاتی در مورد نحوه استفاده شما از سرویس، از جمله آدرس IP، نوع مرورگر و صفحات بازدید شده را جمع‌آوری می‌کنیم.<br/>
+            - <strong>کوکی‌ها:</strong> ما از کوکی‌ها برای بهبود عملکرد و تجربه شما در سرویس استفاده می‌کنیم.`
+                },
+                2: {
+                    title: '۲. چگونه از اطلاعات شما استفاده می‌کنیم',
+                    content: 'ما از اطلاعات جمع‌آوری شده برای ارائه، نگهداری و بهبود سرویس، مدیریت حساب شما، ارتباط با شما، شخصی‌سازی تجربه شما و جلوگیری از فعالیت‌های غیرقانونی استفاده می‌کنیم.'
+                },
+                3: {
+                    title: '۳. چگونه اطلاعات شما را به اشتراک می‌گذاریم',
+                    content: 'اطلاعات شما ممکن است با سایر کاربران (در فضاهای کاری مشترک)، ارائه‌دهندگان خدمات شخص ثالث (مانند میزبان‌های ابری)، در صورت الزامات قانونی یا در حین انتقال کسب‌وکار به اشتراک گذاشته شود.'
+                },
+                4: {
+                    title: '۴. امنیت داده‌ها',
+                    content: 'ما از تدابیر امنیتی معقول برای محافظت از اطلاعات شما استفاده می‌کنیم. با این حال، هیچ سیستم امنیتی نفوذناپذیر نیست.'
+                },
+                5: {
+                    title: '۵. حقوق و انتخاب‌های شما',
+                    content: 'شما ممکن است حقوقی مانند دسترسی، اصلاح یا حذف اطلاعات شخصی خود را داشته باشید. شما می‌توانید اطلاعات پروفایل خود را از بخش تنظیمات مدیریت کنید.'
+                },
+                6: {
+                    title: '۶. تماس با ما',
+                    content: 'اگر در مورد این سیاست حفظ حریم خصوصی سؤالی دارید، لطفاً با ما در [ایمیل تماس] تماس بگیرید.'
+                }
+            }
+        },
+        legal_terms: {
+            title: 'شرایط استفاده از خدمات',
+            last_updated: 'آخرین بروزرسانی: ۲۵ آگوست ۲۰۲۵',
+            introduction: 'لطفاً این شرایط استفاده از خدمات ("شرایط") را قبل از استفاده از پلتفرم هم‌قدم ("سرویس") به دقت بخوانید. دسترسی و استفاده شما از سرویس منوط به پذیرش و رعایت این شرایط است.',
+            sections: {
+                1: {
+                    title: '۱. حساب‌های کاربری',
+                    content: 'هنگام ایجاد حساب کاربری، شما تضمین می‌کنید که اطلاعات ارائه شده دقیق، کامل و به‌روز است. شما مسئول حفاظت از رمز عبور و تمام فعالیت‌های انجام شده تحت حساب خود هستید.'
+                },
+                2: {
+                    title: '۲. محتوای تولید شده توسط کاربر',
+                    content: 'شما مالکیت تمام محتوایی که در سرویس ایجاد می‌کنید ("محتوای کاربر") را حفظ می‌کنید. با ارائه محتوای کاربر، شما به ما یک مجوز جهانی و غیرانحصاری برای میزبانی، ذخیره و نمایش آن محتوا به منظور ارائه و بهبود سرویس اعطا می‌کنید. شما مسئول محتوای خود هستید و نباید محتوای غیرقانونی یا ناقض حقوق دیگران را ارسال کنید.'
+                },
+                3: {
+                    title: '۳. استفاده قابل قبول',
+                    content: 'شما موافقت می‌کنید که از سرویس برای نقض قوانین، نقض حقوق مالکیت معنوی دیگران، یا بارگذاری ویروس‌های نرم‌افزاری استفاده نکنید.'
+                },
+                4: {
+                    title: '۴. مالکیت معنوی',
+                    content: 'سرویس و محتوای اصلی آن (به استثنای محتوای کاربر)، ویژگی‌ها و عملکرد آن، ملک انحصاری ما و مجوزدهندگان ما باقی خواهد ماند.'
+                },
+                5: {
+                    title: '۵. خاتمه',
+                    content: 'ما ممکن است حساب شما را به هر دلیلی، از جمله نقض شرایط، فوراً و بدون اطلاع قبلی مسدود یا خاتمه دهیم.'
+                },
+                6: {
+                    title: '۶. سلب مسئولیت و محدودیت تعهدات',
+                    content: 'سرویس "همانطور که هست" و "همانطور که در دسترس است" ارائه می‌شود. ما تضمین نمی‌کنیم که سرویس بدون وقفه یا بدون خطا باشد. ما در قبال هیچ‌گونه خسارت غیرمستقیم، اتفاقی یا تبعی ناشی از استفاده شما از سرویس مسئولیتی نخواهیم داشت.'
+                },
+                7: {
+                    title: '۷. تغییرات در شرایط',
+                    content: 'ما حق داریم این شرایط را در هر زمان تغییر دهیم. در صورت ایجاد تغییرات اساسی، حداقل ۳۰ روز قبل از اعمال شرایط جدید به شما اطلاع خواهیم داد.'
+                },
+                8: {
+                    title: '۸. تماس با ما',
+                    content: 'اگر در مورد این شرایط سؤالی دارید، لطفاً با ما در [ایمیل تماس] تماس بگیرید.'
+                }
+            }
+        },
+
+        forms: {
+            registration_title: 'فرم ثبت‌نام هم‌قاز',
+            registration_desc: 'برای شروع ماجراجویی خود در هم‌قاز ثبت‌نام کنید.',
+            professionals_title: 'فرم درخواست متخصصین هم‌قاز',
+            professionals_desc: 'برای پیوستن به شبکه متخصصین ما، فرم زیر را تکمیل کنید.',
+            feedback_title: 'فرم بازخورد',
+            feedback_desc: 'نظرات شما به ما در بهبود هم‌قدم کمک می‌کند.',
+
+            fullName: 'نام و نام خانوادگی',
+            email: 'ایمیل',
+            phoneNumber: 'شماره تماس',
+            areaOfExpertise: 'حوزه تخصص',
+            yearsOfExperience: 'سال‌های تجربه',
+            portfolioLink: 'لینک نمونه کار (اختیاری)',
+            feedbackType: 'نوع بازخورد',
+            feedbackMessage: 'پیام شما',
+            submit: 'ارسال فرم',
+            submitSuccess: 'فرم شما با موفقیت ارسال شد!',
+
+            feedbackType_bug: 'گزارش خطا',
+            feedbackType_suggestion: 'پیشنهاد',
+            feedbackType_general: 'عمومی',
+
+            admin_title: 'نتایج فرم‌ها',
+            admin_select: 'یک فرم را برای مشاهده نتایج انتخاب کنید',
+            admin_noSubmissions: 'هیچ پاسخی برای این فرم ثبت نشده است.',
+            admin_submittedBy: 'ارسال توسط',
+            admin_anonymous: 'ناشناس',
+            admin_date: 'تاریخ ارسال'
+        },
     },
     en: {
         dir: 'ltr',
@@ -1244,7 +1379,145 @@ export const translations: Record<string, Translations> = {
                 "title": "Activity Feed",
                 "placeholder": "The latest team activities will be displayed here."
             }
-        }
+        },
+
+        // Inside the 'en' object:
+        partnerships: {
+            title: 'Partnerships',
+            description: 'Manage your formal agreements and joint ventures.',
+            createButton: 'New Partnership',
+            status: 'Status',
+            partner: 'Partner',
+            venture: 'Venture',
+            equity: 'Equity',
+            viewDetails: 'View Details',
+            accept: 'Accept',
+            reject: 'Reject',
+            noPartnerships: 'No partnerships found.',
+            statusValues: {
+                PENDING: 'Pending',
+                ACTIVE: 'Active',
+                COMPLETED: 'Completed',
+                REJECTED: 'Rejected'
+            }
+        },
+
+
+        // Inside the 'en' object:
+        legal_privacy: {
+            title: 'Privacy Policy',
+            last_updated: 'Last Updated: August 25, 2025',
+            introduction: 'Welcome to Ham-Qadam! This Privacy Policy explains how we collect, use, and disclose information about you when you access or use our collaborative work management platform (the "Service").',
+            sections: {
+                1: {
+                    title: '1. Information We Collect',
+                    content: `We collect information you provide directly to us, information from third parties, and information we collect automatically.
+            <br/><br/><strong>a. Information You Provide to Us:</strong><br/>
+            - <strong>Account Information:</strong> When you register, we collect your full name, email address, and password.<br/>
+            - <strong>Profile Information:</strong> You may choose to provide additional information for your profile, such as a biography, a profile picture, and a list of your skills.<br/>
+            - <strong>User-Generated Content:</strong> We collect the content you create and manage within the Service, including projects, tasks, posts, comments, and messages.<br/>
+            - [cite_start]<strong>Financial Information:</strong> If you use our financial features, we collect information about budgets and expenses [cite: 531-532].<br/>
+            - [cite_start]<strong>Feedback and Reporting:</strong> We collect information you provide through WorkLogs and TeamPulse [cite: 544-545].<br/>
+            - <strong>Communications:</strong> If you contact us directly, we may receive additional information.<br/><br/>
+            <strong>b. Information from Third Parties:</strong><br/>
+            - <strong>Social Logins:</strong> If you log in using a third-party service (like Google or GitHub), we will receive information such as your name and email from that service.<br/><br/>
+            <strong>c. Information We Collect Automatically:</strong><br/>
+            - <strong>Log and Usage Data:</strong> We collect information about how you use the Service, including your IP address, browser type, and pages viewed.<br/>
+            - <strong>Cookies:</strong> We use cookies to operate and improve your experience on the Service.`
+                },
+                2: {
+                    title: '2. How We Use Your Information',
+                    content: 'We use the information we collect to provide, maintain, and improve the Service, manage your account, communicate with you, personalize your experience, and prevent illegal activity.'
+                },
+                3: {
+                    title: '3. How We Share Your Information',
+                    content: 'Your information may be shared with other users (in shared workspaces), third-party service providers (like cloud hosts), if required by law, or during a business transfer.'
+                },
+                4: {
+                    title: '4. Data Security',
+                    content: 'We implement reasonable security measures to protect your information. However, no security system is impenetrable.'
+                },
+                5: {
+                    title: '5. Your Rights and Choices',
+                    content: 'You may have rights such as accessing, correcting, or deleting your personal data. You can manage your profile information from your account settings.'
+                },
+                6: {
+                    title: '6. Contact Us',
+                    content: 'If you have any questions about this Privacy Policy, please contact us at [Contact Email].'
+                }
+            }
+        },
+        legal_terms: {
+            title: 'Terms of Service',
+            last_updated: 'Last Updated: August 25, 2025',
+            introduction: 'Please read these Terms of Service ("Terms") carefully before using the Ham-Qadam platform (the "Service"). Your access to and use of the Service is conditioned upon your acceptance of and compliance with these Terms.',
+            sections: {
+                1: {
+                    title: '1. Accounts',
+                    content: 'When you create an account, you guarantee that the information you provide is accurate, complete, and current. You are responsible for safeguarding your password and all activities under your account.'
+                },
+                2: {
+                    title: '2. User-Generated Content',
+                    content: 'You retain ownership of all content you create on the Service ("User Content"). By providing User Content, you grant us a worldwide, non-exclusive license to host, store, and display it for the purpose of operating and improving the Service. You are responsible for your content and must not post illegal or infringing material.'
+                },
+                3: {
+                    title: '3. Acceptable Use',
+                    content: 'You agree not to use the Service to violate any laws, infringe upon the intellectual property rights of others, or upload software viruses.'
+                },
+                4: {
+                    title: '4. Intellectual Property',
+                    content: 'The Service and its original content (excluding User Content), features, and functionality are and will remain the exclusive property of us and our licensors.'
+                },
+                5: {
+                    title: '5. Termination',
+                    content: 'We may terminate or suspend your account for any reason, including a breach of these Terms, without prior notice.'
+                },
+                6: {
+                    title: '6. Disclaimer and Limitation of Liability',
+                    content: 'The Service is provided "AS IS" and "AS AVAILABLE". We do not warrant that it will be uninterrupted or error-free. We shall not be liable for any indirect, incidental, or consequential damages arising from your use of the Service.'
+                },
+                7: {
+                    title: '7. Changes to Terms',
+                    content: 'We reserve the right to modify these Terms at any time. We will provide at least 30 days\' notice of any material changes.'
+                },
+                8: {
+                    title: '8. Contact Us',
+                    content: 'If you have any questions about these Terms, please contact us at [Contact Email].'
+                }
+            }
+        },
+
+
+        forms: {
+            registration_title: 'Hamaqaz Registration Form',
+            registration_desc: 'Sign up to begin your adventure in Hamaqaz.',
+            professionals_title: 'Hamaqaz Professionals Application',
+            professionals_desc: 'Complete the form below to join our network of professionals.',
+            feedback_title: 'Feedback Form',
+            feedback_desc: 'Your feedback helps us improve Ham-Qadam.',
+
+            fullName: 'Full Name',
+            email: 'Email Address',
+            phoneNumber: 'Phone Number',
+            areaOfExpertise: 'Area of Expertise',
+            yearsOfExperience: 'Years of Experience',
+            portfolioLink: 'Portfolio Link (Optional)',
+            feedbackType: 'Feedback Type',
+            feedbackMessage: 'Your Message',
+            submit: 'Submit Form',
+            submitSuccess: 'Your form has been submitted successfully!',
+
+            feedbackType_bug: 'Bug Report',
+            feedbackType_suggestion: 'Suggestion',
+            feedbackType_general: 'General',
+
+            admin_title: 'Form Submissions',
+            admin_select: 'Select a form to view submissions',
+            admin_noSubmissions: 'No submissions found for this form.',
+            admin_submittedBy: 'Submitted By',
+            admin_anonymous: 'Anonymous',
+            admin_date: 'Submission Date'
+        },
     },
     ar: {
         dir: 'rtl',
@@ -1866,4 +2139,144 @@ export const translations: Record<string, Translations> = {
             }
         }
     },
+
+    // Inside the 'ar' object:
+    partnerships: {
+        title: 'الشراكات',
+        description: 'إدارة اتفاقياتك الرسمية ومشاريعك المشتركة.',
+        createButton: 'شراكة جديدة',
+        status: 'الحالة',
+        partner: 'الشريك',
+        venture: 'المشروع المشترك',
+        equity: 'الحصة',
+        viewDetails: 'عرض التفاصيل',
+        accept: 'قبول',
+        reject: 'رفض',
+        noPartnerships: 'لم يتم العثور على شراكات.',
+        statusValues: {
+            PENDING: 'قيد الانتظار',
+            ACTIVE: 'نشط',
+            COMPLETED: 'مكتمل',
+            REJECTED: 'مرفوض'
+        }
+    },
+
+
+
+
+    legal_privacy: {
+        title: 'سياسة الخصوصية',
+        last_updated: 'آخر تحديث: ٢٥ أغسطس ٢٠٢٥',
+        introduction: 'مرحبًا بك في هم قدم! تشرح سياسة الخصوصية هذه كيف نقوم بجمع واستخدام والكشف عن معلوماتك عند استخدامك لمنصة إدارة العمل التعاوني الخاصة بنا ("الخدمة").',
+        sections: {
+            1: {
+                title: '١. المعلومات التي نجمعها',
+                content: `نقوم بجمع المعلومات التي تقدمها لنا مباشرة، ومعلومات من أطراف ثالثة، ومعلومات نجمعها تلقائيًا.
+            <br/><br/><strong>أ. المعلومات التي تقدمها لنا:</strong><br/>
+            - <strong>معلومات الحساب:</strong> عند التسجيل، نجمع اسمك الكامل وعنوان بريدك الإلكتروني وكلمة المرور.<br/>
+            - <strong>معلومات الملف الشخصي:</strong> يمكنك اختيار تقديم معلومات إضافية مثل السيرة الذاتية وصورة الملف الشخصي وقائمة المهارات.<br/>
+            - <strong>المحتوى الذي ينشئه المستخدم:</strong> نجمع المحتوى الذي تنشئه في الخدمة، بما في ذلك المشاريع والمهام والمنشورات والتعليقات والرسائل.<br/>
+            - [cite_start]<strong>المعلومات المالية:</strong> إذا كنت تستخدم ميزاتنا المالية، فإننا نجمع معلومات حول الميزانيات والنفقات [cite: 531-532].<br/>
+            - [cite_start]<strong>التقييمات والتقارير:</strong> نجمع المعلومات التي تقدمها من خلال سجلات العمل واستطلاعات الفريق [cite: 544-545].<br/>
+            - <strong>الاتصالات:</strong> إذا اتصلت بنا مباشرة، فقد نتلقى معلومات إضافية.<br/><br/>
+            <strong>ب. معلومات من أطراف ثالثة:</strong><br/>
+            - <strong>تسجيل الدخول الاجتماعي:</strong> إذا قمت بتسجيل الدخول باستخدام خدمة تابعة لجهة خارجية (مثل Google أو GitHub)، فسنتلقى معلومات مثل اسمك وبريدك الإلكتروني من تلك الخدمة.<br/><br/>
+            <strong>ج. المعلومات التي نجمعها تلقائيًا:</strong><br/>
+            - <strong>بيانات السجل والاستخدام:</strong> نجمع معلومات حول كيفية استخدامك للخدمة، بما في ذلك عنوان IP ونوع المتصفح والصفحات التي تمت زيارتها.<br/>
+            - <strong>ملفات تعريف الارتباط:</strong> نستخدم ملفات تعريف الارتباط لتشغيل وتحسين تجربتك على الخدمة.`
+            },
+            2: {
+                title: '٢. كيف نستخدم معلوماتك',
+                content: 'نحن نستخدم المعلومات التي نجمعها لتوفير الخدمة وصيانتها وتحسينها، وإدارة حسابك، والتواصل معك، وتخصيص تجربتك، ومنع الأنشطة غير القانونية.'
+            },
+            3: {
+                title: '٣. كيف نشارك معلوماتك',
+                content: 'قد تتم مشاركة معلوماتك مع مستخدمين آخرين (في مساحات العمل المشتركة)، ومقدمي خدمات من جهات خارجية (مثل مضيفي السحابة)، إذا اقتضى القانون ذلك، أو أثناء نقل الأعمال.'
+            },
+            4: {
+                title: '٤. أمن البيانات',
+                content: 'نحن ننفذ تدابير أمنية معقولة لحماية معلوماتك. ومع ذلك، لا يوجد نظام أمني منيع.'
+            },
+            5: {
+                title: '٥. حقوقك وخياراتك',
+                content: 'قد يكون لديك حقوق مثل الوصول إلى بياناتك الشخصية أو تصحيحها أو حذفها. يمكنك إدارة معلومات ملفك الشخصي من إعدادات حسابك.'
+            },
+            6: {
+                title: '٦. اتصل بنا',
+                content: 'إذا كانت لديك أي أسئلة حول سياسة الخصوصية هذه، فيرجى الاتصال بنا على [البريد الإلكتروني للاتصال].'
+            }
+        }
+    },
+    legal_terms: {
+        title: 'شروط الخدمة',
+        last_updated: 'آخر تحديث: ٢٥ أغسطس ٢٠٢٥',
+        introduction: 'يرجى قراءة شروط الخدمة هذه ("الشروط") بعناية قبل استخدام منصة هم قدم ("الخدمة"). إن وصولك إلى الخدمة واستخدامها مشروط بقبولك لهذه الشروط والامتثال لها.',
+        sections: {
+            1: {
+                title: '١. الحسابات',
+                content: 'عند إنشاء حساب، فإنك تضمن أن المعلومات التي تقدمها دقيقة وكاملة وحديثة. أنت مسؤول عن حماية كلمة المرور الخاصة بك وجميع الأنشطة التي تتم تحت حسابك.'
+            },
+            2: {
+                title: '٢. المحتوى الذي ينشئه المستخدم',
+                content: 'أنت تحتفظ بملكية كل المحتوى الذي تنشئه على الخدمة ("محتوى المستخدم"). من خلال توفير محتوى المستخدم، فإنك تمنحنا ترخيصًا عالميًا وغير حصري لاستضافة وتخزين وعرض هذا المحتوى لغرض تشغيل الخدمة وتحسينها. أنت مسؤول عن المحتوى الخاص بك ويجب ألا تنشر مواد غير قانونية أو منتهكة لحقوق الغير.'
+            },
+            3: {
+                title: '٣. الاستخدام المقبول',
+                content: 'أنت توافق على عدم استخدام الخدمة لانتهاك أي قوانين أو التعدي على حقوق الملكية الفكرية للآخرين أو تحميل فيروسات برامج.'
+            },
+            4: {
+                title: '٤. الملكية الفكرية',
+                content: 'الخدمة ومحتواها الأصلي (باستثناء محتوى المستخدم) وميزاتها ووظائفها هي وستظل ملكية حصرية لنا ولمرخصينا.'
+            },
+            5: {
+                title: '٥. الإنهاء',
+                content: 'يجوز لنا إنهاء حسابك أو تعليقه لأي سبب، بما في ذلك خرق هذه الشروط، دون إشعار مسبق.'
+            },
+            6: {
+                title: '٦. إخلاء المسؤولية وتحديدها',
+                content: 'يتم توفير الخدمة "كما هي" و "حسب توفرها". نحن لا نضمن أنها ستكون دون انقطاع أو خالية من الأخطاء. لن نكون مسؤولين عن أي أضرار غير مباشرة أو عرضية أو تبعية تنشأ عن استخدامك للخدمة.'
+            },
+            7: {
+                title: '٧. التغييرات على الشروط',
+                content: 'نحن نحتفظ بالحق في تعديل هذه الشروط في أي وقت. سنوفر إشعارًا قبل 30 يومًا على الأقل من أي تغييرات جوهرية.'
+            },
+            8: {
+                title: '٨. اتصل بنا',
+                content: 'إذا كانت لديك أي أسئلة حول هذه الشروط، فيرجى الاتصال بنا على [البريد الإلكتروني للاتصال].'
+            }
+        }
+    },
+
+
+
+    forms: {
+        registration_title: 'نموذج تسجيل هم‌قاز',
+        registration_desc: 'سجل لبدء مغامرتك في هم‌قاز.',
+        professionals_title: 'نموذج طلب متخصصي هم‌قاز',
+        professionals_desc: 'أكمل النموذج أدناه للانضمام إلى شبكة المتخصصين لدينا.',
+        feedback_title: 'نموذج الملاحظات',
+        feedback_desc: 'تساعدنا ملاحظاتك على تحسين هم‌قدم.',
+
+        fullName: 'الاسم الكامل',
+        email: 'البريد الإلكتروني',
+        phoneNumber: 'رقم الهاتف',
+        areaOfExpertise: 'مجال الخبرة',
+        yearsOfExperience: 'سنوات الخبرة',
+        portfolioLink: 'رابط معرض الأعمال (اختياري)',
+        feedbackType: 'نوع الملاحظات',
+        feedbackMessage: 'رسالتك',
+        submit: 'إرسال النموذج',
+        submitSuccess: 'تم إرسال النموذج بنجاح!',
+
+        feedbackType_bug: 'تقرير خطأ',
+        feedbackType_suggestion: 'اقتراح',
+        feedbackType_general: 'عام',
+
+        admin_title: 'إرسالات النماذج',
+        admin_select: 'حدد نموذجًا لعرض الإرسالات',
+        admin_noSubmissions: 'لم يتم العثور على إرسالات لهذا النموذج.',
+        admin_submittedBy: 'أرسلها',
+        admin_anonymous: 'مجهول',
+        admin_date: 'تاريخ الإرسال'
+    }
 };

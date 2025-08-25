@@ -32,6 +32,7 @@ const AdminLayout = ({ children }: { children: React.ReactNode; }) => {
     const navItems = [
         { href: "/admin/dashboard", icon: "LayoutDashboard", label: "داشبورد" },
         { href: "/admin/users", icon: "Users", label: "مدیریت کاربران" },
+        { href: "/admin/forms", icon: "ClipboardList", label: "نتایج فرم‌ها" }, // <-- ADD THIS LINE
         { href: "/admin/settings", icon: "Settings", label: "تنظیمات سیستمی" },
     ];
 

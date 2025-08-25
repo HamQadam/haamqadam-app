@@ -229,6 +229,11 @@ export const createApiClient = (notifier: Notifier, t: Translator) => {
         sendTelegramMessage: { service: 'CORE', path: '/admin/notify/telegram', method: 'POST' },
         getSettings: { service: 'CORE', path: '/admin/settings', method: 'GET' },
         updateSettings: { service: 'CORE', path: '/admin/settings', method: 'PUT' },
+
+        // --- Information ---
+        submitForm: { service: 'CORE', path: '/forms/submit', method: 'POST' },
+        getFormSubmissions: { service: 'CORE', path: '/forms/:formKey/submissions', method: 'GET' },
+
     };
 
     // Dynamically build the client object

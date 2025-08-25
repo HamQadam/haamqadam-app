@@ -27,7 +27,7 @@ const PublicProfile = () => {
     const [avatarFile, setAvatarFile] = useState<File | null>(null);
     const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
     const [skillInput, setSkillInput] = useState('');
-    const [isSubmitting, setIsSubmitting] = useState(false);
+    // const [isSubmitting, setIsSubmitting] = useState(false);
 
     // --- Effects ---
     useEffect(() => {
@@ -93,7 +93,7 @@ const PublicProfile = () => {
 
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        setIsSubmitting(true);
+        // setIsSubmitting(true);
         try {
             let profilePictureUrl = state.user?.profilePictureUrl;
 
@@ -122,7 +122,7 @@ const PublicProfile = () => {
         } catch (error) {
             console.error("Failed to update profile", error);
         } finally {
-            setIsSubmitting(false);
+            // setIsSubmitting(false);
         }
     };
 
