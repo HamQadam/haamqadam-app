@@ -1,4 +1,3 @@
-'use client';
 import { usePathname } from 'next/navigation';
 import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
