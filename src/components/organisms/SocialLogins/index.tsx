@@ -8,7 +8,7 @@ import { motion } from 'framer-motion';
 
 // import { FaGoogle } from "react-icons/fa"; // from Font Awesome
 import { FcGoogle } from "react-icons/fc";
-import {BACKEND_CORE_API_BASE_URL} from "@/lib/constants"; // from Flat Color Icons (multicolor)
+import {useEffect, useState} from "react";
 // import { SiGoogle } from "react-icons/si"; // from Simple Icons
 
 
@@ -18,11 +18,19 @@ const SocialLogins = () => {
     const isLogin = pathname.includes('/login');
     const titleKey = isLogin ? 'auth.orSignInWith' : 'auth.orSignUpWith';
 
-    const socialPlatforms = [
-        { name: 'GitHub', icon: 'Github', href: BACKEND_CORE_API_BASE_URL + '/oauth2/authorize/github' },
-        { name: 'Google', icon: 'Google', href: BACKEND_CORE_API_BASE_URL + '/oauth2/authorize/google' },
-        { name: 'LinkedIn', icon: 'Linkedin', href: BACKEND_CORE_API_BASE_URL + '/oauth2/authorize/linkedin' },
-    ];
+    const [socialPlatforms, setSocialPlatforms] = useState([])
+
+    useEffect(() => {
+        // alert(process.env);
+        const baseUrl = `https://${process.env.NODE_ENV === 'development' && 'stage.' }core.cityscape.ir`
+
+        setSocialPlatforms([
+            { name: 'GitHub', icon: 'Github', href: baseUrl + '/oauth2/authorize/github' },
+            { name: 'Google', icon: 'Google', href: baseUrl + '/oauth2/authorize/google' },
+            { name: 'LinkedIn', icon: 'Linkedin', href: baseUrl + '/oauth2/authorize/linkedin' },
+        ])
+    }, []);
+
 
     return (
         <motion.div variants={itemVariants}>
