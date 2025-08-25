@@ -1,3 +1,5 @@
+'use client';
+
 import { usePathname } from 'next/navigation';
 import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
@@ -5,7 +7,8 @@ import { itemVariants } from '../AuthCard';
 import { motion } from 'framer-motion';
 
 // import { FaGoogle } from "react-icons/fa"; // from Font Awesome
-import { FcGoogle } from "react-icons/fc"; // from Flat Color Icons (multicolor)
+import { FcGoogle } from "react-icons/fc";
+import {BACKEND_CORE_API_BASE_URL} from "@/lib/constants"; // from Flat Color Icons (multicolor)
 // import { SiGoogle } from "react-icons/si"; // from Simple Icons
 
 
@@ -16,9 +19,9 @@ const SocialLogins = () => {
     const titleKey = isLogin ? 'auth.orSignInWith' : 'auth.orSignUpWith';
 
     const socialPlatforms = [
-        { name: 'GitHub', icon: 'Github', href: process.env.BACKEND_CORE_API_BASE_URL + '/oauth2/authorize/github' },
-        { name: 'Google', icon: 'Google', href: process.env.BACKEND_CORE_API_BASE_URL + '/oauth2/authorize/google' },
-        { name: 'LinkedIn', icon: 'Linkedin', href: process.env.BACKEND_CORE_API_BASE_URL + '/oauth2/authorize/linkedin' },
+        { name: 'GitHub', icon: 'Github', href: BACKEND_CORE_API_BASE_URL + '/oauth2/authorize/github' },
+        { name: 'Google', icon: 'Google', href: BACKEND_CORE_API_BASE_URL + '/oauth2/authorize/google' },
+        { name: 'LinkedIn', icon: 'Linkedin', href: BACKEND_CORE_API_BASE_URL + '/oauth2/authorize/linkedin' },
     ];
 
     return (
