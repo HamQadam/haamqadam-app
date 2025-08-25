@@ -22,7 +22,7 @@ const SocialLogins = () => {
 
     useEffect(() => {
         // alert(process.env);
-        const baseUrl = `https://${process.env.NODE_ENV === 'development' && 'stage.' }core.cityscape.ir`
+        const baseUrl = `https://${process.env.NODE_ENV === 'development' ? 'stage.' : '' }core.cityscape.ir`
 
         setSocialPlatforms([
             { name: 'GitHub', icon: 'Github', href: baseUrl + '/oauth2/authorize/github' },
