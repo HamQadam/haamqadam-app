@@ -17,7 +17,6 @@ export function Toast({ message, type = 'success', duration = 4000, onDismiss }:
         const timer = setTimeout(() => {
             setIsExiting(true);
         }, duration);
-
         return () => clearTimeout(timer);
     }, [duration]);
 
@@ -28,15 +27,16 @@ export function Toast({ message, type = 'success', duration = 4000, onDismiss }:
         }
     }, [isExiting, onDismiss]);
 
-    const baseClasses = "flex w-full max-w-xs items-center rounded-lg p-4 text-sm font-medium shadow-lg";
-
+    // CHANGED: Replaced hardcoded type classes with theme-aware role-tag classes.
+    // The base styling is now managed by the 'role-tag' class itself.
     const typeClasses = {
-        success: 'bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300',
-        error: 'bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300',
-        warn: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/50 dark:text-yellow-300',
-        info: 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300',
+        success: 'role-tag-success',
+        error: 'role-tag-destructive', // Mapped 'error' to 'destructive' for consistency
+        warn: 'role-tag-warning',
+        info: 'role-tag-info',
     };
 
+    const baseClasses = "w-full max-w-xs p-4 text-sm font-medium shadow-lg role-tag";
     const animationClass = isExiting ? 'animate-fadeOut' : 'animate-fadeIn';
 
     return (

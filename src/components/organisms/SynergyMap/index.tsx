@@ -1,7 +1,8 @@
 "use client";
 
-import { useAppContext, User } from "@/context/AppContext";
+import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
+import {User} from "@/types";
 
 const getAvatar = (url: string | null, name: string) => {
     if (url) return url;
@@ -27,7 +28,7 @@ const SynergyColumn = ({ title, members, onMemberClick }: { title: string, membe
                                 {member.name}
                                 {member.role === 'admin' && <Icon name="Star" className="w-4 h-4 mr-2 text-yellow-400 fill-yellow-400" />}
                             </p>
-                            <p className="text-sm text-text-secondary">{t(`teamPage.synergy${member.role.charAt(0).toUpperCase() + member.role.slice(1)}`)}</p>
+                            <p className="text-sm text-muted-foreground">{t(`teamPage.synergy${member.role.charAt(0).toUpperCase() + member.role.slice(1)}`)}</p>
                         </div>
                     </div>
                 ))}

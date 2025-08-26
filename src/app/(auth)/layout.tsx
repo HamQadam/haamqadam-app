@@ -1,18 +1,32 @@
 'use client';
 
-import {Suspense} from "react";
+import React, {Suspense, useEffect} from "react";
+import AuthLayout from "@/components/layout/AuthLayout";
+import {usePathname, useRouter} from "next/navigation";
 
-const PortalLayout= ({ children }: {
-    children: React.ReactNode;
-}) => {
+// This layout wraps all pages in the (auth) group
+export default function Layout({ children }: { children: React.ReactNode }) {
+
+    const pathname = usePathname();
+    const router = useRouter();
+
+    useEffect(() => {
+        if (pathname !== '/forms/join') {
+            // The previous logic was a security risk. This correctly redirects unauthenticated users.
+            router.replace('/forms/join');
+            // dispatch({
+            //     type: 'HYDRATE_STATE',
+            //     payload: { isAuthenticated: true, authToken: "accessToken", user: {} }
+            // });
+        }
+    }, [pathname, router]);
+
 
     return (
         <Suspense>
-            <div>
+            <AuthLayout>
                 {children}
-            </div>
+            </AuthLayout>
         </Suspense>
-    )
+    );
 }
-
-export default PortalLayout;

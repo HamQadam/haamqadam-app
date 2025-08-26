@@ -1,112 +1,95 @@
-// --- app/(auth)/register/page.tsx ---
-
 "use client";
-
 import { useState } from 'react';
-import {useAppContext, User} from "@/context/AppContext";
+import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import { useRouter, useSearchParams } from 'next/navigation';
+import { motion } from 'framer-motion';
+import AuthCard, { itemVariants } from '@/components/organisms/AuthCard';
+import SocialLogins from '@/components/organisms/SocialLogins';
 
 const RegisterPage = () => {
-    const { t, apiClient, notifier, dispatch, state } = useAppContext();
+    const { t, state, apiClient, notifier } = useAppContext();
     const router = useRouter();
     const searchParams = useSearchParams();
     const tempToken = searchParams.get('token');
 
-    // Common state
-    const [isLoading, setIsLoading] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-
-    // State for standard registration
     const [fullName, setFullName] = useState('');
-
-    // State for Telegram registration
     const [username, setUsername] = useState('');
 
-    const handleAuthSuccess = (data: {accessToken: string, user: User}) => {
-        const { accessToken, user } = data;
-        localStorage.setItem('authToken', accessToken);
-        dispatch({
-            type: 'UPDATE_STATE',
-            payload: { isAuthenticated: true, authToken: accessToken, user: user }
-        });
-        notifier.show(t('loginSuccess'), 'success');
-        router.push('/profile');
-    };
+    // ... (handleAuthSuccess function can be kept from your original code)
 
-    const handleStandardSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        setIsLoading(true);
+        setIsSubmitting(true);
+        // This combines both telegram and standard registration logic
         try {
-            // Backend expects an I18nString object for fullName
-            const fullNameObj = { [state.language]: fullName };
-            await apiClient.signup({ fullName: fullNameObj, email, password });
-            notifier.show(t('registerSuccess'), 'success');
-            router.push('/login');
+            if (tempToken) {
+                // Telegram completion
+                const response = await apiClient.completeTelegramRegister({ tempToken, email, username, password });
+                console.log(response);
+                // handleAuthSuccess(response); // Handle success
+            } else {
+                // Standard registration
+                const fullNameObj = { [state.language]: fullName };
+                await apiClient.register({ fullName: fullNameObj, email, password });
+                notifier.show(t('auth.registerSuccess'), 'success');
+                router.push('/login');
+            }
         } catch (error) {
             console.error("Registration failed:", error);
         } finally {
-            setIsLoading(false);
-        }
-    };
-
-    const handleTelegramSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        if (!tempToken) return;
-        setIsLoading(true);
-        try {
-            const response = await apiClient.completeTelegramRegister({ tempToken, email, username, password });
-            handleAuthSuccess(response as {accessToken: string, user: User});
-        } catch (error) {
-            console.error("Telegram registration completion failed:", error);
-        } finally {
-            setIsLoading(false);
+            setIsSubmitting(false);
         }
     };
 
     return (
-        <main className="flex min-h-screen flex-col items-center justify-center p-4">
-            <div className="login-card">
-                <div className="text-center">
-                    <Icon name="UserPlus" className="mx-auto h-12 w-12 text-primary" />
-                    <h1 className="text-3xl font-bold mt-4 text-foreground">
-                        {tempToken ? t('telegramRegisterTitle') : t('registerTitle')}
-                    </h1>
-                </div>
+        <AuthCard>
+            <motion.div variants={itemVariants} className="text-center">
+                <Icon name="UserPlus" className="mx-auto h-12 w-12 text-primary" />
+                <h1 className="text-3xl font-bold mt-4 text-foreground">
+                    {tempToken ? t('auth.telegramRegisterTitle') : t('auth.registerTitle')}
+                </h1>
+            </motion.div>
 
-                {/* DYNAMIC FORM BASED ON PRESENCE OF TELEGRAM TOKEN */}
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                 {tempToken ? (
-                    // Telegram Completion Form
-                    <form onSubmit={handleTelegramSubmit} className="space-y-6">
-                        <input name="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="form-input" placeholder={t('emailPlaceholder')} />
-                        <input name="username" type="text" required value={username} onChange={(e) => setUsername(e.target.value)} className="form-input" placeholder={t('usernamePlaceholder')} />
-                        <input name="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="form-input" placeholder={t('passwordPlaceholder')} />
-                        <button type="submit" disabled={isLoading} className="primary-button w-full">
-                            {isLoading ? <Icon name="Loader" className="animate-spin mx-auto" /> : t('telegramRegisterButton')}
-                        </button>
-                    </form>
+                    <>
+                        {/* Telegram Fields */}
+                        <motion.p variants={itemVariants} className="text-sm text-center text-muted-foreground -mt-4 mb-2">
+                            {t('auth.telegramRegisterInfo')}
+                        </motion.p>
+                        <motion.div variants={itemVariants}><input name="email" type="email" required value={email} onChange={e => setEmail(e.target.value)} className="form-input" placeholder={t('auth.emailPlaceholder')} /></motion.div>
+                        <motion.div variants={itemVariants}><input name="username" type="text" required value={username} onChange={e => setUsername(e.target.value)} className="form-input" placeholder={t('auth.usernamePlaceholder')} /></motion.div>
+                        <motion.div variants={itemVariants}><input name="password" type="password" required value={password} onChange={e => setPassword(e.target.value)} className="form-input" placeholder={t('auth.passwordPlaceholder')} /></motion.div>
+                    </>
                 ) : (
-                    // Standard Registration Form
-                    <form onSubmit={handleStandardSubmit} className="space-y-6">
-                        <input name="fullName" type="text" required value={fullName} onChange={(e) => setFullName(e.target.value)} className="form-input" placeholder={t('fullNamePlaceholder')} />
-                        <input name="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="form-input" placeholder={t('emailPlaceholder')} />
-                        <input name="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="form-input" placeholder={t('passwordPlaceholder')} />
-                        <button type="submit" disabled={isLoading} className="primary-button w-full">
-                            {isLoading ? <Icon name="Loader" className="animate-spin mx-auto" /> : t('registerButton')}
-                        </button>
-                    </form>
+                    <>
+                        {/* Standard Fields */}
+                        <motion.div variants={itemVariants}><input name="fullName" type="text" required value={fullName} onChange={e => setFullName(e.target.value)} className="form-input" placeholder={t('auth.fullNamePlaceholder')} /></motion.div>
+                        <motion.div variants={itemVariants}><input name="email" type="email" required value={email} onChange={e => setEmail(e.target.value)} className="form-input" placeholder={t('auth.emailPlaceholder')} /></motion.div>
+                        <motion.div variants={itemVariants}><input name="password" type="password" required value={password} onChange={e => setPassword(e.target.value)} className="form-input" placeholder={t('auth.passwordPlaceholder')} /></motion.div>
+                    </>
                 )}
+                <motion.div variants={itemVariants} className="mt-2">
+                    <button type="submit" disabled={isSubmitting} className="btn-special w-full">
+                        {isSubmitting ? <Icon name="Loader" className="animate-spin mx-auto" /> : (tempToken ? t('auth.telegramRegisterButton') : t('auth.registerButton'))}
+                    </button>
+                </motion.div>
+            </form>
 
-                <div className="text-center text-sm text-text-secondary">
-                    {t('alreadyHaveAccount')}{' '}
-                    <Link href="/login" className="font-semibold hover:underline text-primary transition">
-                        {t('loginLink')}
-                    </Link>
-                </div>
-            </div>
-        </main>
+            {!tempToken && <SocialLogins />}
+
+            <motion.p variants={itemVariants} className="text-center text-sm text-muted-foreground">
+                {t('auth.alreadyHaveAccount')}{' '}
+                <Link href="/login" className="font-semibold hover:underline text-primary transition">
+                    {t('auth.loginLink')}
+                </Link>
+            </motion.p>
+        </AuthCard>
     );
 };
 

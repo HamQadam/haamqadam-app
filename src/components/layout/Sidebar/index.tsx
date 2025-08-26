@@ -1,0 +1,185 @@
+/**
+ * @file Sidebar component and its content, restructured to reflect the new UX philosophy.
+ * @description The sidebar now uses categorized sections for "Collaboration" and "Workflow"
+ * to provide a clear mental map for desktop users, mirroring the mobile hub structure.
+ * @version 4.0.0
+ */
+"use client";
+
+import { useAppContext } from "@/context/AppContext";
+import Icon from "@/components/atoms/Icon";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {motion, AnimatePresence, Variants} from 'framer-motion';
+
+// --- Animation Variants (unchanged but essential) ---
+const textVariant: Variants = {
+    hidden: { opacity: 0, x: -10, transition: { duration: 0.2, ease: 'easeOut' } },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.2, delay: 0.15, ease: 'easeIn' } },
+};
+
+const navContainerVariant = {
+    hidden: {},
+    visible: { transition: { staggerChildren: 0.04 } }
+};
+
+const navItemVariant = {
+    hidden: { opacity: 0, y: -10 },
+    visible: { opacity: 1, y: 0 },
+};
+
+/**
+ * Represents the type of an item in the sidebar navigation.
+ * Can be a link, a divider, or a header for a section.
+ */
+type NavItem =
+    | { type: 'link'; href: string; icon: React.ComponentProps<typeof Icon>['name']; labelKey: string; }
+    | { type: 'divider'; }
+    | { type: 'header'; labelKey: string; };
+
+
+// --- Restructured Navigation Items ---
+const navItems: NavItem[] = [
+    { type: 'link', href: "/panel/home", icon: "House", labelKey: "sidebar.home" },
+    { type: 'divider' },
+
+    // --- Collaboration Hub ---
+    { type: 'header', labelKey: 'sidebar.collaborationHub' },
+    { type: 'link', href: "/panel/communication", icon: "MessageSquare", labelKey: "sidebar.communication" },
+    { type: 'link', href: "/panel/events", icon: "CalendarDays", labelKey: "sidebar.events" },
+    { type: 'link', href: "/panel/teams", icon: "Users", labelKey: "sidebar.teams" },
+    { type: 'link', href: "/panel/partnerships", icon: "Handshake", labelKey: "sidebar.partnerships" },
+    { type: 'link', href: "/panel/leaderboard", icon: "Trophy", labelKey: "sidebar.leaderboard" },
+    { type: 'divider' },
+
+    // --- Workflow Hub ---
+    { type: 'header', labelKey: 'sidebar.workflowHub' },
+    { type: 'link', href: "/panel/projects", icon: "FolderKanban", labelKey: "sidebar.projects" },
+    { type: 'link', href: "/panel/board", icon: "SquareKanban", labelKey: "sidebar.board" },
+    { type: 'link', href: "/panel/tasks", icon: "ListTodo", labelKey: "sidebar.tasks" },
+    { type: 'link', href: "/panel/timelines", icon: "SquareChartGantt", labelKey: "sidebar.timeline" },
+    { type: 'link', href: "/panel/docs", icon: "FileText", labelKey: "sidebar.docs" },
+    { type: 'link', href: "/panel/reports", icon: "ChartBar", labelKey: "sidebar.reports" },
+    { type: 'link', href: "/panel/analysis", icon: "ChartBar", labelKey: "sidebar.analysis" },
+    { type: 'link', href: "/panel/financials", icon: "Landmark", labelKey: "sidebar.financials" },
+    { type: 'divider' },
+
+    // --- Personal Section ---
+    { type: 'link', href: "/panel/profile", icon: "User", labelKey: "sidebar.profile" },
+    { type: 'link', href: "/panel/settings", icon: "Settings", labelKey: "sidebar.settings" },
+];
+
+
+export const SidebarContent = () => {
+    const { state, dispatch, t } = useAppContext();
+    const { isSidebarCollapsed } = state;
+    const pathname = usePathname();
+    const isRTL = t("dir") === 'rtl';
+
+    const renderNavItem = (item: NavItem) => {
+        if (item.type === 'link') {
+            return (
+                <Link
+                    onClick={() => dispatch({ type: 'SET_MOBILE_MENU', payload: false })}
+                    href={item.href}
+                    className={`sidebar-link gap-4 ${pathname.startsWith(item.href) ? 'active' : ''} ${isSidebarCollapsed ? 'justify-center' : ''}`}
+                    title={t(item.labelKey) as string}
+                >
+                    <Icon name={item.icon} className="w-5 h-5 shrink-0" />
+                    <AnimatePresence>
+                        {!isSidebarCollapsed && (
+                            <motion.span
+                                variants={textVariant}
+                                initial="hidden"
+                                animate="visible"
+                                exit="hidden"
+                                className="font-semibold whitespace-nowrap"
+                            >
+                                {t(item.labelKey)}
+                            </motion.span>
+                        )}
+                    </AnimatePresence>
+                </Link>
+            );
+        }
+        if (item.type === 'header') {
+            return (
+                <AnimatePresence>
+                    {!isSidebarCollapsed && (
+                        <motion.h3
+                            variants={textVariant}
+                            className="px-4 pt-4 pb-1 text-xs font-bold text-muted-foreground uppercase tracking-wider whitespace-nowrap"
+                        >
+                            {t(item.labelKey)}
+                        </motion.h3>
+                    )}
+                </AnimatePresence>
+            );
+        }
+        if (item.type === 'divider') {
+            return <div className={`my-2 border-t border-border/50 ${isSidebarCollapsed ? 'mx-4' : 'mx-2'}`}></div>;
+        }
+        return null;
+    };
+
+
+    return (
+        <div className="flex flex-col h-full bg-card overflow-hidden">
+            <div className={`flex items-center h-20 border-b border-border shrink-0 ${isSidebarCollapsed ? 'justify-center' : 'px-6'}`}>
+                <div className="flex items-center gap-3">
+                    <Icon name="Footprints" className="text-primary h-8 w-8 shrink-0" />
+                    <AnimatePresence>
+                        {!isSidebarCollapsed && (
+                            <motion.span
+                                variants={textVariant} initial="hidden" animate="visible" exit="hidden"
+                                className="text-2xl font-bold gradient-text whitespace-nowrap"
+                            >
+                                {t('appName')}
+                            </motion.span>
+                        )}
+                    </AnimatePresence>
+                </div>
+            </div>
+
+            <motion.nav
+                variants={navContainerVariant} initial="hidden" animate="visible"
+                className="flex-grow px-3 py-4 space-y-1 overflow-y-auto overflow-x-hidden"
+            >
+                {navItems.map((item, index) => (
+                    <motion.div variants={navItemVariant} key={index}>
+                        {renderNavItem(item)}
+                    </motion.div>
+                ))}
+            </motion.nav>
+
+            <div className="px-3 py-4 border-t border-border shrink-0 hidden sm:block">
+                <button
+                    onClick={() => dispatch({ type: 'TOGGLE_SIDEBAR_COLLAPSE' })}
+                    className={`sidebar-link w-full gap-4 ${isSidebarCollapsed ? 'justify-center' : ''}`}
+                    title={isSidebarCollapsed ? t('sidebar.expand') as string : t('sidebar.collapse') as string}
+                >
+                    <Icon name={isSidebarCollapsed ? (isRTL ? "PanelLeftOpen" : "PanelRightOpen") : (isRTL ? "PanelRightOpen" : "PanelLeftOpen")} className="w-6 h-6" />
+                </button>
+            </div>
+        </div>
+    );
+};
+
+const Sidebar = () => {
+    const { state, t } = useAppContext();
+    const { isSidebarCollapsed } = state;
+
+    return (
+        <motion.aside
+            className={`fixed top-0 inset-y-0 z-40 h-screen border-border
+                ${t("dir") === 'rtl' ? 'right-0 border-l' : 'left-0 border-r'}`
+            }
+            animate={{ width: isSidebarCollapsed ? '5rem' : '16rem' }}
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
+        >
+            <SidebarContent />
+        </motion.aside>
+    );
+};
+
+export default Sidebar;

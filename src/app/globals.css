@@ -1,283 +1,295 @@
-/* Tailwind base styles */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+@import './tokens.css';
+
+/*
+ * @file: src/app/globals.css
+ * @description: Global stylesheet for the application.
+ * This file establishes a powerful, multi-theme system using CSS Custom Properties (variables)
+ * and TailwindCSS's @layer directive for optimal organization.
+ * @version: 3.0.0
+ */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* === Root Variables and Theming === */
-:root {
-  /* Fonts */
-  --font-inter: 'Inter', sans-serif;
-  --font-vazirmatn: 'Vazirmatn', sans-serif;
+/*
+================================================================================
+  1. BASE & TYPOGRAPHY LAYER
+================================================================================
+  - Establishes foundational styles for the entire application.
+*/
+@layer base {
+  /*
+    NOTE: The harmful `* { @apply border-border; }` rule has been removed.
+    It caused performance issues and unintended visual artifacts. Borders should
+    be applied explicitly to components that need them.
+  */
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+  }
 
-  /* Light Theme */
-  --bg-primary: #f8fafc;
-  --bg-secondary: #ffffff;
-  --bg-tertiary: #f1f5f9;
-  --bg-header: rgba(241, 245, 249, 0.7);
-  --border-color: #e2e8f0;
-  --text-primary: #0f172a;
-  --text-secondary: #64748b;
-  --accent-primary: #8b5cf6;
-  --accent-primary-dark: #7c3aed;
-  --accent-secondary: #7c3aed;
-  --primary-foreground: #ffffff;
-}
-
-[data-theme="dark"] {
-  /* Dark Theme */
-  --bg-primary: #010409;
-  --bg-secondary: #0d1117;
-  --bg-tertiary: #161b22;
-  --bg-header: rgba(22, 27, 34, 0.7);
-  --border-color: #30363d;
-  --text-primary: #e6edf3;
-  --text-secondary: #7d8590;
-  --accent-primary: #bf8bff;
-  --accent-primary-dark: #8b5cf6;
-  --accent-secondary: #72f;
-  --primary-foreground: #e6edf3;
+  [dir="rtl"] body {
+    font-family: var(--font-persian);
+  }
+  [dir="ltr"] body {
+    font-family: var(--font-sans);
+  }
+  [lang="ar"] body, [lang="ar"] * {
+    font-family: var(--font-arabic);
+  }
 }
 
-/* === Base Body Styles === */
-body {
-  background-color: var(--bg-tertiary);
-  color: var(--text-primary);
-  scroll-behavior: smooth;
-  transition: background-color 0.3s, color 0.3s;
+/*
+================================================================================
+  2. COMPONENTS LAYER
+================================================================================
+  - Contains reusable, theme-aware component classes.
+*/
+@layer components {
+  /* --- Buttons --- */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-all duration-300 ease-in-out
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+    disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-3 text-base font-bold;
+    box-shadow: 0 0 15px -5px hsl(var(--primary) / 0.7);
+  }
+  .btn-primary:hover:not(:disabled) {
+    box-shadow: 0 0 25px -5px hsl(var(--primary));
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    @apply btn bg-secondary text-secondary-foreground hover:bg-secondary/80 px-6 py-3 text-base font-bold;
+  }
+
+  .btn-special {
+    @apply btn relative px-8 py-3 font-bold text-primary-foreground overflow-hidden isolation-auto;
+    background-color: hsl(var(--primary) / 0.8);
+    border: 1px solid hsl(var(--primary) / 0.9);
+    transition: all 0.3s ease-out;
+    box-shadow:
+            0 0 10px hsl(var(--accent) / 0.5),
+            0 0 20px hsl(var(--primary) / 0.4),
+            inset 0 0 5px hsl(var(--primary-foreground) / 0.3);
+  }
+  .btn-special::before {
+    content: '';
+    @apply absolute top-0 left-0 w-[200%] h-[200%] -z-10;
+    background:
+            radial-gradient(circle at 25% 25%, hsl(var(--accent)), transparent 40%),
+            radial-gradient(circle at 75% 75%, hsl(var(--primary)), transparent 40%);
+    animation: aurora-spin 12s linear infinite;
+    transition: opacity 0.4s ease;
+  }
+  .btn-special::after {
+    content: '';
+    @apply absolute top-[-100%] left-[-50%] w-[200%] h-[400%] z-[2];
+    background-image: linear-gradient(to right, transparent, hsl(var(--primary-foreground) / 0.2), transparent);
+    transform: rotate(25deg);
+    transition: top 0.6s ease-out;
+  }
+  .btn-special:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow:
+            0 0 20px hsl(var(--accent) / 0.7),
+            0 0 40px hsl(var(--primary) / 0.6),
+            inset 0 0 8px hsl(var(--primary-foreground) / 0.4);
+  }
+  .btn-special:hover::after {
+    top: 50%;
+  }
+
+  /* --- Forms --- */
+  .form-input {
+    @apply w-full rounded-lg border border-input bg-background/50 px-4 py-3 text-foreground transition-all duration-300 ease-in-out
+    placeholder:text-muted-foreground
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-transparent;
+    box-shadow: inset 0 2px 4px 0 hsl(var(--background) / 0.05);
+  }
+  .form-input:focus-visible {
+    box-shadow: 0 0 15px hsl(var(--ring) / 0.3);
+  }
+
+  /* --- Cards & Layout --- */
+  .section-card {
+    @apply rounded-lg border bg-card/80 text-card-foreground shadow-sm p-6 md:p-10 mb-10 relative;
+    /* backdrop-filter is a progressive enhancement for modern browsers */
+  }
+
+  .login-card {
+    @apply w-full max-w-md rounded-2xl border bg-card/60 p-8 shadow-2xl;
+    box-shadow: 0 25px 50px -12px hsl(var(--primary) / 0.25);
+  }
+
+  .member-card {
+    @apply flex flex-col items-center justify-center rounded-lg border bg-muted p-6 text-center transition-all duration-300 ease-in-out cursor-pointer;
+  }
+  .member-card:hover {
+    @apply border-primary shadow-2xl -translate-y-1;
+    box-shadow: 0 8px 25px hsl(var(--primary) / 0.3);
+  }
+  .member-avatar {
+    @apply w-20 h-20 rounded-full mb-4 object-cover border-4 border-background;
+  }
+
+  /* --- THEME-AWARE ROLE TAGS (REWRITTEN) --- */
+  /* These now use semantic color variables that must be defined in your themes. */
+  .role-tag {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-medium border;
+  }
+  .role-tag-success { @apply border-success text-success bg-success/10; }   /* e.g., for Backend */
+  .role-tag-info { @apply border-info text-info bg-info/10; }         /* e.g., for Frontend */
+  .role-tag-warning { @apply border-warning text-warning bg-warning/10; }   /* e.g., for Lead */
+  .role-tag-special { @apply border-special text-special bg-special/10; } /* e.g., for Design, Bot */
+  .role-tag-destructive { @apply border-destructive text-destructive bg-destructive/10; }
+
+  /* --- Synergy Map --- */
+  .synergy-column {
+    @apply rounded-lg border bg-muted/50 p-6;
+  }
+  .synergy-column-title {
+    @apply text-lg font-bold text-center border-b pb-3 mb-4 text-foreground;
+  }
+  .synergy-person-card {
+    @apply rounded-md p-3 border border-transparent transition-all duration-200 ease-in-out;
+  }
+  .synergy-person-card:hover {
+    @apply bg-card/80 border-border scale-[1.02];
+  }
+
+  /* --- Chat & Communication --- */
+  .panel-header {
+    @apply flex items-center justify-between border-b pb-4 mb-4;
+  }
+  .chat-header {
+    @apply flex shrink-0 items-center gap-4 border-b bg-muted/50 p-4;
+  }
+  .conversation-item {
+    @apply flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-colors duration-200 border border-transparent;
+  }
+  .conversation-item:hover {
+    @apply bg-muted;
+  }
+  .conversation-item.active {
+    /* When active, the parent sets the text color for all children. */
+    @apply bg-primary text-primary-foreground border-primary/50 shadow-lg;
+  }
+  .message-bubble {
+    @apply max-w-[75%] rounded-2xl px-5 py-3 mb-1 break-words;
+  }
+  .message-bubble.is-self {
+    @apply self-end bg-primary text-primary-foreground rounded-br-sm;
+  }
+  .message-bubble.is-other {
+    @apply self-start bg-muted rounded-bl-sm;
+  }
+  .chat-composer {
+    @apply border-t bg-muted/50 p-4;
+  }
+
+  /* --- Sidebar & Menu Styles --- */
+  .sidebar-link {
+    @apply flex items-center p-3 rounded-lg text-muted-foreground transition-all duration-200 font-semibold;
+  }
+  .sidebar-link:hover {
+    @apply bg-muted text-foreground;
+  }
+  .sidebar-link.active {
+    @apply bg-primary/10 text-primary;
+    box-shadow: inset 3px 0 0 0 hsl(var(--primary)); /* LTR */
+  }
+  [dir="rtl"] .sidebar-link.active {
+    box-shadow: inset -3px 0 0 0 hsl(var(--primary)); /* RTL */
+  }
+
+  .menu-item {
+    @apply flex items-center w-full p-2 text-sm rounded-md transition-colors ltr:text-left rtl:text-right;
+  }
+  .menu-item:hover {
+    @apply bg-muted text-foreground;
+  }
 }
 
-[dir="rtl"] body { font-family: var(--font-vazirmatn); }
-[dir="ltr"] body { font-family: var(--font-inter); }
-
-/* === Background Animation === */
-#background-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
-.ball { position: absolute; border-radius: 100%; opacity: 0.2; filter: blur(80px); animation: move-ball 25s infinite alternate; }
-[data-theme='light'] .ball { opacity: 0.4; filter: blur(100px); }
-.ball-1 { background: #58a6ff; width: 300px; height: 300px; top: 10%; left: 10%; }
-.ball-2 { background: #db61a2; width: 400px; height: 400px; top: 60%; left: 70%; animation-duration: 30s; }
-.ball-3 { background: #d2a8ff; width: 250px; height: 250px; top: 40%; left: 40%; animation-duration: 20s; }
-@keyframes move-ball { 0% { transform: translate(0, 0); } 100% { transform: translate(150px, -150px) scale(1.2); } }
-
-/* === Reusable Component Styles from Legacy App === */
-.gradient-text {
-  background: linear-gradient(to right, var(--accent-primary), var(--accent-primary-dark));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-fill-color: transparent;
+/* --- Progressive Enhancement for backdrop-filter (FIXED) --- */
+@supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {
+  .section-card {
+    @apply bg-card/80 backdrop-blur-md;
+  }
+  .login-card {
+    @apply bg-card/60 backdrop-blur-xl;
+  }
 }
 
-.section-card {
-  background-color: rgba(22, 27, 34, 0.8);
-  border: 1px solid var(--border-color);
-  border-radius: 1.5rem;
-  padding: 2.5rem;
-  margin-bottom: 2.5rem;
-  backdrop-filter: blur(10px);
-  transition: background-color 0.3s, border-color 0.3s;
-  position: relative;
+/*
+================================================================================
+  3. UTILITIES LAYER
+================================================================================
+  - Contains custom, single-purpose, theme-aware utility classes.
+*/
+@layer utilities {
+  .gradient-text {
+    color: hsl(var(--brand-start));
+    background-image: linear-gradient(to right, hsl(var(--brand-start)), hsl(var(--brand-end)), hsl(var(--brand-start)));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-fill-color: transparent;
+    animation: gradient-flow 8s ease-in-out infinite;
+  }
+
+  .touch-action-pan-y {
+    touch-action: pan-y;
+  }
+
+  /* Live Background Animation (Themeable) */
+  #background-wrap {
+    @apply fixed top-0 left-0 w-full h-full -z-10 overflow-hidden;
+  }
+  .ball {
+    @apply absolute rounded-full opacity-30 blur-3xl animate-move-ball;
+  }
+  [data-theme='light'] .ball {
+    @apply opacity-50 blur-[100px];
+  }
+  .ball-1 {
+    background-color: hsl(var(--bg-animation-1));
+    @apply w-72 h-72 top-[10%] left-[10%];
+  }
+  .ball-2 {
+    background-color: hsl(var(--bg-animation-2));
+    @apply w-96 h-96 top-[60%] left-[70%] [animation-delay:-5s] [animation-duration:30s];
+  }
+  .ball-3 {
+    background-color: hsl(var(--bg-animation-3));
+    @apply w-60 h-60 top-[40%] left-[40%] [animation-delay:-10s] [animation-duration:20s];
+  }
 }
 
-[data-theme='light'] .section-card {
-  background-color: rgba(255, 255, 255, 0.7);
+/*
+================================================================================
+  4. KEYFRAMES
+================================================================================
+*/
+@keyframes gradient-flow {
+  0% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+  100% { background-position: 0% center; }
 }
 
-.member-card {
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color);
-  border-radius: 1rem;
-  padding: 1.5rem;
-  text-align: center;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+@keyframes aurora-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-.member-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-  border-color: var(--accent-primary);
-}
-
-.member-avatar {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  margin: 0 auto 1rem;
-  object-fit: cover;
-  border: 3px solid var(--border-color);
-}
-
-/* === استایل یکپارچه و صحیح برای مودال (با افکت شیشه‌ای) === */
-.modal-glass-effect {
-  border-radius: 1.5rem; /* 24px */
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-  position: relative;
-}
-
-/* استایل مودال در تم تیره */
-[data-theme="dark"] .modal-glass-effect {
-  background-color: rgba(22, 27, 34, 0.8); /* رنگ پس‌زمینه کارت‌ها با شفافیت */
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(48, 54, 61, 0.7); /* بوردر محو */
-}
-
-/* استایل مودال در تم روشن */
-[data-theme="light"] .modal-glass-effect {
-  background-color: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--border-color);
-}
-.role-tag {
-  display: inline-block;
-  padding: 0.25rem 0.75rem; /* 4px 12px */
-  border-radius: 9999px; /* rounded-full */
-  font-size: 0.75rem; /* text-xs */
-  font-weight: 500; /* font-medium */
-  border: 1px solid;
-}
-.role-tag-lead, .role-tag-admin {
-  border-color: #facc15;
-  color: #facc15;
-  background-color: rgba(250, 204, 21, 0.1);
-}
-.role-tag-backend {
-  border-color: #34d399;
-  color: #34d399;
-  background-color: rgba(52, 211, 153, 0.1);
-}
-.role-tag-frontend, .role-tag-member {
-  border-color: #60a5fa;
-  color: #60a5fa;
-  background-color: rgba(96, 165, 250, 0.1);
-}
-.role-tag-design {
-  border-color: #c084fc;
-  color: #c084fc;
-  background-color: rgba(192, 132, 252, 0.1);
-}
-.role-tag-bot {
-  border-color: #f472b6;
-  color: #f472b6;
-  background-color: rgba(244, 114, 182, 0.1);
-}
-
-/* === استایل سفارشی برای ستون‌های نقشه هماهنگی === */
-.synergy-column {
-  background-color: rgba(13, 17, 23, 0.5); /* پس‌زمینه تیره‌تر و نیمه‌شفاف */
-  border: 1px solid var(--border-color);
-  border-radius: 1rem; /* 16px */
-  padding: 1.5rem; /* 24px */
-}
-
-/* برای حالت روشن */
-[data-theme="light"] .synergy-column {
-  background-color: var(--bg-secondary); /* پس‌زمینه سفید برای جدا شدن از پس‌زمینه اصلی */
-  border: 1px solid var(--border-color);
-}
-/* === استایل سفارشی برای عنوان ستون‌های نقشه هماهنگی === */
-.synergy-column-title {
-  color: var(--text-primary); /* استفاده از رنگ متن اصلی */
-  font-weight: 700; /* bold */
-  font-size: 1.125rem; /* text-lg */
-  border-bottom: 2px solid var(--border-color); /* بوردر همرنگ با بوردر اصلی */
-  padding-bottom: 0.75rem; /* pb-3 */
-  margin-bottom: 1rem; /* mb-4 */
-  text-align: center;
-}
-
-/* رنگ عنوان در حالت روشن */
-[data-theme="light"] .synergy-column-title {
-  color: var(--text-primary);
-}
-/* === استایل سفارشی برای کارت شخص در نقشه هماهنگی === */
-.synergy-person-card {
-  padding: 0.75rem; /* 12px */
-  border-radius: 0.5rem; /* 8px */
-  transition: all 0.2s ease-in-out;
-  border: 1px solid transparent;
-}
-
-/* استایل هاور برای تم تیره */
-[data-theme="dark"] .synergy-person-card:hover {
-  background-color: var(--bg-secondary); /* پس‌زمینه کمی روشن‌تر می‌شود */
-  border-color: var(--border-color);
-  transform: scale(1.02);
-}
-
-/* استایل هاور برای تم روشن */
-[data-theme="light"] .synergy-person-card:hover {
-  background-color: var(--bg-tertiary); /* پس‌زمینه کمی تیره‌تر (خاکستری ملایم) می‌شود */
-  border-color: var(--border-color);
-  transform: scale(1.02);
-}
-
-/* === استایل‌های دقیق و نهایی برای صفحه لاگین === */
-/* === استایل‌های دقیق و نهایی برای صفحه لاگین === */
-
-/* کارت اصلی لاگین */
-.login-card {
-  width: 100%;
-  max-width: 480px; /* ۱. کارت عریض‌تر شد */
-  padding: 2.5rem;
-  border-radius: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-[data-theme="dark"] .login-card {
-  background-color: rgba(22, 27, 34, 0.8);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--border-color);
-}
-[data-theme="light"] .login-card {
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-}
-
-/* فیلدهای ورودی فرم */
-.form-input {
-  width: 100%;
-  background-color: var(--bg-primary);
-  border: 1px solid var(--border-color);
-  border-radius: 0.5rem;
-  padding: 0.75rem 1rem; /* ۲. ارتفاع فیلدها کمی کمتر شد */
-  color: var(--text-primary);
-  transition: all 0.2s ease-in-out;
-  direction: ltr;
-}
-.form-input:focus {
-  outline: none;
-  border-color: var(--accent-secondary);
-  box-shadow: 0 0 0 3px rgba(114, 47, 255, 0.3);
-}
-
-/* دکمه اصلی */
-.primary-button {
-  padding-top: 0.75rem; /* ۲. ارتفاع دکمه کمی کمتر شد */
-  padding-bottom: 0.75rem;
-  font-size: 1.125rem;
-  font-weight: 700;
-  border-radius: 0.5rem;
-  color: var(--primary-foreground);
-  background-color: var(--accent-secondary);
-  box-shadow: 0 0 15px rgba(114, 47, 255, 0.5);
-  transition: all 0.2s ease-in-out;
-}
-.primary-button:hover:not(:disabled) {
-  background-color: var(--accent-primary-dark);
-  box-shadow: 0 0 25px rgba(114, 47, 255, 0.8);
-  transform: translateY(-2px);
-}
-.primary-button:disabled {
-  opacity: 0.5;
-  transform: none;
-  cursor: not-allowed;
+@keyframes move-ball {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(40vw, 20vh) rotate(90deg); }
+  50% { transform: translate(10vw, 50vh) rotate(180deg); }
+  75% { transform: translate(60vw, 10vh) rotate(270deg); }
+  100% { transform: translate(0, 0) rotate(360deg); }
 }
