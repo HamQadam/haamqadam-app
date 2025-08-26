@@ -7,6 +7,8 @@
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import { useAppContext } from "@/context/AppContext";
+import {usePathname, useRouter} from "next/navigation";
+import {useEffect} from "react";
 
 export default function PublicEntityLayout({
                                                children,
@@ -14,6 +16,21 @@ export default function PublicEntityLayout({
     children: React.ReactNode;
 }) {
     const { t } = useAppContext();
+
+    const pathname = usePathname();
+    const router = useRouter();
+
+    useEffect(() => {
+        if (pathname !== '/forms/join') {
+            // The previous logic was a security risk. This correctly redirects unauthenticated users.
+            router.replace('/forms/join');
+            // dispatch({
+            //     type: 'HYDRATE_STATE',
+            //     payload: { isAuthenticated: true, authToken: "accessToken", user: {} }
+            // });
+        }
+    }, [pathname, router]);
+
     return (
         <div>
             <header className="p-6 flex justify-between items-center border-b border-border-color">

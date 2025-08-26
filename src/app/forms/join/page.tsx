@@ -7,44 +7,42 @@
 
 "use client";
 
-import { useState, FormEvent } from 'react';
+import { useState } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import { motion } from 'framer-motion';
 import AuthCard, { itemVariants } from '@/components/organisms/AuthCard';
+import {SubmitHandler, useForm} from "react-hook-form";
+
+type Inputs = {
+    name: string;
+    contact: string;
+    skills?: string;
+    message?: string;
+};
 
 const JoinPage = () => {
-    const { t, apiClient } = useAppContext();
-    const [formData, setFormData] = useState({ name: '', contact: '', skills: '', message: '' });
+    const { t, apiClient, notifier } = useAppContext();
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [isSubmitted, setIsSubmitted] = useState(false);
+    const { register, handleSubmit} = useForm<Inputs>();
+    const [isSuccess, setIsSuccess] = useState(false);
 
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
-    };
-
-    const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
+    const onSubmit: SubmitHandler<Inputs> = async (data) => {
         setIsSubmitting(true);
         try {
-            // In a real app, you'd get the target project/team ID from URL params.
-            await apiClient.createMembershipRequest({
-                ...formData,
-                targetEntityType: 'PROJECT',
-                targetEntityId: 'default-project-id' // Placeholder
-            });
-            setIsSubmitted(true);
-        } catch (error) {
-            console.error("Join request failed:", error);
-            // The notifier from apiClient should handle showing the error to the user.
+            await apiClient.submitForm({ formKey: "hamaqaz-professionals", formData: data });
+            setIsSuccess(true);
+        } catch (error: any) {
+            console.log(error);
+            notifier.show("Failed to submit form.", "error");
         } finally {
             setIsSubmitting(false);
         }
     };
 
-    if (isSubmitted) {
+
+    if (isSuccess) {
         return (
             <AuthCard>
                 <motion.div variants={itemVariants} className="text-center p-4">
@@ -66,18 +64,18 @@ const JoinPage = () => {
                 <h1 className="text-3xl font-bold mt-4 text-foreground">{t('joinPage.formTitle')}</h1>
             </motion.div>
 
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+            <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
                 <motion.div variants={itemVariants}>
-                    <input name="name" required onChange={handleInputChange} className="form-input" placeholder={t('joinPage.fullName')} />
+                    <input name="name" {...register("name", { required: true })} className="form-input" placeholder={t('joinPage.fullName')} />
                 </motion.div>
                 <motion.div variants={itemVariants}>
-                    <input name="contact" required onChange={handleInputChange} className="form-input" placeholder={t('joinPage.contactInfo')} />
+                    <input name="contact" {...register("contact", { required: true })} className="form-input" placeholder={t('joinPage.contactInfo')} />
                 </motion.div>
                 <motion.div variants={itemVariants}>
-                    <input name="skills" required onChange={handleInputChange} className="form-input" placeholder={t('joinPage.skillsPlaceholder')} />
+                    <input name="skills" {...register("skills")} className="form-input" placeholder={t('joinPage.skillsPlaceholder')} />
                 </motion.div>
                 <motion.div variants={itemVariants}>
-                    <textarea name="message" onChange={handleInputChange} className="form-input h-24 resize-none" placeholder={t('joinPage.yourMessage')}></textarea>
+                    <textarea name="message" {...register("message")} className="form-input h-24 resize-none" placeholder={t('joinPage.yourMessage')}></textarea>
                 </motion.div>
                 <motion.div variants={itemVariants} className="mt-2">
                     <button type="submit" disabled={isSubmitting} className="btn-primary w-full">
