@@ -31,7 +31,7 @@ const JoinPage = () => {
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
         setIsSubmitting(true);
         try {
-            await apiClient.submitForm({ formKey: "hamaqaz-professionals", formData: data });
+            await apiClient.submitForm({ formKey: "join", formData: data });
             setIsSuccess(true);
         } catch (error: any) {
             console.log(error);
