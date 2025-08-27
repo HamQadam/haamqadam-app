@@ -8,16 +8,16 @@
 import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
-import {useRouter} from "next/navigation";
-import {useEffect} from "react";
+// import {useRouter} from "next/navigation";
+// import {useEffect} from "react";
 
 const LandingPage = () => {
     const { t } = useAppContext();
-    const router = useRouter();
+    // const router = useRouter();
 
-    useEffect(() => {
-        router.replace('/forms/join');
-    }, [router]);
+    // useEffect(() => {
+    //     router.replace('/forms/join');
+    // }, [router]);
 
 
     return (
