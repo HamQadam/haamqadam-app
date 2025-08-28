@@ -350,7 +350,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
                     const userProfile = await apiClient.getMe();
                     dispatch({
                         type: "LOGIN_SUCCESS",
-                        payload: { user: userProfile, token },
+                        payload: { user: userProfile.data, token },
                     });
                 } catch (error) {
                     console.error("Session validation failed:", error);

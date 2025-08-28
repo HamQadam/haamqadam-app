@@ -52,9 +52,9 @@ const PortalLayout = ({ children }: { children: React.ReactNode; }) => {
 
     const { isLoading, isAuthenticated, isMobileMenuOpen, isMobileView, isSidebarCollapsed } = state;
 
-    useEffect(() => {
-        router.replace('/ham-aghaz');
-    }, [router]);
+    // useEffect(() => {
+    //     router.replace('/ham-aghaz');
+    // }, [router]);
 
     // --- Critical Security Fix: Route Protection ---
     useEffect(() => {

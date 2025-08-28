@@ -19,9 +19,9 @@ const AdminLayout = ({ children }: { children: React.ReactNode; }) => {
     const router = useRouter();
 
 
-    useEffect(() => {
-        router.replace('/ham-aghaz');
-    }, [router]);
+    // useEffect(() => {
+    //     router.replace('/ham-aghaz');
+    // }, [router]);
 
 
     useEffect(() => {
