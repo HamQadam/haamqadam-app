@@ -7,6 +7,8 @@
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import { useAppContext } from "@/context/AppContext";
+import {useRouter} from "next/navigation";
+import {useEffect} from "react";
 // import {usePathname, useRouter} from "next/navigation";
 // import {useEffect} from "react";
 
@@ -16,6 +18,12 @@ export default function PublicEntityLayout({
     children: React.ReactNode;
 }) {
     const { t } = useAppContext();
+
+    const router = useRouter();
+
+    useEffect(() => {
+        router.replace('/ham-aghaz');
+    }, [router]);
 
     // const pathname = usePathname();
     // const router = useRouter();

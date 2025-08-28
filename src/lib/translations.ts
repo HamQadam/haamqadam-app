@@ -733,36 +733,173 @@ export const translations: Record<string, Translations> = {
             }
         },
 
-        forms: {
-            registration_title: 'فرم ثبت‌نام هم‌قاز',
-            registration_desc: 'برای شروع ماجراجویی خود در هم‌قاز ثبت‌نام کنید.',
-            professionals_title: 'فرم درخواست متخصصین هم‌قاز',
-            professionals_desc: 'برای پیوستن به شبکه متخصصین ما، فرم زیر را تکمیل کنید.',
-            feedback_title: 'فرم بازخورد',
-            feedback_desc: 'نظرات شما به ما در بهبود هم‌قدم کمک می‌کند.',
-
-            fullName: 'نام و نام خانوادگی',
-            email: 'ایمیل',
-            phoneNumber: 'شماره تماس',
-            areaOfExpertise: 'حوزه تخصص',
-            yearsOfExperience: 'سال‌های تجربه',
-            portfolioLink: 'لینک نمونه کار (اختیاری)',
-            feedbackType: 'نوع بازخورد',
-            feedbackMessage: 'پیام شما',
-            submit: 'ارسال فرم',
-            submitSuccess: 'فرم شما با موفقیت ارسال شد!',
-
-            feedbackType_bug: 'گزارش خطا',
-            feedbackType_suggestion: 'پیشنهاد',
-            feedbackType_general: 'عمومی',
-
-            admin_title: 'نتایج فرم‌ها',
-            admin_select: 'یک فرم را برای مشاهده نتایج انتخاب کنید',
-            admin_noSubmissions: 'هیچ پاسخی برای این فرم ثبت نشده است.',
-            admin_submittedBy: 'ارسال توسط',
-            admin_anonymous: 'ناشناس',
-            admin_date: 'تاریخ ارسال'
+        "time": {
+            "days": "روز",
+            "hours": "ساعت",
+            "minutes": "دقیقه",
+            "seconds": "ثانیه"
         },
+        "forms": {
+            "registration_title": "فرم ثبت‌نام دوره هم‌آغاز",
+            "registration_desc": "برای شروع ماجراجویی خود در دوره هم‌آغاز ثبت‌نام کنید.",
+            "professionals_title": "فرم درخواست متخصصین هم‌آغاز",
+            "professionals_desc": "برای پیوستن به شبکه متخصصین ما، فرم زیر را تکمیل کنید.",
+            "feedback_title": "فرم بازخورد",
+            "feedback_desc": "نظرات شما به ما در بهبود پلتفرم هم‌قدم کمک می‌کند.",
+            "fullName": "نام و نام خانوادگی",
+            "email": "ایمیل",
+            "phoneNumber": "شماره تماس",
+            "areaOfExpertise": "حوزه تخصص",
+            "yearsOfExperience": "سال‌های تجربه",
+            "portfolioLink": "لینک نمونه کار (اختیاری)",
+            "feedbackType": "نوع بازخورد",
+            "feedbackMessage": "پیام شما",
+            "submit": "ارسال فرم",
+            "submitSuccess": "فرم شما با موفقیت ارسال شد!",
+            "feedbackType_bug": "گزارش خطا",
+            "feedbackType_suggestion": "پیشنهاد",
+            "feedbackType_general": "عمومی",
+            "admin_title": "نتایج فرم‌ها",
+            "admin_select": "یک فرم را برای مشاهده نتایج انتخاب کنید",
+            "admin_noSubmissions": "هیچ پاسخی برای این فرم ثبت نشده است.",
+            "admin_submittedBy": "ارسال توسط",
+            "admin_anonymous": "ناشناس",
+            "admin_date": "تاریخ ارسال",
+            "back_to_course_page": "بازگشت به صفحه دوره",
+            "what_is_ham_aghaz": "دوره هم‌آغاز چیست؟",
+            "registration_not_started_title": "ثبت‌نام هنوز شروع نشده است",
+            "registration_not_started_desc": "زمان باقی‌مانده تا شروع ثبت‌نام:"
+        },
+        "ham_aghaz": {
+            "title": "دوره آموزشی هم‌آغاز",
+            "subtitle": "هم‌آغاز فقط یک دوره نیست، شروع یک مسیره! اینجا یاد می‌گیریم چطور در کنار هم به صورت تیمی رشد کنیم و برای چالش‌های دنیای واقعی کار آماده بشیم.",
+            "countdown_starts_in_title": "ثبت‌نام از ۲۰ شهریور شروع می‌شود!",
+            "countdown_starts_in_desc": "زمان باقی‌مانده تا شروع ثبت‌نام:",
+            "registration_open_title": "ثبت‌نام شروع شد!",
+            "countdown_ends_in_desc": "زمان باقی‌مانده تا پایان مهلت ثبت‌نام:",
+            "registration_closed_title": "ثبت‌نام به پایان رسید",
+            "registration_closed_desc": "از علاقه شما سپاسگزاریم. برای اطلاع از دوره‌های آینده ما را دنبال کنید.",
+            "cta_register": "ثبت‌نام در دوره",
+            "cta_professionals": "همکاری به‌عنوان متخصص",
+            "how_it_works": {
+                "title": "ساختار یادگیری پازلی چطور کار می‌کنه؟",
+                "items": {
+                    "0": {
+                        "icon": "🧩",
+                        "title": "تک جلسه (قطعه پازل)",
+                        "description": "هر جلسه یک مفهوم فنی و کاربرد مستقیم آن در تیم و پروژه را به شما آموزش می‌دهد."
+                    },
+                    "1": {
+                        "icon": "📦",
+                        "title": "کرش کورس (جعبه پازل)",
+                        "description": "مجموعه‌ای از جلسات که در انتهای آن، یک مینی‌پروژه عملی و قابل استفاده خواهید ساخت."
+                    },
+                    "2": {
+                        "icon": "🌿",
+                        "title": "مسیر یادگیری (شاخه درخت)",
+                        "description": "با گذراندن چند کرش‌کورس، برای یک نقش شغلی کامل با تمام مسئولیت‌هایش آماده می‌شوید."
+                    }
+                }
+            },
+            "learning_paths_title": "مسیرهای یادگیری و جلسات",
+            "learning_paths": {
+                "web": {
+                    "title": "توسعه وب (Full-Stack)",
+                    "icon": "Globe",
+                    "description": "ساخت کامل یک وب اپلیکیشن مدرن از صفر تا صد.",
+                    "crash_courses": {
+                        "frontend": {
+                            "title": "کرش کورس Front-End",
+                            "instructors": "مهدی قربانی",
+                            "sessions": {
+                                "0": { "title": "معرفی ابزارهای توسعه وب (DevTools)" },
+                                "1": { "title": "آشنایی با فریمورک‌های مدرن وب" },
+                                "2": { "title": "جلسه عملی: ساخت یک کامپوننت تعاملی" }
+                            }
+                        },
+                        "backend": {
+                            "title": "کرش کورس Back-End",
+                            "instructors": "مهدی قربانی",
+                            "sessions": {
+                                "0": { "title": "طراحی و پیاده‌سازی API" },
+                                "1": { "title": "کار با پایگاه داده و مدل‌سازی دیتا" }
+                            }
+                        }
+                    }
+                },
+                "ai": {
+                    "title": "هوش مصنوعی و شبکه عصبی",
+                    "icon": "BrainCircuit",
+                    "description": "ورود به دنیای یادگیری ماشین و شبکه‌های عصبی.",
+                    "crash_courses": {
+                        "neural_networks": {
+                            "title": "کرش کورس شبکه‌های عصبی",
+                            "instructors": "امید امینی، مهرشاد قدس",
+                            "sessions": {
+                                "0": { "title": "مقدمه‌ای بر یادگیری ماشین" },
+                                "1": { "title": "پیاده‌سازی یک شبکه عصبی ساده" }
+                            }
+                        }
+                    }
+                },
+                "systems": {
+                    "title": "سیستم‌ها و زیرساخت",
+                    "icon": "Server",
+                    "description": "آشنایی با طراحی سیستم و مدیریت سیستم‌عامل.",
+                    "crash_courses": {
+                        "system_design": {
+                            "title": "کرش کورس System Design",
+                            "instructors": "مهدیار امیدمقدمی",
+                            "sessions": {
+                                "0": { "title": "اصول طراحی سیستم‌های مقیاس‌پذیر" }
+                            }
+                        },
+                        "os": {
+                            "title": "کرش کورس سیستم عامل و LPIC",
+                            "instructors": "امیرمحمد شاهمرادی، عرفان سفری",
+                            "sessions": {
+                                "0": { "title": "مفاهیم پایه سیستم‌عامل لینوکس" },
+                                "1": { "title": "آمادگی برای آزمون LPIC-1" }
+                            }
+                        }
+                    }
+                },
+                "placeholder_devops": {
+                    "title": "زیرساخت و DevOps",
+                    "icon": "Container",
+                    "description": "اطلاعات این مسیر به زودی تکمیل می‌شود...",
+                    "crash_courses": {}
+                },
+                "placeholder_iot": {
+                    "title": "رباتیک و اینترنت اشیاء (IoT)",
+                    "icon": "Bot",
+                    "description": "اطلاعات این مسیر به زودی تکمیل می‌شود...",
+                    "crash_courses": {}
+                }
+            },
+            "instructors": {
+                "title": "مدرسین و منتورهای دوره",
+                "profiles": {
+                    "0": { "name": "مهدی قربانی", "imageUrl": "https://ui-avatars.com/api/?name=mahdi&background=8b5cf6&color=fff&bold=true" },
+                    "1": { "name": "امید امینی", "imageUrl": "https://ui-avatars.com/api/?name=omid&background=8b5cf6&color=fff&bold=true" },
+                    "2": { "name": "مهرشاد قدس", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
+                    "3": { "name": "مهدیار امیدمقدمی", "imageUrl": "https://ui-avatars.com/api/?name=mahdiyar&background=8b5cf6&color=fff&bold=true" },
+                    "4": { "name": "امیرمحمد شاهمرادی", "imageUrl": "https://ui-avatars.com/api/?name=amirmohammad&background=8b5cf6&color=fff&bold=true" },
+                    "5": { "name": "عرفان سفری", "imageUrl": "https://ui-avatars.com/api/?name=erfan&background=8b5cf6&color=fff&bold=true" }
+                }
+            },
+            "faq": {
+                "title": "سوالات متداول",
+                "items": {
+                    "0": { "q": "آیا شرکت در این دوره هزینه دارد؟", "a": "خیر، این دوره کاملاً رایگان است و با هدف ایجاد یک حرکت جمعی برای یادگیری برگزار می‌شود." },
+                    "1": { "q": "نحوه برگزاری جلسات چگونه است؟", "a": "جلسات عمدتاً به صورت مجازی و آنلاین (در بستر گوگل میت) برگزار می‌شوند و ممکن است ضبط شوند. در صورت امکان، دورهمی‌ها و جلسات حضوری در کلاس‌های دانشگاه نیز خواهیم داشت." },
+                    "2": { "q": "مدت زمان دوره چقدر است؟", "a": "دوره از اول مهر شروع شده و بسته به مسیر یادگیری انتخابی شما، بین یک تا دو ماه به طول می‌انجامد." },
+                    "3": { "q": "آیا در پایان دوره مدرک داده می‌شود؟", "a": "ما مدرک رسمی ارائه نمی‌دهیم، اما یک گواهی نمادین به عنوان یادبود به شرکت‌کنندگان اهدا خواهد شد. هدف اصلی، کسب مهارت عملی است." },
+                    "4": { "q": "آیا امکان استخدام یا ورود به تیم هم‌قدم وجود دارد؟", "a": "بله! در انتهای مسیر، بهترین و فعال‌ترین افراد را دعوت می‌کنیم تا به تیم‌های اصلی هم‌قدم اضافه شوند و در پروژه‌های بعدی کنار ما باشند." },
+                    "5": { "q": "پشتیبانی در طول دوره به چه صورت است؟", "a": "پشتیبانی از طریق وب‌سایت و ارتباط مستقیم با مدرسین و منتورهای هر بخش انجام خواهد شد." }
+                }
+            }
+        }
     },
     en: {
         dir: 'ltr',
@@ -1488,36 +1625,173 @@ export const translations: Record<string, Translations> = {
         },
 
 
-        forms: {
-            registration_title: 'Hamaqaz Registration Form',
-            registration_desc: 'Sign up to begin your adventure in Hamaqaz.',
-            professionals_title: 'Hamaqaz Professionals Application',
-            professionals_desc: 'Complete the form below to join our network of professionals.',
-            feedback_title: 'Feedback Form',
-            feedback_desc: 'Your feedback helps us improve Ham-Qadam.',
-
-            fullName: 'Full Name',
-            email: 'Email Address',
-            phoneNumber: 'Phone Number',
-            areaOfExpertise: 'Area of Expertise',
-            yearsOfExperience: 'Years of Experience',
-            portfolioLink: 'Portfolio Link (Optional)',
-            feedbackType: 'Feedback Type',
-            feedbackMessage: 'Your Message',
-            submit: 'Submit Form',
-            submitSuccess: 'Your form has been submitted successfully!',
-
-            feedbackType_bug: 'Bug Report',
-            feedbackType_suggestion: 'Suggestion',
-            feedbackType_general: 'General',
-
-            admin_title: 'Form Submissions',
-            admin_select: 'Select a form to view submissions',
-            admin_noSubmissions: 'No submissions found for this form.',
-            admin_submittedBy: 'Submitted By',
-            admin_anonymous: 'Anonymous',
-            admin_date: 'Submission Date'
+        "time": {
+            "days": "Days",
+            "hours": "Hours",
+            "minutes": "Minutes",
+            "seconds": "Seconds"
         },
+        "forms": {
+            "registration_title": "Ham-Aghaz Registration Form",
+            "registration_desc": "Register to start your adventure in the Ham-Aghaz course.",
+            "professionals_title": "Ham-Aghaz Professionals Application",
+            "professionals_desc": "Complete the form below to join our network of professionals.",
+            "feedback_title": "Feedback Form",
+            "feedback_desc": "Your feedback helps us improve the Ham-Qadam platform.",
+            "fullName": "Full Name",
+            "email": "Email Address",
+            "phoneNumber": "Phone Number",
+            "areaOfExpertise": "Area of Expertise",
+            "yearsOfExperience": "Years of Experience",
+            "portfolioLink": "Portfolio Link (Optional)",
+            "feedbackType": "Feedback Type",
+            "feedbackMessage": "Your Message",
+            "submit": "Submit Form",
+            "submitSuccess": "Your form has been submitted successfully!",
+            "feedbackType_bug": "Bug Report",
+            "feedbackType_suggestion": "Suggestion",
+            "feedbackType_general": "General Feedback",
+            "admin_title": "Form Submissions",
+            "admin_select": "Select a form to view its submissions",
+            "admin_noSubmissions": "No submissions have been recorded for this form yet.",
+            "admin_submittedBy": "Submitted by",
+            "admin_anonymous": "Anonymous",
+            "admin_date": "Submission Date",
+            "back_to_course_page": "Back to Course Page",
+            "what_is_ham_aghaz": "What is the Ham-Aghaz course?",
+            "registration_not_started_title": "Registration Has Not Started Yet",
+            "registration_not_started_desc": "Time remaining until registration opens:"
+        },
+        "ham_aghaz": {
+            "title": "The Ham-Aghaz Training Course",
+            "subtitle": "Ham-Aghaz isn't just a course, it's the beginning of a journey! Here, we learn how to grow together as a team and prepare for the challenges of the real professional world.",
+            "countdown_starts_in_title": "Registration Opens on September 11th!",
+            "countdown_starts_in_desc": "Time remaining until registration begins:",
+            "registration_open_title": "Registration is Now Open!",
+            "countdown_ends_in_desc": "Time remaining to enroll:",
+            "registration_closed_title": "Registration Has Closed",
+            "registration_closed_desc": "Thank you for your interest. Follow us for future course announcements.",
+            "cta_register": "Enroll in The Course",
+            "cta_professionals": "Join as a Professional",
+            "how_it_works": {
+                "title": "How Does The Puzzle Learning Model Work?",
+                "items": {
+                    "0": {
+                        "icon": "🧩",
+                        "title": "Single Session (Puzzle Piece)",
+                        "description": "Each session teaches you a technical concept and its direct application within a team and project."
+                    },
+                    "1": {
+                        "icon": "📦",
+                        "title": "Crash Course (Puzzle Box)",
+                        "description": "A collection of sessions at the end of which you will build a practical and reusable mini-project."
+                    },
+                    "2": {
+                        "icon": "🌿",
+                        "title": "Learning Path (Tree Branch)",
+                        "description": "By completing several crash courses, you'll be prepared for a complete job role with all its responsibilities."
+                    }
+                }
+            },
+            "learning_paths_title": "Learning Paths & Sessions",
+            "learning_paths": {
+                "web": {
+                    "title": "Full-Stack Web Development",
+                    "icon": "Globe",
+                    "description": "Build a complete modern web application from scratch.",
+                    "crash_courses": {
+                        "frontend": {
+                            "title": "Front-End Crash Course",
+                            "instructors": "Mehdi Ghorbani",
+                            "sessions": {
+                                "0": { "title": "Introduction to Web DevTools" },
+                                "1": { "title": "Exploring Modern Web Frameworks" },
+                                "2": { "title": "Hands-on Session: Building an Interactive Component" }
+                            }
+                        },
+                        "backend": {
+                            "title": "Back-End Crash Course",
+                            "instructors": "Mehdi Ghorbani",
+                            "sessions": {
+                                "0": { "title": "Designing and Implementing APIs" },
+                                "1": { "title": "Working with Databases & Data Modeling" }
+                            }
+                        }
+                    }
+                },
+                "ai": {
+                    "title": "Artificial Intelligence & Neural Networks",
+                    "icon": "BrainCircuit",
+                    "description": "Enter the world of machine learning and neural networks.",
+                    "crash_courses": {
+                        "neural_networks": {
+                            "title": "Neural Networks Crash Course",
+                            "instructors": "Omid Amini, Mehrshad Ghods",
+                            "sessions": {
+                                "0": { "title": "Introduction to Machine Learning" },
+                                "1": { "title": "Implementing a Simple Neural Network" }
+                            }
+                        }
+                    }
+                },
+                "systems": {
+                    "title": "Systems & Infrastructure",
+                    "icon": "Server",
+                    "description": "Learn about system design and operating system management.",
+                    "crash_courses": {
+                        "system_design": {
+                            "title": "System Design Crash Course",
+                            "instructors": "Mahdiyar Omid Moghaddami",
+                            "sessions": {
+                                "0": { "title": "Principles of Scalable System Design" }
+                            }
+                        },
+                        "os": {
+                            "title": "OS & LPIC Crash Course",
+                            "instructors": "Amirmohammad Shahmoradi, Erfan Safari",
+                            "sessions": {
+                                "0": { "title": "Fundamental Concepts of the Linux OS" },
+                                "1": { "title": "Preparation for the LPIC-1 Exam" }
+                            }
+                        }
+                    }
+                },
+                "placeholder_devops": {
+                    "title": "Infrastructure & DevOps",
+                    "icon": "Container",
+                    "description": "Information for this path will be available soon...",
+                    "crash_courses": {}
+                },
+                "placeholder_iot": {
+                    "title": "Robotics & IoT",
+                    "icon": "Bot",
+                    "description": "Information for this path will be available soon...",
+                    "crash_courses": {}
+                }
+            },
+            "instructors": {
+                "title": "Course Instructors & Mentors",
+                "profiles": {
+                    "0": { "name": "Mehdi Ghorbani", "imageUrl": "https://ui-avatars.com/api/?name=mahdi&background=8b5cf6&color=fff&bold=true" },
+                    "1": { "name": "Omid Amini", "imageUrl": "https://ui-avatars.com/api/?name=omid&background=8b5cf6&color=fff&bold=true" },
+                    "2": { "name": "Mehrshad Ghods", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
+                    "3": { "name": "Mahdiyar Omidmoghaddami", "imageUrl": "https://ui-avatars.com/api/?name=mahdiyar&background=8b5cf6&color=fff&bold=true" },
+                    "4": { "name": "Amirmohammad Shahmoradi", "imageUrl": "https://ui-avatars.com/api/?name=amirmohammad&background=8b5cf6&color=fff&bold=true" },
+                    "5": { "name": "Erfan Safari", "imageUrl": "https://ui-avatars.com/api/?name=erfan&background=8b5cf6&color=fff&bold=true" }
+                }
+            },
+            "faq": {
+                "title": "Frequently Asked Questions",
+                "items": {
+                    "0": { "q": "Is there a fee for this course?", "a": "No, this course is completely free and is held with the aim of creating a collective movement for learning." },
+                    "1": { "q": "How will the sessions be conducted?", "a": "Sessions will primarily be held virtually online (on Google Meet) and may be recorded. If possible, we will also have in-person gatherings and sessions in university classrooms." },
+                    "2": { "q": "How long is the course?", "a": "The course starts on September 23rd and will last for one to two months, depending on your chosen learning path." },
+                    "3": { "q": "Will a certificate be provided at the end?", "a": "We do not offer an official certificate, but a symbolic certificate will be awarded to participants as a memento. The main goal is to gain practical skills." },
+                    "4": { "q": "Is there an opportunity to join the HamQadam team?", "a": "Yes! At the end of the path, we will invite the best and most active individuals to join the core HamQadam teams and be with us in future projects." },
+                    "5": { "q": "What kind of support is available during the course?", "a": "Support will be provided through the website and direct communication with the instructors and mentors of each section." }
+                }
+            }
+        }
     },
     ar: {
         dir: 'rtl',
@@ -2249,34 +2523,171 @@ export const translations: Record<string, Translations> = {
 
 
 
-    forms: {
-        registration_title: 'نموذج تسجيل هم‌قاز',
-        registration_desc: 'سجل لبدء مغامرتك في هم‌قاز.',
-        professionals_title: 'نموذج طلب متخصصي هم‌قاز',
-        professionals_desc: 'أكمل النموذج أدناه للانضمام إلى شبكة المتخصصين لدينا.',
-        feedback_title: 'نموذج الملاحظات',
-        feedback_desc: 'تساعدنا ملاحظاتك على تحسين هم‌قدم.',
-
-        fullName: 'الاسم الكامل',
-        email: 'البريد الإلكتروني',
-        phoneNumber: 'رقم الهاتف',
-        areaOfExpertise: 'مجال الخبرة',
-        yearsOfExperience: 'سنوات الخبرة',
-        portfolioLink: 'رابط معرض الأعمال (اختياري)',
-        feedbackType: 'نوع الملاحظات',
-        feedbackMessage: 'رسالتك',
-        submit: 'إرسال النموذج',
-        submitSuccess: 'تم إرسال النموذج بنجاح!',
-
-        feedbackType_bug: 'تقرير خطأ',
-        feedbackType_suggestion: 'اقتراح',
-        feedbackType_general: 'عام',
-
-        admin_title: 'إرسالات النماذج',
-        admin_select: 'حدد نموذجًا لعرض الإرسالات',
-        admin_noSubmissions: 'لم يتم العثور على إرسالات لهذا النموذج.',
-        admin_submittedBy: 'أرسلها',
-        admin_anonymous: 'مجهول',
-        admin_date: 'تاريخ الإرسال'
+    "time": {
+        "days": "أيام",
+        "hours": "ساعات",
+        "minutes": "دقائق",
+        "seconds": "ثواني"
+    },
+    "forms": {
+        "registration_title": "نموذج التسجيل في دورة هم‌آغاز",
+        "registration_desc": "سجّل الآن لبدء مغامرتك في دورة هم‌آغاز.",
+        "professionals_title": "طلب انضمام المحترفين في هم‌آغاز",
+        "professionals_desc": " للانضمام إلى شبكة المحترفين لدينا، يرجى تعبئة النموذج أدناه.",
+        "feedback_title": "نموذج الملاحظات",
+        "feedback_desc": "تساعدنا ملاحظاتك على تحسين منصة هم‌قدم.",
+        "fullName": "الاسم الكامل",
+        "email": "البريد الإلكتروني",
+        "phoneNumber": "رقم الهاتف",
+        "areaOfExpertise": "مجال التخصص",
+        "yearsOfExperience": "سنوات الخبرة",
+        "portfolioLink": "رابط معرض الأعمال (اختياري)",
+        "feedbackType": "نوع الملاحظة",
+        "feedbackMessage": "رسالتك",
+        "submit": "إرسال النموذج",
+        "submitSuccess": "تم إرسال النموذج بنجاح!",
+        "feedbackType_bug": "الإبلاغ عن خطأ",
+        "feedbackType_suggestion": "اقتراح",
+        "feedbackType_general": "ملاحظات عامة",
+        "admin_title": "النماذج المستلمة",
+        "admin_select": "اختر نموذجًا لعرض بياناته",
+        "admin_noSubmissions": "لم يتم تسجيل أي بيانات لهذا النموذج حتى الآن.",
+        "admin_submittedBy": "أرسل بواسطة",
+        "admin_anonymous": "مجهول",
+        "admin_date": "تاريخ الإرسال",
+        "back_to_course_page": "العودة إلى صفحة الدورة",
+        "what_is_ham_aghaz": "ما هي دورة هم‌آغاز؟",
+        "registration_not_started_title": "التسجيل لم يبدأ بعد",
+        "registration_not_started_desc": "الوقت المتبقي حتى فتح باب التسجيل:"
+    },
+    "ham_aghaz": {
+        "title": "دورة هم‌آغاز التدريبية",
+        "subtitle": "هم‌آغاز ليست مجرد دورة، بل هي بداية رحلة! هنا، نتعلم كيف ننمو معًا كفريق ونستعد لتحديات عالم العمل الحقيقي.",
+        "countdown_starts_in_title": "يبدأ التسجيل في ١١ سبتمبر!",
+        "countdown_starts_in_desc": "الوقت المتبقي لبدء التسجيل:",
+        "registration_open_title": "باب التسجيل مفتوح الآن!",
+        "countdown_ends_in_desc": "الوقت المتبقي لانتهاء التسجيل:",
+        "registration_closed_title": "انتهى التسجيل",
+        "registration_closed_desc": "شكرًا لاهتمامك. تابعنا لمعرفة مواعيد الدورات القادمة.",
+        "cta_register": "سجل في الدورة",
+        "cta_professionals": "انضم كمحترف",
+        "how_it_works": {
+            "title": "كيف يعمل نموذج تعلم الألغاز (Puzzle)؟",
+            "items": {
+                "0": {
+                    "icon": "🧩",
+                    "title": "جلسة فردية (قطعة اللغز)",
+                    "description": "كل جلسة تعلمك مفهومًا تقنيًا وتطبيقه المباشر ضمن الفريق والمشروع."
+                },
+                "1": {
+                    "icon": "📦",
+                    "title": "دورة مكثفة (صندوق اللغز)",
+                    "description": "مجموعة من الجلسات التي ستبني في نهايتها مشروعًا صغيرًا عمليًا وقابلًا لإعادة الاستخدام."
+                },
+                "2": {
+                    "icon": "🌿",
+                    "title": "مسار تعليمي (غصن الشجرة)",
+                    "description": "من خلال إكمال عدة دورات مكثفة، ستكون مستعدًا لدور وظيفي كامل بجميع مسؤولياته."
+                }
+            }
+        },
+        "learning_paths_title": "المسارات التعليمية والجلسات",
+        "learning_paths": {
+            "web": {
+                "title": "تطوير الويب الكامل (Full-Stack)",
+                "icon": "Globe",
+                "description": "بناء تطبيق ويب حديث ومتكامل من الصفر.",
+                "crash_courses": {
+                    "frontend": {
+                        "title": "دورة الواجهات الأمامية (Front-End) المكثفة",
+                        "instructors": "مهدي قرباني",
+                        "sessions": {
+                            "0": { "title": "مقدمة إلى أدوات مطوري الويب (DevTools)" },
+                            "1": { "title": "استكشاف أطر عمل الويب الحديثة" },
+                            "2": { "title": "جلسة عملية: بناء مكون تفاعلي" }
+                        }
+                    },
+                    "backend": {
+                        "title": "دورة الواجهات الخلفية (Back-End) المكثفة",
+                        "instructors": "مهدي قرباني",
+                        "sessions": {
+                            "0": { "title": "تصميم وتنفيذ واجهات برمجة التطبيقات (APIs)" },
+                            "1": { "title": "التعامل مع قواعد البيانات ونمذجة البيانات" }
+                        }
+                    }
+                }
+            },
+            "ai": {
+                "title": "الذكاء الاصطناعي والشبكات العصبية",
+                "icon": "BrainCircuit",
+                "description": "ادخل إلى عالم تعلم الآلة والشبكات العصبية.",
+                "crash_courses": {
+                    "neural_networks": {
+                        "title": "دورة الشبكات العصبية المكثفة",
+                        "instructors": "اميد اميني، مهرشاد قدس",
+                        "sessions": {
+                            "0": { "title": "مقدمة في تعلم الآلة" },
+                            "1": { "title": "تنفيذ شبكة عصبية بسيطة" }
+                        }
+                    }
+                }
+            },
+            "systems": {
+                "title": "الأنظمة والبنية التحتية",
+                "icon": "Server",
+                "description": "تعرف على تصميم النظم وإدارة أنظمة التشغيل.",
+                "crash_courses": {
+                    "system_design": {
+                        "title": "دورة تصميم النظم (System Design) المكثفة",
+                        "instructors": "مهديار اميدمقدمي",
+                        "sessions": {
+                            "0": { "title": "مبادئ تصميم النظم القابلة للتوسع" }
+                        }
+                    },
+                    "os": {
+                        "title": "دورة أنظمة التشغيل و LPIC المكثفة",
+                        "instructors": "اميرمحمد شاهمرادي، عرفان سفری",
+                        "sessions": {
+                            "0": { "title": "المفاهيم الأساسية لنظام التشغيل لينكس" },
+                            "1": { "title": "التحضير لامتحان LPIC-1" }
+                        }
+                    }
+                }
+            },
+            "placeholder_devops": {
+                "title": "البنية التحتية و DevOps",
+                "icon": "Container",
+                "description": "سيتم توفير معلومات هذا المسار قريبًا...",
+                "crash_courses": {}
+            },
+            "placeholder_iot": {
+                "title": "الروبوتات وإنترنت الأشياء (IoT)",
+                "icon": "Bot",
+                "description": "سيتم توفير معلومات هذا المسار قريبًا...",
+                "crash_courses": {}
+            }
+        },
+        "instructors": {
+            "title": "مدربو ومرشدو الدورة",
+            "profiles": {
+                "0": { "name": "مهدي قرباني", "imageUrl": "https://ui-avatars.com/api/?name=mahdi&background=8b5cf6&color=fff&bold=true" },
+                "1": { "name": "اميد اميني", "imageUrl": "https://ui-avatars.com/api/?name=omid&background=8b5cf6&color=fff&bold=true" },
+                "2": { "name": "مهرشاد قدس", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
+                "3": { "name": "مهديار اميدمقدمي", "imageUrl": "https://ui-avatars.com/api/?name=mahdiar&background=8b5cf6&color=fff&bold=true" },
+                "4": { "name": "اميرمحمد شاهمرادي", "imageUrl": "https://ui-avatars.com/api/?name=amirmohammad&background=8b5cf6&color=fff&bold=true" },
+                "5": { "name": "عرفان صفري", "imageUrl": "https://ui-avatars.com/api/?name=erfan&background=8b5cf6&color=fff&bold=true" }
+            }
+        },
+        "faq": {
+            "title": "الأسئلة الشائعة",
+            "items": {
+                "0": { "q": "هل هناك رسوم لهذه الدورة؟", "a": "لا، هذه الدورة مجانية بالكامل وتقام بهدف خلق حركة جماعية للتعلم." },
+                "1": { "q": "كيف ستعقد الجلسات؟", "a": "ستعقد الجلسات بشكل أساسي عبر الإنترنت (على Google Meet) وقد يتم تسجيلها. إذا أمكن، سنعقد أيضًا لقاءات وجلسات حضورية في قاعات الجامعة." },
+                "2": { "q": "كم مدة الدورة؟", "a": "تبدأ الدورة في ٢٣ سبتمبر وتستمر لمدة شهر إلى شهرين، حسب المسار التعليمي الذي تختاره." },
+                "3": { "q": "هل سيتم تقديم شهادة في النهاية؟", "a": "نحن لا نقدم شهادة رسمية، ولكن سيتم منح شهادة رمزية للمشاركين كتذكار. الهدف الرئيسي هو اكتساب المهارات العملية." },
+                "4": { "q": "هل هناك فرصة للانضمام إلى فريق هم‌قدم؟", "a": "نعم! في نهاية المسار، سندعو أفضل الأفراد وأكثرهم نشاطًا للانضمام إلى فرق هم‌قدم الأساسية والمشاركة معنا في المشاريع المستقبلية." },
+                "5": { "q": "ما هو نوع الدعم المتاح خلال الدورة؟", "a": "سيتم توفير الدعم من خلال الموقع الإلكتروني والتواصل المباشر مع مدربي ومرشدي كل قسم." }
+            }
+        }
     }
 };

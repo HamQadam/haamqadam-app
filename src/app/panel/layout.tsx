@@ -52,16 +52,9 @@ const PortalLayout = ({ children }: { children: React.ReactNode; }) => {
 
     const { isLoading, isAuthenticated, isMobileMenuOpen, isMobileView, isSidebarCollapsed } = state;
 
-    // useEffect(() => {
-    //     if (pathname !== '/forms/join') {
-    //         // The previous logic was a security risk. This correctly redirects unauthenticated users.
-    //         router.replace('/forms/join');
-    //         // dispatch({
-    //         //     type: 'HYDRATE_STATE',
-    //         //     payload: { isAuthenticated: true, authToken: "accessToken", user: {} }
-    //         // });
-    //     }
-    // }, [pathname, router]);
+    useEffect(() => {
+        router.replace('/ham-aghaz');
+    }, [router]);
 
     // --- Critical Security Fix: Route Protection ---
     useEffect(() => {

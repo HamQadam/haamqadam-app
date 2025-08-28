@@ -8,7 +8,7 @@
 "use client";
 
 import { useEffect } from 'react';
-import {usePathname, useRouter} from 'next/navigation';
+import {useRouter} from 'next/navigation';
 import { useAppContext } from "@/context/AppContext";
 import LoadingComponent from "@/components/organisms/LoadingComponent";
 import Link from 'next/link';
@@ -18,18 +18,10 @@ const AdminLayout = ({ children }: { children: React.ReactNode; }) => {
     const { state } = useAppContext();
     const router = useRouter();
 
-    const pathname = usePathname();
 
     useEffect(() => {
-        if (pathname !== '/forms/join') {
-            // The previous logic was a security risk. This correctly redirects unauthenticated users.
-            router.replace('/forms/join');
-            // dispatch({
-            //     type: 'HYDRATE_STATE',
-            //     payload: { isAuthenticated: true, authToken: "accessToken", user: {} }
-            // });
-        }
-    }, [pathname, router]);
+        router.replace('/ham-aghaz');
+    }, [router]);
 
 
     useEffect(() => {
