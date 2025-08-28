@@ -834,7 +834,7 @@ export const translations: Record<string, Translations> = {
                     "crash_courses": {
                         "neural_networks": {
                             "title": "کرش کورس شبکه‌های عصبی",
-                            "instructors": "امید امینی، مهرشاد",
+                            "instructors": "امید امینی، مهرشاد اسدی",
                             "sessions": {
                                 "0": { "title": "مقدمه‌ای بر یادگیری ماشین" },
                                 "1": { "title": "پیاده‌سازی یک شبکه عصبی ساده" }
@@ -882,7 +882,7 @@ export const translations: Record<string, Translations> = {
                 "profiles": {
                     "0": { "name": "مهدی قربانی", "imageUrl": "https://ui-avatars.com/api/?name=mahdi&background=8b5cf6&color=fff&bold=true" },
                     "1": { "name": "امید امینی", "imageUrl": "https://ui-avatars.com/api/?name=omid&background=8b5cf6&color=fff&bold=true" },
-                    "2": { "name": "مهرشاد", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
+                    "2": { "name": "مهرشاد اسدی", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
                     "3": { "name": "مهدیار امیدمقدمی", "imageUrl": "https://ui-avatars.com/api/?name=mahdiyar&background=8b5cf6&color=fff&bold=true" },
                     "4": { "name": "امیرمحمد شاهمرادی", "imageUrl": "https://ui-avatars.com/api/?name=amirmohammad&background=8b5cf6&color=fff&bold=true" },
                     "5": { "name": "عرفان سفری", "imageUrl": "https://ui-avatars.com/api/?name=erfan&background=8b5cf6&color=fff&bold=true" }
@@ -1726,7 +1726,7 @@ export const translations: Record<string, Translations> = {
                     "crash_courses": {
                         "neural_networks": {
                             "title": "Neural Networks Crash Course",
-                            "instructors": "Omid Amini, Mehrshad",
+                            "instructors": "Omid Amini, Mehrshad Asadi",
                             "sessions": {
                                 "0": { "title": "Introduction to Machine Learning" },
                                 "1": { "title": "Implementing a Simple Neural Network" }
@@ -1774,7 +1774,7 @@ export const translations: Record<string, Translations> = {
                 "profiles": {
                     "0": { "name": "Mehdi Ghorbani", "imageUrl": "https://ui-avatars.com/api/?name=mahdi&background=8b5cf6&color=fff&bold=true" },
                     "1": { "name": "Omid Amini", "imageUrl": "https://ui-avatars.com/api/?name=omid&background=8b5cf6&color=fff&bold=true" },
-                    "2": { "name": "Mehrshad", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
+                    "2": { "name": "Mehrshad Asadi", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
                     "3": { "name": "Mahdiyar Omidmoghaddami", "imageUrl": "https://ui-avatars.com/api/?name=mahdiyar&background=8b5cf6&color=fff&bold=true" },
                     "4": { "name": "Amirmohammad Shahmoradi", "imageUrl": "https://ui-avatars.com/api/?name=amirmohammad&background=8b5cf6&color=fff&bold=true" },
                     "5": { "name": "Erfan Safari", "imageUrl": "https://ui-avatars.com/api/?name=erfan&background=8b5cf6&color=fff&bold=true" }
@@ -2624,7 +2624,7 @@ export const translations: Record<string, Translations> = {
                 "crash_courses": {
                     "neural_networks": {
                         "title": "دورة الشبكات العصبية المكثفة",
-                        "instructors": "اميد اميني، مهرشاد",
+                        "instructors": "اميد اميني، مهرشاد اسدی",
                         "sessions": {
                             "0": { "title": "مقدمة في تعلم الآلة" },
                             "1": { "title": "تنفيذ شبكة عصبية بسيطة" }
@@ -2672,7 +2672,7 @@ export const translations: Record<string, Translations> = {
             "profiles": {
                 "0": { "name": "مهدي قرباني", "imageUrl": "https://ui-avatars.com/api/?name=mahdi&background=8b5cf6&color=fff&bold=true" },
                 "1": { "name": "اميد اميني", "imageUrl": "https://ui-avatars.com/api/?name=omid&background=8b5cf6&color=fff&bold=true" },
-                "2": { "name": "مهرشاد", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
+                "2": { "name": "مهرشاد اسدی", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
                 "3": { "name": "مهديار اميدمقدمي", "imageUrl": "https://ui-avatars.com/api/?name=mahdiar&background=8b5cf6&color=fff&bold=true" },
                 "4": { "name": "اميرمحمد شاهمرادي", "imageUrl": "https://ui-avatars.com/api/?name=amirmohammad&background=8b5cf6&color=fff&bold=true" },
                 "5": { "name": "عرفان صفري", "imageUrl": "https://ui-avatars.com/api/?name=erfan&background=8b5cf6&color=fff&bold=true" }
