@@ -11,7 +11,6 @@ type Inputs = {
     fullName: string;
     email: string;
     areaOfExpertise: string;
-    yearsOfExperience: number;
     portfolioLink?: string;
 };
 
@@ -74,10 +73,6 @@ const HamaqazProfessionalsPage = () => {
                 <div>
                     <label className="input-label">{t('forms.areaOfExpertise')}</label>
                     <input {...register("areaOfExpertise", { required: true })} className="form-input mt-1" />
-                </div>
-                <div>
-                    <label className="input-label">{t('forms.yearsOfExperience')}</label>
-                    <input type="number" {...register("yearsOfExperience", { required: true, min: 0 })} className="form-input mt-1" />
                 </div>
                 <div>
                     <label className="input-label">{t('forms.portfolioLink')}</label>

@@ -43,7 +43,7 @@ const SocialLogins = () => {
                 {socialPlatforms.map(platform => (
                     <a
                         key={platform.name}
-                        href={`${platform.href}`}
+                        // href={`${platform.href}`}
                         className="btn-secondary flex items-center justify-center !p-3"
                         aria-label={`${t('auth.signInWith')} ${platform.name}`}
                     >

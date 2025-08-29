@@ -1,8 +1,8 @@
 /**
  * @file app/(website)/ham-aghaz/page.tsx
- * @version 3.0.0
- * @description Final version of the landing page for "Ham-Aghaz" based on the Puzzle 2.0 model,
- * featuring an interactive learning path tree and updated course details.
+ * @version 4.0.0
+ * @description Refactored landing page for "Ham-Aghaz" based on feedback.
+ * Shifts focus from a "course" to a "learning platform," simplifies the learning model to Skill Paths and single-session Crash Courses.
  */
 "use client";
 
@@ -14,7 +14,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 
-// --- CHILD COMPONENTS (kept in the same file for simplicity) ---
+// --- CHILD COMPONENTS (Refactored) ---
 
 const FAQItem = ({ item }: { item: { q: string; a: string } }) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -44,7 +44,10 @@ const FAQItem = ({ item }: { item: { q: string; a: string } }) => {
     );
 };
 
-const LearningPathComponent = ({ path }: { path: any }) => {
+// ## REFACTORED COMPONENT ##
+// This component now displays a simple list of crash courses under a skill path.
+// The concept of nested "sessions" has been removed.
+const SkillPathComponent = ({ path }: { path: any }) => {
     const [isOpen, setIsOpen] = useState(false);
     return (
         <div className="bg-card-foreground/5 rounded-xl border border-border overflow-hidden">
@@ -61,20 +64,20 @@ const LearningPathComponent = ({ path }: { path: any }) => {
             <AnimatePresence>
                 {isOpen && (
                     <motion.div initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} className="overflow-hidden">
-                        <div className="p-4 border-t border-border space-y-4">
+                        <div className="p-4 border-t border-border space-y-3">
+                            {/* Simplified loop: Directly maps over crash courses */}
                             {Object.values(path.crash_courses).map((course: any, index: number) => (
-                                <div key={index} className="p-4 rounded-lg bg-card border border-border/50">
-                                    <h4 className="font-semibold text-lg text-primary flex items-center gap-2"><Icon name="Package" className="h-5 w-5" />{course.title}</h4>
-                                    <p className="text-sm text-muted-foreground mt-1 mb-2">مدرسین: {course.instructors}</p>
-                                    <div className="pl-4 border-l-2 border-primary/20 space-y-1">
-                                        {Object.values(course.sessions).map((session: any, sIndex: number) => (
-                                            <p key={sIndex} className="text-card-foreground flex items-center gap-2">
-                                                <Icon name="Puzzle" className="h-4 w-4 text-muted-foreground" /> {session.title}
-                                            </p>
-                                        ))}
+                                <div key={index} className="p-3 rounded-lg bg-card border border-border/50 flex items-start gap-3">
+                                    <Icon name="PackageCheck" className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                                    <div>
+                                        <h4 className="font-semibold text-md text-foreground">{course.title}</h4>
+                                        <p className="text-sm text-muted-foreground">مدرسین: {course.instructors}</p>
                                     </div>
                                 </div>
                             ))}
+                            {Object.keys(path.crash_courses).length === 0 && (
+                                <p className="text-muted-foreground text-center p-4">کرش‌کورس‌های این مسیر به‌زودی اعلام خواهند شد.</p>
+                            )}
                         </div>
                     </motion.div>
                 )}
@@ -85,14 +88,12 @@ const LearningPathComponent = ({ path }: { path: any }) => {
 
 // --- MAIN PAGE COMPONENT ---
 
-const HamAghazCoursePage = () => {
+const HamAghazPage = () => {
     const { t } = useAppContext();
     const [pageState, setPageState] = useState<'before' | 'during' | 'after'>('before');
 
-    // --- DATES CONFIGURATION (UPDATED) ---
-    // Registration Start: 20 Shahrivar -> 11 September 2025
+    // --- DATES CONFIGURATION ---
     const registrationStartDate = "2025-09-11T09:00:00";
-    // Registration End: Day before course starts (22 September 2025)
     const registrationEndDate = "2025-09-22T23:59:59";
 
     useEffect(() => {
@@ -106,7 +107,6 @@ const HamAghazCoursePage = () => {
     }, []);
 
     const renderCountdownSection = () => {
-        // ... (countdown logic remains the same as previous version)
         switch (pageState) {
             case 'before':
                 return (
@@ -137,7 +137,8 @@ const HamAghazCoursePage = () => {
     };
 
     const howItWorksItems: any[] = Object.values(t('ham_aghaz.how_it_works.items') || {});
-    const learningPaths: any[] = Object.values(t('ham_aghaz.learning_paths') || {});
+    // Updated to fetch 'skill_paths'
+    const skillPaths: any[] = Object.values(t('ham_aghaz.skill_paths') || {});
     const instructors: any[] = Object.values(t('ham_aghaz.instructors.profiles') || {});
     const faqItems: any[] = Object.values(t('ham_aghaz.faq.items') || {});
 
@@ -151,7 +152,7 @@ const HamAghazCoursePage = () => {
             >
                 <Icon name="Rocket" className="mx-auto h-20 w-20 text-primary mb-4" />
                 <h1 className="text-5xl font-extrabold text-foreground tracking-tight">{t('ham_aghaz.title')}</h1>
-                <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground">{t('ham_aghaz.subtitle')}</p>
+                <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground" dangerouslySetInnerHTML={{ __html: t('ham_aghaz.subtitle') }}/>
             </motion.header>
 
             <motion.div
@@ -176,7 +177,7 @@ const HamAghazCoursePage = () => {
                 {/* --- HOW IT WORKS (PUZZLE MODEL) --- */}
                 <SectionCard>
                     <h2 className="text-3xl font-bold text-center mb-8 text-foreground">{t('ham_aghaz.how_it_works.title')}</h2>
-                    <div className="grid md:grid-cols-3 gap-8 text-center">
+                    <div className="grid md:grid-cols-2 gap-8 text-center">
                         {howItWorksItems.map((item, index) => (
                             <div key={index}>
                                 <div className="text-5xl mb-3">{item.icon}</div>
@@ -187,12 +188,12 @@ const HamAghazCoursePage = () => {
                     </div>
                 </SectionCard>
 
-                {/* --- LEARNING PATHS TREE --- */}
+                {/* --- SKILL PATHS --- */}
                 <SectionCard>
-                    <h2 className="text-3xl font-bold text-center mb-8 text-foreground">{t('ham_aghaz.learning_paths_title')}</h2>
+                    <h2 className="text-3xl font-bold text-center mb-8 text-foreground">{t('ham_aghaz.skill_paths_title')}</h2>
                     <div className="space-y-4">
-                        {learningPaths.map((path, index) => (
-                            <LearningPathComponent key={index} path={path} />
+                        {skillPaths.map((path, index) => (
+                            <SkillPathComponent key={index} path={path} />
                         ))}
                     </div>
                 </SectionCard>
@@ -224,4 +225,4 @@ const HamAghazCoursePage = () => {
     );
 };
 
-export default HamAghazCoursePage;
+export default HamAghazPage;
