@@ -7,9 +7,10 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import AuthCard, { itemVariants } from '@/components/organisms/AuthCard';
 import SocialLogins from '@/components/organisms/SocialLogins';
+import {User} from "@/types";
 
 const RegisterPage = () => {
-    const { t, state, apiClient, notifier } = useAppContext();
+    const { t, state, apiClient, notifier, dispatch} = useAppContext();
     const router = useRouter();
     const searchParams = useSearchParams();
     const tempToken = searchParams.get('token');
@@ -20,8 +21,49 @@ const RegisterPage = () => {
     const [fullName, setFullName] = useState('');
     const [username, setUsername] = useState('');
 
-    // ... (handleAuthSuccess function can be kept from your original code)
 
+
+    const handleAuthSuccess = (data: {accessToken: string, user: User}) => {
+        const { accessToken, user } = data;
+        localStorage.setItem('authToken', accessToken);
+        dispatch({
+            type: 'HYDRATE_STATE',
+            payload: { isAuthenticated: true, authToken: accessToken, user: user }
+        });
+        notifier.show(t('loginSuccess'), 'success');
+        router.push('/profile');
+    };
+
+    // const handleStandardSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    //     event.preventDefault();
+    //     setIsLoading(true);
+    //     try {
+    //         // Backend expects an I18nString object for fullName
+    //         const fullNameObj = { [state.language]: fullName };
+    //         await apiClient.signup({ fullName: fullNameObj, email, password });
+    //         notifier.show(t('registerSuccess'), 'success');
+    //         router.push('/login');
+    //     } catch (error) {
+    //         console.error("Registration failed:", error);
+    //     } finally {
+    //         setIsLoading(false);
+    //     }
+    // };
+    //
+    // const handleTelegramSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    //     event.preventDefault();
+    //     if (!tempToken) return;
+    //     setIsLoading(true);
+    //     try {
+    //         const response = await apiClient.completeTelegramRegister({ tempToken, email, username, password });
+    //         handleAuthSuccess(response as {accessToken: string, user: User});
+    //     } catch (error) {
+    //         console.error("Telegram registration completion failed:", error);
+    //     } finally {
+    //         setIsLoading(false);
+    //     }
+    // };
+    //
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         setIsSubmitting(true);
@@ -31,7 +73,7 @@ const RegisterPage = () => {
                 // Telegram completion
                 const response = await apiClient.completeTelegramRegister({ tempToken, email, username, password });
                 console.log(response);
-                // handleAuthSuccess(response); // Handle success
+                handleAuthSuccess(response); // Handle success
             } else {
                 // Standard registration
                 const fullNameObj = { [state.language]: fullName };

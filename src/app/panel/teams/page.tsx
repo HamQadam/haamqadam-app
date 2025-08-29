@@ -31,7 +31,8 @@ const TeamPage = () => {
             }
             try {
                 setIsLoading(true);
-                const fetchedTeam = await apiClient.getTeam(state.activeContext.id) as Team;
+                alert(state.activeContext.id);
+                const fetchedTeam = (await apiClient.getTeam(state.activeContext.id)).data as Team;
                 setTeam(fetchedTeam);
             } catch (error) {
                 console.error("Failed to fetch team data:", error);

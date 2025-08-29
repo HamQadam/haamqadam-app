@@ -25,10 +25,10 @@ const TaskListPage = () => {
             }
             try {
                 setIsLoading(true);
-                const fetchedTasks = await apiClient.getTasksForContext({
+                const fetchedTasks = (await apiClient.getTasksForContext({
                     contextType: state.activeContext.type,
                     contextId: state.activeContext.id,
-                }) as Task[];
+                })).data as Task[];
                 setTasks(fetchedTasks);
             } catch (error) {
                 console.error("Failed to fetch tasks:", error);
@@ -53,7 +53,7 @@ const TaskListPage = () => {
         };
         return (
             <span className={`px-3 py-1 text-xs font-semibold rounded-full ${styles[status]}`}>
-                {t(`boardPage.${status.toLowerCase()}`, { ns: 'fa' })}
+                {t(`board.${status.toLowerCase()}`, { ns: 'fa' })}
             </span>
         );
     };
@@ -62,9 +62,9 @@ const TaskListPage = () => {
         <div>
             <div className="flex justify-between items-center mb-8">
                 <h1 className="text-4xl font-black">{t('sidebar.tasks')}</h1>
-                <button className="special-button flex items-center gap-2">
+                <button className="btn-special flex items-center gap-2">
                     <Icon name="Plus" className="w-5 h-5" />
-                    {t('boardPage.newTask', { ns: 'fa' })}
+                    {t('board.newTask', { ns: 'fa' })}
                 </button>
             </div>
 

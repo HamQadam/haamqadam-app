@@ -56,8 +56,8 @@ const ProjectsPage = () => {
     return (
         <div>
             <div className="flex justify-between items-center mb-8">
-                <h1 className="text-4xl font-black">{t('context.projects')}</h1>
-                <button className="special-button flex items-center gap-2">
+                <h1 className="text-4xl font-black">{t('context.project')}</h1>
+                <button className="btn-special flex items-center gap-2">
                     <Icon name="Plus" className="w-5 h-5" />
                     ایجاد پروژه جدید
                 </button>
@@ -72,7 +72,7 @@ const ProjectsPage = () => {
                         </div>
                         <button
                             onClick={() => handleSelectProject(project)}
-                            className="primary-button w-full mt-4"
+                            className="btn-primary w-full mt-4"
                         >
                             انتخاب پروژه
                         </button>

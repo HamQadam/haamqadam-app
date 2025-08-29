@@ -35,7 +35,7 @@ const AdminFormsPage = () => {
         const fetchSubmissions = async () => {
             setIsLoading(true);
             try {
-                const data = await apiClient.getFormSubmissions(selectedForm);
+                const {data} = await apiClient.getFormSubmissions(selectedForm);
                 setSubmissions(data);
             } catch (error) {
                 console.error("Failed to fetch submissions:", error);

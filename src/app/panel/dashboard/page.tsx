@@ -36,11 +36,11 @@ const DashboardPage = () => {
             try {
                 setIsLoading(true);
                 // Fetch proposal sections (which are 'Post' entities)
-                const sections = await apiClient.getPosts({
+                const sections = (await apiClient.getPosts({
                     parentEntityType: 'PROJECT', // Or whatever the proposal is linked to
                     parentEntityId: state.activeContext.id,
                     postType: 'PROJECT_PROPOSAL'
-                }) as Post[];
+                })).data as Post[];
                 setProposalSections(sections);
 
                 // Fetch team members for the current context
@@ -76,7 +76,7 @@ const DashboardPage = () => {
                     <span className="gradient-text">{t('appName')}</span>
                 </h1>
                 {state.user?.role === 'admin' && (
-                    <button className="primary-button flex items-center gap-2">
+                    <button className="btn-primary flex items-center gap-2">
                         <Icon name="Plus" className="w-5 h-5"/> {t('proposalPage.addNewSection')}
                     </button>
                 )}
@@ -116,7 +116,7 @@ const DashboardPage = () => {
                 <p className="mb-6 max-w-2xl mx-auto text-text-secondary">{t('proposalPage.joinSectionDesc')}</p>
                 <Link
                     href="/join"
-                    className="special-button inline-flex items-center justify-center gap-3"
+                    className="btn-special inline-flex items-center justify-center gap-3"
                 >
                     <Icon name="ArrowLeft" className="w-6 h-6 rtl:rotate-180" />
                     <span>{t('proposalPage.joinButton')}</span>

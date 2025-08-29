@@ -210,7 +210,7 @@ const CommunicationPage = (): JSX.Element => {
                             {/* "Special Button" for primary action */}
                             <button
                                 onClick={() => handleCreateNew('conversation')}
-                                className="special-button flex items-center justify-center w-10 h-10 p-0 rounded-full"
+                                className="btn-special flex items-center justify-center w-10 h-10 p-0 rounded-full"
                                 aria-label={t('communicationPage.newConversation')}
                             >
                                 <Icon name="Plus" />

@@ -54,7 +54,7 @@ const ThemeSwitcher = ({ variant = 'default', onModalChange }: ThemeSwitcherProp
     }, [onModalChange]);
 
     // Explicitly type the theme argument for better type safety with the context function.
-    const handleSetTheme = useCallback((theme: 'light' | 'dark') => {
+    const handleSetTheme = useCallback((theme: 'ham-qadam-light' | 'ham-qadam-dark') => {
         setTheme(theme);
     }, [setTheme]);
 
@@ -62,20 +62,20 @@ const ThemeSwitcher = ({ variant = 'default', onModalChange }: ThemeSwitcherProp
 
     // Common props for the quick-switch buttons to reduce repetition.
     const lightButtonProps = {
-        onClick: () => handleSetTheme('light'),
+        onClick: () => handleSetTheme('ham-qadam-light'),
         'aria-label': t('theme.lightMode'),
-        'aria-pressed': state.theme === 'light',
+        'aria-pressed': state.theme === 'ham-qadam-light',
         className: `flex items-center justify-center p-2 rounded-md transition-colors ${
-            state.theme === 'light' ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-secondary'
+            state.theme === 'ham-qadam-light' ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-secondary'
         }`
     };
 
     const darkButtonProps = {
-        onClick: () => handleSetTheme('dark'),
+        onClick: () => handleSetTheme('ham-qadam-dark'),
         'aria-label': t('theme.darkMode'),
-        'aria-pressed': state.theme === 'dark',
+        'aria-pressed': state.theme === 'ham-qadam-dark',
         className: `flex items-center justify-center p-2 rounded-md transition-colors ${
-            state.theme === 'dark' ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-secondary'
+            state.theme === 'ham-qadam-dark' ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-secondary'
         }`
     };
 

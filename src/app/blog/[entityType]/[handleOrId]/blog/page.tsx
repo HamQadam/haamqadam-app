@@ -72,7 +72,7 @@ const BlogHomePage = () => {
                 ))}
             </div>
             <div className="text-center mt-12">
-                <Link href={`/${entityType}/${handleOrId}/blog/posts`} className="special-button">
+                <Link href={`/${entityType}/${handleOrId}/blog/posts`} className="btn-special">
                     مشاهده تمام پست‌ها
                 </Link>
             </div>

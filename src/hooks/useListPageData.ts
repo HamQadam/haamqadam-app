@@ -16,7 +16,7 @@ export function useListPageData<T = Record<string, unknown>>(
     const loadData = useCallback(async () => {
         setIsLoading(true);
         try {
-            const result = await apiClient[fetchAction](fetchParams);
+            const result = (await apiClient[fetchAction](fetchParams)).data;
             const dataArray = result && typeof result === "object" && !Array.isArray(result)
                 ? Object.values(result)
                 : result;

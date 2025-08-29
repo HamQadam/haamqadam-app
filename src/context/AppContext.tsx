@@ -48,7 +48,7 @@ type AppAction =
     | { type: "TOGGLE_SIDEBAR_COLLAPSE" }
     | { type: "SET_USER_MENU"; payload: boolean }
     | { type: "SET_MOBILE_MENU"; payload: boolean }
-    | { type: "SET_THEME"; payload: "light" | "dark" }
+    | { type: "SET_THEME"; payload: "ham-qadam-light" | "ham-qadam-dark" }
     | { type: "LOGIN_SUCCESS"; payload: { user: User; token: string } }
     | { type: "LOGOUT" }
     // --- NEW: Actions for the interaction system ---
@@ -68,7 +68,7 @@ type AppContextValue = {
     logout: () => void;
     changeLanguage: (newLang: 'fa' | 'en' | 'ar') => void;
     toggleTheme: () => void;
-    setTheme: (theme: "light" | "dark") => void;
+    setTheme: (theme: "ham-qadam-light" | "ham-qadam-dark") => void;
     setActiveContext: (context: AppContextT) => void;
     toggleSidebar: () => void;
 };
@@ -82,7 +82,7 @@ type AppContextValue = {
  */
 const initialState: AppState = {
     // UI State
-    theme: "dark",
+    theme: "ham-qadam-dark",
     language: "fa",
     isLoading: true, // App is loading/hydrating initial data
     isSidebarCollapsed: false,
@@ -258,7 +258,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     /**
      * @description Sets the application theme and persists it.
      */
-    const setTheme = useCallback((theme: "light" | "dark") => {
+    const setTheme = useCallback((theme: "ham-qadam-light" | "ham-qadam-dark") => {
         localStorage.setItem("theme", theme);
         document.documentElement.setAttribute('data-theme', theme);
         dispatch({ type: 'SET_THEME', payload: theme });
@@ -268,7 +268,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
      * @description Toggles the application theme between light and dark.
      */
     const toggleTheme = useCallback(() => {
-        const newTheme = state.theme === "dark" ? "light" : "dark";
+        const newTheme = state.theme === "ham-qadam-dark" ? "ham-qadam-light" : "ham-qadam-dark";
         setTheme(newTheme);
     }, [state.theme, setTheme]);
 
@@ -330,7 +330,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
      * Hydrates state from localStorage and validates the user's session token.
      */
     useEffect(() => {
-        const storedTheme = (localStorage.getItem("theme") as 'light' | 'dark') || "dark";
+        const storedTheme = (localStorage.getItem("theme") as 'ham-qadam-light' | 'ham-qadam-dark') || "ham-qadam-dark";
         const storedLanguage = (localStorage.getItem("language") as 'fa' | 'en' | 'ar') || "fa";
         const storedSidebarCollapse = localStorage.getItem('sidebarCollapsed') === 'true';
 

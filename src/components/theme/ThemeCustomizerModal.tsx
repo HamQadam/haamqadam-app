@@ -99,7 +99,7 @@ const ThemeCustomizerModal = ({ isOpen, onClose }: ThemeCustomizerModalProps) =>
     const handleSelect = useCallback((themeId: string) => {
         // The type of setTheme from context should be correctly inferred.
         // If it accepts a broader string, this is fine. If not, casting might be needed.
-        setTheme(themeId as "light" | "dark"); // Example of casting if needed
+        setTheme(themeId as "ham-qadam-light" | "ham-qadam-dark"); // Example of casting if needed
         onClose();
     }, [setTheme, onClose]);
 

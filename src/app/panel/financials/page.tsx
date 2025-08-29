@@ -73,7 +73,7 @@ const FinancialsPage = () => {
         <div>
             <div className="flex justify-between items-center mb-8">
                 <h1 className="text-4xl font-black">{t('sidebar.financials')}</h1>
-                <button className="special-button flex items-center gap-2">
+                <button className="btn-special flex items-center gap-2">
                     <Icon name="Plus" className="w-5 h-5" />
                     ثبت هزینه جدید
                 </button>

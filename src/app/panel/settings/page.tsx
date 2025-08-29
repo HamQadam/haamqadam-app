@@ -28,7 +28,7 @@ const SettingsPage = () => {
                                 <input type="password" placeholder="رمز عبور فعلی" className="form-input mt-2"/>
                                 <input type="password" placeholder="رمز عبور جدید" className="form-input mt-2"/>
                             </div>
-                            <button className="primary-button">ذخیره تغییرات</button>
+                            <button className="btn-primary">ذخیره تغییرات</button>
                         </div>
                     </div>
                 );
@@ -53,13 +53,13 @@ const SettingsPage = () => {
                             <button
                                 key={tab}
                                 onClick={() => setActiveTab(tab)}
-                                className={`w-full text-left px-4 py-2 rounded-lg font-semibold transition-colors ${
+                                className={`w-full text-start px-4 py-2 rounded-lg font-semibold transition-colors ${
                                     activeTab === tab
                                         ? 'bg-primary/10 text-primary'
                                         : 'hover:bg-bg-tertiary'
                                 }`}
                             >
-                                {t(`settings.${tab}`, { ns: 'fa' }) || tab.charAt(0).toUpperCase() + tab.slice(1)}
+                                {t(`settingsPage.tabs.${tab}`, { ns: 'fa' }) || tab.charAt(0).toUpperCase() + tab.slice(1)}
                             </button>
                         ))}
                     </nav>

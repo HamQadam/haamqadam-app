@@ -45,7 +45,7 @@ export default function NotFound() {
               The button now uses the `.btn-primary` component class, ensuring it's
               visually consistent with other primary actions across the application.
             */}
-            <Link href="/panel/dashboard" className="mt-8 btn-primary">
+            <Link href="/panel/home" className="mt-8 btn-primary">
                 <span>{t('errors.404.ctaButton')}</span>
             </Link>
         </div>

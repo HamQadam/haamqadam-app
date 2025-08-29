@@ -78,7 +78,7 @@ const SinglePostPage = () => {
                 </div>
                 <form className="mt-8 border-t border-border-color pt-6">
                     <textarea className="form-input h-28" placeholder="نظر خود را بنویسید..."></textarea>
-                    <button type="submit" className="primary-button mt-4">ارسال نظر</button>
+                    <button type="submit" className="btn-primary mt-4">ارسال نظر</button>
                 </form>
             </SectionCard>
         </article>

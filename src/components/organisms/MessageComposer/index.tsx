@@ -58,7 +58,7 @@ const MessageComposer = ({ onSendMessage }: MessageComposerProps) => {
                 {/* Voice/Send Button */}
                 {text ? (
                     // "Special Button" for the primary send action [cite: 22]
-                    <button type="submit" className="special-button !w-12 !h-12 !p-0 flex items-center justify-center rounded-full">
+                    <button type="submit" className="btn-special !w-12 !h-12 !p-0 flex items-center justify-center rounded-full">
                         <Icon name="Send" />
                     </button>
                 ) : (

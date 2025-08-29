@@ -31,7 +31,7 @@ const LandingPage = () => {
                     <span className="text-2xl font-bold gradient-text">{t('appName')}</span>
                 </div>
                 <div>
-                    <Link href="/login" className="secondary-button px-6 py-2">
+                    <Link href="/login" className="btn-secondary px-6 py-2">
                         {t('auth.login')}
                     </Link>
                 </div>
@@ -46,10 +46,10 @@ const LandingPage = () => {
                         {t('appDescription')} از ایده‌پردازی تا اجرا، تیم خود را هماهنگ نگه دارید و پروژه‌های خود را به بهترین شکل به سرانجام برسانید.
                     </p>
                     <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <Link href="/register" className="special-button w-full sm:w-auto">
+                        <Link href="/register" className="btn-special w-full sm:w-auto">
                             شروع کنید
                         </Link>
-                        <Link href="/features" className="secondary-button w-full sm:w-auto flex items-center justify-center gap-2">
+                        <Link href="/features" className="btn-secondary w-full sm:w-auto flex items-center justify-center gap-2">
                             <span>مشاهده امکانات</span>
                             <Icon name="ArrowLeft" className="w-5 h-5 rtl:rotate-180"/>
                         </Link>

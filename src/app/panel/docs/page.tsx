@@ -58,7 +58,7 @@ const DocsPage = () => {
             <div className="flex justify-between items-center mb-8">
                 <h1 className="text-4xl font-black">{t('sidebar.docs')}</h1>
                 {state.user?.role === 'admin' && (
-                    <button className="primary-button flex items-center gap-2">
+                    <button className="btn-primary flex items-center gap-2">
                         <Icon name="Plus" className="w-5 h-5"/> {t('docsPage.addNewSection', { ns: 'fa' })}
                     </button>
                 )}

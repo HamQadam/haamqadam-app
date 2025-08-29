@@ -28,7 +28,7 @@ const PublicProfilePage = () => {
             try {
                 setIsLoading(true);
                 const profileData = await apiClient.getProfile(entityType, handleOrId);
-                setData(profileData as EntityData);
+                setData(profileData.data as EntityData);
             } catch (error) {
                 console.error("Failed to fetch public profile:", error);
             } finally {

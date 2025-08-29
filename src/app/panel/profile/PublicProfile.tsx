@@ -116,7 +116,7 @@ const PublicProfile = () => {
 
             const updatedUser = await apiClient.updateMe(payload);
 
-            dispatch({ type: "HYDRATE_STATE", payload: { user: updatedUser } });
+            dispatch({ type: "HYDRATE_STATE", payload: { user: updatedUser.data } });
             notifier.show(t('profilePage.updateSuccess'), 'success');
             setIsEditMode(false);
         } catch (error) {

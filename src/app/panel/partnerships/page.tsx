@@ -83,11 +83,11 @@ const PartnershipCard = ({ partnership }: { partnership: Partnership }) => {
             <div className="flex items-center justify-between text-sm mt-2">
                 {partnership.status === 'PENDING' && !partnership.isInitiator ? (
                     <div className="flex gap-2 w-full">
-                        <button className="btn-success flex-1"><Icon name="Check" className="w-4 h-4 mr-2" />{t('partnerships.accept')}</button>
-                        <button className="btn-destructive flex-1"><Icon name="X" className="w-4 h-4 mr-2" />{t('partnerships.reject')}</button>
+                        <button className="btn-secondary gap-2 justify-center items-center bg-success flex-1"><Icon name="Check" className="" />{t('partnerships.accept')}</button>
+                        <button className="btn-secondary gap-2 justify-center items-center bg-destructive flex-1"><Icon name="X" className="" />{t('partnerships.reject')}</button>
                     </div>
                 ) : (
-                    <button className="btn-secondary w-full"><Icon name="Eye" className="w-4 h-4 mr-2" />{t('partnerships.viewDetails')}</button>
+                    <button className="btn-secondary w-full gap-2 justify-center items-center flex"><Icon name="Eye" className="" />{t('partnerships.viewDetails')}</button>
                 )}
             </div>
         </motion.div>
@@ -128,7 +128,7 @@ const PartnershipsPage = () => {
                     <h1 className="text-3xl font-bold text-foreground">{t('partnerships.title')}</h1>
                     <p className="text-muted-foreground mt-1">{t('partnerships.description')}</p>
                 </div>
-                <button className="btn-special">
+                <button className="btn-special gap-2">
                     <Icon name="Handshake" className="w-4 h-4 mr-2" />
                     {t('partnerships.createButton')}
                 </button>

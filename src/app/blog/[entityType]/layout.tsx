@@ -46,7 +46,7 @@ export default function PublicEntityLayout({
                     <Icon name="SquareKanban" className="h-8 w-8 text-primary"/>
                     <span className="text-2xl font-bold gradient-text">{t('appName')}</span>
                 </Link>
-                <Link href="/login" className="primary-button px-6 py-2">
+                <Link href="/login" className="btn-primary px-6 py-2">
                     ورود به پنل
                 </Link>
             </header>

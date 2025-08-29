@@ -104,10 +104,10 @@ const TaskBoardPage = () => {
             try {
                 setIsLoading(true);
                 // --- FIXED: Replaced mock data with actual API call ---
-                const fetchedTasks = await apiClient.getTasksForContext({
+                const fetchedTasks = (await apiClient.getTasksForContext({
                     contextType: state.activeContext.type,
                     contextId: state.activeContext.id,
-                }) as Task[];
+                })).data as Task[];
 
 
                 // Group tasks by status
