@@ -821,7 +821,7 @@ export const translations: Record<string, Translations> = {
                 },
                 "software_engineering": {
                     "title": "مهندسی نرم‌افزار و سیستم",
-                    "icon": "Architecture",
+                    "icon": "Server",
                     "description": "اصول بنیادی مهندسی نرم‌افزار، طراحی سیستم و مفاهیم پایه سیستم‌عامل.",
                     "crash_courses": {
                         "0": { "title": "اصول طراحی سیستم‌های مقیاس‌پذیر", "instructors": "مهدیار امیدمقدمی" },
@@ -1726,7 +1726,7 @@ export const translations: Record<string, Translations> = {
                 },
                 "software_engineering": {
                     "title": "Software & System Engineering",
-                    "icon": "Architecture",
+                    "icon": "Server",
                     "description": "Fundamental principles of software engineering, system design, and core OS concepts.",
                     "crash_courses": {
                         "0": { "title": "Principles of Scalable System Design", "instructors": "Mahdiyar Omidmoghadami" },
@@ -2636,7 +2636,7 @@ export const translations: Record<string, Translations> = {
             },
             "software_engineering": {
                 "title": "هندسة البرمجيات والنظم",
-                "icon": "Architecture",
+                "icon": "Server",
                 "description": "المبادئ الأساسية لهندسة البرمجيات، تصميم النظم، ومفاهيم أنظمة التشغيل الجوهرية.",
                 "crash_courses": {
                     "0": { "title": "مبادئ تصميم النظم القابلة للتطوير", "instructors": "مهديار اميدمقدمي" },
