@@ -38,7 +38,7 @@ const LandingPage = () => {
                 <div className="relative">
                     {/* The login link is visually disabled */}
                     <Link href="/login"
-                          className="btn-secondary px-6 py-2 opacity-50 pointer-events-none"
+                          className="btn-secondary px-6 py-2 opacity-50"
                           aria-disabled="true"
                           tabIndex={-1}
                     >
