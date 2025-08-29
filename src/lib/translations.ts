@@ -819,21 +819,22 @@ export const translations: Record<string, Translations> = {
                         "1": { "title": "پیاده‌سازی یک شبکه عصبی ساده", "instructors": "امید امینی، مهرشاد اسدی" }
                     }
                 },
-                "systems": {
-                    "title": "سیستم‌ها و زیرساخت",
-                    "icon": "Server",
-                    "description": "آشنایی با طراحی سیستم و مدیریت سیستم‌عامل.",
+                "software_engineering": {
+                    "title": "مهندسی نرم‌افزار و سیستم",
+                    "icon": "Architecture",
+                    "description": "اصول بنیادی مهندسی نرم‌افزار، طراحی سیستم و مفاهیم پایه سیستم‌عامل.",
                     "crash_courses": {
                         "0": { "title": "اصول طراحی سیستم‌های مقیاس‌پذیر", "instructors": "مهدیار امیدمقدمی" },
-                        "1": { "title": "مفاهیم پایه سیستم‌عامل لینوکس", "instructors": "امیرمحمد شاهمرادی، عرفان سفری" },
-                        "2": { "title": "آمادگی برای آزمون LPIC-1", "instructors": "امیرمحمد شاهمرادی، عرفان سفری" }
                     }
                 },
-                "placeholder_devops": {
+                "devops": {
                     "title": "زیرساخت و DevOps",
                     "icon": "Container",
-                    "description": "اطلاعات این مسیر به زودی تکمیل می‌شود...",
-                    "crash_courses": {}
+                    "description": "یادگیری ابزارها و فرآیندهای دواپس برای خودکارسازی و مدیریت زیرساخت.",
+                    "crash_courses": {
+                        "0": { "title": "مفاهیم پایه سیستم‌عامل لینوکس", "instructors": "امیرمحمد شاهمرادی، عرفان سفری" },
+                        "1": { "title": "آمادگی برای آزمون LPIC-1", "instructors": "امیرمحمد شاهمرادی، عرفان سفری" }
+                    }
                 },
                 "placeholder_iot": {
                     "title": "رباتیک و اینترنت اشیاء (IoT)",
@@ -1723,21 +1724,22 @@ export const translations: Record<string, Translations> = {
                         "1": { "title": "Implementing a Simple Neural Network", "instructors": "Omid Amini, Mehrshad Asadi" }
                     }
                 },
-                "systems": {
-                    "title": "Systems & Infrastructure",
-                    "icon": "Server",
-                    "description": "Learn about system design and operating system management.",
+                "software_engineering": {
+                    "title": "Software & System Engineering",
+                    "icon": "Architecture",
+                    "description": "Fundamental principles of software engineering, system design, and core OS concepts.",
                     "crash_courses": {
                         "0": { "title": "Principles of Scalable System Design", "instructors": "Mahdiyar Omidmoghadami" },
-                        "1": { "title": "Linux Operating System Fundamentals", "instructors": "Amirmohammad Shahmoradi, Erfan Safari" },
-                        "2": { "title": "Preparation for the LPIC-1 Exam", "instructors": "Amirmohammad Shahmoradi, Erfan Safari" }
                     }
                 },
-                "placeholder_devops": {
+                "devops": {
                     "title": "Infrastructure & DevOps",
                     "icon": "Container",
-                    "description": "Information for this path will be completed soon...",
-                    "crash_courses": {}
+                    "description": "Learning DevOps tools and processes for infrastructure automation and management.",
+                    "crash_courses": {
+                        "0": { "title": "Linux Operating System Fundamentals", "instructors": "Amirmohammad Shahmoradi, Erfan Safari" },
+                        "1": { "title": "Preparation for the LPIC-1 Exam", "instructors": "Amirmohammad Shahmoradi, Erfan Safari" }
+                    }
                 },
                 "placeholder_iot": {
                     "title": "Robotics & Internet of Things (IoT)",
@@ -2632,21 +2634,22 @@ export const translations: Record<string, Translations> = {
                     "1": { "title": "تطبيق شبكة عصبية بسيطة", "instructors": "اميد اميني، مهرشاد اسدي" }
                 }
             },
-            "systems": {
-                "title": "الأنظمة والبنية التحتية",
-                "icon": "Server",
-                "description": "تعرف على تصميم النظم وإدارة أنظمة التشغيل.",
+            "software_engineering": {
+                "title": "هندسة البرمجيات والنظم",
+                "icon": "Architecture",
+                "description": "المبادئ الأساسية لهندسة البرمجيات، تصميم النظم، ومفاهيم أنظمة التشغيل الجوهرية.",
                 "crash_courses": {
                     "0": { "title": "مبادئ تصميم النظم القابلة للتطوير", "instructors": "مهديار اميدمقدمي" },
-                    "1": { "title": "أساسيات نظام التشغيل لينكس", "instructors": "اميرمحمد شاهمرادي، عرفان سفري" },
-                    "2": { "title": "التحضير لامتحان LPIC-1", "instructors": "اميرمحمد شاهمرادي، عرفان سفري" }
                 }
             },
-            "placeholder_devops": {
+            "devops": {
                 "title": "البنية التحتية و DevOps",
                 "icon": "Container",
-                "description": "سيتم استكمال معلومات هذا المسار قريباً...",
-                "crash_courses": {}
+                "description": "تعلم أدوات وعمليات DevOps لأتمتة وإدارة البنية التحتية.",
+                "crash_courses": {
+                    "0": { "title": "أساسيات نظام التشغيل لينكس", "instructors": "اميرمحمد شاهمرادي، عرفان سفري" },
+                    "1": { "title": "التحضير لامتحان LPIC-1", "instructors": "اميرمحمد شاهمرادي، عرفان سفري" }
+                }
             },
             "placeholder_iot": {
                 "title": "الروبوتات وإنترنت الأشياء (IoT)",
