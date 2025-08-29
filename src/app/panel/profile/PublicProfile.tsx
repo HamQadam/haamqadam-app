@@ -104,7 +104,7 @@ const PublicProfile = () => {
                 uploadData.append('parentEntityType', 'USER');
                 uploadData.append('parentEntityId', state.user!.id);
                 const fileResponse = await apiClient.uploadFile(uploadData);
-                profilePictureUrl = fileResponse.fileUrl;
+                profilePictureUrl =  process.env.NEXT_PUBLIC_CORE_BASE_PATH + fileResponse.data.fileUrl;
             }
 
             const payload = {
