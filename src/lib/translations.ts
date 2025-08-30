@@ -832,8 +832,8 @@ export const translations: Record<string, Translations> = {
                     "icon": "Container",
                     "description": "یادگیری ابزارها و فرآیندهای دواپس برای خودکارسازی و مدیریت زیرساخت.",
                     "crash_courses": {
-                        "0": { "title": "مفاهیم پایه سیستم‌عامل لینوکس", "instructors": "امیرمحمد شاهمرادی، عرفان سفری" },
-                        "1": { "title": "آمادگی برای آزمون LPIC-1", "instructors": "امیرمحمد شاهمرادی، عرفان سفری" }
+                        "0": { "title": "مفاهیم پایه سیستم‌عامل لینوکس", "instructors": "امیرمحمد شاهمرادی، عرفان صفری" },
+                        "1": { "title": "آمادگی برای آزمون LPIC-1", "instructors": "امیرمحمد شاهمرادی، عرفان صفری" }
                     }
                 },
                 "placeholder_iot": {
@@ -851,7 +851,7 @@ export const translations: Record<string, Translations> = {
                     "2": { "name": "مهرشاد اسدی", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
                     "3": { "name": "مهدیار امیدمقدمی", "imageUrl": "https://ui-avatars.com/api/?name=mahdiyar&background=8b5cf6&color=fff&bold=true" },
                     "4": { "name": "امیرمحمد شاهمرادی", "imageUrl": "https://ui-avatars.com/api/?name=amirmohammad&background=8b5cf6&color=fff&bold=true" },
-                    "5": { "name": "عرفان سفری", "imageUrl": "https://ui-avatars.com/api/?name=erfan&background=8b5cf6&color=fff&bold=true" }
+                    "5": { "name": "عرفان صفری", "imageUrl": "https://ui-avatars.com/api/?name=erfan&background=8b5cf6&color=fff&bold=true" }
                 }
             },
             "faq": {
@@ -2647,8 +2647,8 @@ export const translations: Record<string, Translations> = {
                     "icon": "Container",
                     "description": "تعلم أدوات وعمليات DevOps لأتمتة وإدارة البنية التحتية.",
                     "crash_courses": {
-                        "0": { "title": "أساسيات نظام التشغيل لينكس", "instructors": "اميرمحمد شاهمرادي، عرفان سفري" },
-                        "1": { "title": "التحضير لامتحان LPIC-1", "instructors": "اميرمحمد شاهمرادي، عرفان سفري" }
+                        "0": { "title": "أساسيات نظام التشغيل لينكس", "instructors": "اميرمحمد شاهمرادي، عرفان صفري" },
+                        "1": { "title": "التحضير لامتحان LPIC-1", "instructors": "اميرمحمد شاهمرادي، عرفان صفري" }
                     }
                 },
                 "placeholder_iot": {
@@ -2666,7 +2666,7 @@ export const translations: Record<string, Translations> = {
                     "2": { "name": "مهرشاد اسدي", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
                     "3": { "name": "مهديار اميدمقدمي", "imageUrl": "https://ui-avatars.com/api/?name=mahdiyar&background=8b5cf6&color=fff&bold=true" },
                     "4": { "name": "اميرمحمد شاهمرادي", "imageUrl": "https://ui-avatars.com/api/?name=amirmohammad&background=8b5cf6&color=fff&bold=true" },
-                    "5": { "name": "عرفان سفري", "imageUrl": "https://ui-avatars.com/api/?name=erfan&background=8b5cf6&color=fff&bold=true" }
+                    "5": { "name": "عرفان صفري", "imageUrl": "https://ui-avatars.com/api/?name=erfan&background=8b5cf6&color=fff&bold=true" }
                 }
             },
             "faq": {

@@ -44,7 +44,7 @@ const SocialLogins = () => {
                     <a
                         key={platform.name}
                         href={`${platform.href}`}
-                        className="btn-secondary flex items-center justify-center !p-3"
+                        className="btn-secondary flex items-center justify-center !p-3 opacity-50 pointer-events-none"
                         aria-label={`${t('auth.signInWith')} ${platform.name}`}
                     >
                         {platform.icon === 'Google' ? (

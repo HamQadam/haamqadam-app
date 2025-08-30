@@ -55,7 +55,7 @@ const ForgotPasswordPage = () => {
                     <input name="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="form-input" placeholder={t('auth.emailPlaceholder')} />
                 </motion.div>
                 <motion.div variants={itemVariants} className="mt-2">
-                    <button type="submit" disabled={isSubmitting} className="btn-primary w-full">
+                    <button type="submit" disabled={isSubmitting || true} className="btn-primary w-full">
                         {isSubmitting ? <Icon name="Loader" className="animate-spin mx-auto" /> : t('auth.sendResetLink')}
                     </button>
                 </motion.div>

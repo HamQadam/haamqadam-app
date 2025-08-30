@@ -95,7 +95,7 @@ const LoginPage = () => {
                 </motion.div>
 
                 <motion.div variants={itemVariants} className="mt-2">
-                    <button type="submit" disabled={isSubmitting} className="btn-special w-full">
+                    <button type="submit" disabled={isSubmitting || true} className="btn-special w-full">
                         {isSubmitting ? <Icon name="Loader" className="animate-spin mx-auto" /> : t('auth.loginButton')}
                     </button>
                 </motion.div>
