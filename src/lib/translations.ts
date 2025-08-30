@@ -2659,6 +2659,7 @@ export const translations: Record<string, Translations> = {
                 }
             },
             "instructors": {
+
                 "title": "المدربون والمرشدون",
                 "profiles": {
                     "0": { "name": "مهدي قرباني", "imageUrl": "https://ui-avatars.com/api/?name=mahdi&background=8b5cf6&color=fff&bold=true" },
