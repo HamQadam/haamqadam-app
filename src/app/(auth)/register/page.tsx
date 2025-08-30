@@ -117,7 +117,7 @@ const RegisterPage = () => {
                     </>
                 )}
                 <motion.div variants={itemVariants} className="mt-2">
-                    <button type="submit" disabled={isSubmitting || true} className="btn-special w-full">
+                    <button type="submit" disabled={isSubmitting} className="btn-special w-full">
                         {isSubmitting ? <Icon name="Loader" className="animate-spin mx-auto" /> : (tempToken ? t('auth.telegramRegisterButton') : t('auth.registerButton'))}
                     </button>
                 </motion.div>
