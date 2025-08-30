@@ -25,7 +25,7 @@ const AuthCard = ({ children }: { children: React.ReactNode }) => {
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="login-card z-10 flex flex-col gap-6 w-full max-w-md"
+            className="login-card flex flex-col gap-6 w-full max-w-md"
         >
             {children}
         </motion.div>

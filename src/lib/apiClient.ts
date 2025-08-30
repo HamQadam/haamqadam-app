@@ -114,15 +114,18 @@ export const createApiClient = (notifier: Notifier, t: Translator) => {
             // Handle other non-successful responses
             if (!response.ok) {
                 const errorData = await response.json().catch(() => ({ detail: response.statusText }));
-                const errorMessage = t(errorData.detail || `HTTP error ${response.status}`)
+                const errorMessage = t(errorData.detail || errorData.error?.message || `HTTP error ${response.status}`)
                 notifier.show(errorMessage, 'error');
-                throw new Error(errorMessage);
+                throw new Error(`Error from server: ${errorMessage}`);
             }
 
             // Handle empty responses
             return response.status === 204 ? null : response.json();
         } catch (error) {
             console.error('API Call Error:', error);
+            if (error.message.startsWith('Error from server: ')) {
+                throw new Error(error.message.replace('Error from server: ', ''));
+            }
             if ((error as Error).message !== 'Unauthorized') {
                 notifier.show(t('auth.networkError'), 'error');
             }

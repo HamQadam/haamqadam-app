@@ -108,10 +108,10 @@ const ContextSwitcher = () => {
         <div className="relative" ref={switcherRef}>
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className={`flex items-center gap-2 px-3 py-2 rounded-lg bg-secondary text-foreground font-semibold hover:bg-muted transition-colors duration-200 w-full ${isMobileView ? 'max-w-[200px]' : 'max-w-[240px]'}`}
+                className={`flex items-center gap-2 px-3 py-2 rounded-lg btn-secondary font-semibold  transition-colors duration-200 w-full ${isMobileView ? 'max-w-[200px]' : 'max-w-[240px]'}`}
             >
                 <Icon name={currentActiveContext.icon} className="w-5 h-5 text-primary shrink-0" />
-                <span className="font-bold truncate">{currentActiveContext.name[state.language as keyof I18nString]}</span>
+                <span className="font-bold truncate mt-1">{currentActiveContext.name[state.language as keyof I18nString]}</span>
                 <motion.div animate={{ rotate: isOpen ? 180 : 0 }}>
                     <Icon name="ChevronsUpDown" className="w-4 h-4 text-muted-foreground" />
                 </motion.div>

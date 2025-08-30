@@ -41,9 +41,9 @@ const Header = () => {
                     type="button"
                     onClick={() => dispatch({ type: 'SET_MOBILE_MENU', payload: true })}
                     aria-label={t('header.openMenu')}
-                    className="sm:hidden flex items-center justify-center h-10 w-10 rounded-full hover:bg-muted transition-colors"
+                    className="sm:hidden flex items-center justify-center h-16 w-16 rounded-full hover:bg-muted transition-colors"
                 >
-                    <Icon name="Menu" className="w-6 h-6" />
+                    <Icon name="Menu" className="w-8 h-8" />
                 </button>
 
                 <div className="hidden sm:block">

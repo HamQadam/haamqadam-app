@@ -42,7 +42,7 @@ const cairo = Cairo({
 // --- Metadata ---
 // Defines the default metadata for all pages in the application.
 export const metadata: Metadata = {
-    title: 'هم‌قدم | Ham-Qadam',
+    title: 'همقدم | Ham-Qadam',
     description: 'پلتفرم مدیریت و توسعه پروژه شما | Your Project Management & Development Platform',
 };
 

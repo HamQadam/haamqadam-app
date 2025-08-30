@@ -46,18 +46,27 @@ const CountdownTimer = ({ targetDate, onComplete }: CountdownTimerProps) => {
     ];
 
     return (
-        <div dir={'ltr'} className="flex justify-center gap-4 md:gap-8 text-center">
-            {timerComponents.map(({ value, label }) => (
-                value !== undefined ? (
-                    <div key={label} className="flex flex-col items-center justify-center bg-card-foreground/5 p-4 rounded-lg w-24">
-                        <span className="text-4xl md:text-5xl font-bold text-primary tabular-nums">
-                            {String(value).padStart(2, '0')}
-                        </span>
-                        <span className="text-sm text-muted-foreground mt-1 uppercase tracking-wider">{label}</span>
-                    </div>
-                ) : null
-            ))}
+        <div
+            dir="ltr"
+            className="grid grid-cols-2 sm:flex sm:justify-center gap-4 md:gap-8 text-center  place-items-center"
+        >
+            {timerComponents.map(({ value, label }) =>
+                    value !== undefined ? (
+                        <div
+                            key={label}
+                            className="flex flex-col items-center justify-center bg-card-foreground/5 p-4 rounded-lg w-24"
+                        >
+                            <span className="text-4xl md:text-5xl font-bold text-primary tabular-nums">
+                              {String(value).padStart(2, "0")}
+                            </span>
+                            <span className="text-sm text-muted-foreground mt-1 uppercase tracking-wider">
+                              {label}
+                            </span>
+                        </div>
+                    ) : null
+            )}
         </div>
+
     );
 };
 

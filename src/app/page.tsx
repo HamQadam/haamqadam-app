@@ -47,7 +47,7 @@ const LandingPage = () => {
                 </div>
             </header>
 
-            <main className="flex min-h-screen flex-col items-center justify-center p-8 text-center">
+            <main className="flex min-h-screen top-20 sm:top-0 relative flex-col items-center justify-center p-8 text-center">
                 <div className="max-w-4xl">
 
                     <h1 className="text-5xl md:text-7xl font-black gradient-text p-2 leading-tight">
