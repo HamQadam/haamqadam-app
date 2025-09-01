@@ -1,0 +1,52 @@
+/*
+ * @file: src/app/panel/timelines/timelines.css
+ * @description: Dedicated styles for the new, custom Timelines Hub.
+ */
+
+.timeline-control-panel {
+    @apply self-start sticky top-6; /* Makes the control panel stick while scrolling */
+}
+
+.timeline-list-item {
+    @apply flex items-center justify-between p-3 rounded-lg border-2 border-transparent transition-all cursor-pointer;
+}
+
+.timeline-list-item.selected {
+    @apply border-primary bg-primary/10;
+}
+
+.timeline-list-item:not(.selected):hover {
+    @apply bg-muted;
+}
+
+.timeline-visualization-area {
+    @apply space-y-8;
+}
+
+.timeline-lane {
+    @apply relative w-full h-28 rounded-lg bg-muted/50 p-4;
+}
+
+.timeline-lane-header {
+    @apply flex items-center justify-between mb-2;
+}
+
+.timeline-lane-title {
+    @apply text-lg font-bold text-foreground;
+}
+
+.timeline-lane-members {
+    @apply flex items-center -space-x-2 rtl:space-x-reverse;
+}
+
+.timeline-lane-grid {
+    @apply relative h-12 w-full bg-background rounded-md;
+}
+
+.timeline-entry {
+    @apply absolute h-10 top-1/2 -translate-y-1/2 px-3 flex items-center rounded-full text-white font-semibold text-sm cursor-pointer hover:scale-[1.02] hover:z-10 transition-transform shadow-md;
+}
+
+.timeline-entry.phase {
+    @apply h-12 rounded-md;
+}

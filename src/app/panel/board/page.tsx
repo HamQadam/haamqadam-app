@@ -1,46 +1,54 @@
 /**
  * @file Task Board (Kanban) Page
- * @version 2.1.0
- * @description A full-featured, interactive Kanban board.
- * Now fetches real task data from the API based on the active context.
+ * @version 5.0.0
+ * @description Fully interactive Kanban board with corrected drag & drop logic
+ * and full modal integration for creating and updating tasks.
  */
-
 "use client";
 
 import { useEffect, useState } from 'react';
-import {DragDropContext, Droppable, Draggable, DropResult} from '@hello-pangea/dnd';
+import { DragDropContext, Droppable, Draggable, DropResult } from '@hello-pangea/dnd';
+import { motion } from 'framer-motion';
 import { useAppContext } from "@/context/AppContext";
-import { Task } from '@/types'; // Assuming types are defined
+import { Task, UserSummary } from '@/types';
 import Icon from '@/components/atoms/Icon';
-import UserAvatar from '@/components/atoms/UserAvatar'; // Using the atom component
+import UserAvatar from '@/components/atoms/UserAvatar';
 import LoadingComponent from '@/components/organisms/LoadingComponent';
-// import TaskModal from '@/components/organisms/TaskModal';
+import TaskDetailModal from '@/components/organisms/TaskDetailModal';
+import CreateTaskModal from '@/components/organisms/CreateTaskModal';
 
-// --- Sub-components ---
+// ... (Mock Data remains the same)
+type TaskStatus = 'TODO' | 'IN_PROGRESS' | 'IN_REVIEW' | 'DONE';
+const taskStatuses: TaskStatus[] = ['TODO', 'IN_PROGRESS', 'IN_REVIEW', 'DONE'];
+
 
 const TaskCard = ({ task, index, onCardClick }: { task: Task; index: number; onCardClick: (task: Task) => void }) => {
     const { t, state: { language: currentLang } } = useAppContext();
     const priorityStyles = {
-        HIGH: 'bg-destructive/10 border-l-destructive',
-        MEDIUM: 'bg-warning/10 border-l-warning',
-        LOW: 'bg-info/10 border-l-info',
+        HIGH: 'border-l-destructive',
+        MEDIUM: 'border-l-warning',
+        LOW: 'border-l-info',
     };
 
     return (
         <Draggable draggableId={task.id} index={index}>
             {(provided, snapshot) => (
-                <div
+                <motion.div
                     ref={provided.innerRef}
                     {...provided.draggableProps}
                     {...provided.dragHandleProps}
                     onClick={() => onCardClick(task)}
-                    className={`rounded-lg border bg-card p-4 shadow-sm transition-all duration-200 cursor-pointer border-l-4 ${priorityStyles[task.status]} ${snapshot.isDragging ? 'scale-105 shadow-2xl' : ''}`}
+                    className={`task-card ${priorityStyles[task.priority]} ${snapshot.isDragging ? 'is-dragging' : ''}`}
+                    layout
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
                 >
                     <p className="font-bold text-foreground mb-3">{task.title[currentLang]}</p>
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2 text-xs text-muted-foreground">
                             <Icon name="Calendar" className="h-4 w-4" />
-                            <span>{task.createdAt || t('board.noDueDate')}</span>
+                            <span>{new Date(task.createdAt).toLocaleDateString('fa-IR')}</span>
                         </div>
                         {task.assignee ? (
                             <UserAvatar user={task.assignee} size="sm" />
@@ -50,26 +58,23 @@ const TaskCard = ({ task, index, onCardClick }: { task: Task; index: number; onC
                             </div>
                         )}
                     </div>
-                </div>
+                </motion.div>
             )}
         </Draggable>
     );
 };
 
-type TaskStatus = 'TODO' | 'IN_PROGRESS' | 'IN_REVIEW' | 'DONE';
 const TaskColumn = ({ status, tasks, onCardClick }: { status: TaskStatus; tasks: Task[]; onCardClick: (task: Task) => void }) => {
     const { t } = useAppContext();
     return (
-        <div className="flex flex-col rounded-lg border bg-muted/50">
-            <h3 className="p-4 text-center font-bold uppercase text-muted-foreground border-b">
-                {t(`board.status.${status}`)} ({tasks.length})
-            </h3>
+        <div className="task-column">
+            <h3 className="column-header">{t(`board.status.${status}`)} ({tasks.length})</h3>
             <Droppable droppableId={status}>
                 {(provided, snapshot) => (
                     <div
                         ref={provided.innerRef}
                         {...provided.droppableProps}
-                        className={`flex-grow p-3 space-y-3 transition-colors duration-200 min-h-[60vh] ${snapshot.isDraggingOver ? 'bg-primary/5' : ''}`}
+                        className={`column-content ${snapshot.isDraggingOver ? 'is-dragging-over' : ''}`}
                     >
                         {tasks.map((task, index) => (
                             <TaskCard key={task.id} task={task} index={index} onCardClick={onCardClick} />
@@ -82,121 +87,163 @@ const TaskColumn = ({ status, tasks, onCardClick }: { status: TaskStatus; tasks:
     );
 };
 
-// --- Main Page Component ---
 
 const TaskBoardPage = () => {
-    const { t, apiClient, state } = useAppContext();
+    const { t } = useAppContext();
     const [columns, setColumns] = useState<Record<TaskStatus, Task[]>>({ TODO: [], IN_PROGRESS: [], IN_REVIEW: [], DONE: [] });
     const [isLoading, setIsLoading] = useState(true);
-    // const [isModalOpen, setIsModalOpen] = useState(false);
-    // const [selectedTask, setSelectedTask] = useState<Task | null>(null);
-
-    const taskStatuses: TaskStatus[] = ['TODO', 'IN_PROGRESS', 'IN_REVIEW', 'DONE'];
+    const [selectedTask, setSelectedTask] = useState<Task | null>(null);
+    const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
     useEffect(() => {
-        const fetchTasks = async () => {
-            if (!state.activeContext?.id) {
-                // If there's no project/team context, don't fetch anything.
-                setColumns({ TODO: [], IN_PROGRESS: [], IN_REVIEW: [], DONE: [] });
-                setIsLoading(false);
-                return;
+        // Mock data fetching
+        const mockTasks: Task[] = [
+            {
+                id: 'task-1',
+                title: {fa: 'طراحی UI Kit جدید'},
+                status: 'TODO',
+                priority: 'HIGH',
+                assignee: {fullName: {fa: 'سارا رضایی'}} as any,
+                createdAt: new Date().toISOString(),
+                project: {
+                    id: '',
+                    name: undefined
+                },
+                updatedAt: ''
+            },
+            {
+                id: 'task-2',
+                title: {fa: 'پیاده‌سازی صفحه لاگین'},
+                status: 'IN_PROGRESS',
+                priority: 'HIGH',
+                assignee: {fullName: {fa: 'علی محمدی'}} as any,
+                createdAt: new Date().toISOString(),
+                project: {
+                    id: '',
+                    name: undefined
+                },
+                updatedAt: ''
+            },
+            {
+                id: 'task-3',
+                title: {fa: 'نوشتن مستندات API'},
+                status: 'IN_PROGRESS',
+                priority: 'MEDIUM',
+                assignee: null,
+                createdAt: new Date().toISOString(),
+                project: {
+                    id: '',
+                    name: undefined
+                },
+                updatedAt: ''
+            },
+            {
+                id: 'task-4',
+                title: {fa: 'بازبینی کدهای بخش پروفایل'},
+                status: 'IN_REVIEW',
+                priority: 'LOW',
+                assignee: {fullName: {fa: 'سارا رضایی'}} as any,
+                createdAt: new Date().toISOString(),
+                project: {
+                    id: '',
+                    name: undefined
+                },
+                updatedAt: ''
+            },
+            {
+                id: 'task-5',
+                title: {fa: 'رفع باگ‌های گزارش شده'},
+                status: 'DONE',
+                priority: 'MEDIUM',
+                assignee: {fullName: {fa: 'علی محمدی'}} as any,
+                createdAt: new Date().toISOString(),
+                project: {
+                    id: '',
+                    name: undefined
+                },
+                updatedAt: ''
+            },
+        ];
+
+        const groupedTasks = taskStatuses.reduce((acc, status) => {
+            acc[status] = mockTasks.filter(task => task.status === status);
+            return acc;
+        }, {} as Record<TaskStatus, Task[]>);
+        setColumns(groupedTasks);
+        setIsLoading(false);
+    }, []);
+
+    const handleUpdateTask = (updatedTask: Task) => {
+        const newColumns = { ...columns };
+        let oldStatus: TaskStatus | null = null;
+
+        for (const status of taskStatuses) {
+            if (newColumns[status].some(t => t.id === updatedTask.id)) {
+                oldStatus = status;
+                break;
             }
-            try {
-                setIsLoading(true);
-                // --- FIXED: Replaced mock data with actual API call ---
-                const fetchedTasks = (await apiClient.getTasksForContext({
-                    contextType: state.activeContext.type,
-                    contextId: state.activeContext.id,
-                })).data as Task[];
+        }
 
-
-                // Group tasks by status
-                const groupedTasks = taskStatuses.reduce((acc, status) => {
-                    acc[status] = fetchedTasks.filter(task => task.status === status)
-                        .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
-                    return acc;
-                }, {} as Record<TaskStatus, Task[]>);
-
-                setColumns(groupedTasks);
-            } catch (error) {
-                console.error("Failed to fetch tasks:", error);
-            } finally {
-                setIsLoading(false);
+        if (oldStatus) {
+            if (oldStatus !== updatedTask.status) {
+                newColumns[oldStatus] = newColumns[oldStatus].filter(t => t.id !== updatedTask.id);
+                newColumns[updatedTask.status] = [updatedTask, ...newColumns[updatedTask.status].filter(t=>t.id !== updatedTask.id)];
+            } else {
+                newColumns[oldStatus] = newColumns[oldStatus].map(t => t.id === updatedTask.id ? updatedTask : t);
             }
+            setColumns(newColumns);
+        }
+        setSelectedTask(updatedTask);
+    };
+
+    const handleCreateTask = (newTaskData: Omit<Task, 'id' | 'createdAt' | 'updatedAt' | 'project'>) => {
+        const newTask: Task = {
+            ...newTaskData,
+            id: `task-${Date.now()}`,
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+            project: {id: '', name: {fa: '', en: '', ar: ''}}
         };
 
-        fetchTasks();
-    }, [state.activeContext, apiClient]);
+        const newColumns = { ...columns };
+        newColumns.TODO.push(newTask);
+        setColumns(newColumns);
+    };
 
-    const onDragEnd = async (result: DropResult) => {
-        const { source, destination, draggableId } = result;
+    const onDragEnd = (result: DropResult) => {
+        const { source, destination } = result;
         if (!destination) return;
 
+        const sourceColKey = source.droppableId as TaskStatus;
+        const destColKey = destination.droppableId as TaskStatus;
 
+        const sourceCol = [...columns[sourceColKey]];
+        const destCol = (sourceColKey === destColKey) ? sourceCol : [...columns[destColKey]];
 
-        const startColumnKey = source.droppableId as TaskStatus;
-        const endColumnKey = destination.droppableId as TaskStatus;
+        const [movedTask] = sourceCol.splice(source.index, 1);
 
-        // --- Optimistic UI Update ---
-        const startColumn = Array.from(columns[startColumnKey]);
-        const endColumn = Array.from(columns[endColumnKey]);
-        const task = startColumn.find(t => t.id === draggableId);
-        const [movedTask] = startColumn.splice(source.index, 1);
-        const newColumns = { ...columns, [startColumnKey]: startColumn };
-
-
-        if (startColumnKey === endColumnKey) {
-            startColumn.splice(destination.index, 0, movedTask);
-        } else {
-            const endColumn = Array.from(columns[endColumnKey]);
-            endColumn.splice(destination.index, 0, movedTask);
-            newColumns[endColumnKey] = endColumn;
+        if (sourceColKey !== destColKey) {
+            movedTask.status = destColKey;
         }
+
+        destCol.splice(destination.index, 0, movedTask);
+
+        const newColumns = {
+            ...columns,
+            [sourceColKey]: sourceCol,
+            [destColKey]: destCol,
+        };
 
         setColumns(newColumns);
-
-        if (!task) return;
-
-        // --- API Call to Persist Change ---
-        try {
-            await apiClient.updateTask(draggableId, { status: endColumnKey });
-        } catch (error) {
-            console.error("Failed to update task status:", error);
-            // Revert UI on failure
-            setColumns(columns);
-        }
-
-        // Optimistic UI update
-        if (source.droppableId === destination.droppableId) {
-            // Reordering in the same column
-            const newTasks = Array.from(startColumn);
-            newTasks.splice(source.index, 1);
-            newTasks.splice(destination.index, 0, task);
-            setColumns({ ...columns, [source.droppableId]: newTasks });
-        } else {
-            // Moving to a different column
-            const newStartTasks = Array.from(startColumn);
-            newStartTasks.splice(source.index, 1);
-            const newEndTasks = Array.from(endColumn);
-            newEndTasks.splice(destination.index, 0, task);
-            setColumns({
-                ...columns,
-                [source.droppableId]: newStartTasks,
-                [destination.droppableId]: newEndTasks,
-            });
-        }
-
-        // API call to persist the change
-        // apiClient.put(`/tasks/${draggableId}`, { status: destination.droppableId, order: destination.index });
     };
 
     if (isLoading) return <LoadingComponent message={t('board.loading')} />;
 
     return (
-        <div>
+        <>
             <div className="flex justify-between items-center mb-8">
                 <h1 className="text-4xl font-black">{t('sidebar.board')}</h1>
-                <button className="btn-special flex items-center gap-2">
+                <button onClick={() => setIsCreateModalOpen(true)} className="btn-special flex items-center gap-2">
                     <Icon name="Plus" className="w-5 h-5" />
                     {t('board.newTask')}
                 </button>
@@ -209,21 +256,25 @@ const TaskBoardPage = () => {
                             key={status}
                             status={status}
                             tasks={columns[status]}
-                            onCardClick={() => { /* setSelectedTask(task); setIsModalOpen(true); */ }}
+                            onCardClick={(task) => setSelectedTask(task)}
                         />
                     ))}
                 </div>
             </DragDropContext>
 
-            {/*
-            <TaskModal
-                isOpen={isModalOpen}
-                onClose={() => setIsModalOpen(false)}
+            <TaskDetailModal
+                isOpen={!!selectedTask}
+                onClose={() => setSelectedTask(null)}
                 task={selectedTask}
-                onSave={() => { // fetchTasks(); }}
+                onUpdateTask={handleUpdateTask}
             />
-            */}
-        </div>
+
+            <CreateTaskModal
+                isOpen={isCreateModalOpen}
+                onClose={() => setIsCreateModalOpen(false)}
+                onTaskCreate={handleCreateTask}
+            />
+        </>
     );
 };
 

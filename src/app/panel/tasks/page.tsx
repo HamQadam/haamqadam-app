@@ -1,100 +1,116 @@
 /**
  * @file Task List Page.
- * Displays all tasks for the active context in a filterable and sortable list view.
- * @version 1.0.0
+ * @description A feature-rich, interactive list view for all tasks with filtering and sorting.
+ * @version 2.0.0
  */
-
 "use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useAppContext } from "@/context/AppContext";
-import { Task } from '@/types';
+import { Task, UserSummary } from '@/types';
 import Icon from '@/components/atoms/Icon';
 import LoadingComponent from '@/components/organisms/LoadingComponent';
+import UserAvatar from '@/components/atoms/UserAvatar';
+import TaskDetailModal from '@/components/organisms/TaskDetailModal';
+import './tasks.css';
+import SectionCard from "@/components/organisms/SectionCard";
+
+// Mock Data
+const mockTasks: Task[] = [
+    { id: 'task-1', title: { fa: 'طراحی UI Kit جدید' }, status: 'TODO', priority: 'HIGH', assignee: { id: 'user-1', fullName: { fa: 'سارا رضایی' } } as UserSummary, createdAt: new Date(2025, 7, 20).toISOString() } as Task,
+    { id: 'task-2', title: { fa: 'پیاده‌سازی صفحه لاگین' }, status: 'IN_PROGRESS', priority: 'HIGH', assignee: { id: 'user-2', fullName: { fa: 'علی محمدی' } } as UserSummary, createdAt: new Date(2025, 7, 18).toISOString() } as Task,
+    { id: 'task-3', title: { fa: 'نوشتن مستندات API' }, status: 'IN_PROGRESS', priority: 'MEDIUM', assignee: null, createdAt: new Date(2025, 7, 15).toISOString() } as Task,
+    { id: 'task-4', title: { fa: 'بازبینی کدهای بخش پروفایل' }, status: 'IN_REVIEW', priority: 'LOW', assignee: { id: 'user-1', fullName: { fa: 'سارا رضایی' } } as UserSummary, createdAt: new Date(2025, 7, 12).toISOString() } as Task,
+    { id: 'task-5', title: { fa: 'رفع باگ‌های گزارش شده' }, status: 'DONE', priority: 'MEDIUM', assignee: { id: 'user-2', fullName: { fa: 'علی محمدی' } } as UserSummary, createdAt: new Date(2025, 7, 10).toISOString() } as Task,
+];
+
 
 const TaskListPage = () => {
-    const { t, apiClient, state } = useAppContext();
+    const { t, state: { language: currentLang } } = useAppContext();
     const [tasks, setTasks] = useState<Task[]>([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [selectedTask, setSelectedTask] = useState<Task | null>(null);
+    const [filterStatus, setFilterStatus] = useState<'ALL' | Task['status']>('ALL');
 
     useEffect(() => {
-        const fetchTasks = async () => {
-            if (!state.activeContext.id) {
-                setIsLoading(false);
-                return;
-            }
-            try {
-                setIsLoading(true);
-                const fetchedTasks = (await apiClient.getTasksForContext({
-                    contextType: state.activeContext.type,
-                    contextId: state.activeContext.id,
-                })).data as Task[];
-                setTasks(fetchedTasks);
-            } catch (error) {
-                console.error("Failed to fetch tasks:", error);
-            } finally {
-                setIsLoading(false);
-            }
-        };
+        setIsLoading(false);
+        setTasks(mockTasks);
+    }, []);
 
-        fetchTasks();
-    }, [state.activeContext, apiClient]);
-
-    if (isLoading) {
-        return <LoadingComponent />;
-    }
+    const filteredTasks = useMemo(() => {
+        if (filterStatus === 'ALL') return tasks;
+        return tasks.filter(task => task.status === filterStatus);
+    }, [tasks, filterStatus]);
 
     const getStatusBadge = (status: Task['status']) => {
-        const styles = {
-            TODO: 'bg-yellow-500/10 text-yellow-400',
-            IN_PROGRESS: 'bg-blue-500/10 text-blue-400',
-            IN_REVIEW: 'bg-purple-500/10 text-purple-400',
-            DONE: 'bg-green-500/10 text-green-400',
-        };
-        return (
-            <span className={`px-3 py-1 text-xs font-semibold rounded-full ${styles[status]}`}>
-                {t(`board.${status.toLowerCase()}`, { ns: 'fa' })}
-            </span>
-        );
+        const styles = { TODO: 'role-tag-warning', IN_PROGRESS: 'role-tag-info', IN_REVIEW: 'role-tag-special', DONE: 'role-tag-success' };
+        return <div className={`role-tag ${styles[status]}`}>{t(`board.status.${status}`)}</div>;
     };
 
+    if (isLoading) return <LoadingComponent />;
+
     return (
-        <div>
+        <>
             <div className="flex justify-between items-center mb-8">
                 <h1 className="text-4xl font-black">{t('sidebar.tasks')}</h1>
                 <button className="btn-special flex items-center gap-2">
                     <Icon name="Plus" className="w-5 h-5" />
-                    {t('board.newTask', { ns: 'fa' })}
+                    {t('board.newTask')}
                 </button>
             </div>
 
-            <div className="bg-bg-secondary rounded-2xl p-4">
-                <div className="overflow-x-auto">
-                    <table className="w-full text-left">
-                        <thead className="border-b border-border-color text-sm text-text-secondary">
-                        <tr>
-                            <th className="p-4">عنوان تسک</th>
-                            <th className="p-4">مسئول</th>
-                            <th className="p-4 text-center">وضعیت</th>
-                            <th className="p-4 text-right">تاریخ ایجاد</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        {tasks.map(task => (
-                            <tr key={task.id} className="border-b border-border-color hover:bg-bg-tertiary/50 transition-colors">
-                                <td className="p-4 font-bold">{task.title.fa}</td>
-                                <td className="p-4 text-text-secondary">{task.assignee?.fullName.fa || '---'}</td>
-                                <td className="p-4 text-center">{getStatusBadge(task.status)}</td>
-                                <td className="p-4 text-right text-sm text-text-secondary">
-                                    {new Date(task.createdAt).toLocaleDateString('fa-IR')}
-                                </td>
-                            </tr>
-                        ))}
-                        </tbody>
-                    </table>
+            <div className="task-filters">
+                <div className="flex items-center gap-2">
+                    <span className="font-semibold">وضعیت:</span>
+                    {(['ALL', 'TODO', 'IN_PROGRESS', 'IN_REVIEW', 'DONE'] as const).map(status => (
+                        <button
+                            key={status}
+                            onClick={() => setFilterStatus(status)}
+                            className={`px-3 py-1 rounded-md text-sm font-semibold transition-colors ${filterStatus === status ? 'bg-primary text-primary-foreground' : 'hover:bg-muted'}`}
+                        >
+                            {status === 'ALL' ? 'همه' : t(`board.status.${status}`)}
+                        </button>
+                    ))}
                 </div>
             </div>
-        </div>
+
+            <SectionCard className="!p-2">
+                <div className="task-list-header task-list-row">
+                    <div className="col-span-6">عنوان</div>
+                    <div className="col-span-2">مسئول</div>
+                    <div className="col-span-2 text-center">وضعیت</div>
+                    <div className="col-span-2 text-end">اقدامات</div>
+                </div>
+                <div className="mt-2">
+                    <AnimatePresence>
+                        {filteredTasks.map(task => (
+                            <motion.div
+                                key={task.id}
+                                layout
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                exit={{ opacity: 0, x: -20 }}
+                                className="task-list-row"
+                            >
+                                <div className="col-span-6 font-bold text-foreground">{task.title[currentLang]}</div>
+                                <div className="col-span-2">
+                                    {task.assignee ? <UserAvatar user={task.assignee} size="sm" /> : <span className="text-muted-foreground">-</span>}
+                                </div>
+                                <div className="col-span-2 flex justify-center">{getStatusBadge(task.status)}</div>
+                                <div className="col-span-2 flex justify-end">
+                                    <button onClick={() => setSelectedTask(task)} className="btn-secondary !p-2">
+                                        <Icon name="Eye" className="w-4 h-4" />
+                                    </button>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </AnimatePresence>
+                </div>
+            </SectionCard>
+
+            <TaskDetailModal isOpen={!!selectedTask} onClose={() => setSelectedTask(null)} task={selectedTask} onUpdateTask={() => {}} />
+        </>
     );
 };
 

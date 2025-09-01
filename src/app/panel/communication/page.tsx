@@ -1,291 +1,169 @@
 /**
- * @file Communication Hub Page (v2.0)
- * @version 2.0.0
- * @description This file implements the main user interface for the Communication Subsystem.
- * It serves as a central hub for conversations, announcements, polls, and questions,
- * adhering strictly to the principles outlined in the Ham-Qadam Frontend Blueprint.
- * It features a responsive layout, theme-aware styling, full i18n support, and is
- * designed to be extensible for various message and conversation types.
+ * @file Communication Hub Page (v3.0)
+ * @version 3.0.0
+ * @description A complete rebuild of the communication UI, featuring a modern,
+ * animated, and fully interactive (mocked) chat experience with all features integrated.
  */
-
 "use client";
 
-import {useState, useEffect, useCallback, JSX} from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useAppContext } from "@/context/AppContext";
-import { Message, Conversation } from '@/types'; // Assuming these types are defined
+import { Message, Conversation, UserSummary, VoiceContent } from '@/types';
 import LoadingComponent from "@/components/organisms/LoadingComponent";
 import Icon from "@/components/atoms/Icon";
-import UserAvatar from "@/components/atoms/UserAvatar"; // A component for rendering user avatars
-import MessageBubble from "@/components/molecules/MessageBubble"; // A new, polymorphic message component
-import MessageComposer from "@/components/organisms/MessageComposer"; // A new, feature-rich composer
+import UserAvatar from "@/components/atoms/UserAvatar";
+import MessageBubble from "@/components/molecules/MessageBubble";
+import MessageComposer from "@/components/organisms/MessageComposer";
+import CreateConversationModal from '@/components/organisms/CreateConversationModal';
+import './communication.css';
 
-/**
- * Represents the main page for the communication subsystem.
- * @returns {JSX.Element} The rendered communication hub component.
- */
-const CommunicationPage = (): JSX.Element => {
-    // --- Hooks & Global Context ---
-    const { t, apiClient, state } = useAppContext();
+// --- Mock Data ---
+const mockUser: UserSummary = { id: 'current-user-id', fullName: { fa: 'شما' } } as UserSummary;
+const mockConversations: Conversation[] = [
+    { id: 'conv-1', name: 'تیم پروژه آلفا', lastMessage: 'جلسه فردا یادتون نره!', unread: 2, participants: [{ fullName: { fa: 'تیم آلفا' } }] } as any,
+    { id: 'conv-2', name: 'سارا رضایی', lastMessage: 'باشه حتماً.', unread: 0, participants: [{ fullName: { fa: 'سارا رضایی' } }] } as any,
+];
+const initialMockMessages: Record<string, Message[]> = {
+    'conv-1': [
+        { id: 'msg-1', sender: { id: 'user-123', fullName: { fa: 'سارا رضایی' } }, content: { type: 'TEXT', body: 'سلام تیم!' } } as any,
+        { id: 'msg-2', sender: mockUser, content: { type: 'TEXT', body: 'سلام، وقت بخیر' } } as any,
+    ],
+    'conv-2': [
+        { id: 'msg-3', sender: { id: 'user-123', fullName: { fa: 'سارا رضایی' } }, content: { type: 'TEXT', body: 'فایل‌های تسک جدید رو بررسی کردی؟' } } as any,
+    ]
+};
 
-    // --- State Management ---
-    /** @type {[Conversation[], Function]} State for the list of all conversations. */
+const CommunicationPage = () => {
+    const { t } = useAppContext();
     const [conversations, setConversations] = useState<Conversation[]>([]);
-
-    /** @type {[Message[], Function]} State for messages within the active conversation. */
-    const [messages, setMessages] = useState<Message[]>([]);
-
-    /** @type {[string | null, Function]} State for the currently selected conversation ID. */
+    const [mockMessages, setMockMessages] = useState(initialMockMessages);
     const [activeConversationId, setActiveConversationId] = useState<string | null>(null);
-
-    /** @type {[boolean, Function]} State to manage loading status for initial data fetch. */
     const [isLoading, setIsLoading] = useState<boolean>(true);
+    const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+    const messagesEndRef = useRef<HTMLDivElement>(null);
 
-    /** @type {[boolean, Function]} State to manage loading status for messages. */
-    const [isMessagesLoading, setIsMessagesLoading] = useState<boolean>(false);
-
-    // --- API Data Fetching ---
-
-    /**
-     * Fetches the list of conversations based on the current active context.
-     * This corresponds to the endpoint: GET /api/v1/communication/conversations
-     */
-    const fetchConversations = useCallback(async () => {
-        setIsLoading(true);
-        try {
-            // The API endpoint required from the blueprint
-            // const { data } = await apiClient.get('/communication/conversations', {
-            //     params: {
-            //         topicEntityType: state.activeContext?.type,
-            //         topicEntityId: state.activeContext?.id,
-            //     }
-            // });
-            // setConversations(data || []); // Assuming the API returns an array of conversations
-            setConversations([{
-                id: '1',
-                name: 'test',
-                topicEntityId: 'test',
-                topicEntityType: 'PROJECT',
-                type: 'DIRECT',
-                messages: [{
-                    id: '2',
-                    conversationId: '1',
-                    sender: undefined,
-                    content: {
-                        type: 'TEXT',
-                        body: 'Helloppo'
-                    },
-                    replyToEntityId: '',
-                    replyToEntityType: '',
-                    createdAt: ''
-                }],
-                participants: [{
-                    id: '1',
-                    fullName: undefined,
-                    email: 'mahdi',
-                    bio: undefined,
-                    skills: [],
-                    profilePictureUrl: '',
-                    accountStatus: 'ACTIVE',
-                    createdAt: ''
-                }],
-                lastMessage: '',
-                unread: 0,
-                createdAt: ''
-            }]); // Assuming the API returns an array of conversations
-        } catch (error) {
-            console.error("Failed to fetch conversations:", error);
-            // Here, we would show a toast notification to the user
-        } finally {
+    useEffect(() => {
+        // Mock data loading
+        setTimeout(() => {
+            setConversations(mockConversations);
             setIsLoading(false);
-        }
-    }, [apiClient, state.activeContext]);
+        }, 500);
+    }, []);
 
-
-    /**
-     * Fetches messages for the currently active conversation.
-     * This corresponds to the endpoint: GET /api/v1/communication/conversations/{id}/messages
-     */
     useEffect(() => {
-        if (!activeConversationId) {
-            setMessages([]);
-            return;
-        }
+        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }, [mockMessages, activeConversationId]);
 
-        const fetchMessages = async () => {
-            setIsMessagesLoading(true);
-            try {
-                const { data } = await apiClient.get(`/communication/conversations/${activeConversationId}/messages`);
-                setMessages(data || []); // Assuming the API returns an array of messages
-            } catch (error) {
-                console.error(`Failed to fetch messages for conversation ${activeConversationId}:`, error);
-            } finally {
-                setIsMessagesLoading(false);
-            }
-        };
-
-        fetchMessages();
-    }, [activeConversationId, apiClient]);
-
-    // Initial fetch of conversations when the component mounts or context changes
-    useEffect(() => {
-        fetchConversations();
-    }, [fetchConversations]);
-
-    // --- Handlers ---
-
-    /**
-     * Handles sending a new message.
-     * This will be passed down to the MessageComposer component.
-     * @param {string} content - The text content of the message.
-     * @param {File[]} attachments - Any attached files.
-     * @param {string | null} replyToMessageId - The ID of the message being replied to.
-     */
-    const handleSendMessage = async (content: string, attachments: File[], replyToMessageId: string | null) => {
+    const handleSendMessage = (content: string, type: 'TEXT' | 'VOICE' = 'TEXT', duration?: number) => {
         if (!activeConversationId) return;
 
-        // This function would handle file uploads first if needed, then post the message.
-        // Corresponds to: POST /api/v1/communication/conversations/{id}/messages
-        try {
-            const { data: newMessage } = await apiClient.post(`/communication/conversations/${activeConversationId}/messages`, {
-                content,
-                replyTo: replyToMessageId,
-                // attachment IDs would be sent after uploading them
-            });
-            setMessages(prevMessages => [newMessage, ...prevMessages]); // Add new message to the top
-        } catch (error) {
-            console.error("Failed to send message:", error);
+        let messageContent: any;
+        if (type === 'VOICE') {
+            messageContent = { type: 'VOICE', audioUrl: '#', duration: duration || 0 } as VoiceContent;
+        } else {
+            messageContent = { type: 'TEXT', body: content };
         }
+
+        const newMessage: Message = {
+            id: `msg-${Date.now()}`,
+            sender: mockUser,
+            content: messageContent,
+            createdAt: new Date().toISOString(),
+        } as any;
+
+        setMockMessages(prev => ({
+            ...prev,
+            [activeConversationId]: [...(prev[activeConversationId] || []), newMessage]
+        }));
     };
 
-    /**
-     * Handles creating a new conversation, poll, or question.
-     */
-    const handleCreateNew = (type: 'conversation' | 'poll' | 'question') => {
-        // This would open a specific modal, e.g., <CreatePollModal />
-        console.log(`Open modal to create new: ${type}`);
+    const handleCreateConversation = (newConversation: Conversation) => {
+        setConversations(prev => [newConversation, ...prev]);
+        setMockMessages(prev => ({ ...prev, [newConversation.id]: [] }));
+        setActiveConversationId(newConversation.id);
     };
-
-
-    // --- Render Logic ---
 
     if (isLoading) {
         return <LoadingComponent message={t('communicationPage.loadingConversations')} />;
     }
 
     const activeConversation = conversations.find(c => c.id === activeConversationId);
-
-    const conversationListVariants = {
-        hidden: { x: '100%', opacity: 0 },
-        visible: { x: 0, opacity: 1 },
-    };
-
-    const chatWindowVariants = {
-        hidden: { x: '-100%', opacity: 0 },
-        visible: { x: 0, opacity: 1 },
-    };
+    const messages = mockMessages[activeConversationId || ''] || [];
 
     return (
-        <div className="flex h-[calc(100vh-8rem)] flex-col bg-background text-text-primary">
-            {/* Page Header */}
-            <header className="mb-8 shrink-0">
-                <h1 className="text-4xl font-black">{t('sidebar.communication')}</h1>
-                <p className="text-text-secondary">{t('communicationPage.description')}</p>
-            </header>
+        <>
+            <div className="flex h-[calc(100vh-8rem)] flex-col bg-background text-foreground">
+                {/*<header className="mb-8 shrink-0">*/}
+                {/*    <h1 className="text-4xl font-black">{t('sidebar.communication')}</h1>*/}
+                {/*    <p className="text-muted-foreground">{t('communicationPage.description')}</p>*/}
+                {/*</header>*/}
 
-            {/* Main Container */}
-            <div className="relative grid flex-1 overflow-hidden md:grid-cols-[350px_1fr] md:gap-6">
-                <AnimatePresence>
-                    {/* Conversations Panel (Left side on Desktop, Full screen on Mobile) */}
+                <div className="relative grid flex-1 overflow-hidden md:grid-cols-[350px_1fr] md:gap-6 border border-border rounded-2xl bg-card">
+                    {/* Conversations Panel */}
                     <motion.div
-                        key="conversation-panel"
-                        className={`absolute top-0 left-0 z-10 flex h-full w-full flex-col bg-surface transition-transform duration-300 ease-in-out md:static md:transform-none ${activeConversationId ? 'ltr:-translate-x-full rtl:translate-x-full' : 'translate-x-0'}`}
-                        variants={conversationListVariants}
-                        initial="visible"
-                        animate={activeConversationId ? 'hidden' : 'visible'}
-                        exit="hidden"
+                        className={`flex h-full w-full flex-col transition-transform duration-300 ease-in-out md:static ${activeConversationId && 'hidden md:flex'}`}
                     >
                         <div className="flex items-center justify-between p-4 border-b border-border">
                             <h2 className="text-xl font-bold">{t('communicationPage.conversationsTitle')}</h2>
-                            {/* "Special Button" for primary action */}
-                            <button
-                                onClick={() => handleCreateNew('conversation')}
-                                className="btn-special flex items-center justify-center w-10 h-10 p-0 rounded-full"
-                                aria-label={t('communicationPage.newConversation')}
-                            >
-                                <Icon name="Plus" />
-                            </button>
+                            <button onClick={() => setIsCreateModalOpen(true)} className="btn-secondary !p-2 rounded-full"><Icon name="Plus" /></button>
                         </div>
-                        <div className="flex-1 overflow-y-auto pr-2 space-y-1">
+                        <div className="flex-1 overflow-y-auto p-2 space-y-1">
                             {conversations.map(convo => (
-                                <div
-                                    key={convo.id}
-                                    className={`conversation-item ${activeConversationId === convo.id ? 'active' : ''}`}
-                                    onClick={() => setActiveConversationId(convo.id)}
-                                >
-                                    <UserAvatar user={convo.participants[0]} /> {/* Simplified for example */}
+                                <div key={convo.id} className={`conversation-item ${activeConversationId === convo.id ? 'active' : ''}`} onClick={() => setActiveConversationId(convo.id)}>
+                                    <UserAvatar user={convo.participants[0]} />
                                     <div className="flex-1 overflow-hidden">
                                         <h3 className="font-bold truncate">{convo.name}</h3>
-                                        <p className="text-sm truncate text-text-secondary">{convo.lastMessage}</p>
+                                        <p className="text-sm truncate text-muted-foreground">{convo.lastMessage}</p>
                                     </div>
-                                    {convo.unread > 0 && (
-                                        <span className="unread-badge">{convo.unread}</span>
-                                    )}
+                                    {convo.unread > 0 && <span className="unread-badge">{convo.unread}</span>}
                                 </div>
                             ))}
                         </div>
                     </motion.div>
-                </AnimatePresence>
 
-                {/* Chat Window (Right side on Desktop, slides in on Mobile) */}
-                <motion.div
-                    key="chat-window"
-                    className={`absolute top-0 left-0 flex w-full h-full flex-col bg-background transition-transform duration-300 ease-in-out md:static md:transform-none ${activeConversationId ? 'translate-x-0' : 'ltr:translate-x-full rtl:-translate-x-full'}`}
-                    variants={chatWindowVariants}
-                    initial="hidden"
-                    animate={activeConversationId ? 'visible' : 'hidden'}
-                    exit="hidden"
-                >
-                    {activeConversation ? (
-                        <>
-                            {/* Chat Header */}
-                            <div className="chat-header">
-                                <button className="md:hidden" onClick={() => setActiveConversationId(null)}>
-                                    <Icon name="ArrowRight" /> {/* Icon should be rtl-aware */}
-                                </button>
-                                <h2 className="text-lg font-bold">{activeConversation.name}</h2>
-                                {/* More actions like call, info, etc. can go here */}
-                            </div>
-
-                            {/* Message Feed */}
-                            <div className="flex-1 p-6 overflow-y-auto flex flex-col-reverse bg-surface">
-                                {isMessagesLoading ? (
-                                    <LoadingComponent />
-                                ) : (
-                                    <div className="flex flex-col gap-4">
-                                        <AnimatePresence>
-                                            {messages.map(msg => <MessageBubble key={msg.id} message={msg} />)}
-                                        </AnimatePresence>
+                    {/* Chat Window */}
+                    <div className={`absolute top-0 left-0 flex w-full h-full flex-col bg-card transition-transform duration-300 ease-in-out md:static ${!activeConversationId && 'hidden md:flex'}`}>
+                        <AnimatePresence>
+                            {activeConversation ? (
+                                <motion.div key={activeConversation.id} initial={{opacity: 0}} animate={{opacity: 1}} exit={{opacity: 0}} className="flex flex-col h-full">
+                                    <div className="chat-header">
+                                        <button className="md:hidden p-2 -ms-2" onClick={() => setActiveConversationId(null)}>
+                                            <Icon name="ArrowRight" />
+                                        </button>
+                                        <UserAvatar user={activeConversation.participants[0]} />
+                                        <h2 className="text-lg font-bold">{activeConversation.name}</h2>
                                     </div>
-                                )}
-                            </div>
 
-                            {/* Message Composer */}
-                            <div className="chat-composer">
-                                <MessageComposer onSendMessage={handleSendMessage} />
-                            </div>
-                        </>
-                    ) : (
-                        // Placeholder when no conversation is selected
-                        <div className="hidden md:flex flex-1 flex-col items-center justify-center text-text-secondary bg-surface rounded-lg">
-                            <Icon name="MessagesSquare" size={48} className="mb-4" />
-                            <h2 className="text-xl font-bold">{t('communicationPage.selectConversation')}</h2>
-                            <p>{t('communicationPage.selectConversationHint')}</p>
-                        </div>
-                    )}
-                </motion.div>
+                                    <div className="flex-1 p-6 overflow-y-auto flex flex-col-reverse bg-background">
+                                        <div className="flex flex-col gap-4">
+                                            {messages.map(msg => <MessageBubble key={msg.id} message={msg} />)}
+                                            <div ref={messagesEndRef} />
+                                        </div>
+                                    </div>
+
+                                    <div className="chat-composer">
+                                        <MessageComposer onSendMessage={handleSendMessage} />
+                                    </div>
+                                </motion.div>
+                            ) : (
+                                <div className="hidden md:flex flex-1 flex-col items-center justify-center text-muted-foreground">
+                                    <Icon name="MessagesSquare" size={48} className="mb-4" />
+                                    <h2 className="text-xl font-bold">{t('communicationPage.selectConversation')}</h2>
+                                    <p>{t('communicationPage.selectConversationHint')}</p>
+                                </div>
+                            )}
+                        </AnimatePresence>
+                    </div>
+                </div>
             </div>
-        </div>
+
+            <CreateConversationModal
+                isOpen={isCreateModalOpen}
+                onClose={() => setIsCreateModalOpen(false)}
+                onCreate={handleCreateConversation}
+            />
+        </>
     );
 };
 

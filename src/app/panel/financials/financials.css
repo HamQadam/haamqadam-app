@@ -1,0 +1,24 @@
+/*
+ * @file: src/app/panel/financials/financials.css
+ * @description: Dedicated styles for the Financials page.
+ */
+
+.stat-card {
+    @apply bg-card border border-border p-6 rounded-2xl;
+}
+
+.stat-card-header {
+    @apply flex items-center justify-between text-muted-foreground font-semibold;
+}
+
+.stat-card-value {
+    @apply text-4xl font-bold text-foreground mt-2;
+}
+
+.expense-list-row {
+    @apply grid grid-cols-12 items-center gap-4 p-4 rounded-lg transition-colors;
+}
+
+.expense-list-row:hover {
+    @apply bg-muted;
+}

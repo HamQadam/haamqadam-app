@@ -212,6 +212,33 @@
   .menu-item:hover {
     @apply bg-muted text-foreground;
   }
+
+
+
+
+  /* Enhanced Task Board Styles */
+  .task-column {
+    @apply flex flex-col rounded-xl bg-muted/50 border border-border;
+  }
+  .column-header {
+    @apply p-4 text-center font-bold uppercase text-sm tracking-widest text-muted-foreground border-b border-border;
+  }
+  .column-content {
+    @apply flex-grow p-3 space-y-3 transition-colors duration-300 min-h-[60vh] rounded-b-xl;
+  }
+  .column-content.is-dragging-over {
+    @apply bg-primary/5;
+  }
+  .task-card {
+    @apply rounded-lg border bg-card p-4 shadow-sm transition-all duration-200 cursor-pointer border-l-4;
+  }
+  .task-card.is-dragging {
+    @apply scale-105 shadow-2xl rotate-3;
+    box-shadow: 0 15px 30px -5px hsl(var(--primary) / 0.3);
+  }
+  .task-card:hover {
+    @apply border-primary/80 -translate-y-1;
+  }
 }
 
 /* --- Progressive Enhancement for backdrop-filter (FIXED) --- */

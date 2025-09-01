@@ -1,0 +1,62 @@
+/*
+ * @file: src/app/panel/leaderboard/leaderboard.css
+ * @description: Dedicated styles for the gamified Leaderboard page.
+ */
+
+.podium-container {
+    @apply grid grid-cols-1 md:grid-cols-3 gap-4 items-end;
+}
+
+.podium-card {
+    @apply flex flex-col items-center text-center p-6 bg-card border-2 rounded-2xl transition-all duration-300;
+}
+
+.podium-rank-2 { @apply md:order-1 md:h-64 border-slate-400; }
+.podium-rank-1 { @apply md:order-2 md:h-72 border-amber-400 shadow-2xl shadow-amber-500/20; }
+.podium-rank-3 { @apply md:order-3 md:h-56 border-amber-700; }
+
+.podium-rank-icon {
+    @apply text-5xl mb-2;
+}
+
+.gradient-text {}
+
+.podium-points {
+    @apply text-3xl font-black gradient-text mt-2;
+}
+
+.leaderboard-list-row {
+    @apply grid grid-cols-12 items-center gap-4 px-4 py-3 rounded-lg transition-colors duration-200 cursor-pointer;
+}
+
+.leaderboard-list-row:hover {
+    @apply bg-muted;
+}
+
+.rank-cell {
+    @apply col-span-1 text-center font-bold text-lg text-muted-foreground;
+}
+
+.user-cell {
+    @apply col-span-6 md:col-span-5 flex items-center gap-4;
+}
+
+.points-cell {
+    @apply col-span-5 md:col-span-3;
+}
+
+.points-bar-bg {
+    @apply w-full bg-muted rounded-full h-2;
+}
+
+.points-bar-fg {
+    @apply h-2 rounded-full bg-gradient-to-r from-primary to-special;
+}
+
+.badges-cell {
+    @apply hidden md:col-span-3 md:flex justify-center items-center gap-2;
+}
+
+.badge-icon {
+    @apply w-8 h-8 p-1 rounded-full bg-muted border border-border hover:scale-110 transition-transform;
+}

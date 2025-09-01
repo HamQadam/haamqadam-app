@@ -1,9 +1,14 @@
-// components/organisms/Dashboard/ActivityFeedWidget.tsx
+/**
+ * @file Activity Feed Widget
+ * @description Displays a feed of recent activities using the standardized FeedCard component.
+ * @version 2.0.0
+ */
+"use client";
 
 import { FeedItem } from '@/types';
 import { useAppContext } from "@/context/AppContext";
 import SectionCard from '@/components/organisms/SectionCard';
-import FeedCard from '@/components/organisms/FeedCard'; // Assuming you have this component from a previous step
+import FeedCard from '@/components/organisms/FeedCard';
 
 export const ActivityFeedWidget = ({ items }: { items: FeedItem[] }) => {
     const { t } = useAppContext();
@@ -14,7 +19,7 @@ export const ActivityFeedWidget = ({ items }: { items: FeedItem[] }) => {
                 <h2 className="text-2xl font-bold">{t('dashboard.activityFeed.title')}</h2>
                 <button className="btn-secondary !text-xs !py-1 !px-3">{t('actions.viewAll')}</button>
             </div>
-            <div className="space-y-3">
+            <div className="space-y-4">
                 {items.map((item, index) => (
                     <FeedCard key={index} item={item as any} />
                 ))}

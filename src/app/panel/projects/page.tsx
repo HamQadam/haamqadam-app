@@ -11,6 +11,8 @@ import { useAppContext } from "@/context/AppContext";
 import { Project } from '@/types'; // Assuming a basic Project type exists
 import Icon from '@/components/atoms/Icon';
 import LoadingComponent from '@/components/organisms/LoadingComponent';
+import CreateProjectModal from "@/components/organisms/CreateProjectModal";
+import SectionCard from "@/components/organisms/SectionCard";
 
 // Mock data - Replace with an API call to fetch user's projects
 const mockProjects: Project[] = [
@@ -19,10 +21,29 @@ const mockProjects: Project[] = [
 ];
 
 
+const ProjectCard = ({ project, handleSelectProject }: { project: Project, handleSelectProject: (project: Project) => void }) => {
+    // ... (ProjectCard component can be defined here or imported)
+    return (
+        <SectionCard className="hover:border-primary transition-colors">
+            <div>
+                <h3 className="text-2xl font-bold mb-2">{project.name.fa}</h3>
+                <p className="text-text-secondary mb-4">وضعیت: {project.status}</p>
+            </div>
+            <button
+                onClick={() => handleSelectProject(project)}
+                className="btn-primary w-full mt-4"
+            >
+                انتخاب پروژه
+            </button>
+        </SectionCard>
+    );
+};
+
 const ProjectsPage = () => {
     const { t, apiClient, setActiveContext } = useAppContext();
     const [projects, setProjects] = useState<Project[]>([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
     useEffect(() => {
         const fetchProjects = async () => {
@@ -39,6 +60,9 @@ const ProjectsPage = () => {
         };
         fetchProjects();
     }, [apiClient]);
+    const handleCreateProject = (newProject: Project) => {
+        setProjects(prev => [newProject, ...prev]);
+    };
 
     const handleSelectProject = (project: Project) => {
         setActiveContext({
@@ -56,33 +80,24 @@ const ProjectsPage = () => {
     return (
         <div>
             <div className="flex justify-between items-center mb-8">
-                <h1 className="text-4xl font-black">{t('context.project')}</h1>
-                <button className="btn-special flex items-center gap-2">
+                <h1 className="text-4xl font-black">{t('sidebar.projects')}</h1>
+                <button onClick={() => setIsCreateModalOpen(true)} className="btn-special flex items-center gap-2">
                     <Icon name="Plus" className="w-5 h-5" />
-                    ایجاد پروژه جدید
+                    پروژه جدید
                 </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {projects.map(project => (
-                    <div key={project.id} className="section-card !p-6 flex flex-col justify-between">
-                        <div>
-                            <h3 className="text-2xl font-bold mb-2">{project.name.fa}</h3>
-                            <p className="text-text-secondary mb-4">وضعیت: {project.status}</p>
-                        </div>
-                        <button
-                            onClick={() => handleSelectProject(project)}
-                            className="btn-primary w-full mt-4"
-                        >
-                            انتخاب پروژه
-                        </button>
-                    </div>
+                    <ProjectCard key={project.id} project={project} handleSelectProject={handleSelectProject} />
                 ))}
-                <div className="section-card !p-6 flex flex-col items-center justify-center border-2 border-dashed border-border-color hover:border-primary transition-colors cursor-pointer">
-                    <Icon name="CirclePlus" className="w-12 h-12 text-text-secondary mb-4"/>
-                    <h3 className="text-xl font-bold">ایجاد پروژه جدید</h3>
-                </div>
             </div>
+
+            <CreateProjectModal
+                isOpen={isCreateModalOpen}
+                onClose={() => setIsCreateModalOpen(false)}
+                onCreate={handleCreateProject}
+            />
         </div>
     );
 };

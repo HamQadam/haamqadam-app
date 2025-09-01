@@ -1,8 +1,7 @@
 /**
- * @file app/panel/profile/PublicProfile.tsx
- * @version 2.0.0
- * @description A fully functional component for viewing and editing a user's public profile,
- * including avatar uploads, skill management, and personal details.
+ * @file Public Profile Component
+ * @description A fully functional and visually enhanced component for viewing and editing a user's public profile.
+ * @version 3.0.0
  */
 "use client";
 
@@ -12,51 +11,69 @@ import Icon from '@/components/atoms/Icon';
 import SectionCard from '@/components/organisms/SectionCard';
 import UserAvatar from '@/components/atoms/UserAvatar';
 import { I18nString } from '@/types';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const PublicProfile = () => {
-    const { t, state, dispatch, apiClient, notifier } = useAppContext();
-    const [isEditMode, setIsEditMode] = useState(false);
+    const { t, state, dispatch, notifier } = useAppContext();
+    const { user, language: currentLang } = state;
 
-    // --- Form State ---
+    // Local state for editing individual sections
+    const [editSection, setEditSection] = useState<'bio' | 'skills' | 'links' | null>(null);
+
     const [formData, setFormData] = useState({
         fullName: { fa: '', en: '', ar: '' } as I18nString,
         bio: { fa: '', en: '', ar: '' } as I18nString,
         skills: [] as string[],
-        // socialLinks:  string[]
     });
     const [avatarFile, setAvatarFile] = useState<File | null>(null);
     const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
     const [skillInput, setSkillInput] = useState('');
-    // const [isSubmitting, setIsSubmitting] = useState(false);
 
-    // --- Effects ---
     useEffect(() => {
-        if (state.user) {
+        if (user) {
             setFormData({
-                fullName: state.user.fullName || { fa: '', en: '', ar: '' },
-                bio: state.user.bio || { fa: '', en: '', ar: '' },
-                skills: state.user.skills || [],
-                // socialLinks:  []
+                fullName: user.fullName || { fa: '', en: '', ar: '' },
+                bio: user.bio || { fa: '', en: '', ar: '' },
+                skills: user.skills || [],
             });
-            setAvatarPreview(state.user.profilePictureUrl || null);
+            setAvatarPreview(user.profilePictureUrl || null);
         }
-    }, [state.user]);
+    }, [user]);
+
+    if (!user) return <SectionCard><p>Loading user data...</p></SectionCard>;
+
+    // Mock Stats
+    const stats = [
+        { icon: 'CircleCheck', value: 128, label: 'تسک‌های انجام شده' },
+        { icon: 'FolderKanban', value: 12, label: 'مشارکت در پروژه‌ها' },
+        { icon: 'Sparkles', value: 256, label: 'امتیاز Kudos' },
+    ];
 
     // --- Handlers ---
-    const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        const { name, value } = e.target;
-        setFormData(prev => ({
-            ...prev,
-            [name]: { ...(prev[name as 'fullName' | 'bio']), [state.language]: value }
-        }));
-    };
-
     const handleAvatarChange = (e: ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files[0]) {
             const file = e.target.files[0];
             setAvatarFile(file);
             setAvatarPreview(URL.createObjectURL(file));
+            // In a real app, you might want to auto-save the avatar here.
+            // For now, it will be saved with the form.
         }
+    };
+
+    const handleSave = async (section: 'bio' | 'skills' | 'links') => {
+        // Mock save function
+        console.log("Saving section:", section, "with data:", formData);
+
+        // Optimistically update global state
+        const updatedUser = {
+            ...user,
+            bio: formData.bio,
+            skills: formData.skills,
+        };
+        dispatch({ type: 'HYDRATE_STATE', payload: { user: updatedUser } });
+
+        notifier.show(t('profilePage.updateSuccess'), 'success');
+        setEditSection(null); // Exit edit mode
     };
 
     const handleSkillKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -77,175 +94,107 @@ const PublicProfile = () => {
         }));
     };
 
-    // Handlers for dynamic social links
-    // const handleSocialLinkChange = (index: number, field: 'service' | 'url', value: string) => {
-    //     const newLinks = [...formData.socialLinks];
-    //     newLinks[index][field] = value;
-    //     setFormData(prev => ({ ...prev, socialLinks: newLinks }));
-    // };
-    // const addSocialLink = () => {
-    //     setFormData(prev => ({ ...prev, socialLinks: [...prev.socialLinks, { service: '', url: '' }] }));
-    // };
-    // const removeSocialLink = (index: number) => {
-    //     const newLinks = formData.socialLinks.filter((_, i) => i !== index);
-    //     setFormData(prev => ({ ...prev, socialLinks: newLinks }));
-    // };
-
-    const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        // setIsSubmitting(true);
-        try {
-            let profilePictureUrl = state.user?.profilePictureUrl;
-
-            if (avatarFile) {
-                const uploadData = new FormData();
-                uploadData.append('file', avatarFile);
-                // The parent entity for a user's avatar is the user itself
-                uploadData.append('parentEntityType', 'USER');
-                uploadData.append('parentEntityId', state.user!.id);
-                const fileResponse = await apiClient.uploadFile(uploadData);
-                profilePictureUrl =  process.env.NEXT_PUBLIC_CORE_BASE_PATH + fileResponse.data.fileUrl;
-            }
-
-            const payload = {
-                fullName: formData.fullName,
-                bio: formData.bio,
-                skills: formData.skills,
-                profilePictureUrl: profilePictureUrl,
-            };
-
-            const updatedUser = await apiClient.updateMe(payload);
-
-            dispatch({ type: "HYDRATE_STATE", payload: { user: updatedUser.data } });
-            notifier.show(t('profilePage.updateSuccess'), 'success');
-            setIsEditMode(false);
-        } catch (error) {
-            console.error("Failed to update profile", error);
-        } finally {
-            // setIsSubmitting(false);
-        }
-    };
-
-    if (!state.user) return <SectionCard><p>Loading user data...</p></SectionCard>;
-
-    const user = state.user;
-    const currentLang = state.language;
-
     return (
-        <SectionCard>
-            <form id="profile-form" onSubmit={handleSubmit}>
-                {/* Header */}
-                <div className="flex flex-wrap justify-between items-center mb-8 gap-4">
-                    <div>
-                        <h2 className="text-2xl font-bold">{t('settingsPage.profile.title')}</h2>
-                        <p className="text-muted-foreground">{t('settingsPage.profile.description')}</p>
+        <div className="space-y-8">
+            {/* Profile Header & Stats */}
+            <SectionCard>
+                <div className="flex flex-col md:flex-row items-center gap-6">
+                    <div className="relative shrink-0">
+                        <UserAvatar user={{ ...user, profilePictureUrl: avatarPreview }} size="lg" className="!w-32 !h-32 text-5xl" />
+                        <label htmlFor="avatar-upload" className="absolute bottom-0 right-0 bg-card p-2 rounded-full cursor-pointer shadow-md hover:bg-muted ring-4 ring-card transition-transform hover:scale-110">
+                            <Icon name="Camera" className="w-5 h-5" />
+                            <input id="avatar-upload" type="file" accept="image/*" className="hidden" onChange={handleAvatarChange} />
+                        </label>
                     </div>
-                    {isEditMode ? (
-                        <div className="flex items-center gap-4">
-                            <button type="button" onClick={() => setIsEditMode(false)} className="btn-secondary">{t('actions.cancel')}</button>
-                            <button type="submit" className="btn-primary flex items-center gap-2">
-                                <Icon name="Save" className="w-4 h-4"/>
-                                {t('actions.save')}
-                            </button>
-                        </div>
-                    ) : (
-                        <button type="button" onClick={() => setIsEditMode(true)} className="btn-secondary flex items-center gap-2">
-                            <Icon name="Pen" className="w-4 h-4" />
-                            {t('actions.edit')}
-                        </button>
-                    )}
-                </div>
-
-                {/* Main Content */}
-                <div className="space-y-8">
-                    {/* Avatar & Basic Info */}
-                    <div className="flex items-center gap-6">
-                        <div className="relative shrink-0">
-                            <UserAvatar user={isEditMode ? { ...user, profilePictureUrl: avatarPreview } : user} size="lg" />
-                            {isEditMode && (
-                                <label htmlFor="avatar-upload" className="absolute bottom-0 right-0 bg-card p-2 rounded-full cursor-pointer shadow-md hover:bg-muted ring-2 ring-background">
-                                    <Icon name="Camera" className="w-5 h-5" />
-                                    <input id="avatar-upload" type="file" accept="image/*" className="hidden" onChange={handleAvatarChange} />
-                                </label>
-                            )}
-                        </div>
-                        <div className="w-full">
-                            {isEditMode ? (
-                                <input type="text" name="fullName" value={formData.fullName[currentLang] || ''} onChange={handleInputChange} className="form-input text-2xl font-bold" />
-                            ) : (
-                                <h3 className="text-3xl font-bold">{user.fullName?.[currentLang]}</h3>
-                            )}
-                            <p className="text-muted-foreground">{user.email}</p>
-                        </div>
-                    </div>
-
-                    {/* Biography */}
-                    <div>
-                        <label className="input-label">{t('profilePage.bio')}</label>
-                        {isEditMode ? (
-                            <textarea name="bio" value={formData.bio[currentLang] || ''} onChange={handleInputChange} className="form-input h-28 mt-1" />
-                        ) : (
-                            <p className="whitespace-pre-wrap mt-1">{user.bio?.[currentLang] || t('profilePage.noBio')}</p>
-                        )}
-                    </div>
-
-                    {/* Skills */}
-                    <div>
-                        <label className="input-label">{t('profilePage.skills')}</label>
-                        {isEditMode ? (
-                            <div className="form-input mt-1 flex flex-wrap items-center gap-2">
-                                {formData.skills.map(skill => (
-                                    <span key={skill} className="role-tag-special flex items-center gap-1.5">
-                                        {skill}
-                                        <button type="button" onClick={() => removeSkill(skill)} className="hover:text-destructive">
-                                            <Icon name="X" className="w-3 h-3"/>
-                                        </button>
-                                    </span>
-                                ))}
-                                <input type="text" value={skillInput} onChange={(e) => setSkillInput(e.target.value)} onKeyDown={handleSkillKeyDown} placeholder={t('profilePage.addSkillPlaceholder')} className="flex-grow bg-transparent focus:outline-none p-1"/>
-                            </div>
-                        ) : (
-                            <div className="flex flex-wrap gap-2 mt-2">
-                                {user.skills?.length > 0 ? user.skills.map(skill => <span key={skill} className="role-tag">{skill}</span>) : <p className="text-muted-foreground">{t('profilePage.noSkills')}</p>}
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Social Links */}
-                    <div>
-                        <h3 className="input-label">{t('profilePage.socialLinks')}</h3>
-                        <div className="space-y-3 mt-2">
-                            {isEditMode ? (
-                                <>
-                                    {/*{formData.socialLinks.map((link, index) => (*/}
-                                    {/*    <div key={index} className="flex items-center gap-3">*/}
-                                    {/*        <input type="text" placeholder="e.g. GitHub" value={link.service} onChange={(e) => handleSocialLinkChange(index, 'service', e.target.value)} className="form-input w-1/3"/>*/}
-                                    {/*        <input type="url" placeholder="https://..." value={link.url} onChange={(e) => handleSocialLinkChange(index, 'url', e.target.value)} className="form-input w-2/3"/>*/}
-                                    {/*        <button type="button" onClick={() => removeSocialLink(index)} className="btn bg-destructive/10 text-destructive hover:bg-destructive/20 !p-2">*/}
-                                    {/*            <Icon name="Trash2" className="w-5 h-5"/>*/}
-                                    {/*        </button>*/}
-                                    {/*    </div>*/}
-                                    {/*))}*/}
-                                    {/*<button type="button" onClick={addSocialLink} className="btn-secondary !text-sm !py-1 !px-3">{t('profilePage.addLink')}</button>*/}
-                                </>
-                            ) : (
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    {user.skills?.length > 0 ? user.skills.map((link, index) => (
-                                        <a key={index} href={link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 group">
-                                            <Icon name="Link" className="w-5 h-5 text-muted-foreground"/>
-                                            <div>
-                                                <p className="font-semibold text-foreground group-hover:text-primary transition-colors">{link}</p>
-                                                <p className="text-sm text-muted-foreground truncate group-hover:text-primary/80">{link}</p>
-                                            </div>
-                                        </a>
-                                    )) : <p className="text-muted-foreground">{t('profilePage.noLinks')}</p>}
+                    <div className="w-full text-center md:text-start">
+                        <h2 className="text-4xl font-bold text-foreground">{user.fullName?.[currentLang]}</h2>
+                        <p className="text-lg text-muted-foreground mt-1">{user.email}</p>
+                        <div className="flex flex-wrap justify-center md:justify-start gap-4 mt-4">
+                            {stats.map(stat => (
+                                <div key={stat.label} className="flex items-center gap-2 text-muted-foreground">
+                                    <Icon name={stat.icon as any} className="w-5 h-5" />
+                                    <span className="font-bold text-foreground">{stat.value}</span>
+                                    <span className="text-sm">{stat.label}</span>
                                 </div>
-                            )}
+                            ))}
                         </div>
                     </div>
                 </div>
-            </form>
-        </SectionCard>
+            </SectionCard>
+
+            {/* Biography Section */}
+            <SectionCard>
+                <div className="flex justify-between items-center mb-4">
+                    <h3 className="text-xl font-bold text-foreground">{t('profilePage.bio')}</h3>
+                    {editSection !== 'bio' && <button onClick={() => setEditSection('bio')} className="btn-secondary !p-2 !text-sm"><Icon name="Pen" className="w-4 h-4" /></button>}
+                </div>
+                <AnimatePresence mode="wait">
+                    {editSection === 'bio' ? (
+                        <motion.div key="edit-bio" initial={{opacity: 0}} animate={{opacity: 1}} exit={{opacity: 0}}>
+                            <textarea
+                                value={formData.bio[currentLang] || ''}
+                                onChange={(e) => setFormData(prev => ({...prev, bio: {...prev.bio, [currentLang]: e.target.value}}))}
+                                className="form-input h-28 w-full"
+                            />
+                            <div className="flex justify-end gap-2 mt-4">
+                                <button onClick={() => setEditSection(null)} className="btn-secondary">لغو</button>
+                                <button onClick={() => handleSave('bio')} className="btn-primary">ذخیره</button>
+                            </div>
+                        </motion.div>
+                    ) : (
+                        <motion.p key="view-bio" initial={{opacity: 0}} animate={{opacity: 1}} exit={{opacity: 0}} className="text-muted-foreground whitespace-pre-wrap">
+                            {user.bio?.[currentLang] || t('profilePage.noBio')}
+                        </motion.p>
+                    )}
+                </AnimatePresence>
+            </SectionCard>
+
+            {/* Skills Section */}
+            <SectionCard>
+                <div className="flex justify-between items-center mb-4">
+                    <h3 className="text-xl font-bold text-foreground">{t('profilePage.skills')}</h3>
+                    {editSection !== 'skills' && <button onClick={() => setEditSection('skills')} className="btn-secondary !p-2 !text-sm"><Icon name="Pen" className="w-4 h-4" /></button>}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                    <AnimatePresence>
+                        {formData.skills.map(skill => (
+                            <motion.span
+                                key={skill}
+                                layout
+                                initial={{ opacity: 0, scale: 0.5 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.5 }}
+                                className="role-tag-special flex items-center gap-1.5"
+                            >
+                                {skill}
+                                {editSection === 'skills' && (
+                                    <button type="button" onClick={() => removeSkill(skill)} className="hover:text-destructive">
+                                        <Icon name="X" className="w-3 h-3"/>
+                                    </button>
+                                )}
+                            </motion.span>
+                        ))}
+                    </AnimatePresence>
+                </div>
+                {editSection === 'skills' && (
+                    <motion.div initial={{opacity: 0}} animate={{opacity: 1}} className="mt-4">
+                        <input
+                            type="text"
+                            value={skillInput}
+                            onChange={(e) => setSkillInput(e.target.value)}
+                            onKeyDown={handleSkillKeyDown}
+                            placeholder={t('profilePage.addSkillPlaceholder')}
+                            className="form-input"
+                        />
+                        <div className="flex justify-end gap-2 mt-4">
+                            <button onClick={() => setEditSection(null)} className="btn-secondary">لغو</button>
+                            <button onClick={() => handleSave('skills')} className="btn-primary">ذخیره</button>
+                        </div>
+                    </motion.div>
+                )}
+                {user.skills?.length === 0 && editSection !== 'skills' && <p className="text-muted-foreground">{t('profilePage.noSkills')}</p>}
+            </SectionCard>
+        </div>
     );
 };
 

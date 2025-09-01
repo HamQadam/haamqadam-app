@@ -98,7 +98,7 @@ const ThemeSwitcher = ({ variant = 'default', onModalChange }: ThemeSwitcherProp
                         <Icon name="Moon" className="w-5 h-5" />
                     </button>
                     <button {...customizeButtonProps} className="flex items-center justify-center rounded-md transition-colors bg-muted hover:bg-secondary">
-                        <Icon name="Palette" className="w-5 h-5" />
+                        <Icon name="Palette" className="w-5 h-5 m-2" />
                     </button>
                 </div>
             ) : (

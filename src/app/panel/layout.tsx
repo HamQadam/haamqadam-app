@@ -123,7 +123,7 @@ const PortalLayout = ({ children }: { children: React.ReactNode; }) => {
     const isWorkflowPage = pathname.startsWith('/panel/workflow');
 
     return (
-        <div className={`min-h-screen bg- transparent bg-background ${isMobileView ? 'overflow-x-hidden' : ''}`}>
+        <div className={`min-h-screen bg-transparent bg-background ${isMobileView ? 'overflow-x-hidden' : ''}`}>
             {/* Desktop-only Sidebar */}
             <div className="hidden sm:block"><Sidebar /></div>
 

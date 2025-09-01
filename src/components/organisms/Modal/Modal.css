@@ -1,0 +1,21 @@
+/*
+ * @file: src/components/organisms/Modal/Modal.css
+ * @description: Styles for the generic Modal component.
+ */
+
+.modal-backdrop {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm;
+}
+
+.modal-content {
+    @apply w-full bg-card rounded-2xl shadow-2xl border border-border flex flex-col overflow-hidden;
+    max-height: 90vh; /* Prevents modal from being too tall */
+}
+
+.modal-header {
+    @apply flex items-center justify-between p-4 border-b border-border shrink-0;
+}
+
+.modal-close-btn {
+    @apply p-2 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors;
+}

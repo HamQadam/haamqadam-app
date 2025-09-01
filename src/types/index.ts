@@ -42,9 +42,9 @@ export interface Partnership {
  * @interface I18nString
  */
 export interface I18nString {
-    en: string | null;
-    fa: string | null;
-    ar: string | null;
+    en?: string | null;
+    fa?: string | null;
+    ar?: string | null;
 }
 
 // --- NEW: Universal Interaction System Types ---

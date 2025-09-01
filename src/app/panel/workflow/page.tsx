@@ -1,8 +1,8 @@
 /**
- * @file Workflow Hub Page.
- * @description The core of the "time-travel" experience. This page now dynamically
- * generates time blocks based on the selected zoom level and handles scrolling to the current time period.
- * @version 3.2.0
+ * @file Workflow Hub Page
+ * @description The definitive "time-travel" experience. A full-screen, immersive
+ * vertical scrolling interface, now with rich, interactive TimeBlocks and a FAB.
+ * @version 6.0.0
  */
 "use client";
 
@@ -12,6 +12,7 @@ import Icon from "@/components/atoms/Icon";
 import TimeBlock from "@/components/organisms/TimeBlock";
 import { Task } from '@/types';
 import TimelineControls, { ZoomLevel } from '@/components/organisms/TimelineControls';
+import FloatingActionButton from "@/components/organisms/FloatingActionButton";
 
 // --- Mock Data ---
 // In a real app, this data would be fetched dynamically as the user scrolls.
@@ -120,6 +121,8 @@ const WorkflowHubPage = () => {
                     </div>
                 ))}
             </main>
+
+            <FloatingActionButton /> {/* <-- افزودن دکمه جدید */}
 
             {/* Floating Controls */}
             <TimelineControls

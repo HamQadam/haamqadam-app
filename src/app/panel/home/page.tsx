@@ -1,7 +1,7 @@
 /**
  * @file Home Dashboard Page
  * @description The central hub for a logged-in user, orchestrating a collection of dynamic and interactive widgets.
- * @version 2.1.0
+ * @version 3.0.0
  */
 
 "use client";
@@ -9,14 +9,12 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useAppContext } from "@/context/AppContext";
-import {DashboardData, I18nString} from '@/types';
+import { DashboardData, I18nString } from '@/types';
 import LoadingComponent from '@/components/organisms/LoadingComponent';
-
-// Import the new widget components
 import { ProjectSummaryWidget } from '@/components/organisms/Dashboard/ProjectSummaryWidget';
 import { ActivityFeedWidget } from '@/components/organisms/Dashboard/ActivityFeedWidget';
-import {MyDayWidget} from "@/components/organisms/MyDayWidget";
-import {useRouter} from "next/navigation";
+import { MyDayWidget } from "@/components/organisms/MyDayWidget";
+import { useRouter } from "next/navigation";
 import Icon from "@/components/atoms/Icon";
 
 const WelcomeHeader = ({ name }: { name: string }) => {
@@ -43,26 +41,31 @@ const WelcomeHeader = ({ name }: { name: string }) => {
 const QuickAccess = () => {
     const { t } = useAppContext();
     const router = useRouter();
-    // In a real app, this could be driven by user roles/permissions from the API
     const actions = [
-        { label: t('dashboard.quickAccess.newTask'), icon: 'Plus', path: '/panel/tasks/new' },
-        { label: t('dashboard.quickAccess.newPost'), icon: 'FilePlus', path: '/panel/content/editor/new' },
+        { label: t('dashboard.quickAccess.newTask'), icon: 'Plus', path: '/panel/board' },
+        { label: t('dashboard.quickAccess.newPost'), icon: 'FilePlus', path: '/panel/content' },
         { label: t('dashboard.quickAccess.timelines'), icon: 'CalendarClock', path: '/panel/timelines' },
     ];
     return (
-        <div className="grid grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
             {actions.map(action => (
-                <button key={action.label} onClick={() => router.push(action.path)} className="section-card !p-4 flex flex-col items-center justify-center gap-2 text-center hover:border-primary hover:-translate-y-1 transition-all duration-300">
+                <motion.button
+                    key={action.label}
+                    onClick={() => router.push(action.path)}
+                    className="section-card !p-4 flex flex-col items-center justify-center gap-2 text-center hover:border-primary hover:-translate-y-1 transition-all duration-300"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                >
                     <Icon name={action.icon as any} className="w-8 h-8 text-primary" />
                     <span className="font-semibold text-foreground">{action.label}</span>
-                </button>
+                </motion.button>
             ))}
         </div>
     );
 };
 
 
-// You would typically get this from a dedicated file
+// Mock Data for demonstration
 const mockDashboardData: DashboardData = {
     myDay: {
         upcomingTasks: [
@@ -188,24 +191,19 @@ const mockDashboardData: DashboardData = {
     ]
 };
 
+
 const HomePage = () => {
-    const { state, apiClient } = useAppContext();
+    const { state } = useAppContext();
     const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        const fetchDashboardData = async () => {
-            try {
-                // In a real app: const { data } = await apiClient.get('/dashboard/home');
-                setDashboardData(mockDashboardData);
-            } catch (error) {
-                console.error("Failed to fetch dashboard data:", error);
-            } finally {
-                setIsLoading(false);
-            }
-        };
-        fetchDashboardData();
-    }, [apiClient]);
+        // Mock data fetching
+        setTimeout(() => {
+            setDashboardData(mockDashboardData);
+            setIsLoading(false);
+        }, 300);
+    }, []);
 
     if (isLoading || !state.user || !dashboardData) {
         return <LoadingComponent />;
@@ -213,7 +211,7 @@ const HomePage = () => {
 
     const containerVariants = {
         hidden: { opacity: 0 },
-        visible: { opacity: 1, transition: { staggerChildren: 0.08 } }
+        visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
     };
     const itemVariants = {
         hidden: { y: 20, opacity: 0 },
@@ -231,15 +229,13 @@ const HomePage = () => {
             </motion.div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-                {/* Main content area (col-span-2) */}
                 <motion.div className="lg:col-span-2 space-y-8" variants={itemVariants}>
                     <MyDayWidget tasks={dashboardData.myDay.upcomingTasks} events={dashboardData.myDay.upcomingEvents} />
                     <ProjectSummaryWidget projects={dashboardData.projectSummaries} />
                 </motion.div>
 
-                {/* Sidebar area (col-span-1) */}
                 <motion.div className="lg:col-span-1 space-y-8" variants={itemVariants}>
-                    <ActivityFeedWidget items={dashboardData.activityFeed} />
+                    <ActivityFeedWidget items={dashboardData.activityFeed as any} />
                 </motion.div>
             </div>
         </motion.div>

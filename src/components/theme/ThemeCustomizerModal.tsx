@@ -197,7 +197,7 @@ const ThemeCustomizerModal = ({ isOpen, onClose }: ThemeCustomizerModalProps) =>
                                     {filteredThemes.map(theme => {
                                         const isActive = state.theme === theme.id;
                                         return (
-                                            <div key={theme.id} ref={isActive ? activeItemRef : null}>
+                                            <div  key={theme.id} ref={isActive ? activeItemRef : null}>
                                                 <ThemePreviewCard
                                                     theme={theme}
                                                     isActive={isActive}

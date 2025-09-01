@@ -1,73 +1,91 @@
 /**
  * @file MessageComposer Component
- * @version 2.0.0
- * @description A feature-rich message composer for the communication subsystem.
- * It supports text input, file attachments, voice recording, and mentions.
- * It's designed to be fully themeable and functional.
+ * @version 3.0.0
+ * @description Feature-rich composer with text, file, voice, and mention capabilities.
  */
-import { useState, useRef } from 'react';
+"use client";
+import { useState, useRef, useEffect } from 'react';
 import { useAppContext } from '@/context/AppContext';
 import Icon from '../../atoms/Icon';
+import { motion } from 'framer-motion';
 
 type MessageComposerProps = {
-    onSendMessage: (content: string, attachments: File[], replyToMessageId: string | null) => void;
+    onSendMessage: (content: string, type?: 'TEXT' | 'VOICE', duration?: number) => void;
 };
 
 const MessageComposer = ({ onSendMessage }: MessageComposerProps) => {
     const { t } = useAppContext();
     const [text, setText] = useState('');
     const [isRecording, setIsRecording] = useState(false);
+    const [recordingTime, setRecordingTime] = useState(0);
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const intervalRef = useRef<NodeJS.Timeout>(null);
+
+    useEffect(() => {
+        if (isRecording) {
+            intervalRef.current = setInterval(() => {
+                setRecordingTime(prev => prev + 1);
+            }, 1000);
+        } else {
+            clearInterval(intervalRef.current);
+            setRecordingTime(0);
+        }
+        return () => clearInterval(intervalRef.current);
+    }, [isRecording]);
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         if (text.trim()) {
-            onSendMessage(text, [], null);
+            onSendMessage(text, 'TEXT');
             setText('');
         }
     };
 
-    const handleRecordVoice = () => {
+    const handleToggleRecord = () => {
+        if (isRecording) {
+            // Stop recording and send voice message
+            onSendMessage('', 'VOICE', recordingTime);
+        }
         setIsRecording(!isRecording);
-        // In a real app, this would trigger the browser's MediaRecorder API
-    };
-
-    const handleAttachFile = () => {
-        fileInputRef.current?.click();
     };
 
     return (
-        <div className="composer-container">
-            <form onSubmit={handleSubmit} className="flex items-center gap-4 w-full">
-                {/* Attachment Button */}
-                <button type="button" className="icon-button" onClick={handleAttachFile}>
-                    <Icon name="Paperclip" />
-                    <input type="file" ref={fileInputRef} hidden multiple />
-                </button>
+        <form onSubmit={handleSubmit} className="flex items-center gap-2">
+            <button type="button" className="btn-secondary !p-3 rounded-full" onClick={() => fileInputRef.current?.click()}>
+                <Icon name="Paperclip" />
+                <input type="file" ref={fileInputRef} hidden multiple />
+            </button>
+            <button type="button" className="btn-secondary !p-3 rounded-full">
+                <Icon name="AtSign" />
+            </button>
 
-                {/* Text Input */}
+            <div className="relative flex-1">
                 <input
                     type="text"
                     value={text}
                     onChange={(e) => setText(e.target.value)}
-                    placeholder={isRecording ? t('communicationPage.recording') : t('communicationPage.messagePlaceholder')}
-                    className="form-input flex-1"
+                    placeholder={t('communicationPage.messagePlaceholder')}
+                    className="form-input !rounded-full !ps-5"
                     disabled={isRecording}
                 />
-
-                {/* Voice/Send Button */}
-                {text ? (
-                    // "Special Button" for the primary send action [cite: 22]
-                    <button type="submit" className="btn-special !w-12 !h-12 !p-0 flex items-center justify-center rounded-full">
-                        <Icon name="Send" />
-                    </button>
-                ) : (
-                    <button type="button" onClick={handleRecordVoice} className={`icon-button ${isRecording ? 'is-recording' : ''}`}>
-                        <Icon name={isRecording ? 'CircleStop' : 'Mic'} />
-                    </button>
+                {isRecording && (
+                    <motion.div initial={{width: 0}} animate={{width: '100%'}} className="absolute inset-0 bg-destructive/20 rounded-full flex items-center px-4 justify-between">
+                        <div className="w-3 h-3 rounded-full bg-destructive animate-pulse"></div>
+                        <span className="font-mono text-sm text-destructive">{new Date(recordingTime * 1000).toISOString().substr(14, 5)}</span>
+                    </motion.div>
                 )}
-            </form>
-        </div>
+            </div>
+
+            {text ? (
+                <button type="submit" className="btn-special !w-12 !h-12 !p-0 flex items-center justify-center rounded-full">
+                    <Icon name="Send" />
+                </button>
+            ) : (
+                <button type="button" onClick={handleToggleRecord} className={`btn-secondary !w-12 !h-12 !p-0 flex items-center justify-center rounded-full transition-colors ${isRecording ? '!bg-destructive text-destructive-foreground' : ''}`}>
+                    <Icon name={isRecording ? 'CircleStop' : 'Mic'} />
+                </button>
+            )}
+        </form>
     );
 };
 

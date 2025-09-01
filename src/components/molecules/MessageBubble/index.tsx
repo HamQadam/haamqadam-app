@@ -1,10 +1,9 @@
 /**
  * @file MessageBubble Component
- * @version 2.0.0
- * @description A polymorphic component that renders a message bubble. It can display
- * various content types like text, entity mentions, voice messages, and polls based on
- * the message object's content type. It also handles sender vs. receiver styling.
+ * @version 3.0.0
+ * @description Polymorphic component that renders text, entity mentions, and voice messages.
  */
+"use client";
 
 import { motion } from 'framer-motion';
 import { Message, EntityStub, VoiceContent } from '@/types';
@@ -18,52 +17,44 @@ type MessageBubbleProps = {
     message: Message;
 };
 
-// A sub-component to render a clickable entity card inside a message
 const EntityMentionCard = ({ entity }: { entity: EntityStub }) => {
     const { t } = useAppContext();
-    const entityPath = `/${entity.type.toLowerCase()}/${entity.handle || entity.id}`;
+    const entityPath = `/blog/${entity.type.toLowerCase()}/${entity.handle || entity.id}`;
 
     return (
         <div className="entity-card">
             <div className="entity-card-header">
-                <Icon name={entity.type as any} className="w-5 h-5" />
+                <Icon name={"FolderKanban"} className="w-5 h-5" />
                 <span className="font-bold">{t(`entity.${entity.type.toLowerCase()}`)}</span>
             </div>
             <p className="entity-card-title">{entity.name}</p>
             <div className="entity-card-actions">
                 <Link href={entityPath} className="action-button">
-                    <Icon name="ExternalLink" className="w-4 h-4 mr-1" />
+                    <Icon name="ExternalLink" className="w-4 h-4 me-1" />
                     {t('actions.view')}
                 </Link>
-                {/* Other actions like "Assign" or "Complete" could go here */}
             </div>
         </div>
     );
 };
 
-
-// A sub-component to play voice messages
 const VoiceMessagePlayer = ({ content }: { content: VoiceContent }) => {
-    const {  } = useAppContext();
     const [isPlaying, setIsPlaying] = useState(false);
-    const [progress] = useState(0);
-    // In a real implementation, you would use new Audio() and its events.
-
     return (
-        <div className="voice-player">
-            <button onClick={() => setIsPlaying(!isPlaying)} className="play-button">
+        <div className="flex items-center gap-2 p-2 rounded-lg bg-background/50 w-64">
+            <button onClick={() => setIsPlaying(!isPlaying)} className="p-2 rounded-full bg-primary/20 text-primary">
                 <Icon name={isPlaying ? 'Pause' : 'Play'} />
             </button>
-            <div className="progress-bar-container">
-                <div className="progress-bar" style={{ width: `${progress}%` }} />
+            <div className="w-full h-1 bg-muted rounded-full">
+                <div className="h-1 bg-primary rounded-full" style={{ width: '30%' }}></div>
             </div>
-            <span className="duration">{content.duration}s</span>
+            <span className="text-xs font-mono text-muted-foreground">{content.duration}s</span>
         </div>
     );
 }
 
 const MessageBubble = ({ message }: MessageBubbleProps) => {
-    const { state } = useAppContext(); // Assuming user is available in context
+    const { state } = useAppContext();
     const isOwnMessage = message.sender.id === state.user?.id;
 
     const renderContent = () => {
@@ -71,13 +62,12 @@ const MessageBubble = ({ message }: MessageBubbleProps) => {
             case 'ENTITY_MENTION':
                 return (
                     <>
-                        <p>{message.content.body}</p>
-                        <EntityMentionCard entity={message.content.entity} />
+                        <p>{(message.content as any).body}</p>
+                        <EntityMentionCard entity={(message.content as any).entity} />
                     </>
                 );
             case 'VOICE':
-                return <VoiceMessagePlayer content={message.content} />;
-            // TODO: Implement 'POLL' case
+                return <VoiceMessagePlayer content={message.content as VoiceContent} />;
             case 'TEXT':
             default:
                 return <p>{(message.content as any).body}</p>;
@@ -86,18 +76,19 @@ const MessageBubble = ({ message }: MessageBubbleProps) => {
 
     return (
         <motion.div
+            layout
+            initial={{ opacity: 0, y: 20, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
             className={`message-group ${isOwnMessage ? 'is-own' : 'is-other'}`}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
         >
             {!isOwnMessage && <UserAvatar user={message.sender} size="sm" />}
             <div className="message-content-container">
-                {!isOwnMessage && <p className="font-bold text-sm mb-1">{message.sender.fullName?.en}</p>}
+                {!isOwnMessage && <p className="font-bold text-sm mb-1 text-muted-foreground">{message.sender.fullName?.fa}</p>}
                 <div className="message-bubble">
                     {renderContent()}
                 </div>
-                {/* Timestamp and reactions would go here */}
             </div>
         </motion.div>
     );

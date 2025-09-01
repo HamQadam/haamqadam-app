@@ -1,0 +1,20 @@
+/*
+ * @file: src/app/panel/tasks/tasks.css
+ * @description: Dedicated styles for the interactive Task List page.
+ */
+
+.task-filters {
+    @apply flex flex-wrap items-center gap-4 mb-6 p-4 bg-card rounded-2xl border border-border;
+}
+
+.task-list-row {
+    @apply grid grid-cols-12 items-center gap-4 p-3 rounded-lg transition-colors;
+}
+
+.task-list-row:hover {
+    @apply bg-muted;
+}
+
+.task-list-header {
+    @apply border-b border-border text-sm font-semibold text-muted-foreground;
+}

@@ -17,6 +17,7 @@ import Icon from '@/components/atoms/Icon';
 import SectionCard from '@/components/organisms/SectionCard';
 import UserAvatar from '@/components/atoms/UserAvatar';
 import LoadingComponent from '@/components/organisms/LoadingComponent';
+import CreatePartnershipModal from "@/components/organisms/CreatePartnershipModal";
 
 // Mock data to simulate API response, replace with actual API call
 const getMockPartnerships = (): Partnership[] => [
@@ -53,44 +54,46 @@ const PartnershipCard = ({ partnership }: { partnership: Partnership }) => {
         }
     };
 
-    const partner = partnership.partners[0]; // Assuming one partner for simplicity in this card view
+    const partner = partnership.partners?.[0]; // Assuming one partner for simplicity in this card view
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
-            className="bg-card border border-border rounded-xl p-4 flex flex-col gap-4"
-        >
-            <div className="flex justify-between items-start">
-                <div>
-                    <h3 className="font-bold text-lg text-foreground">{partnership.ventureName[currentLang]}</h3>
-                    <p className="text-sm text-muted-foreground">{new Date(partnership.createdAt).toLocaleDateString()}</p>
-                </div>
-                <div className={`px-3 py-1 text-xs font-bold rounded-full ${getStatusChipClass(partnership.status)}`}>
-                    {t(`partnerships.statusValues.${partnership.status}`)}
-                </div>
-            </div>
-
-            <div className="border-t border-border pt-4">
-                <div className="text-sm font-semibold text-muted-foreground mb-2">{t('partnerships.partner')}</div>
-                <div className="flex items-center gap-3">
-                    <UserAvatar user={{fullName: (partner.name[currentLang] ?? ''), profilePictureUrl: partner.avatarUrl} as any} size="md" />
-                    <span className="font-medium text-card-foreground">{partner.name[currentLang]}</span>
-                </div>
-            </div>
-
-            <div className="flex items-center justify-between text-sm mt-2">
-                {partnership.status === 'PENDING' && !partnership.isInitiator ? (
-                    <div className="flex gap-2 w-full">
-                        <button className="btn-secondary gap-2 justify-center items-center bg-success flex-1"><Icon name="Check" className="" />{t('partnerships.accept')}</button>
-                        <button className="btn-secondary gap-2 justify-center items-center bg-destructive flex-1"><Icon name="X" className="" />{t('partnerships.reject')}</button>
+        <SectionCard>
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3 }}
+                // className="bg-card border border-border rounded-xl p-4 flex flex-col gap-4"
+            >
+                <div className="flex justify-between items-start">
+                    <div>
+                        <h3 className="font-bold text-lg text-foreground">{partnership.ventureName?.[currentLang]}</h3>
+                        <p className="text-sm text-muted-foreground">{new Date(partnership.createdAt).toLocaleDateString()}</p>
                     </div>
-                ) : (
-                    <button className="btn-secondary w-full gap-2 justify-center items-center flex"><Icon name="Eye" className="" />{t('partnerships.viewDetails')}</button>
-                )}
-            </div>
-        </motion.div>
+                    <div className={`px-3 py-1 text-xs font-bold rounded-full ${getStatusChipClass(partnership.status)}`}>
+                        {t(`partnerships.statusValues.${partnership.status}`)}
+                    </div>
+                </div>
+
+                <div className="border-t border-border pt-4">
+                    <div className="text-sm font-semibold text-muted-foreground mb-2">{t('partnerships.partner')}</div>
+                    <div className="flex items-center gap-3">
+                        <UserAvatar user={{fullName: (partner?.name[currentLang] ?? ''), profilePictureUrl: partner?.avatarUrl} as any} size="md" />
+                        <span className="font-medium text-card-foreground">{partner?.name[currentLang]}</span>
+                    </div>
+                </div>
+
+                <div className="flex items-center justify-between text-sm mt-2">
+                    {partnership.status === 'PENDING' && !partnership.isInitiator ? (
+                        <div className="flex gap-2 w-full">
+                            <button className="btn-secondary gap-2 justify-center items-center bg-success flex-1"><Icon name="Check" className="" />{t('partnerships.accept')}</button>
+                            <button className="btn-secondary gap-2 justify-center items-center bg-destructive flex-1"><Icon name="X" className="" />{t('partnerships.reject')}</button>
+                        </div>
+                    ) : (
+                        <button className="btn-secondary w-full gap-2 justify-center items-center flex"><Icon name="Eye" className="" />{t('partnerships.viewDetails')}</button>
+                    )}
+                </div>
+            </motion.div>
+        </SectionCard>
     );
 };
 
@@ -98,6 +101,7 @@ const PartnershipsPage = () => {
     const { t, apiClient } = useAppContext();
     const [partnerships, setPartnerships] = useState<Partnership[]>([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
     useEffect(() => {
         const fetchPartnerships = async () => {
@@ -121,6 +125,10 @@ const PartnershipsPage = () => {
         fetchPartnerships();
     }, [apiClient]);
 
+    const handleCreatePartnership = (newPartnership: Partnership) => {
+        setPartnerships(prev => [newPartnership, ...prev]);
+    };
+
     return (
         <div className="space-y-6">
             <header className="flex justify-between items-center">
@@ -128,7 +136,7 @@ const PartnershipsPage = () => {
                     <h1 className="text-3xl font-bold text-foreground">{t('partnerships.title')}</h1>
                     <p className="text-muted-foreground mt-1">{t('partnerships.description')}</p>
                 </div>
-                <button className="btn-special gap-2">
+                <button onClick={() => setIsCreateModalOpen(true)} className="btn-special gap-2">
                     <Icon name="Handshake" className="w-4 h-4 mr-2" />
                     {t('partnerships.createButton')}
                 </button>
@@ -150,6 +158,12 @@ const PartnershipsPage = () => {
                     </div>
                 </SectionCard>
             )}
+
+            <CreatePartnershipModal
+                isOpen={isCreateModalOpen}
+                onClose={() => setIsCreateModalOpen(false)}
+                onCreate={handleCreatePartnership}
+            />
         </div>
     );
 };

@@ -1,0 +1,15 @@
+.prose-editor-wrapper {
+    @apply rounded-xl border border-border bg-background shadow-inner;
+}
+.prose-toolbar {
+    @apply flex items-center gap-1 p-2 border-b border-border flex-wrap;
+}
+.prose-toolbar-button {
+    @apply p-2 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors;
+}
+.toolbar-divider {
+    @apply w-px h-6 bg-border mx-2;
+}
+.prose-editor-textarea {
+    @apply w-full min-h-[60vh] p-4 md:p-8 bg-transparent focus:outline-none resize-none text-lg leading-relaxed;
+}

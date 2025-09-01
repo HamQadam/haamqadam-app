@@ -24,7 +24,8 @@ import SectionCard from '@/components/organisms/SectionCard';
 // import EventModal from '@/components/organisms/EventModal';
 
 import 'react-big-calendar/lib/css/react-big-calendar.css';
-import './calendar-custom.css'; // A new CSS file for custom calendar styles
+import './calendar-custom.css';
+import EventDetailModal from "@/components/organisms/EventDetailModal"; // A new CSS file for custom calendar styles
 
 // --- Localizer Setup ---
 const locales = {
@@ -83,7 +84,7 @@ const CalendarToolbar = ({ label, view, views, onNavigate, onView }) => {
 const CalendarEvent = ({ event }: EventProps<Event>) => {
     return (
         <div className="flex items-center gap-2 text-xs p-1">
-            <span className="font-bold">{event.title}</span>
+            <span className="font-bold">{event.title.fa}</span>
         </div>
     );
 };
@@ -97,8 +98,9 @@ const EventsPage = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [currentDate, setCurrentDate] = useState(new Date());
     const [currentView, setCurrentView] = useState<View>(Views.MONTH);
-    // const [isModalOpen, setIsModalOpen] = useState(false);
-    // const [selectedEvent, setSelectedEvent] = useState<HamEvent | null>(null);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [selectedEventInfo, setSelectedEventInfo] = useState<Partial<Event> | null>(null);
+
 
     /**
      * Fetches events from the API based on the active context.
@@ -174,52 +176,86 @@ const EventsPage = () => {
         },
     }), [t]);
 
+    // Mock initial data load
+    useEffect(() => {
+        const mockData: Event[] = [
+            { id: 'evt1', title: {fa: t('events.mock.sprintPlanning')}, start: new Date('2025-08-25T10:00:00'), end: new Date('2025-08-25T11:30:00') } as any,
+            { id: 'evt2', title: {fa: t('events.mock.weeklyDemo')}, start: new Date('2025-08-29T14:30:00'), end: new Date('2025-08-29T15:00:00') } as any,
+        ];
+        setEvents(mockData);
+    }, [t]);
+
+    const handleSelectSlot = useCallback(({ start, end }: { start: Date, end: Date }) => {
+        setSelectedEventInfo({ startTime: start.toTimeString(), endTime: end.toTimeString() });
+        setIsModalOpen(true);
+    }, []);
+
+    const handleSelectEvent = useCallback((event: Event) => {
+        setSelectedEventInfo(event);
+        setIsModalOpen(true);
+    }, []);
+
+    const handleSaveEvent = (newEventData: Event) => {
+        if (newEventData.id && events.some(e => e.id === newEventData.id)) {
+            // Update existing event
+            setEvents(events.map(e => e.id === newEventData.id ? newEventData : e));
+        } else {
+            // Create new event
+            setEvents([...events, newEventData]);
+        }
+    };
+
     return (
-        <div>
-            {/* Page Header */}
-            <div className="flex flex-wrap justify-between items-center mb-8 gap-4">
-                <h1 className="text-4xl font-black">{t('sidebar.events')}</h1>
-                <button className="btn-special flex items-center gap-2">
-                    <Icon name="Plus" className="w-5 h-5" />
-                    {t('events.createNew')}
-                </button>
+        <>
+            <div>
+                {/* Page Header */}
+                <header className="flex justify-between items-center mb-8">
+                    <h1 className="text-4xl font-black">{t('sidebar.events')}</h1>
+                    <button onClick={() => handleSelectSlot({start: new Date(), end: new Date()})} className="btn-special flex items-center gap-2">
+                        <Icon name="Plus" className="w-5 h-5" />
+                        {t('events.createNew')}
+                    </button>
+                </header>
+
+                {/* Calendar Section */}
+                <SectionCard>
+                    {isLoading ? (
+                        <LoadingComponent />
+                    ) : (
+                        <Calendar
+                            selectable // <-- Makes calendar slots clickable
+                            onSelectSlot={handleSelectSlot}
+                            onSelectEvent={handleSelectEvent}
+                            localizer={localizer}
+                            events={events}
+                            startAccessor="startTime"
+                            endAccessor="endTime"
+                            style={{ height: '75vh' }}
+                            views={[Views.MONTH, Views.WEEK, Views.DAY, Views.AGENDA]}
+                            view={currentView}
+                            date={currentDate}
+                            onView={view => setCurrentView(view)}
+                            onNavigate={date => setCurrentDate(date)}
+                            messages={messages}
+                            culture='fa'
+                            rtl={true}
+                            components={{
+                                toolbar: CalendarToolbar,
+                                event: CalendarEvent,
+                            }}
+                        />
+                    )}
+                </SectionCard>
             </div>
 
-            {/* Calendar Section */}
-            <SectionCard>
-                {isLoading ? (
-                    <LoadingComponent />
-                ) : (
-                    <Calendar
-                        localizer={localizer}
-                        events={events}
-                        startAccessor="start"
-                        endAccessor="end"
-                        style={{ height: '75vh' }}
-                        views={[Views.MONTH, Views.WEEK, Views.DAY, Views.AGENDA]}
-                        view={currentView}
-                        date={currentDate}
-                        onView={view => setCurrentView(view)}
-                        onNavigate={date => setCurrentDate(date)}
-                        messages={messages}
-                        culture='fa'
-                        rtl={true}
-                        components={{
-                            toolbar: CalendarToolbar,
-                            event: CalendarEvent,
-                        }}
-                    />
-                )}
-            </SectionCard>
-            {/*
-            <EventModal
+            <EventDetailModal
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
-                event={selectedEvent}
-                onSave={fetchEvents} // Refresh events after saving
+                eventInfo={selectedEventInfo}
+                onSave={handleSaveEvent}
             />
-            */}
-        </div>
+
+        </>
     );
 };
 

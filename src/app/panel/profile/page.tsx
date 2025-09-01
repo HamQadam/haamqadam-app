@@ -1,4 +1,8 @@
-// app/panel/settings/profile/page.tsx
+/**
+ * @file User Profile & Settings Page
+ * @description The main hub for all user-related settings, featuring a clean tabbed interface.
+ * @version 2.0.0
+ */
 "use client";
 
 import { useState } from 'react';
@@ -7,12 +11,19 @@ import { useAppContext } from "@/context/AppContext";
 import PublicProfile from './PublicProfile';
 import AccountSettings from './AccountSettings';
 import DangerZone from './DangerZone';
+import './profile.css'; // فایل CSS جدید
 
 type ProfileTab = 'profile' | 'account' | 'danger';
 
 const ProfilePage = () => {
     const { t } = useAppContext();
     const [activeTab, setActiveTab] = useState<ProfileTab>('profile');
+
+    const tabs = [
+        { id: 'profile', label: t('settingsPage.tabs.profile') },
+        { id: 'account', label: t('settingsPage.tabs.account') },
+        { id: 'danger', label: t('settingsPage.tabs.dangerZone') }
+    ];
 
     const renderActiveTab = () => {
         switch (activeTab) {
@@ -26,16 +37,23 @@ const ProfilePage = () => {
     return (
         <div className="max-w-5xl mx-auto">
             <h1 className="text-4xl font-black mb-6">{t('sidebar.profile')}</h1>
-            {/* Tabs */}
             <div className="border-b border-border mb-8">
                 <nav className="flex space-x-6 rtl:space-x-reverse" aria-label="Tabs">
-                    <button onClick={() => setActiveTab('profile')} className={`tab-button ${activeTab === 'profile' ? 'active' : ''}`}>{t('settingsPage.tabs.profile')}</button>
-                    <button onClick={() => setActiveTab('account')} className={`tab-button ${activeTab === 'account' ? 'active' : ''}`}>{t('settingsPage.tabs.account')}</button>
-                    <button onClick={() => setActiveTab('danger')} className={`tab-button ${activeTab === 'danger' ? 'active' : ''} !text-destructive`}>{t('settingsPage.tabs.dangerZone')}</button>
+                    {tabs.map(tab => (
+                        <button
+                            key={tab.id}
+                            onClick={() => setActiveTab(tab.id as ProfileTab)}
+                            className={`profile-tab-button ${activeTab === tab.id ? 'active' : ''} ${tab.id === 'danger' ? 'text-destructive' : ''}`}
+                        >
+                            {tab.label}
+                            {activeTab === tab.id && (
+                                <motion.div className="active-tab-indicator" layoutId="activeProfileTab" />
+                            )}
+                        </button>
+                    ))}
                 </nav>
             </div>
 
-            {/* Content */}
             <AnimatePresence mode="wait">
                 <motion.div
                     key={activeTab}
