@@ -43,7 +43,7 @@ const SWIPE_VELOCITY_THRESHOLD = 0.3; // Adjusted for smoother swipes
 
 // --- Main Layout Component ---
 
-const PortalLayout = ({ children }: { children: React.ReactNode; }) => {
+const PanelLayout = ({ children }: { children: React.ReactNode; }) => {
     // --- Hooks ---
     const { state, dispatch, t } = useAppContext();
     const router = useRouter();
@@ -166,7 +166,7 @@ const PortalLayout = ({ children }: { children: React.ReactNode; }) => {
                 animate={paddingStyles}
                 transition={{ duration: 0.3, ease: 'easeInOut' }}
             >
-                {!isWorkflowPage && <Header />}
+                <Header />
 
                 <main className="flex-grow relative overflow-hidden">
                     <AnimatePresence initial={false} custom={animationDirection}>
@@ -201,4 +201,4 @@ const PortalLayout = ({ children }: { children: React.ReactNode; }) => {
     );
 };
 
-export default PortalLayout;
+export default PanelLayout;

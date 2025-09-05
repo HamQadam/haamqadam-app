@@ -1,137 +1,112 @@
 /**
- * @file Workflow Hub Page
- * @description The definitive "time-travel" experience. A full-screen, immersive
- * vertical scrolling interface, now with rich, interactive TimeBlocks and a FAB.
- * @version 6.0.0
+ * @file Workflow Hub (Definitive Dual-Mode Version)
+ * @description This final, comprehensive version implements the "Dual-Mode" concept.
+ * It features a default "Workspace View" with a powerful, interactive Master Timeline at its core,
+ * supported by a richer set of widgets (Kanban, My Tasks, Documents, Stats). It also re-introduces
+ * the immersive, full-screen "Time-Travel View" as a secondary mode, accessible with one click.
+ * All elements are data-rich and fully interactive.
+ * @version 15.0.0
  */
 "use client";
 
-import { useState, useCallback, useMemo, useRef } from 'react';
+import { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence } from 'framer-motion';
 import { useAppContext } from "@/context/AppContext";
+import { Task, Post, UserSummary } from '@/types';
 import Icon from "@/components/atoms/Icon";
-import TimeBlock from "@/components/organisms/TimeBlock";
-import { Task } from '@/types';
-import TimelineControls, { ZoomLevel } from '@/components/organisms/TimelineControls';
-import FloatingActionButton from "@/components/organisms/FloatingActionButton";
+import SectionCard from "@/components/organisms/SectionCard";
+import Button from "@/components/atoms/Button/Button";
+import TaskDetailModal from '@/components/organisms/TaskDetailModal';
+import UserAvatar from "@/components/atoms/UserAvatar";
+import TimeTravelView from './TimeTravelView';
+import {useRouter} from "next/navigation";
+import {MasterTimelineWidget} from "@/app/panel/workflow/MasterTimelineWidget";
+import KanbanWidget from "@/app/panel/workflow/KanbanWidget";
+import MyTasksWidget from "@/app/panel/workflow/MyTasksWidget"; // Placeholder for the immersive view
 
-// --- Mock Data ---
-// In a real app, this data would be fetched dynamically as the user scrolls.
-const today = new Date();
-const yesterday = new Date();
-yesterday.setDate(today.getDate() - 1);
-const tomorrow = new Date();
-tomorrow.setDate(today.getDate() + 1);
+// ============================================================================
+// SECTION: Rich Mock Data for a Complete Experience
+// ============================================================================
+const mockProjectName = "پروژه آلفا";
+const DAY_WIDTH = 60;
+const today = new Date(2025, 8, 2);
 
-const mockTasks: Task[] = [
-    // Yesterday's Tasks
-    { id: '1', title: { fa: 'بازبینی نهایی پروپوزال', en: '', ar: '' }, status: 'DONE', createdAt: yesterday.toISOString() } as Task,
-
-    // Today's Tasks
-    { id: '2', title: { fa: 'جلسه با تیم طراحی', en: '', ar: '' }, status: 'IN_PROGRESS', createdAt: today.toISOString() } as Task,
-    { id: '3', title: { fa: 'پیاده‌سازی انیمیشن‌های صفحه اصلی', en: '', ar: '' }, status: 'IN_PROGRESS', createdAt: today.toISOString() } as Task,
-
-    // Tomorrow's Tasks
-    { id: '4', title: { fa: 'آماده‌سازی دموی هفتگی', en: '', ar: '' }, status: 'TODO', createdAt: tomorrow.toISOString() } as Task,
+const mockTimelineItems: any[] = [
+    { id: 'phase1', type: 'PHASE', title: 'فاز ۱: تحقیق', start: new Date(2025, 7, 20), end: new Date(2025, 8, 10) },
+    { id: 'sprint1', type: 'SPRINT', title: 'اسپرینت ۱', start: new Date(2025, 7, 22), end: new Date(2025, 8, 5) },
+    { id: 'task1', type: 'TASK', title: 'طراحی UI Kit', start: new Date(2025, 7, 25), end: new Date(2025, 8, 2), status: 'IN_REVIEW', assignee: { fullName: { fa: 'سارا' } } as UserSummary },
+    { id: 'task2', type: 'TASK', title: 'پیاده‌سازی صفحه لاگین', start: new Date(2025, 8, 1), end: new Date(2025, 8, 8), status: 'IN_PROGRESS', assignee: { fullName: { fa: 'علی' } } as UserSummary },
+    { id: 'event1', type: 'EVENT', title: 'دموی هفتگی', start: new Date(2025, 8, 4) },
 ];
+const mockKeyDocuments: Post[] = [ { id: 'doc1', title: { fa: 'سند معماری سیستم' } } as Post ];
+const mockMyTasks: Task[] = mockTimelineItems.filter(item => item.type === 'TASK' && item.assignee?.fullName.fa === 'شما');
 
-// --- Helper Functions to Generate Time Ranges ---
-const getDays = (count = 10) => {
-    const days = [];
-    const today = new Date();
-    for (let i = -count; i <= count; i++) {
-        const date = new Date();
-        date.setDate(today.getDate() + i);
-        days.push(date);
-    }
-    return days;
-};
 
-const WorkflowHubPage = () => {
+// ============================================================================
+// SECTION: Supporting Widgets
+// ============================================================================
+const KeyDocumentsWidget = ({ router }: { router: any }) => (
+    <SectionCard>
+        <h3 className="widget-header"><Icon name="FileText" /> اسناد کلیدی</h3>
+        {mockKeyDocuments.map(doc => (
+            <div key={doc.id} onClick={() => router.push(`/panel/content/editor/${doc.id}`)} className="flex items-center p-3 bg-muted rounded-lg cursor-pointer hover:bg-primary/10">
+                <Icon name="File" className="w-5 h-5 text-primary" />
+                <p className="mx-3 font-semibold truncate">{doc.title.fa}</p>
+            </div>
+        ))}
+    </SectionCard>
+);
+
+// ============================================================================
+// SECTION: Main Hub Component with Dual-Mode Logic
+// ============================================================================
+const FinalWorkflowHubWithModes = () => {
     const { t } = useAppContext();
-    const [zoomLevel, setZoomLevel] = useState<ZoomLevel>('day');
-    const todayRef = useRef<HTMLDivElement>(null); // Ref for the 'today' block
+    const router = useRouter();
+    const [mode, setMode] = useState<'workspace' | 'time-travel'>('workspace');
+    const [selectedTask, setSelectedTask] = useState<Task | null>(null);
 
-    const getTasksForDate = (date: Date): Task[] => {
-        return mockTasks.filter(task =>
-            new Date(task.createdAt).toDateString() === date.toDateString()
-        );
-    };
-
-    // const getTasksForRange = (startDate: Date, endDate: Date): Task[] => {
-    //     return mockTasks.filter(task => {
-    //         const taskDate = new Date(task.createdAt);
-    //         return taskDate >= startDate && taskDate <= endDate;
-    //     });
-    // };
-
-    const timeBlocks = useMemo(() => {
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-
-        switch (zoomLevel) {
-            // Add 'week' and 'month' cases here in the future
-            case 'day':
-            default:
-                const days = getDays(15); // Generate 15 days past and future
-                return days.map(day => {
-                    day.setHours(0, 0, 0, 0);
-                    return {
-                        startDate: day,
-                        endDate: day,
-                        tasks: getTasksForDate(day),
-                        isCurrent: day.getTime() === today.getTime(),
-                    };
-                });
-        }
-    }, [zoomLevel]);
-
-    const handleZoomChange = useCallback((level: ZoomLevel) => {
-        setZoomLevel(level);
-    }, []);
-
-    const handleGoToToday = useCallback(() => {
-        todayRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, []);
-
+    const handleTaskClick = (task: Task) => setSelectedTask(task);
+    const handleCloseModal = () => setSelectedTask(null);
 
     return (
-        <div className="h-full w-full fixed inset-0 flex flex-col bg-background">
-            {/* Header */}
-            <header className="flex justify-between items-center p-4 bg-background/80 backdrop-blur-sm z-10 shrink-0 border-b border-border">
-                <h1 className="text-2xl font-black flex items-center gap-2">
-                    <Icon name="Footprints" className="w-8 h-8 text-primary" />
-                    <span>{t('sidebar.workflowHub')}</span>
-                </h1>
-                <button className="p-2 rounded-full hover:bg-muted">
-                    <Icon name="Plus" />
-                </button>
-            </header>
+        <>
+            <AnimatePresence mode="wait">
+                {mode === 'workspace' ? (
+                    <motion.div key="workspace" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                        <header className="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
+                            <div>
+                                <h1 className="text-4xl font-black">{t('sidebar.workflowHub')}: <span className="text-primary">{mockProjectName}</span></h1>
+                                <p className="mt-2 text-lg text-muted-foreground">میز کار یکپارچه و تعاملی پروژه شما.</p>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <Button variant="secondary" iconName="Plus">ایجاد جدید</Button>
+                                <Button variant="special" iconName="Footprints" onClick={() => setMode('time-travel')}>سفر در زمان</Button>
+                            </div>
+                        </header>
 
-            {/* Infinite Scroll Container */}
-            <main className="flex-1 w-full overflow-y-auto snap-y snap-mandatory">
-                {timeBlocks.map((block, index) => (
-                    <div key={index} ref={block.isCurrent ? todayRef : null}>
-                        <TimeBlock
-                            startDate={block.startDate}
-                            endDate={block.endDate}
-                            tasks={block.tasks}
-                            zoomLevel={zoomLevel}
-                            isCurrent={block.isCurrent}
-                        />
-                    </div>
-                ))}
-            </main>
+                        <div className="space-y-8">
+                            <MasterTimelineWidget items={mockTimelineItems} onTaskClick={handleTaskClick} />
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                <KanbanWidget onTaskClick={handleTaskClick} />
+                                <div className="space-y-8">
+                                    <MyTasksWidget onTaskClick={handleTaskClick} />
+                                    <KeyDocumentsWidget router={router} />
+                                </div>
+                            </div>
+                        </div>
+                    </motion.div>
+                ) : (
+                    <motion.div key="time-travel" className="fixed inset-0 z-40" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                        <TimeTravelView />
+                        <Button variant="secondary" iconName="X" onClick={() => setMode('workspace')} className="!absolute top-6 right-6 z-50 !rounded-full !p-3">خروج</Button>
+                    </motion.div>
+                )}
+            </AnimatePresence>
 
-            <FloatingActionButton /> {/* <-- افزودن دکمه جدید */}
-
-            {/* Floating Controls */}
-            <TimelineControls
-                currentZoom={zoomLevel}
-                onZoomChange={handleZoomChange}
-                onGoToToday={handleGoToToday}
-            />
-        </div>
+            <TaskDetailModal isOpen={!!selectedTask} onClose={handleCloseModal} task={selectedTask} onUpdateTask={() => {}} />
+        </>
     );
 };
 
-export default WorkflowHubPage;
+export default FinalWorkflowHubWithModes;

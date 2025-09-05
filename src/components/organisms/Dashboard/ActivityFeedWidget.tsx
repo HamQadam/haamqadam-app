@@ -1,7 +1,7 @@
 /**
  * @file Activity Feed Widget
- * @description Displays a feed of recent activities using the standardized FeedCard component.
- * @version 2.0.0
+ * @description Displays a feed of recent activities using standardized, animated components.
+ * @version 3.0.0
  */
 "use client";
 
@@ -9,21 +9,34 @@ import { FeedItem } from '@/types';
 import { useAppContext } from "@/context/AppContext";
 import SectionCard from '@/components/organisms/SectionCard';
 import FeedCard from '@/components/organisms/FeedCard';
+import Button from '@/components/atoms/Button/Button';
+import FeedSection from '../FeedSection'; // Assuming FeedSection is available
 
 export const ActivityFeedWidget = ({ items }: { items: FeedItem[] }) => {
     const { t } = useAppContext();
 
+    // In a real app, these would come from API calls or context
+    const handleComment = (itemId: string) => console.log(`Comment on ${itemId}`);
+    const handleGiveKudos = (itemId: string) => console.log(`Give kudos to ${itemId}`);
+
     return (
         <SectionCard>
-            <div className="flex justify-between items-center mb-4">
+            <div className="flex justify-between items-center mb-6">
                 <h2 className="text-2xl font-bold">{t('dashboard.activityFeed.title')}</h2>
-                <button className="btn-secondary !text-xs !py-1 !px-3">{t('actions.viewAll')}</button>
+                <Button variant="secondary" className="!py-1 !px-3 !text-xs">{t('actions.viewAll')}</Button>
             </div>
-            <div className="space-y-4">
+
+            {/* Using FeedSection provides consistent headers and stagger animations */}
+            <FeedSection icon="Users" title={t('dashboard.activityFeed.teamActivity')}>
                 {items.map((item, index) => (
-                    <FeedCard key={index} item={item as any} />
+                    <FeedCard
+                        key={index}
+                        item={item as any}
+                        onComment={handleComment}
+                        onGiveKudos={handleGiveKudos}
+                    />
                 ))}
-            </div>
+            </FeedSection>
         </SectionCard>
     );
 };

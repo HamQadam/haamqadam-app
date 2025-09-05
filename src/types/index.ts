@@ -479,3 +479,15 @@ export interface DashboardData {
     projectSummaries: ProjectSummary[];
     activityFeed: FeedItem[];
 }
+
+
+export interface ConnectTelegramRequest {
+    tempToken: string;
+}
+
+// A generic success response from the backend
+export interface ApiResponse<T = string> {
+    success: boolean;
+    data: T;
+    message: string;
+}

@@ -44,35 +44,40 @@ const navItems: NavItem[] = [
     { type: 'divider' },
 
     // --- Collaboration Hub ---
-    { type: 'header', labelKey: 'sidebar.collaborationHub' },
-    { type: 'link', href: "/panel/communication", icon: "MessageSquare", labelKey: "sidebar.communication" },
-    { type: 'link', href: "/panel/events", icon: "CalendarDays", labelKey: "sidebar.events" },
-    { type: 'link', href: "/panel/teams", icon: "Users", labelKey: "sidebar.teams" },
-    { type: 'link', href: "/panel/partnerships", icon: "Handshake", labelKey: "sidebar.partnerships" },
-    { type: 'link', href: "/panel/leaderboard", icon: "Trophy", labelKey: "sidebar.leaderboard" },
-    { type: 'divider' },
+    // { type: 'header', labelKey: 'sidebar.collaborationHub' },
+    { type: 'link', href: "/panel/collaboration", icon: "Handshake", labelKey: "sidebar.collaborationHub" },
+    // { type: 'link', href: "/panel/communication", icon: "MessageSquare", labelKey: "sidebar.communication" },
+    // { type: 'link', href: "/panel/events", icon: "CalendarDays", labelKey: "sidebar.events" },
+    // { type: 'link', href: "/panel/teams", icon: "Users", labelKey: "sidebar.teams" },
+    // { type: 'link', href: "/panel/partnerships", icon: "Handshake", labelKey: "sidebar.partnerships" },
+    // { type: 'link', href: "/panel/leaderboard", icon: "Trophy", labelKey: "sidebar.leaderboard" },
+    // { type: 'divider' },
 
     // --- Workflow Hub ---
-    { type: 'header', labelKey: 'sidebar.workflowHub' },
-    { type: 'link', href: "/panel/projects", icon: "FolderKanban", labelKey: "sidebar.projects" },
-    { type: 'link', href: "/panel/board", icon: "SquareKanban", labelKey: "sidebar.board" },
-    { type: 'link', href: "/panel/tasks", icon: "ListTodo", labelKey: "sidebar.tasks" },
-    { type: 'link', href: "/panel/timelines", icon: "SquareChartGantt", labelKey: "sidebar.timeline" },
-    { type: 'link', href: "/panel/docs", icon: "FileText", labelKey: "sidebar.docs" },
-    { type: 'link', href: "/panel/reports", icon: "ChartBar", labelKey: "sidebar.reports" },
-    { type: 'link', href: "/panel/analysis", icon: "ChartBar", labelKey: "sidebar.analysis" },
-    { type: 'link', href: "/panel/financials", icon: "Landmark", labelKey: "sidebar.financials" },
+    // { type: 'header', labelKey: 'sidebar.workflowHub' },
+    { type: 'link', href: "/panel/workflow", icon: "Footprints", labelKey: "sidebar.workflowHub" },
+    // { type: 'link', href: "/panel/projects", icon: "FolderKanban", labelKey: "sidebar.projects" },
+    // { type: 'link', href: "/panel/board", icon: "SquareKanban", labelKey: "sidebar.board" },
+    // { type: 'link', href: "/panel/tasks", icon: "ListTodo", labelKey: "sidebar.tasks" },
+    // { type: 'link', href: "/panel/timelines", icon: "SquareChartGantt", labelKey: "sidebar.timeline" },
+    // { type: 'link', href: "/panel/docs", icon: "FileText", labelKey: "sidebar.docs" },
+    // { type: 'link', href: "/panel/reports", icon: "ChartBar", labelKey: "sidebar.reports" },
+    // { type: 'link', href: "/panel/analysis", icon: "ChartBar", labelKey: "sidebar.analysis" },
+    // { type: 'link', href: "/panel/financials", icon: "Landmark", labelKey: "sidebar.financials" },
+    { type: 'link', href: "/panel/focus", icon: "BrainCircuit", labelKey: "sidebar.focus" },
     { type: 'divider' },
+    // { type: 'header', labelKey: 'sidebar.management' },
+
 
     // --- Personal Section ---
-    { type: 'link', href: "/panel/profile", icon: "User", labelKey: "sidebar.profile" },
+    { type: 'link', href: "/panel/profile", icon: "User", labelKey: "sidebar.you" },
     { type: 'link', href: "/panel/settings", icon: "Settings", labelKey: "sidebar.settings" },
 ];
 
 
 export const SidebarContent = () => {
     const { state, dispatch, t } = useAppContext();
-    const { isSidebarCollapsed } = state;
+    const { isSidebarCollapsed, isMobileView } = state;
     const pathname = usePathname();
     const isRTL = t("dir") === 'rtl';
 
@@ -80,7 +85,12 @@ export const SidebarContent = () => {
         if (item.type === 'link') {
             return (
                 <Link
-                    onClick={() => dispatch({ type: 'SET_MOBILE_MENU', payload: false })}
+                    onClick={() => {
+                        dispatch({ type: 'SET_MOBILE_MENU', payload: false })
+                        if (!isMobileView) {
+                            dispatch({ type: 'SET_STATE', payload: {key: 'isSidebarCollapsed', value: true} })
+                        }
+                    }}
                     href={item.href}
                     className={`sidebar-link gap-4 ${pathname.startsWith(item.href) ? 'active' : ''} ${isSidebarCollapsed ? 'justify-center' : ''}`}
                     title={t(item.labelKey) as string}

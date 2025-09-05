@@ -1,71 +1,20 @@
 /*
  * @file: src/app/panel/events/calendar-custom.css
  * @description: Fully responsive and theme-aware custom styles for react-big-calendar.
- * @version: 2.0.0
+ * @version: 3.0.0
  */
-
-.rbc-calendar {
-    @apply border-none h-[calc(100vh-12rem)] md:h-auto; /* Responsive height */
-}
-
-/* Toolbar Buttons */
-.rbc-toolbar button {
-    @apply !transition-colors !duration-200;
-}
-.rbc-toolbar button:hover:not(.rbc-active) {
-    @apply !bg-muted;
-}
-.rbc-toolbar .rbc-active {
-    @apply !bg-primary !text-primary-foreground !shadow-md;
-}
-
-/* Header row (e.g., "Saturday", "Sunday") */
-.rbc-header {
-    @apply text-center text-sm font-bold text-foreground p-3 border-b-2 border-border;
-}
-
-/* Date cells */
-.rbc-month-view, .rbc-time-view, .rbc-agenda-view {
-    @apply !border-border;
-}
-
-.rbc-day-bg {
-    @apply !border-s !border-border/50;
-}
-.rbc-day-bg:first-child {
-    @apply !border-s-0;
-}
-.rbc-month-row {
-    @apply !min-h-[120px]; /* Ensure month cells have enough space */
-}
-
-/* Today's date cell */
-.rbc-day-bg.rbc-today {
-    @apply !bg-primary/5;
-}
-
-/* Date number in the cell */
-.rbc-date-cell {
-    @apply px-2 pt-2 text-sm text-end;
-}
-
-.rbc-off-range-bg {
-    @apply !bg-muted/30;
-}
-
-/* Event items */
-.rbc-event {
-    @apply !rounded-md !bg-special !text-special-foreground p-1 !border-l-4 !border-special/50 transition-all duration-200;
-    @apply focus:!outline-none;
-}
-.rbc-event:hover {
-    @apply !shadow-lg scale-[1.02];
-}
-
-/* Agenda View */
-.rbc-agenda-view .rbc-agenda-table {
-    @apply !border-border;
-}
-.rbc-agenda-view .rbc-agenda-date-cell, .rbc-agenda-view .rbc-agenda-time-cell {
-    @apply p-3 text-lg font-bold text-primary;
-}
+.rbc-calendar { height: 75vh !important; @apply border-none; }
+.rbc-toolbar { @apply mb-4 p-1 rounded-lg bg-muted; }
+.rbc-toolbar button { @apply !transition-colors !duration-200 !border-none !bg-transparent !text-foreground; }
+.rbc-toolbar button:hover:not(.rbc-active) { @apply !bg-card; }
+.rbc-toolbar .rbc-active { @apply !bg-primary !text-primary-foreground !shadow-md; }
+.rbc-toolbar-label { @apply text-2xl font-bold !text-foreground; }
+.rbc-header { @apply p-3 text-center text-sm font-bold text-foreground border-b-2 border-border; }
+.rbc-month-view, .rbc-time-view { @apply !border !border-border rounded-lg; }
+.rbc-month-row { min-height: 120px; }
+.rbc-day-bg { @apply !border-s !border-border/50; }
+.rbc-day-bg:first-child { @apply !border-s-0; }
+.rbc-day-bg.rbc-today { background-color: hsl(var(--primary) / 0.05) !important; }
+.rbc-off-range-bg { background-color: hsl(var(--muted) / 0.3) !important; }
+.rbc-event, .rbc-day-slot .rbc-background-event { background-color: hsl(var(--special)) !important; color: hsl(var(--special-foreground)) !important; @apply p-1 !rounded-md !border-l-4 !border-special/50 transition-all; }
+.rbc-event:hover { @apply scale-[1.02] shadow-lg; }

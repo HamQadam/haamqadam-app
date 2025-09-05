@@ -191,6 +191,35 @@
     @apply border-t bg-muted/50 p-4;
   }
 
+
+  /* --- Feed & Content Cards --- */
+  .feed-card-content.achievement {
+    @apply flex flex-col items-center p-4;
+  }
+  .feed-card-footer {
+    @apply border-t border-border pt-3 -mx-5 -mb-5 px-5 pb-3 bg-muted/50 rounded-b-xl flex items-center gap-2;
+  }
+  .feed-action-button {
+    @apply flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-primary transition-colors p-2 rounded-md hover:bg-primary/10;
+  }
+  .kudos-icon {
+    @apply transition-all duration-300;
+  }
+  .kudos-icon.kudosed {
+    @apply text-special scale-125 rotate-[360deg];
+    filter: drop-shadow(0 0 5px hsl(var(--special)));
+  }
+  .entity-card {
+    @apply mt-3 p-4 bg-background rounded-lg border border-border/80 shadow-inner;
+  }
+  .entity-card-header {
+    @apply flex items-center gap-2 text-xs text-muted-foreground font-semibold uppercase tracking-wider;
+  }
+  .entity-card-title {
+    @apply my-2 font-bold text-lg text-foreground;
+  }
+
+
   /* --- Sidebar & Menu Styles --- */
   .sidebar-link {
     @apply flex items-center p-3 rounded-lg text-muted-foreground transition-all duration-200 font-semibold;
@@ -239,6 +268,53 @@
   .task-card:hover {
     @apply border-primary/80 -translate-y-1;
   }
+
+
+
+
+
+  /* --- Task List / Financials --- */
+  .list-filters {
+    @apply flex flex-wrap items-center gap-4 mb-6 p-4 bg-card rounded-2xl border border-border;
+  }
+  .list-row {
+    @apply grid grid-cols-12 items-center gap-4 p-3 rounded-lg transition-colors;
+  }
+  .list-row:hover {
+    @apply bg-muted;
+  }
+  .list-header {
+    @apply border-b border-border text-sm font-semibold text-muted-foreground;
+  }
+
+  /* --- Leaderboard --- */
+  .podium-container {
+    @apply grid grid-cols-1 md:grid-cols-3 gap-4 items-end;
+  }
+  .podium-card {
+    @apply flex flex-col items-center text-center p-6 bg-card border-2 rounded-2xl transition-all duration-300;
+  }
+  .podium-rank-2 { @apply md:order-1 md:h-64 border-slate-400; }
+  .podium-rank-1 { @apply md:order-2 md:h-72 border-amber-400 shadow-2xl shadow-amber-500/20; }
+  .podium-rank-3 { @apply md:order-3 md:h-56 border-amber-700; }
+  .podium-rank-icon { @apply text-5xl mb-2; }
+  .podium-points { @apply text-3xl font-black gradient-text mt-2; }
+  .points-cell { @apply col-span-5 md:col-span-3; }
+  .points-bar-bg { @apply w-full bg-muted rounded-full h-2; }
+  .points-bar-fg { @apply h-2 rounded-full bg-gradient-to-r from-primary to-special; }
+  .badges-cell { @apply hidden md:col-span-3 md:flex justify-center items-center gap-2; }
+  .badge-icon { @apply w-8 h-8 p-1 rounded-full bg-muted border border-border hover:scale-110 transition-transform; }
+
+  /* --- Profile / Settings Tabs --- */
+  .profile-tab-button {
+    @apply relative py-3 px-1 text-base font-semibold text-muted-foreground transition-colors;
+  }
+  .profile-tab-button.active { @apply text-primary; }
+  .profile-tab-button.text-destructive.active {
+    /*@apply text-destructive;*/
+  }
+  .active-tab-indicator { @apply absolute bottom-[-1px] left-0 right-0 h-0.5 bg-primary; }
+  .profile-tab-button.text-destructive .active-tab-indicator { @apply bg-destructive; }
 }
 
 /* --- Progressive Enhancement for backdrop-filter (FIXED) --- */

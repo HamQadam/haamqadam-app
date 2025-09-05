@@ -1,12 +1,13 @@
 /**
  * @file Create Expense Modal
- * @description A modal for submitting a new expense record using the robust generic Modal component.
- * @version 1.0.0
+ * @description A modal for submitting a new expense record, using the generic Modal component.
+ * @version 2.0.0
  */
 "use client";
 import { useState } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import Modal from '@/components/organisms/Modal';
+import Button from '@/components/atoms/Button/Button';
 
 type CreateExpenseModalProps = {
     isOpen: boolean;
@@ -27,7 +28,7 @@ const CreateExpenseModal = ({ isOpen, onClose, onCreate }: CreateExpenseModalPro
             description,
             amount: parseFloat(amount),
             status: 'PENDING',
-            submittedBy: { fullName: { fa: 'شما' } },
+            submittedBy: { fullName: { fa: 'شما' } }, // This should be replaced with actual user data
             createdAt: new Date().toISOString(),
         });
         setDescription('');
@@ -36,33 +37,35 @@ const CreateExpenseModal = ({ isOpen, onClose, onCreate }: CreateExpenseModalPro
     };
 
     return (
-        <Modal isOpen={isOpen} onClose={onClose} title="ثبت هزینه جدید">
+        <Modal isOpen={isOpen} onClose={onClose} title={t('financials.newExpenseTitle')}>
             <form onSubmit={handleSubmit}>
                 <div className="p-6 space-y-4">
                     <div>
-                        <label className="input-label">شرح هزینه</label>
+                        <label className="input-label">{t('financials.descriptionLabel')}</label>
                         <input
                             type="text"
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
-                            placeholder="مثلاً: هزینه خرید لایسنس نرم‌افزار..."
+                            placeholder={t('financials.descriptionPlaceholder')}
                             className="form-input mt-1"
+                            required
                         />
                     </div>
                     <div>
-                        <label className="input-label">مبلغ (تومان)</label>
+                        <label className="input-label">{t('financials.amountLabel')}</label>
                         <input
                             type="number"
                             value={amount}
                             onChange={(e) => setAmount(e.target.value)}
-                            placeholder="مثلاً: 1,200,000"
+                            placeholder={t('financials.amountPlaceholder')}
                             className="form-input mt-1"
+                            required
                         />
                     </div>
                 </div>
                 <footer className="px-6 py-4 bg-muted/50 flex justify-end gap-2 border-t border-border">
-                    <button type="button" onClick={onClose} className="btn-secondary">لغو</button>
-                    <button type="submit" className="btn-primary">ثبت هزینه</button>
+                    <Button type="button" variant="secondary" onClick={onClose}>{t('actions.cancel')}</Button>
+                    <Button type="submit" variant="primary">{t('actions.submitExpense')}</Button>
                 </footer>
             </form>
         </Modal>

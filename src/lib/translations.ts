@@ -284,6 +284,12 @@ export const translations: Record<string, Translations> = {
             collaborationHub: 'همکاری',
             workflowHub: 'جریان کار',
             you: 'شما',
+
+            "personal": "شخصی",
+            management: "مدیریت",
+            focus: "تمرکز"
+
+
         },
 
         // Authentication Pages
@@ -344,19 +350,27 @@ export const translations: Record<string, Translations> = {
                 passwordsDoNotMatch: "رمزهای عبور با یکدیگر مطابقت ندارند.",
                 invalidResetToken: "توکن بازیابی نامعتبر است یا منقضی شده.",
                 genericResetError: "خطایی در بازیابی رمز عبور رخ داد.",
-                oauthFailed: 'احراز هویت از طریق سرویس بیرونی ناموفق بود. لطفاً دوباره تلاش کنید.' // For fa
+                oauthFailed: 'احراز هویت از طریق سرویس بیرونی ناموفق بود. لطفاً دوباره تلاش کنید.', // For fa
+
+                "telegramConnectFailed": "اتصال حساب تلگرام ناموفق بود. ممکن است توکن نامعتبر یا منقضی شده باشد. لطفاً دوباره تلاش کنید.",
+                "invalidCredentials": "ایمیل یا رمز عبور نامعتبر است.",
+                "registrationFailed": "ثبت‌نام ناموفق بود. لطفاً بعداً تلاش کنید.",
             },
 
             forgotPasswordInstruction: "ایمیل حساب کاربری خود را وارد کنید.",
             joinSuccessTitle: "درخواست ارسال شد!",
             joinSuccessDescription: "درخواست شما با موفقیت ثبت شد. پس از بررسی با شما تماس گرفته خواهد شد.",
             backToHome: "بازگشت به صفحه اصلی",
+
+
+            "connectTelegramTitle": "برای اتصال تلگرام، وارد شوید",
+            "telegramConnectSuccess": "حساب تلگرام با موفقیت متصل شد!",
         },
 
         // Header & User Menu
         header: {
             openMenu: "باز کردن منوی کناری",
-            notifications: "مشاهده اعلان‌ها"
+            notifications: "مشاهده اعلان‌ها",
         },
 
         // Proposal & Docs Pages
@@ -423,7 +437,7 @@ export const translations: Record<string, Translations> = {
 
         "workflow": {
             "newTask": "تسک جدید",
-            "myTasks": "وظایf من",
+            "myTasks": "وظایف من",
             "futureTasks": "وظایف آینده",
             "pastTasks": "وظایف انجام‌شده",
             "noTasksForPeriod": "هیچ وظیفه‌ای برای این بازه زمانی یافت نشد.",
@@ -434,10 +448,24 @@ export const translations: Record<string, Translations> = {
             "weekly": "هفتگی",
             "monthly": "ماهانه",
             "goToToday": "برو به امروز",
-            "weekEndingOn": "هفته منتهی به {date}"
+            "weekEndingOn": "هفته منتهی به {date}",
+
+            "description": "در زمان سفر کنید و وظایف و دستاوردهای خود را در یک نگاه ببینید.",
+
+
+
+            "hubSubtitle": "تمام وظایف، پروژه‌ها و زمان‌بندی‌ها را در یک مکان مدیریت کنید.",
+            "view": {
+                "board": "بورد",
+                "list": "لیست",
+                "timeline": "تایم‌لاین",
+                "gantt": "گانت",
+                "travel": "سفر در زمان"
+            },
+            "timeTravel": "سفر در زمان"
         },
         "collaboration": {
-            "hubSubtitle": "آخرین رویدادها، گفتگوها و فعالیت‌های تیم شما در یک نگاه.",
+            "hubSubtitle": "نبض تیم خود را حس کنید و در جریان آخرین فعالیت‌ها قرار بگیرید.",
             "feed": {
                 "newMemberJoined": "{user} به تیم «{teamName}» پیوست.",
                 "welcome": "خوش آمدید!",
@@ -447,7 +475,24 @@ export const translations: Record<string, Translations> = {
                     "teamActivities": "فعالیت‌های تیم",
                     "projectNews": "اخبار پروژه"
                 }
-            }
+            },
+
+            "creator": {
+                "placeholder": "چه خبر، همقدم؟...",
+                "addImage": "افزودن تصویر",
+                "addPoll": "ایجاد نظرسنجی",
+                "mentionTeam": "منشن کردن تیم",
+            },
+            "filters": {
+                "title": "فیلترها",
+                "all": "همه فعالیت‌ها",
+                "myTeam": "تیم من",
+                "mentions": "منشن‌های من",
+                "posts": "پست‌ها و اسناد"
+            },
+            "events": {
+                "title": "رویدادهای پیش‌رو"
+            },
         },
         "placeholders": {
             "underConstructionTitle": "این فضا در حال ساخت است",
@@ -462,7 +507,15 @@ export const translations: Record<string, Translations> = {
             "view": "مشاهده",
             "updatePassword": "به‌روزرسانی رمز عبور",
             "viewDetails": "مشاهده جزئیات",
-            "viewAll": "مشاهده همه"
+            "viewAll": "مشاهده همه",
+
+            "createProject": "ایجاد پروژه",
+            "submitExpense": "ثبت هزینه",
+            "sendProposal": "ارسال پیشنهاد",
+            "createTeam": "ایجاد تیم",
+            "search": "جستجو...",
+
+            "post": "ارسال",
         },
         "profilePage": {
             "noLinks": "هیچ لینکی ثبت نشده است.",
@@ -482,7 +535,8 @@ export const translations: Record<string, Translations> = {
             "dangerZoneDesc": "مراقب باشید، این اقدامات دائمی و غیرقابل بازگشت هستند.",
             "deleteAccount": "حذف حساب کاربری من",
             "updateSuccess": "پروفایل با موفقیت به‌روزرسانی شد!",
-            "updateError": "خطا در به‌روزرسانی پروفایل."
+            "updateError": "خطا در به‌روزرسانی پروفایل.",
+            "description": "اطلاعات پروفایل، حساب کاربری و تنظیمات حریم خصوصی خود را مدیریت کنید.",
         },
         "entity": {
             "user": "کاربر",
@@ -511,8 +565,9 @@ export const translations: Record<string, Translations> = {
             "mock": {
                 "sprintPlanning": "جلسه برنامه‌ریزی اسپرینت",
                 "weeklyDemo": "دموی هفتگی به مشتری",
-                "alphaDeadline": "ددلاین انتشار نسخه آلفا"
-            }
+                "alphaDeadline": "ددلاین انتشار نسخه آلفا",
+                "clientMeeting": "جلسه با مشتری",
+            },
         },
 
         "analysis": {
@@ -536,7 +591,18 @@ export const translations: Record<string, Translations> = {
                 "inProgress": "در حال انجام",
                 "done": "انجام شده",
                 "backlog": "بک‌لاگ"
-            }
+            },
+
+            "titleLabel": "عنوان تسک",
+            "titlePlaceholder": "مثلاً: طراحی صفحه اصلی...",
+            "assigneeLabel": "مسئول",
+            "noAssignee": "بدون مسئول",
+            "unassign": "حذف مسئول",
+            "priorityLabel": "اولویت",
+            "createTask": "ایجاد تسک",
+            "statusLabel": "وضعیت",
+            "all": "همه",
+            "actionsLabel": "اقدامات"
         },
 
         "board": {
@@ -548,13 +614,13 @@ export const translations: Record<string, Translations> = {
                 "TODO": "برای انجام",
                 "IN_PROGRESS": "در حال انجام",
                 "IN_REVIEW": "در حال بازبینی",
-                "DONE": "انجام شده"
+                "DONE": "انجام شده",
             },
             "priority": {
                 "HIGH": "بالا",
                 "MEDIUM": "متوسط",
-                "LOW": "پایین"
-            }
+                "LOW": "پایین",
+            },
         },
 
         "timelines": {
@@ -573,7 +639,7 @@ export const translations: Record<string, Translations> = {
             "tabs": {
                 "profile": "پروفایل عمومی",
                 "account": "حساب کاربری",
-                "dangerZone": "ناحیه خطر"
+                "dangerZone": "ناحیه خطر",
             },
             "profile": {
                 "title": "اطلاعات عمومی",
@@ -585,22 +651,24 @@ export const translations: Record<string, Translations> = {
                     "description": "برای امنیت بیشتر، توصیه می‌شود رمز عبور خود را به صورت دوره‌ای تغییر دهید.",
                     "current": "رمز عبور فعلی",
                     "new": "رمز عبور جدید",
-                    "confirm": "تایید رمز عبور جدید"
+                    "confirm": "تایید رمز عبور جدید",
                 },
                 "preferences": {
-                    "title": "تنظیمات شخصی",
                     "description": "زبان و ظاهر پلتفرم را مطابق سلیقه خود تغییر دهید.",
-                    "language": "زبان",
-                    "theme": "پوسته ظاهری"
-                }
+                    "title": "ترجیحات",
+                    "language": "زبان برنامه",
+                    "theme": "تم برنامه"
+                },
+
             },
             "danger": {
                 "title": "ناحیه خطر",
                 "description": "اقدامات موجود در این بخش غیرقابل بازگشت هستند. لطفا با احتیاط کامل عمل کنید.",
-                "confirmationPrompt": "برای تایید، لطفاً نام کاربری خود",
-                "confirmationPrompt2": "را در کادر زیر وارد کنید.",
-                "deleteButton": "من حساب کاربری خود را برای همیشه حذف می‌کنم"
-            }
+                "deleteButton": "من حساب کاربری خود را برای همیشه حذف می‌کنم",
+                "confirmationPrompt": "برای تایید، لطفاً ایمیل خود را",
+                "confirmationPrompt2": "در کادر زیر وارد کنید.",
+            },
+
         },
 
         "dashboard": {
@@ -609,10 +677,10 @@ export const translations: Record<string, Translations> = {
             },
             "greetings": {
                 "morning": "صبح بخیر",
-                "afternoon": "ظهر بخیر",
-                "evening": "عصر بخیر"
+                "afternoon": "عصر بخیر",
+                "evening": "شب بخیر"
             },
-            "tagline": "خلاصه فعالیت‌های امروز شما در یک نگاه.",
+            "tagline": "به کاکپیت شخصی خود خوش آمدید. کار خود را با تمرکز شروع کنید.",
             "quickAccess": {
                 "newTask": "تسک جدید",
                 "newPost": "پست جدید",
@@ -621,11 +689,25 @@ export const translations: Record<string, Translations> = {
             "myDay": {
                 "title": "روز من",
                 "tasks": "تسک‌های پیش رو",
-                "events": "رویدادهای امروز"
+                "events": "رویدادهای امروز",
+                "noTasks": "هیچ وظیفه‌ای برای امروز ندارید. لذت ببرید!"
             },
             "activityFeed": {
                 "title": "فید فعالیت‌ها",
-                "placeholder": "آخرین فعالیت‌های تیم در اینجا نمایش داده می‌شود."
+                "placeholder": "آخرین فعالیت‌های تیم در اینجا نمایش داده می‌شود.",
+                "teamActivity": "فعالیت‌های تیم"
+
+            },
+
+            "actionItems": {
+                "title": "در انتظار اقدام شما"
+            },
+            "myActivity": {
+                "title": "فعالیت‌های اخیر من"
+            },
+
+            "notifications": {
+                "title": "آخرین اعلان‌ها"
             }
         },
 
@@ -633,9 +715,7 @@ export const translations: Record<string, Translations> = {
         partnerships: {
             title: 'مشارکت‌ها',
             description: 'توافق‌نامه‌ها و سرمایه‌گذاری‌های مشترک خود را مدیریت کنید.',
-            createButton: 'ایجاد مشارکت جدید',
             status: 'وضعیت',
-            partner: 'طرف قرارداد',
             venture: 'پروژه مشترک',
             equity: 'سهم',
             viewDetails: 'مشاهده جزئیات',
@@ -647,7 +727,15 @@ export const translations: Record<string, Translations> = {
                 ACTIVE: 'فعال',
                 COMPLETED: 'تکمیل شده',
                 REJECTED: 'رد شده'
-            }
+            },
+
+            "newPartnershipTitle": "ایجاد مشارکت جدید",
+            "partnerNameLabel": "نام شریک (تیم یا پروژه)",
+            "partnerNamePlaceholder": "مثلاً: تیم گاما",
+            "proposalLabel": "متن پیشنهاد (اختیاری)",
+            "proposalPlaceholder": "شرح مختصری از اهداف این مشارکت...",
+            "createButton": "ایجاد مشارکت",
+            "partner": "شریک",
         },
 
         legal_privacy: {
@@ -912,7 +1000,129 @@ export const translations: Record<string, Translations> = {
             "cta_features": "مشاهده امکانات",
             "pre_launch_title": "پلتفرم به زودی راه‌اندازی می‌شود!",
             "auth_disabled_note": "پلتفرم در حال حاضر در مراحل پایانی توسعه قرار دارد. قابلیت ورود و ثبت‌نام همزمان با عرضه عمومی فعال خواهد شد."
+        },
+
+
+
+
+        "common": {
+            "close": "بستن"
+        },
+
+        "userMenu": {
+            "openMenu": "باز کردن منوی کاربری",
+            "userAvatarAlt": "آواتار کاربر",
+            "profile": "پروفایل شما",
+            "settings": "تنظیمات حساب"
+        },
+        "projects": {
+            "newProjectTitle": "ایجاد پروژه جدید",
+            "projectNameLabel": "نام پروژه",
+            "projectNamePlaceholder": "مثلاً: پروژه آلفا",
+            "descriptionLabel": "توضیحات (اختیاری)",
+            "descriptionPlaceholder": "توضیح مختصری درباره اهداف این پروژه...",
+            "selectProject": "ورود به پروژه",
+            "newProject": "پروژه جدید"
+        },
+        "teams": {
+            "newTeamTitle": "ایجاد تیم جدید",
+            "teamNameLabel": "نام تیم",
+            "teamNamePlaceholder": "مثلاً: تیم طراحی",
+            "descriptionLabel": "توضیحات (اختیاری)",
+            "descriptionPlaceholder": "هدف اصلی این تیم چیست؟",
+            "inviteLabel": "دعوت اعضای اولیه",
+            "newTeam": "تیم جدید"
+        },
+        "financials": {
+            "newExpenseTitle": "ثبت هزینه جدید",
+            "newExpense": "هزینه جدید",
+            "descriptionLabel": "شرح هزینه",
+            "descriptionPlaceholder": "مثلاً: هزینه خرید لایسنس...",
+            "amountLabel": "مبلغ (تومان)",
+            "amountPlaceholder": "مثلاً: 1,200,000",
+            "status": {
+                "pending": "در انتظار",
+                "approved": "تایید شده",
+                "rejected": "رد شده"
+            },
+            "totalBudget": "بودجه کل",
+            "totalSpent": "هزینه‌کرد",
+            "remaining": "باقیمانده",
+            "table": {
+                "description": "شرح",
+                "amount": "مبلغ",
+                "status": "وضعیت",
+                "actions": "اقدامات"
+            }
+        },
+        "feed": {
+            "joinedTeam": "به تیم «{teamName}» پیوست.",
+            "welcomeMessage": "بهشون خوش‌آمد بگید!",
+            "newPostBy": "پست جدیدی توسط {authorName} منتشر شد.",
+            "gaveKudos": "{giverName} از {receiverName} قدردانی کرد!",
+            "taskCompletedBy": "{assigneeName} تسک زیر را تکمیل کرد:"
+        },
+        "leaderboard": {
+            "description": "جایگاه خود و هم‌تیمی‌هایتان را در رقابت سالم مشاهده کنید.",
+            "badges": {
+                "pioneer": "پیشگام",
+                "contributor": "مشارکت‌کننده برتر",
+                "bugSlayer": "اشکال‌زدا"
+            }
+        },
+
+        "content": {
+            "newPost": "پست جدید",
+            "draft": "پیش‌نویس",
+            "published": "منتشر شده",
+            "statusLabel": "وضعیت",
+            "titlePlaceholder": "عنوان پست...",
+            "saveChanges": "ذخیره تغییرات",
+            "createPost": "ایجاد پست",
+            "publishStatus": "وضعیت انتشار",
+            "featuredImage": "تصویر شاخص",
+            "postTheme": "تم پست",
+            "table": {
+                "title": "عنوان",
+                "author": "نویسنده",
+                "status": "وضعیت",
+                "actions": "اقدامات"
+            }
+        },
+        "docsPage": {
+            "addNewSection": "افزودن بخش جدید"
+        },
+
+
+        "focus": {
+            "title": "هاب تمرکز",
+            "subtitle": "یک ابزار مدیریتی را برای شروع کار عمیق انتخاب کنید.",
+            "focusedOn": "در حال تمرکز بر",
+            "changeFocus": "تغییر حالت تمرکز",
+            "modules": {
+                "analysis": {
+                    "title": "تحلیل و گزارش‌ها",
+                    "description": "عملکرد تیم و پیشرفت پروژه را با نمودارهای پویا بررسی کنید."
+                },
+                "financials": {
+                    "title": "مدیریت مالی",
+                    "description": "بودجه‌ها را تعریف کرده، هزینه‌ها را ثبت و جریان مالی را مدیریت کنید."
+                },
+                "content": {
+                    "title": "مدیریت محتوا",
+                    "description": "پست‌های بلاگ، اسناد و مقالات دانش‌بنیان را ایجاد و ویرایش کنید."
+                },
+                "teams": {
+                    "title": "مدیریت تیم‌ها",
+                    "description": "تیم‌های جدید بسازید، اعضا را دعوت کرده و عملکرد کلی آن‌ها را مشاهده کنید."
+                },
+                "partnerships": {
+                    "title": "مدیریت مشارکت‌ها",
+                    "description": "قراردادهای رسمی و همکاری‌های تجاری را پیشنهاد داده و مدیریت کنید."
+                }
+            }
         }
+
     },
     en: {
         dir: 'ltr',
@@ -1190,6 +1400,10 @@ export const translations: Record<string, Translations> = {
             collaborationHub: 'Collaboration',
             workflowHub: 'Workflow',
             you: 'You',
+
+            "personal": "Personal",
+            management: "Management",
+            focus: "Focus",
         },
 
         // Authentication Pages
@@ -1249,13 +1463,20 @@ export const translations: Record<string, Translations> = {
                 passwordsDoNotMatch: "Passwords do not match.",
                 invalidResetToken: "The reset token is invalid or has expired.",
                 genericResetError: "An error occurred while resetting the password.",
-                oauthFailed: 'Authentication via external service failed. Please try again.' // For en
+                oauthFailed: 'Authentication via external service failed. Please try again.', // For en
+
+                "telegramConnectFailed": "Failed to connect Telegram account. The token might be invalid or expired. Please try again.",
+                "invalidCredentials": "Invalid email or password.",
+                "registrationFailed": "Registration failed. Please try again later.",
             },
 
             forgotPasswordInstruction: "Enter your account's email address.",
             joinSuccessTitle: "Request Sent!",
             joinSuccessDescription: "Your application has been submitted successfully. We will contact you after reviewing it.",
-            backToHome: "Back to Home Page"
+            backToHome: "Back to Home Page",
+
+            "connectTelegramTitle": "Login to Connect Your Telegram",
+            "telegramConnectSuccess": "Telegram account connected successfully!",
         },
 
         // Header & User Menu
@@ -1341,10 +1562,25 @@ export const translations: Record<string, Translations> = {
             "weekly": "Weekly",
             "monthly": "Monthly",
             "goToToday": "Go to Today",
-            "weekEndingOn": "Week ending on {date}"
+            "weekEndingOn": "Week ending on {date}",
+
+            "description": "Time-travel through your tasks and achievements at a glance.",
+
+
+
+            "hubSubtitle": "Manage all your tasks, projects, and timelines in one place.",
+            "view": {
+                "board": "Board",
+                "list": "List",
+                "timeline": "Timeline",
+                "gantt": "Gantt",
+                "travel": "Time Travel"
+            },
+            "timeTravel": "Time Travel"
+
         },
         "collaboration": {
-            "hubSubtitle": "Your team's latest events, discussions, and activities at a glance.",
+            "hubSubtitle": "Feel the pulse of your team and stay updated with the latest activities.",
             "feed": {
                 "newMemberJoined": "{user} joined the «{teamName}» team.",
                 "welcome": "Welcome!",
@@ -1354,7 +1590,25 @@ export const translations: Record<string, Translations> = {
                     "teamActivities": "Team Activities",
                     "projectNews": "Project News"
                 }
-            }
+            },
+
+            "creator": {
+                "placeholder": "What's on your mind, Ham-Qadam?",
+                "addImage": "Add Image",
+                "addPoll": "Create Poll",
+                "mentionTeam": "Mention Team"
+            },
+            "filters": {
+                "title": "Filters",
+                "all": "All Activities",
+                "myTeam": "My Team",
+                "mentions": "My Mentions",
+                "posts": "Posts & Docs"
+            },
+            "events": {
+                "title": "Upcoming Events"
+            },
+
         },
         "placeholders": {
             "underConstructionTitle": "This space is under construction",
@@ -1368,7 +1622,17 @@ export const translations: Record<string, Translations> = {
             "view": "View",
             "updatePassword": "Update Password",
             "viewDetails": "View details",
-            "viewAll": "View All"
+            "viewAll": "View All",
+
+
+            "createProject": "Create Project",
+            "submitExpense": "Submit Expense",
+            "sendProposal": "Send Proposal",
+            "createTeam": "Create Team",
+            "search": "Search...",
+
+            "post": "Post"
+
         },
         "profilePage": {
             "noLinks": "No links have been added.",
@@ -1388,7 +1652,11 @@ export const translations: Record<string, Translations> = {
             "dangerZoneDesc": "Be careful, these actions are permanent and cannot be undone.",
             "deleteAccount": "Delete My Account",
             "updateSuccess": "Profile updated successfully!",
-            "updateError": "Failed to update profile."
+            "updateError": "Failed to update profile.",
+
+
+
+            "description": "Manage your public profile, account, and privacy settings.",
         },
         "entity": {
             "user": "User",
@@ -1416,8 +1684,9 @@ export const translations: Record<string, Translations> = {
             "mock": {
                 "sprintPlanning": "Sprint Planning Meeting",
                 "weeklyDemo": "Weekly Demo to Client",
-                "alphaDeadline": "Alpha Version Release Deadline"
-            }
+                "alphaDeadline": "Alpha Version Release Deadline",
+                "clientMeeting": "Client Meeting"
+            },
         },
 
         "analysis": {
@@ -1441,7 +1710,19 @@ export const translations: Record<string, Translations> = {
                 "inProgress": "In Progress",
                 "done": "Done",
                 "backlog": "Backlog"
-            }
+            },
+
+
+            "titleLabel": "Task Title",
+            "titlePlaceholder": "e.g., Design the main page...",
+            "assigneeLabel": "Assignee",
+            "noAssignee": "Unassigned",
+            "unassign": "Unassign",
+            "priorityLabel": "Priority",
+            "createTask": "Create Task",
+            "statusLabel": "Status",
+            "all": "All",
+            "actionsLabel": "Actions"
         },
         "board": {
             "newTask": "New Task",
@@ -1458,7 +1739,8 @@ export const translations: Record<string, Translations> = {
                 "HIGH": "High",
                 "MEDIUM": "Medium",
                 "LOW": "Low"
-            }
+            },
+
         },
         "timelines": {
             "new": "New Timeline",
@@ -1488,22 +1770,23 @@ export const translations: Record<string, Translations> = {
                     "description": "For better security, it is recommended to change your password periodically.",
                     "current": "Current Password",
                     "new": "New Password",
-                    "confirm": "Confirm New Password"
+                    "confirm": "Confirm New Password",
                 },
                 "preferences": {
                     "title": "Preferences",
                     "description": "Change the language and appearance of the platform to your liking.",
                     "language": "Language",
-                    "theme": "Theme"
-                }
+                    "theme": "Theme",
+                },
             },
             "danger": {
                 "title": "Danger Zone",
                 "description": "Actions in this section are irreversible. Please proceed with extreme caution.",
                 "confirmationPrompt": "To confirm, please type your username",
                 "confirmationPrompt2": "in the box below.",
-                "deleteButton": "I permanently delete my account"
-            }
+                "deleteButton": "I permanently delete my account",
+            },
+
         },
         "dashboard": {
             "projectSummary": {
@@ -1514,20 +1797,33 @@ export const translations: Record<string, Translations> = {
                 "afternoon": "Good afternoon",
                 "evening": "Good evening"
             },
-            "tagline": "Here's a summary of your activities for today.",
+            "tagline": "Welcome to your personal cockpit. Start your day with focus.",
+            "myDay": {
+                "title": "My Day",
+                "tasks": "Today's Tasks",
+                "events": "Today's Events",
+                "noTasks": "No tasks for today. Enjoy!"
+            },
             "quickAccess": {
                 "newTask": "New Task",
                 "newPost": "New Post",
                 "timelines": "View Timelines"
             },
-            "myDay": {
-                "title": "My Day",
-                "tasks": "Upcoming Tasks",
-                "events": "Today's Events"
-            },
             "activityFeed": {
                 "title": "Activity Feed",
-                "placeholder": "The latest team activities will be displayed here."
+                "placeholder": "The latest team activities will be displayed here.",
+                "teamActivity": "Team Activities"
+
+            },
+
+            "actionItems": {
+                "title": "Awaiting Your Action"
+            },
+            "myActivity": {
+                "title": "My Recent Activity"
+            },
+            "notifications": {
+                "title": "Latest Notifications"
             }
         },
 
@@ -1549,7 +1845,16 @@ export const translations: Record<string, Translations> = {
                 ACTIVE: 'Active',
                 COMPLETED: 'Completed',
                 REJECTED: 'Rejected'
-            }
+            },
+
+
+
+            "newPartnershipTitle": "Propose New Partnership",
+            "partnerNameLabel": "Partner Name (Team or Project)",
+            "partnerNamePlaceholder": "e.g., Gamma Team",
+            "proposalLabel": "Proposal Text (Optional)",
+            "proposalPlaceholder": "A brief description of the partnership goals...",
+
         },
 
 
@@ -1816,6 +2121,136 @@ export const translations: Record<string, Translations> = {
             "cta_features": "Explore Features",
             "pre_launch_title": "The Platform is Launching Soon!",
             "auth_disabled_note": "The platform is currently in the final stages of development. Login and registration will be enabled upon public launch."
+        },
+
+
+
+
+
+
+
+
+
+
+
+        "common": {
+            "close": "Close"
+        },
+
+
+        "userMenu": {
+            "openMenu": "Open user menu",
+            "userAvatarAlt": "User avatar",
+            "profile": "Your Profile",
+            "settings": "Account Settings"
+        },
+
+        "projects": {
+            "newProjectTitle": "Create New Project",
+            "projectNameLabel": "Project Name",
+            "projectNamePlaceholder": "e.g., Project Alpha",
+            "descriptionLabel": "Description (Optional)",
+            "descriptionPlaceholder": "A brief description of this project's goals...",
+            "selectProject": "Enter Project",
+            "newProject": "New Project"
+        },
+        "teams": {
+            "newTeamTitle": "Create New Team",
+            "teamNameLabel": "Team Name",
+            "teamNamePlaceholder": "e.g., Design Team",
+            "descriptionLabel": "Description (Optional)",
+            "descriptionPlaceholder": "What is the main purpose of this team?",
+            "inviteLabel": "Invite initial members",
+            "newTeam": "New Team"
+        },
+        "financials": {
+            "newExpenseTitle": "Submit New Expense",
+            "newExpense": "New Expense",
+            "descriptionLabel": "Expense Description",
+            "descriptionPlaceholder": "e.g., Software license cost...",
+            "amountLabel": "Amount (USD)",
+            "amountPlaceholder": "e.g., 1,200.00",
+            "status": {
+                "pending": "Pending",
+                "approved": "Approved",
+                "rejected": "Rejected"
+            },
+            "totalBudget": "Total Budget",
+            "totalSpent": "Total Spent",
+            "remaining": "Remaining",
+            "table": {
+                "description": "Description",
+                "amount": "Amount",
+                "status": "Status",
+                "actions": "Actions"
+            }
+        },
+        "feed": {
+            "joinedTeam": "joined the team \"{teamName}\".",
+            "welcomeMessage": "Say welcome to them!",
+            "newPostBy": "A new post was published by {authorName}.",
+            "gaveKudos": "{giverName} gave kudos to {receiverName}!",
+            "taskCompletedBy": "{assigneeName} completed the task:"
+        },
+
+        "leaderboard": {
+            "description": "See where you and your teammates stand in a friendly competition.",
+            "badges": {
+                "pioneer": "Pioneer",
+                "contributor": "Top Contributor",
+                "bugSlayer": "Bug Slayer"
+            }
+        },
+
+        "content": {
+            "newPost": "New Post",
+            "draft": "Draft",
+            "published": "Published",
+            "statusLabel": "Status",
+            "titlePlaceholder": "Post Title...",
+            "saveChanges": "Save Changes",
+            "createPost": "Create Post",
+            "publishStatus": "Publish Status",
+            "featuredImage": "Featured Image",
+            "postTheme": "Post Theme",
+            "table": {
+                "title": "Title",
+                "author": "Author",
+                "status": "Status",
+                "actions": "Actions"
+            }
+        },
+        "docsPage": {
+            "addNewSection": "Add New Section"
+        },
+
+        "focus": {
+            "title": "Focus Hub",
+            "subtitle": "Select a management tool to begin a deep work session.",
+            "focusedOn": "Focused on",
+            "changeFocus": "Change Focus",
+            "modules": {
+                "analysis": {
+                    "title": "Analysis & Reports",
+                    "description": "Review team performance and project progress with dynamic charts."
+                },
+                "financials": {
+                    "title": "Financials",
+                    "description": "Define budgets, submit expenses, and manage financial flows."
+                },
+                "content": {
+                    "title": "Content Management",
+                    "description": "Create and edit blog posts, documentation, and knowledge-base articles."
+                },
+                "teams": {
+                    "title": "Teams Management",
+                    "description": "Build new teams, invite members, and view their overall performance."
+                },
+                "partnerships": {
+                    "title": "Partnerships",
+                    "description": "Propose and manage formal agreements and business ventures."
+                }
+            }
         }
     },
     ar: {
@@ -2093,6 +2528,13 @@ export const translations: Record<string, Translations> = {
             collaborationHub: 'التعاون',
             workflowHub: 'سير العمل',
             you: 'أنت',
+
+            "personal": "شخصي",
+
+            management: "مدیریت",
+            focus: "تمرکز"
+
+
         },
 
         // Authentication Pages
@@ -2154,19 +2596,26 @@ export const translations: Record<string, Translations> = {
                 passwordsDoNotMatch: "كلمتا المرور غير متطابقتين.",
                 invalidResetToken: "رمز إعادة التعيين غير صالح أو انتهت صلاحيته.",
                 genericResetError: "حدث خطأ أثناء إعادة تعيين كلمة المرور.",
-                oauthFailed: 'فشل المصادقة عبر الخدمة الخارجية. يرجى المحاولة مرة أخرى.' // For ar
+                oauthFailed: 'فشل المصادقة عبر الخدمة الخارجية. يرجى المحاولة مرة أخرى.',// For ar
+                "telegramConnectFailed": "فشل ربط حساب التلجرام. قد يكون الرمز غير صالح أو منتهي الصلاحية. يرجى المحاولة مرة أخرى.",
+                "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صالحة.",
+                "registrationFailed": "فشل التسجيل. يرجى المحاولة مرة أخرى لاحقاً.",
             },
 
             forgotPasswordInstruction: "أدخل عنوان البريد الإلكتروني لحسابك.",
             joinSuccessTitle: "تم إرسال الطلب!",
             joinSuccessDescription: "لقد تم تقديم طلبك بنجاح. سوف نتصل بك بعد مراجعته.",
-            backToHome: "العودة إلى الصفحة الرئيسية"
+            backToHome: "العودة إلى الصفحة الرئيسية",
+
+
+            "connectTelegramTitle": "تسجيل الدخول لربط حساب التلجرام",
+            "telegramConnectSuccess": "تم ربط حساب التلجرام بنجاح!",
         },
 
         // Header & User Menu
         header: {
             openMenu: "فتح القائمة الجانبية",
-            notifications: "عرض الإشعارات"
+            notifications: "عرض الإشعارات",
         },
 
         // Proposal & Docs Pages
@@ -2244,10 +2693,23 @@ export const translations: Record<string, Translations> = {
             "weekly": "أسبوعي",
             "monthly": "شهري",
             "goToToday": "اذهب إلى اليوم",
-            "weekEndingOn": "الأسبوع المنتهي في {date}"
+            "weekEndingOn": "الأسبوع المنتهي في {date}",
+
+            "description": "سافر عبر الزمن وشاهد مهامك وإنجازاتك في لمحة.",
+
+
+            "hubSubtitle": "أدر جميع مهامك ومشاريعك وجداولك الزمنية في مكان واحد.",
+            "view": {
+                "board": "اللوحة",
+                "list": "القائمة",
+                "timeline": "الخط الزمني",
+                "gantt": "جانت",
+                "travel": "السفر عبر الزمن"
+            },
+            "timeTravel": "السفر عبر الزمن"
         },
         "collaboration": {
-            "hubSubtitle": "آخر الأحداث والمناقشات وأنشطة فريقك في لمحة.",
+            "hubSubtitle": "اشعر بنبض فريقك وابق على اطلاع بآخر الأنشطة.",
             "feed": {
                 "newMemberJoined": "انضم {user} إلى فريق «{teamName}».",
                 "welcome": "أهلاً بك!",
@@ -2257,6 +2719,23 @@ export const translations: Record<string, Translations> = {
                     "teamActivities": "أنشطة الفريق",
                     "projectNews": "أخبار المشروع"
                 }
+            },
+
+            "creator": {
+                "placeholder": "ماذا يدور في ذهنك يا همقدم؟",
+                "addImage": "إضافة صورة",
+                "addPoll": "إنشاء استطلاع",
+                "mentionTeam": "إشارة إلى فريق"
+            },
+            "filters": {
+                "title": "الفلاتر",
+                "all": "كل الأنشطة",
+                "myTeam": "فريقي",
+                "mentions": "الإشارات إلي",
+                "posts": "المنشورات والمستندات"
+            },
+            "events": {
+                "title": "الأحداث القادمة"
             }
         },
         "placeholders": {
@@ -2272,7 +2751,16 @@ export const translations: Record<string, Translations> = {
             "view": "عرض",
             "updatePassword": "تحديث كلمة المرور",
             "viewDetails": "عرض التفاصيل",
-            "viewAll": "عرض الكل"
+            "viewAll": "عرض الكل",
+
+            "createProject": "إنشاء مشروع",
+            "submitExpense": "تسجيل نفقة",
+            "sendProposal": "إرسال الاقتراح",
+            "createTeam": "إنشاء فريق",
+            "search": "بحث...",
+
+            "post": "نشر"
+
         },
         "profilePage": {
             "noLinks": "لم تتم إضافة أي روابط.",
@@ -2292,7 +2780,9 @@ export const translations: Record<string, Translations> = {
             "dangerZoneDesc": "كن حذرًا، هذه الإجراءات دائمة ولا يمكن التراجع عنها.",
             "deleteAccount": "حذف حسابي",
             "updateSuccess": "تم تحديث الملف الشخصي بنجاح!",
-            "updateError": "فشل تحديث الملف الشخصي."
+            "updateError": "فشل تحديث الملف الشخصي.",
+
+            "description": "إدارة ملفك الشخصي العام وحسابك وإعدادات الخصوصية.",
         },
         "entity": {
             "user": "مستخدم",
@@ -2321,8 +2811,9 @@ export const translations: Record<string, Translations> = {
             "mock": {
                 "sprintPlanning": "اجتماع تخطيط السباق",
                 "weeklyDemo": "العرض الأسبوعي للعميل",
-                "alphaDeadline": "الموعد النهائي لإصدار ألفا"
-            }
+                "alphaDeadline": "الموعد النهائي لإصدار ألفا",
+                "clientMeeting": "اجتماع العميل"
+            },
         },
         "analysis": {
             "completedTasks": "المهام المكتملة",
@@ -2345,7 +2836,19 @@ export const translations: Record<string, Translations> = {
                 "inProgress": "قيد التقدم",
                 "done": "مكتمل",
                 "backlog": "قائمة المهام"
-            }
+            },
+
+
+            "titleLabel": "عنوان المهمة",
+            "titlePlaceholder": "مثال: تصميم الصفحة الرئيسية...",
+            "assigneeLabel": "المسؤول",
+            "noAssignee": "غير معين",
+            "unassign": "إلغاء التعيين",
+            "priorityLabel": "الأولوية",
+            "createTask": "إنشاء مهمة",
+            "statusLabel": "الحالة",
+            "all": "الكل",
+            "actionsLabel": "الإجراءات"
         },
 
         "board": {
@@ -2363,7 +2866,7 @@ export const translations: Record<string, Translations> = {
                 "HIGH": "عالية",
                 "MEDIUM": "متوسطة",
                 "LOW": "منخفضة"
-            }
+            },
         },
 
         "timelines": {
@@ -2393,13 +2896,13 @@ export const translations: Record<string, Translations> = {
                     "description": "لأمان أفضل، يوصى بتغيير كلمة المرور بشكل دوري.",
                     "current": "كلمة المرور الحالية",
                     "new": "كلمة المرور الجديدة",
-                    "confirm": "تأكيد كلمة المرور الجديدة"
+                    "confirm": "تأكيد كلمة المرور الجديدة",
                 },
                 "preferences": {
                     "title": "التفضيلات",
                     "description": "غير لغة ومظهر المنصة حسب رغبتك.",
                     "language": "اللغة",
-                    "theme": "المظهر"
+                    "theme": "المظهر",
                 }
             },
             "danger": {
@@ -2407,8 +2910,10 @@ export const translations: Record<string, Translations> = {
                 "description": "الإجراءات في هذا القسم لا يمكن التراجع عنها. يرجى المتابعة بحذر شديد.",
                 "confirmationPrompt": "للتأكيد، يرجى كتابة اسم المستخدم الخاص بك",
                 "confirmationPrompt2": "في المربع أدناه.",
-                "deleteButton": "أنا أحذف حسابي بشكل دائم"
-            }
+                "deleteButton": "أنا أحذف حسابي بشكل دائم",
+            },
+
+
         },
 
 
@@ -2421,7 +2926,7 @@ export const translations: Record<string, Translations> = {
                 "afternoon": "مساء الخير",
                 "evening": "مساء الخير"
             },
-            "tagline": "إليك ملخص أنشطتك لهذا اليوم.",
+            "tagline": "أهلاً بك في قمرة القيادة الخاصة بك. ابدأ يومك بتركيز.",
             "quickAccess": {
                 "newTask": "مهمة جديدة",
                 "newPost": "منشور جديد",
@@ -2429,13 +2934,29 @@ export const translations: Record<string, Translations> = {
             },
             "myDay": {
                 "title": "يومي",
-                "tasks": "المهام القادمة",
-                "events": "فعاليات اليوم"
+                "tasks": "مهام اليوم",
+                "events": "أحداث اليوم",
+                "noTasks": "لا توجد مهام لهذا اليوم. استمتع!"
             },
             "activityFeed": {
                 "title": "موجز الأنشطة",
-                "placeholder": "سيتم عرض أحدث أنشطة الفريق هنا."
+                "placeholder": "سيتم عرض أحدث أنشطة الفريق هنا.",
+                "teamActivity": "نشاطات الفريق"
+
+            },
+
+
+
+            "actionItems": {
+                "title": "في انتظار إجراء منك"
+            },
+            "myActivity": {
+                "title": "نشاطي الأخير"
+            },
+            "notifications": {
+                "title": "أحدث الإشعارات"
             }
+
         },
 
 
@@ -2457,7 +2978,14 @@ export const translations: Record<string, Translations> = {
                 ACTIVE: 'نشط',
                 COMPLETED: 'مكتمل',
                 REJECTED: 'مرفوض'
-            }
+            },
+
+
+            "newPartnershipTitle": "اقتراح شراكة جديدة",
+            "partnerNameLabel": "اسم الشريك (فريق أو مشروع)",
+            "partnerNamePlaceholder": "مثال: فريق جاما",
+            "proposalLabel": "نص الاقتراح (اختياري)",
+            "proposalPlaceholder": "وصف موجز لأهداف الشراكة...",
         },
 
 
@@ -2727,6 +3255,131 @@ export const translations: Record<string, Translations> = {
             "cta_features": "استكشف الميزات",
             "pre_launch_title": "سيتم إطلاق المنصة قريبًا!",
             "auth_disabled_note": "المنصة حاليًا في المراحل النهائية من التطوير. سيتم تفعيل ميزات تسجيل الدخول والتسجيل عند الإطلاق الرسمي."
+        },
+
+
+
+
+
+
+        "common": {
+            "close": "إغلاق"
+        },
+        "userMenu": {
+            "openMenu": "فتح قائمة المستخدم",
+            "userAvatarAlt": "الصورة الرمزية للمستخدم",
+            "profile": "ملفك الشخصي",
+            "settings": "إعدادات الحساب"
+        },
+
+        "projects": {
+            "newProjectTitle": "إنشاء مشروع جديد",
+            "projectNameLabel": "اسم المشروع",
+            "projectNamePlaceholder": "مثال: مشروع ألفا",
+            "descriptionLabel": "الوصف (اختياري)",
+            "descriptionPlaceholder": "وصف موجز لأهداف هذا المشروع...",
+            "selectProject": "دخول المشروع",
+            "newProject": "مشروع جديد"
+        },
+
+        "teams": {
+            "newTeamTitle": "إنشاء فريق جديد",
+            "teamNameLabel": "اسم الفريق",
+            "teamNamePlaceholder": "مثال: فريق التصميم",
+            "descriptionLabel": "الوصف (اختياري)",
+            "descriptionPlaceholder": "ما هو الهدف الرئيسي لهذا الفريق؟",
+            "inviteLabel": "دعوة الأعضاء الأوليين",
+            "newTeam": "فريق جديد"
+        },
+        "financials": {
+            "newExpenseTitle": "تسجيل نفقة جديدة",
+            "newExpense": "نفقة جديدة",
+            "descriptionLabel": "وصف النفقة",
+            "descriptionPlaceholder": "مثال: تكلفة رخصة البرنامج...",
+            "amountLabel": "المبلغ (بالدولار)",
+            "amountPlaceholder": "مثال: 1,200.00",
+            "status": {
+                "pending": "قيد الانتظار",
+                "approved": "موافق عليه",
+                "rejected": "مرفوض"
+            },
+            "totalBudget": "الميزانية الإجمالية",
+            "totalSpent": "إجمالي المصروفات",
+            "remaining": "المتبقي",
+            "table": {
+                "description": "الوصف",
+                "amount": "المبلغ",
+                "status": "الحالة",
+                "actions": "الإجراءات"
+            }
+        },
+        "feed": {
+            "joinedTeam": "انضم إلى فريق \"{teamName}\".",
+            "welcomeMessage": "رحبوا به!",
+            "newPostBy": "تم نشر منشور جديد بواسطة {authorName}.",
+            "gaveKudos": "قدم {giverName} الثناء لـ {receiverName}!",
+            "taskCompletedBy": "أكمل {assigneeName} المهمة:"
+        },
+
+        "leaderboard": {
+            "description": "شاهد ترتيبك وترتيب زملائك في منافسة ودية.",
+            "badges": {
+                "pioneer": "الرائد",
+                "contributor": "أفضل مساهم",
+                "bugSlayer": "صائد الأخطاء"
+            }
+        },
+
+        "content": {
+            "newPost": "منشور جديد",
+            "draft": "مسودة",
+            "published": "منشور",
+            "statusLabel": "الحالة",
+            "titlePlaceholder": "عنوان المنشور...",
+            "saveChanges": "حفظ التغييرات",
+            "createPost": "إنشاء منشور",
+            "publishStatus": "حالة النشر",
+            "featuredImage": "الصورة البارزة",
+            "postTheme": "سمة المنشور",
+            "table": {
+                "title": "العنوان",
+                "author": "المؤلف",
+                "status": "الحالة",
+                "actions": "الإجراءات"
+            }
+        },
+        "docsPage": {
+            "addNewSection": "إضافة قسم جديد"
+        },
+
+
+        "focus": {
+            "title": "مركز التركيز",
+            "subtitle": "حدد أداة إدارية لبدء جلسة عمل عميقة.",
+            "focusedOn": "التركيز على",
+            "changeFocus": "تغيير التركيز",
+            "modules": {
+                "analysis": {
+                    "title": "التحليل والتقارير",
+                    "description": "راجع أداء الفريق وتقدم المشروع باستخدام المخططات الديناميكية."
+                },
+                "financials": {
+                    "title": "الإدارة المالية",
+                    "description": "حدد الميزانيات وقدم النفقات وأدر التدفقات المالية."
+                },
+                "content": {
+                    "title": "إدارة المحتوى",
+                    "description": "أنشئ وحرر منشورات المدونة والوثائق ومقالات قاعدة المعرفة."
+                },
+                "teams": {
+                    "title": "إدارة الفرق",
+                    "description": "قم ببناء فرق جديدة، ودعوة الأعضاء، وعرض أدائهم العام."
+                },
+                "partnerships": {
+                    "title": "الشراكات",
+                    "description": "اقترح وأدر الاتفاقيات الرسمية والمشاريع التجارية."
+                }
+            }
         }
     },
 };

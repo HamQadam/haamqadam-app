@@ -98,6 +98,10 @@ export const createApiClient = (notifier: Notifier, t: Translator) => {
             if (currentToken) {
                 (headers as Record<string, string>)['Authorization'] = `Bearer ${currentToken}`;
             }
+            const currentLocale = localStorage.getItem('language') || 'fa';
+            if (currentLocale) {
+                (headers as Record<string, string>)['Accept-Language'] = currentLocale;
+            }
         }
 
         try {
@@ -143,9 +147,18 @@ export const createApiClient = (notifier: Notifier, t: Translator) => {
         verifyEmail: { service: 'CORE', path: '/auth/verify-email', method: 'GET', useQuery: true },
         forgotPassword: { service: 'CORE', path: '/auth/password/forgot', method: 'POST' },
         resetPassword: { service: 'CORE', path: '/auth/password/reset', method: 'POST' },
-        verifyTelegramLogin: { service: 'CORE', path: '/auth/telegram/login/verify', method: 'GET', useQuery: true },
-        completeTelegramRegister: { service: 'CORE', path: '/auth/telegram/register/complete', method: 'POST' },
 
+
+
+        // [ADDED] New, simplified Telegram connection endpoints
+        /**
+         * Called by the bot to get a temp token and a connection URL for the user.
+         */
+        startTelegramConnection: { service: 'CORE', path: '/auth/telegram/connect/start', method: 'POST' },
+        /**
+         * Called by the frontend AFTER a successful user login to link the accounts.
+         */
+        completeTelegramConnection: { service: 'CORE', path: '/auth/telegram/connect/complete', method: 'POST'},
 
         // --- Identity Subsystem ---
         getMe: { service: 'CORE', path: '/identity/me', method: 'GET' },

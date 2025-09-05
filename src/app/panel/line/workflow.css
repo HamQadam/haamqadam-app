@@ -1,0 +1,60 @@
+/*
+ * @file: src/app/panel/workflow/workflow.css
+ * @description: Dedicated styles for the redesigned Workflow Hub.
+ */
+
+.workflow-hub-layout {
+    @apply h-[calc(100vh-8rem)] flex overflow-hidden rounded-2xl border border-border bg-card;
+}
+
+.timeline-nav {
+    @apply h-full w-48 hidden lg:flex flex-col items-center pt-8 bg-card border-e border-border shrink-0;
+}
+
+.timeline-nav-scrollable {
+    @apply relative h-full w-full overflow-y-auto;
+    /* Custom scrollbar for a cleaner look */
+    &::-webkit-scrollbar {
+        width: 4px;
+    }
+    &::-webkit-scrollbar-thumb {
+        @apply bg-border rounded-full;
+    }
+}
+
+.timeline-nav-line {
+    @apply absolute top-0 left-1/2 -translate-x-1/2 h-full w-0.5 bg-border;
+}
+
+.timeline-nav-item {
+    @apply relative flex items-center cursor-pointer;
+}
+
+.timeline-nav-dot {
+    @apply absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full border-2 transition-all duration-300;
+}
+
+.timeline-nav-dot.active {
+    @apply bg-primary scale-125 border-primary/50;
+}
+.timeline-nav-dot.inactive {
+    @apply bg-background border-border group-hover:bg-primary/50;
+}
+
+.timeline-nav-label {
+    @apply font-bold px-4 py-1 rounded-full text-sm transition-colors duration-300;
+}
+.timeline-nav-label.active {
+    @apply text-primary;
+}
+.timeline-nav-label.inactive {
+    @apply text-muted-foreground group-hover:text-foreground;
+}
+
+.workflow-content-area {
+    @apply flex-1 p-4 sm:p-6 md:p-8 overflow-y-auto;
+}
+
+.workflow-widget-header {
+    @apply text-2xl font-bold mb-6 flex items-center gap-3 text-foreground;
+}

@@ -1,7 +1,7 @@
 /**
  * @file User Profile & Settings Page
  * @description The main hub for all user-related settings, featuring a clean tabbed interface.
- * @version 2.0.0
+ * @version 3.0.0
  */
 "use client";
 
@@ -11,7 +11,6 @@ import { useAppContext } from "@/context/AppContext";
 import PublicProfile from './PublicProfile';
 import AccountSettings from './AccountSettings';
 import DangerZone from './DangerZone';
-import './profile.css'; // فایل CSS جدید
 
 type ProfileTab = 'profile' | 'account' | 'danger';
 
@@ -36,7 +35,11 @@ const ProfilePage = () => {
 
     return (
         <div className="max-w-5xl mx-auto">
-            <h1 className="text-4xl font-black mb-6">{t('sidebar.profile')}</h1>
+            <header className="mb-6">
+                <h1 className="text-4xl font-black">{t('sidebar.profile')}</h1>
+                <p className="text-lg text-muted-foreground mt-1">{t('profilePage.description')}</p>
+            </header>
+
             <div className="border-b border-border mb-8">
                 <nav className="flex space-x-6 rtl:space-x-reverse" aria-label="Tabs">
                     {tabs.map(tab => (

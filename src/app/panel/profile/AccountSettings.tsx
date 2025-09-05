@@ -1,56 +1,55 @@
-// app/panel/settings/profile/AccountSettings.tsx
+/**
+ * @file Account Settings Tab
+ * @description Contains forms for changing password and application preferences.
+ * @version 2.0.0
+ */
 "use client";
 import { useAppContext } from "@/context/AppContext";
 import SectionCard from '@/components/organisms/SectionCard';
+import LanguageSwitcher from '@/components/layout/LanguageSwitcher';
+import ThemeSwitcher from '@/components/theme/ThemeSwitcher';
+import Button from '@/components/atoms/Button/Button';
 
 const AccountSettings = () => {
     const { t } = useAppContext();
 
     return (
         <div className="space-y-8">
-            {/* Change Password */}
             <SectionCard>
                 <h2 className="text-2xl font-bold mb-2">{t('settingsPage.account.changePassword.title')}</h2>
                 <p className="text-muted-foreground mb-6">{t('settingsPage.account.changePassword.description')}</p>
-                <form className="space-y-4">
+                <form className="space-y-4 max-w-md">
                     <div>
                         <label className="input-label">{t('settingsPage.account.changePassword.current')}</label>
-                        <input type="password" className="form-input" />
+                        <input type="password" className="form-input mt-1" />
                     </div>
                     <div>
                         <label className="input-label">{t('settingsPage.account.changePassword.new')}</label>
-                        <input type="password" className="form-input" />
+                        <input type="password" className="form-input mt-1" />
                     </div>
                     <div>
                         <label className="input-label">{t('settingsPage.account.changePassword.confirm')}</label>
-                        <input type="password" className="form-input" />
+                        <input type="password" className="form-input mt-1" />
                     </div>
                     <div className="pt-4 flex justify-end">
-                        <button type="submit" className="btn-primary">{t('actions.updatePassword')}</button>
+                        <Button type="submit" variant="primary">{t('actions.updatePassword')}</Button>
                     </div>
                 </form>
             </SectionCard>
 
-            {/* Preferences */}
             <SectionCard>
                 <h2 className="text-2xl font-bold mb-2">{t('settingsPage.account.preferences.title')}</h2>
                 <p className="text-muted-foreground mb-6">{t('settingsPage.account.preferences.description')}</p>
-                <div className="space-y-4">
-                    <div>
-                        <label className="input-label">{t('settingsPage.account.preferences.language')}</label>
-                        <select className="form-input">
-                            <option value="fa">فارسی</option>
-                            <option value="en">English</option>
-                            <option value="ar">العربية</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label className="input-label">{t('settingsPage.account.preferences.theme')}</label>
-                        {/* A real theme switcher would be here */}
-                        <div className="flex gap-4 pt-2">
-                            <button className="btn-secondary flex-1">Light</button>
-                            <button className="btn-secondary flex-1">Dark</button>
+                <div className="space-y-6 max-w-md">
+                    <div className="flex items-center justify-between">
+                        <label className="input-label font-semibold">{t('settingsPage.account.preferences.language')}</label>
+                        <div className="w-48">
+                            <LanguageSwitcher />
                         </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                        <label className="input-label font-semibold">{t('settingsPage.account.preferences.theme')}</label>
+                        <ThemeSwitcher variant="compact" />
                     </div>
                 </div>
             </SectionCard>

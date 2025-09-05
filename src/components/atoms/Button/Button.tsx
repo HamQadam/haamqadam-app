@@ -1,11 +1,13 @@
 /**
  * @file src/components/atoms/Button/index.tsx
- * @version 3.0.0
- * @description A fully theme-aware and standardized button component for the Ham-Qadam project.
- * It leverages the classes defined in globals.css for consistent styling.
+ * @version 4.0.0
+ * @description A fully standardized button component that directly leverages the powerful,
+ * theme-aware classes defined in globals.css, including the 'special' variant
+ * for primary conversion actions.
  */
 
 import React from 'react';
+import Icon from '@/components/atoms/Icon';
 
 // ============================================================================
 // SECTION: Component Props Interface
@@ -13,17 +15,14 @@ import React from 'react';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     /**
-     * @description The visual style of the button.
-     * 'primary': For high-emphasis actions.
-     * 'secondary': For medium-emphasis actions.
-     * 'special': For primary, conversion-focused actions, featuring unique animations.
+     * @description The visual style of the button, corresponding to classes in globals.css.
      * @default 'secondary'
      */
     variant?: 'primary' | 'secondary' | 'special';
     /**
-     * @description Optional icon to display inside the button.
+     * @description Optional icon name from lucide-react to display before the text.
      */
-    icon?: React.ReactNode;
+    iconName?: React.ComponentProps<typeof Icon>['name'];
     /**
      * @description The content of the button.
      */
@@ -35,8 +34,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 // ============================================================================
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-    ({ variant = 'secondary', icon, children, className, ...props }, ref) => {
-        const baseClasses = "btn"; // Base class from globals.css
+    ({ variant = 'secondary', iconName, children, className, ...props }, ref) => {
 
         const variantClasses = {
             primary: 'btn-primary',
@@ -44,15 +42,15 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             special: 'btn-special',
         };
 
+        // This combines the base class from the variant with any additional classes passed in.
         const combinedClassName = [
-            baseClasses,
             variantClasses[variant],
             className
         ].filter(Boolean).join(' ');
 
         return (
             <button ref={ref} className={combinedClassName} {...props}>
-                {icon && <span className="me-2">{icon}</span>}
+                {iconName && <Icon name={iconName} className="w-5 h-5 me-2" />}
                 {children}
             </button>
         );

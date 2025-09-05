@@ -1,13 +1,14 @@
 /**
  * @file Create Partnership Modal
- * @description A modal for proposing a new partnership.
- * @version 1.0.0
+ * @description A modal for proposing a new partnership, using the generic Modal component.
+ * @version 2.0.0
  */
 "use client";
 import { useState } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import Modal from '@/components/organisms/Modal';
 import { Partnership } from '@/types';
+import Button from '@/components/atoms/Button/Button';
 
 type CreatePartnershipModalProps = {
     isOpen: boolean;
@@ -35,32 +36,33 @@ const CreatePartnershipModal = ({ isOpen, onClose, onCreate }: CreatePartnership
     };
 
     return (
-        <Modal isOpen={isOpen} onClose={onClose} title="ایجاد مشارکت جدید">
+        <Modal isOpen={isOpen} onClose={onClose} title={t('partnerships.newPartnershipTitle')}>
             <form onSubmit={handleSubmit}>
                 <div className="p-6 space-y-4">
                     <div>
-                        <label className="input-label">نام شریک (تیم یا پروژه)</label>
+                        <label className="input-label">{t('partnerships.partnerNameLabel')}</label>
                         <input
                             type="text"
                             value={partnerName}
                             onChange={(e) => setPartnerName(e.target.value)}
-                            placeholder="مثلاً: تیم گاما"
+                            placeholder={t('partnerships.partnerNamePlaceholder')}
                             className="form-input mt-1"
+                            required
                         />
                     </div>
                     <div>
-                        <label className="input-label">متن پیشنهاد (اختیاری)</label>
+                        <label className="input-label">{t('partnerships.proposalLabel')}</label>
                         <textarea
                             value={proposal}
                             onChange={(e) => setProposal(e.target.value)}
                             className="form-input mt-1 h-24"
-                            placeholder="شرح مختصری از اهداف این مشارکت..."
+                            placeholder={t('partnerships.proposalPlaceholder')}
                         />
                     </div>
                 </div>
                 <footer className="px-6 py-4 bg-muted/50 flex justify-end gap-2 border-t border-border">
-                    <button type="button" onClick={onClose} className="btn-secondary">لغو</button>
-                    <button type="submit" className="btn-primary">ارسال پیشنهاد</button>
+                    <Button type="button" variant="secondary" onClick={onClose}>{t('actions.cancel')}</Button>
+                    <Button type="submit" variant="primary">{t('actions.sendProposal')}</Button>
                 </footer>
             </form>
         </Modal>
