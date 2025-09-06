@@ -9,14 +9,15 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Icon from "@/components/atoms/Icon";
-import {User, Post, Kudos, Task, I18nString} from "@/types";
+import {User, Post, Kudos, I18nString} from "@/types";
 import { useAppContext } from "@/context/AppContext";
 import UserAvatar from "@/components/atoms/UserAvatar";
 import { useInteractable } from "@/hooks/useInteractable";
+import {Task} from "@/types/tasks";
 
 // The data types remain the same, ready for API data
 type Achievement = { title: I18nString; description: I18nString };
-type FeedItemData =
+export type FeedItemData =
     | { type: "NEW_MEMBER"; data: { user: User; teamName: I18nString } }
     | { type: "NEW_POST"; data: Post }
     | { type: "NEW_KUDOS"; data: Kudos }
@@ -37,7 +38,7 @@ const NewMemberContent = ({ data }: { data: { user: User; teamName: I18nString }
             <UserAvatar user={data.user} />
             <div>
                 <p className="font-semibold text-foreground">
-                    <span className="text-primary">{data.user.fullName[state.language]}</span> {t('feed.joinedTeam', { teamName: data.teamName[state.language] })}
+                    <span className="text-primary">{data.user?.fullName[state.language]}</span> {t('feed.joinedTeam', { teamName: data.teamName[state.language] })}
                 </p>
                 <p className="text-sm text-muted-foreground">{t('feed.welcomeMessage')}</p>
             </div>
@@ -71,7 +72,7 @@ const KudosContent = ({ data }: { data: Kudos }) => {
                 <p className="font-semibold text-foreground">
                     {t('feed.gaveKudos', { giverName: data.giver.fullName[state.language], receiverName: data.receiver.fullName[state.language] })}
                 </p>
-                <p className="text-sm text-muted-foreground italic mt-1">"{data.message}"</p>
+                <p className="text-sm text-muted-foreground italic mt-1">&#34;{data.message}&#34;</p>
             </div>
         </div>
     );
@@ -86,7 +87,7 @@ const TaskCompletedContent = ({ data }: { data: Task }) => {
                 <p className="font-semibold text-foreground">
                     {t('feed.taskCompletedBy', { assigneeName: data.assignee?.fullName[state.language] })}
                 </p>
-                <p className="text-sm text-foreground font-bold mt-1">"{data.title[state.language]}"</p>
+                <p className="text-sm text-foreground font-bold mt-1">&#34;{data.title[state.language]}&#34;</p>
             </div>
         </div>
     );

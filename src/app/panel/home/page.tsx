@@ -1,29 +1,20 @@
+// src/app/panel/home/page.tsx (The Final Container)
+
 /**
- * @file Home Page (User Cockpit)
- * @description The central, personalized dashboard for a logged-in user. It acts as a "pilot's cockpit,"
- * providing a focused overview of personal tasks, action items, and status updates to start the day effectively.
- * This page is distinct from the Collaboration Hub, as it is strictly inward-looking and actionable for the user.
- * @version 5.0.0
+ * @file Home Page (User Cockpit) - Container
+ * @description Manages state and data fetching for the user's personal dashboard.
+ * @version 6.0.0
  */
 "use client";
 
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import { useAppContext } from "@/context/AppContext";
-import { DashboardData, I18nString, Task, Event } from '@/types';
-import LoadingComponent from '@/components/organisms/LoadingComponent';
-import { ProjectSummaryWidget } from '@/components/organisms/Dashboard/ProjectSummaryWidget';
-import { MyDayWidget } from '@/components/organisms/MyDayWidget';
-import {WelcomeHeader} from "@/components/organisms/WelcomeHeader";
-import {ActionItemsWidget} from "@/components/organisms/ActionItemsWidget";
-import {NotificationsWidget} from "@/components/organisms/NotificationsWidget";
-import {MyActivityWidget} from "@/components/organisms/MyActivityWidget";
+import {DashboardData, Event, I18nString} from '@/types';
+import HomePage from './HomePage.presentational';
+import LoadingComponent from "@/components/organisms/LoadingComponent";
+import {Task} from "@/types/tasks";
 
-// ============================================================================
-// SECTION: Mock Data
-// This data simulates a single API call that fetches all necessary data for the Home page.
-// ============================================================================
-
+// MOCK DATA FUNCTION (to be replaced by API call)
 const getMockDashboardData = (): DashboardData & {
     actionItems: any[];
     myRecentActivity: any[];
@@ -60,79 +51,39 @@ const getMockDashboardData = (): DashboardData & {
     quickAccess: [],
     activityFeed: [], // This is intentionally left empty as it's moved to the Collaboration Hub.
 });
-
-
-// ============================================================================
-// SECTION: Reusable Animation Variants
-// ============================================================================
-
-const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
-};
-
-const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: { y: 0, opacity: 1 }
-};
-
-// ============================================================================
-// SECTION: Main Page Component
-// ============================================================================
-
-/**
- * @name HomePage
- * @description The main export of the file. It orchestrates the layout and data fetching
- * for the entire user cockpit dashboard.
- */
-const HomePage = () => {
+const HomePageContainer = () => {
     const { state } = useAppContext();
     const [dashboardData, setDashboardData] = useState<any | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        // In a real application, you would fetch this data from an API endpoint like '/api/v1/dashboard/home'
-        setDashboardData(getMockDashboardData());
+        // This will be replaced by an API call:
+        // const data = await apiClient.get('/dashboard/home');
+        // setDashboardData(data);
+        setTimeout(() => { // Simulate network delay
+            setDashboardData(getMockDashboardData());
+            setIsLoading(false);
+        }, 500);
     }, []);
 
-    if (!state.user || !dashboardData) {
-        return <LoadingComponent />;
+    if (!state.user) {
+        return <LoadingComponent />; // Show loader until user context is available
     }
 
     return (
-        <motion.div initial="hidden" animate="visible" variants={containerVariants}>
-            <motion.div variants={itemVariants}>
-                <WelcomeHeader name={state.user.fullName?.[state.language as keyof I18nString] || ''} />
-            </motion.div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-                {/* Main Column (Action Zone) */}
-                <motion.div className="lg:col-span-2 space-y-8" variants={containerVariants}>
-                    <motion.div variants={itemVariants}>
-                        <MyDayWidget
-                            initialTasks={dashboardData.myDay.upcomingTasks}
-                            events={dashboardData.myDay.upcomingEvents}
-                        />
-                    </motion.div>
-                    <motion.div variants={itemVariants}>
-                        <ActionItemsWidget items={dashboardData.actionItems} />
-                    </motion.div>
-                </motion.div>
-
-                {/* Sidebar Column (Status Zone) */}
-                <motion.div className="lg:col-span-1 space-y-8" variants={containerVariants}>
-                    <motion.div variants={itemVariants}>
-                        <ProjectSummaryWidget projects={dashboardData.projectSummaries} />
-                    </motion.div>
-                    <motion.div variants={itemVariants}>
-                        <NotificationsWidget items={dashboardData.notifications} />
-                    </motion.div>
-                    <motion.div variants={itemVariants}>
-                        <MyActivityWidget items={dashboardData.myRecentActivity} />
-                    </motion.div>
-                </motion.div>
-            </div>
-        </motion.div>
+        <HomePage
+            isLoading={isLoading || !dashboardData}
+            userName={state.user.fullName?.[state.language as keyof I18nString] || ''}
+            myDay={{
+                tasks: dashboardData?.myDay.upcomingTasks || [],
+                events: dashboardData?.myDay.upcomingEvents || [],
+            }}
+            actionItems={dashboardData?.actionItems || []}
+            projectSummaries={dashboardData?.projectSummaries || []}
+            notifications={dashboardData?.notifications || []}
+            myRecentActivity={dashboardData?.myRecentActivity || []}
+        />
     );
 };
 
-export default HomePage;
+export default HomePageContainer;

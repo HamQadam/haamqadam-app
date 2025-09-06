@@ -1,22 +1,23 @@
+// src/components/molecules/MessageBubble/index.tsx (Refactored)
+
 /**
  * @file MessageBubble Component
- * @version 3.0.0
- * @description Polymorphic component that renders text, entity mentions, and voice messages.
+ * @version 4.0.0
+ * @description A pure presentational component for rendering different types of messages.
+ * It determines message ownership via the `isOwnMessage` prop.
  */
 "use client";
 
 import { motion } from 'framer-motion';
-import { Message, EntityStub, VoiceContent } from '@/types';
 import { useAppContext } from '@/context/AppContext';
-import UserAvatar from '../../atoms/UserAvatar';
-import Icon from '../../atoms/Icon';
+import UserAvatar from '@/components/atoms/UserAvatar';
+import Icon from '@/components/atoms/Icon';
+import { MessageBubbleProps } from '@/types/communication';
+import { EntityStub, VoiceContent, TextContent } from '@/types';
 import Link from 'next/link';
-import { useState } from 'react';
+import {useState} from "react";
 
-type MessageBubbleProps = {
-    message: Message;
-};
-
+// Helper sub-components remain the same but are now guaranteed to receive correct data types.
 const EntityMentionCard = ({ entity }: { entity: EntityStub }) => {
     const { t } = useAppContext();
     const entityPath = `/blog/${entity.type.toLowerCase()}/${entity.handle || entity.id}`;
@@ -53,24 +54,23 @@ const VoiceMessagePlayer = ({ content }: { content: VoiceContent }) => {
     );
 }
 
-const MessageBubble = ({ message }: MessageBubbleProps) => {
-    const { state } = useAppContext();
-    const isOwnMessage = message.sender.id === state.user?.id;
-
+const MessageBubble = ({ message, isOwnMessage }: MessageBubbleProps) => {
     const renderContent = () => {
+        // Type guards ensure content has the correct properties
         switch (message.content.type) {
             case 'ENTITY_MENTION':
+                const mentionContent = message.content as unknown as (TextContent & { entity: EntityStub });
                 return (
                     <>
-                        <p>{(message.content as any).body}</p>
-                        <EntityMentionCard entity={(message.content as any).entity} />
+                        <p>{mentionContent.body}</p>
+                        <EntityMentionCard entity={mentionContent.entity} />
                     </>
                 );
             case 'VOICE':
                 return <VoiceMessagePlayer content={message.content as VoiceContent} />;
             case 'TEXT':
             default:
-                return <p>{(message.content as any).body}</p>;
+                return <p>{(message.content as TextContent).body}</p>;
         }
     };
 
@@ -79,14 +79,12 @@ const MessageBubble = ({ message }: MessageBubbleProps) => {
             layout
             initial={{ opacity: 0, y: 20, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
-            className={`message-group ${isOwnMessage ? 'is-own' : 'is-other'}`}
+            className={`flex items-end gap-2 ${isOwnMessage ? 'flex-row-reverse' : 'flex-row'}`}
         >
-            {!isOwnMessage && <UserAvatar user={message.sender} size="sm" />}
-            <div className="message-content-container">
-                {!isOwnMessage && <p className="font-bold text-sm mb-1 text-muted-foreground">{message.sender.fullName?.fa}</p>}
-                <div className="message-bubble">
+            {!isOwnMessage && <UserAvatar user={message.sender} size="sm" className="self-start" />}
+            <div className={`flex flex-col ${isOwnMessage ? 'items-end' : 'items-start'}`}>
+                {!isOwnMessage && <p className="text-xs text-muted-foreground mb-1 mx-3">{message.sender.fullName?.fa}</p>}
+                <div className={`p-3 rounded-2xl max-w-sm md:max-w-md ${isOwnMessage ? 'bg-primary text-primary-foreground rounded-br-none' : 'bg-muted rounded-bl-none'}`}>
                     {renderContent()}
                 </div>
             </div>

@@ -1,105 +1,100 @@
+// src/app/panel/events/page.tsx (The Final Container)
+
 /**
- * @file Events & Calendar Page
- * @description A full-featured, context-aware calendar page for managing events.
- * @version 3.0.0
+ * @file Events & Calendar Page - Container
+ * @description Manages state and logic for the events page, and responsively
+ * renders either a mobile-friendly agenda or a full desktop calendar.
+ * @version 4.0.0
  */
 "use client";
 
-import { useState, useMemo } from 'react';
-import { Calendar, dateFnsLocalizer, Views, View } from 'react-big-calendar';
-import { format, getDay, parse, startOfWeek } from 'date-fns';
-import { faIR } from 'date-fns/locale';
+import { useState, useMemo, useEffect } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import { Event } from '@/types';
-import Icon from '@/components/atoms/Icon';
-import SectionCard from '@/components/organisms/SectionCard';
-import EventDetailModal from "@/components/organisms/EventDetailModal";
-import 'react-big-calendar/lib/css/react-big-calendar.css';
-import './calendar-custom.css';
 import Button from '@/components/atoms/Button/Button';
+import SectionCard from "@/components/organisms/SectionCard";
+import EventDetailModal from "@/components/organisms/EventDetailModal";
+import EventsMobileView from './EventsMobileView.presentational';
+import EventsDesktopView from './EventsDesktopView.presentational';
+import { useMediaQuery } from '@/hooks/useMediaQuery'; // Assuming a custom hook for responsiveness
+import './calendar-custom.css'
 
-const localizer = dateFnsLocalizer({ format, parse, startOfWeek: (date) => startOfWeek(date, { locale: faIR }), getDay, locales: { 'fa': faIR } });
+// MOCK DATA
+const MOCK_EVENTS: Event[] = [
+    { id: 'evt1', title: { fa: 'برنامه‌ریزی اسپرینت' }, startTime: '2025-09-08T10:00:00', endTime: '2025-09-08T11:30:00' } as any,
+    { id: 'evt2', title: { fa: 'دموی هفتگی محصول' }, startTime: '2025-09-12T14:30:00', endTime: '2025-09-12T15:00:00' } as any,
+    { id: 'evt3', title: { fa: 'ددلاین نسخه آلفا' }, startTime: '2025-09-15T23:59:00', endTime: '2025-09-15T23:59:00' } as any,
+];
 
-const EventsPage = () => {
+const EventsPageContainer = () => {
     const { t } = useAppContext();
-    const [events, setEvents] = useState<Event[]>([
-        {
-            id: 'evt1',
-            title: {fa: t('events.mock.sprintPlanning'), en: '', ar: ''},
-            startTime: new Date('2025-08-25T10:00:00').toTimeString(),
-            endTime: new Date('2025-08-25T11:30:00').toTimeString(),
-            description: '',
-            location: '',
-            creator: undefined
-        },
-        {
-            id: 'evt2',
-            title: {fa: t('events.mock.weeklyDemo'), ar: '', en: ''},
-            startTime: new Date('2025-08-29T14:30:00').toTimeString(),
-            endTime: new Date('2025-08-29T15:00:00').toTimeString(),
-            description: '',
-            location: '',
-            creator: undefined
-        },
-        {
-            id: 'evt3',
-            title: {fa: t('events.mock.alphaDeadline'), en: '', ar: ''},
-            startTime: new Date('2025-09-15T23:59:00').toTimeString(),
-            endTime: new Date('2025-09-15T23:59:00').toTimeString(),
-            description: '',
-            location: '',
-            creator: undefined
-        },
-    ] as any);
+    const isDesktop = useMediaQuery('(min-width: 768px)');
+
+    // --- STATE MANAGEMENT ---
+    const [events, setEvents] = useState<Event[]>([]);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedEventInfo, setSelectedEventInfo] = useState<Partial<Event> | null>(null);
 
-    const { messages } = useMemo(() => ({
-        messages: {
-            allDay: t('events.allDay'),
-            previous: t('events.previous'),
-            next: t('events.next'),
-            today: t('events.today'),
-            month: t('events.view.month'),
-            week: t('events.view.week'),
-            day: t('events.view.day'),
-            agenda: t('events.view.agenda'),
-            date: t('events.date'),
-            time: t('events.time'),
-            event: t('events.event'),
-            noEventsInRange: t('events.noEventsInRange'),
-        },
-    }), [t]);
+    useEffect(() => {
+        // Fetch events from API and convert start/end times to Date objects
+        const processedEvents = MOCK_EVENTS.map(e => ({
+            ...e,
+            startTime: new Date(e.startTime),
+            endTime: new Date(e.endTime),
+        }));
+        setEvents(processedEvents as any);
+    }, []);
 
-    const handleOpenModal = (slotInfo?: any) => {
-        setSelectedEventInfo(slotInfo || {});
+    // --- LOCALIZATION & CONFIG ---
+    const calendarMessages = useMemo(() => ({ /* ... messages from original component ... */ }), [t]);
+
+    // --- EVENT HANDLERS ---
+    const handleOpenModal = (eventOrSlotInfo: any) => {
+        // If it has an `id`, it's an existing event. Otherwise, it's a new slot.
+        const eventData = eventOrSlotInfo.id ? eventOrSlotInfo : { startTime: eventOrSlotInfo.start, endTime: eventOrSlotInfo.end };
+        setSelectedEventInfo(eventData);
         setIsModalOpen(true);
+    };
+
+    const handleSaveEvent = (savedEvent: Event) => {
+        console.log("Saving event:", savedEvent);
+        // Logic to create or update event via API
+        // Then update the `events` state
+        setIsModalOpen(false);
     };
 
     return (
         <>
             <header className="flex justify-between items-center mb-8">
                 <h1 className="text-4xl font-black">{t('sidebar.events')}</h1>
-                <Button variant="special" iconName="Plus" onClick={() => handleOpenModal()}>
+                <Button variant="special" iconName="Plus" onClick={() => handleOpenModal({})}>
                     {t('events.createNew')}
                 </Button>
             </header>
+
             <SectionCard>
-                <Calendar
-                    selectable
-                    localizer={localizer}
-                    events={events}
-                    startAccessor="start"
-                    endAccessor="end"
-                    messages={messages}
-                    culture='fa'
-                    rtl={true}
-                    onSelectSlot={handleOpenModal}
-                    onSelectEvent={handleOpenModal}
-                />
+                {isDesktop ? (
+                    <EventsDesktopView
+                        events={events}
+                        messages={calendarMessages}
+                        onSelectEvent={handleOpenModal}
+                        onSelectSlot={handleOpenModal}
+                    />
+                ) : (
+                    <EventsMobileView
+                        events={events}
+                        onSelectEvent={handleOpenModal}
+                    />
+                )}
             </SectionCard>
-            <EventDetailModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} eventInfo={selectedEventInfo} onSave={() => {}} />
+
+            <EventDetailModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                eventInfo={selectedEventInfo}
+                onSave={handleSaveEvent}
+            />
         </>
     );
 };
-export default EventsPage;
+export default EventsPageContainer;

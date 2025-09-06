@@ -1,129 +1,71 @@
+// src/app/panel/analysis/page.tsx
+
 /**
  * @file Analysis & Reports Page
- * @version 2.0.0
- * @description A dynamic, context-aware dashboard that displays key metrics and
- * charts using data fetched from the API. It uses the Recharts library for
- * responsive and theme-aware data visualizations.
+ * @version 3.0.0
+ * @description A pure presentation component for the analysis dashboard. It receives
+ * all data and state as props and is responsible for rendering the layout and charts.
+ * Business logic, state management, and data fetching are handled by a dedicated hook.
  */
 
 "use client";
 
-import { useState, useEffect, useCallback } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import { useAppContext } from "@/context/AppContext";
-// import { DashboardData } from '@/types'; // Assuming a type for the dashboard API response
-import Icon from '@/components/atoms/Icon';
 import SectionCard from '@/components/organisms/SectionCard';
 import LoadingComponent from '@/components/organisms/LoadingComponent';
+import StatCard from "@/components/organisms/StatCard";
+import { AnalysisPageProps } from '@/types/analysis'; // Assuming types are in this path
 
-// --- Reusable, Theme-Aware Components ---
+// --- Color constants for charts, derived from CSS variables ---
+const primaryColor = `hsl(var(--primary))`;
+const secondaryColor = `hsl(var(--secondary))`;
+const PIE_CHART_COLORS = [primaryColor, secondaryColor, `hsl(var(--warning))`, `hsl(var(--success))`];
 
-type StatCardVariant = 'success' | 'info' | 'warning' | 'special';
-
-/**
- * A theme-aware card for displaying a key statistic.
- */
-const StatCard = ({ title, value, icon, variant = 'info' }: { title: string; value: string; icon: React.ComponentProps<typeof Icon>['name']; variant?: StatCardVariant; }) => {
-    const variantClasses = {
-        success: 'bg-success/10 text-success',
-        info: 'bg-info/10 text-info',
-        warning: 'bg-warning/10 text-warning',
-        special: 'bg-special/10 text-special',
-    };
-
-    return (
-        <div className="flex items-center gap-4 rounded-lg border bg-card p-6">
-            <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${variantClasses[variant]}`}>
-                <Icon name={icon} className="h-6 w-6" />
-            </div>
-            <div>
-                <p className="font-semibold text-muted-foreground">{title}</p>
-                <p className="text-3xl font-bold text-foreground">{value}</p>
-            </div>
-        </div>
-    );
-};
 
 // --- Main Page Component ---
 
-const AnalysisPage = () => {
-    const { t, state: { activeContext } } = useAppContext();
-    const [dashboardData, setDashboardData] = useState<any | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+const AnalysisPage = ({ stats, performanceData, tasksByStatusData, isLoading, error }: AnalysisPageProps) => {
+    const { t } = useAppContext();
 
-    // Get theme colors from CSS variables for charts
-    const primaryColor = `hsl(var(--primary))`;
-    const secondaryColor = `hsl(var(--secondary))`;
-    const PIE_CHART_COLORS = [primaryColor, secondaryColor, `hsl(var(--warning))`, `hsl(var(--success))`];
+    // --- Render states ---
+    if (isLoading) {
+        return <LoadingComponent message={t('analysis.loading')} />;
+    }
 
-    /**
-     * Fetches the comprehensive dashboard data based on the current active context.
-     * Aligns with the blueprint's Reporting Subsystem API.
-     */
-    const fetchDashboardData = useCallback(async () => {
-        if (!activeContext) return;
-        setIsLoading(true);
-        setError(null);
-        try {
-            // const { data } = await apiClient.get('/dashboard', {
-            //     params: { contextType: activeContext.type, contextId: activeContext.id }
-            // });
-            // Mock data for demonstration
-            const mockData: any = {
-                stats: [
-                    { key: 'completedTasks', title: t('analysis.completedTasks'), value: '124', icon: 'CircleCheck', variant: 'success' },
-                    { key: 'activeTasks', title: t('analysis.activeTasks'), value: '18', icon: 'Clock', variant: 'info' },
-                    { key: 'budgetUsed', title: t('analysis.budgetUsed'), value: '72%', icon: 'Banknote', variant: 'warning' },
-                    { key: 'teamSatisfaction', title: t('analysis.teamSatisfaction'), value: '94%', icon: 'Smile', variant: 'special' },
-                ],
-                performanceData: [
-                    { name: t('users.sara'), completed: 30 },
-                    { name: t('users.ali'), completed: 25 },
-                    { name: t('users.maryam'), completed: 40 },
-                    { name: t('users.reza'), completed: 29 },
-                ],
-                tasksByStatusData: [
-                    { name: t('tasks.status.todo'), value: 15 },
-                    { name: t('tasks.status.inProgress'), value: 18 },
-                    { name: t('tasks.status.done'), value: 124 },
-                    { name: t('tasks.status.backlog'), value: 5 },
-                ],
-            };
-            setDashboardData(mockData);
-        } catch (err) {
-            setError(t('errors.fetchDashboardFailed'));
-            console.error("Failed to fetch dashboard data:", err);
-        } finally {
-            setIsLoading(false);
-        }
-    }, [activeContext, t]);
+    if (error) {
+        return <div className="text-center text-destructive">{error}</div>;
+    }
 
-    useEffect(() => {
-        fetchDashboardData();
-    }, [fetchDashboardData]);
-
-    if (isLoading) return <LoadingComponent message={t('analysis.loading')} />;
-    if (error) return <div className="text-center text-destructive">{error}</div>;
-    if (!dashboardData) return null;
+    // In a real scenario, the parent would likely not render this component if all data is null.
+    if (!stats || !performanceData || !tasksByStatusData) {
+        return null;
+    }
 
     return (
         <div>
             <h1 className="text-4xl font-black mb-8">{t('sidebar.analysis')}</h1>
 
-            {/* Key Statistics */}
+            {/* Key Statistics Section */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-                {dashboardData.stats.map(stat => (
-                    <StatCard key={stat.key} title={stat.title} value={stat.value} icon={stat.icon as any} variant={stat.variant as StatCardVariant} />
+                {stats.map(stat => (
+                    <StatCard
+                        key={stat.key}
+                        title={stat.title}
+                        value={stat.value}
+                        icon={stat.icon}
+                        variant={stat.variant}
+                    />
                 ))}
             </div>
 
-            {/* Charts */}
+            {/* Charts Section */}
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                {/* Team Performance Bar Chart */}
                 <SectionCard className="lg:col-span-3">
                     <h2 className="text-xl font-bold mb-6">{t('analysis.teamPerformance')}</h2>
                     <ResponsiveContainer width="100%" height={400}>
-                        <BarChart data={dashboardData.performanceData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+                        <BarChart data={performanceData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
                             <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} />
                             <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
                             <Tooltip
@@ -140,12 +82,13 @@ const AnalysisPage = () => {
                     </ResponsiveContainer>
                 </SectionCard>
 
+                {/* Tasks by Status Pie Chart */}
                 <SectionCard className="lg:col-span-2">
                     <h2 className="text-xl font-bold mb-6">{t('analysis.tasksByStatus')}</h2>
                     <ResponsiveContainer width="100%" height={400}>
                         <PieChart>
                             <Pie
-                                data={dashboardData.tasksByStatusData}
+                                data={tasksByStatusData}
                                 cx="50%"
                                 cy="50%"
                                 labelLine={false}
@@ -155,7 +98,7 @@ const AnalysisPage = () => {
                                 nameKey="name"
                                 label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
                             >
-                                {dashboardData.tasksByStatusData.map((entry, index) => (
+                                {tasksByStatusData.map((_entry, index) => (
                                     <Cell key={`cell-${index}`} fill={PIE_CHART_COLORS[index % PIE_CHART_COLORS.length]} />
                                 ))}
                             </Pie>
@@ -174,4 +117,38 @@ const AnalysisPage = () => {
     );
 };
 
-export default AnalysisPage;
+// This wrapper component would be responsible for using the hook and passing props.
+// In Next.js App Router, this logic might live in the `page.tsx` itself if it's a client component.
+const AnalysisPageContainer = () => {
+    // const { stats, performanceData, tasksByStatusData, isLoading, error } = useAnalysisData(); // PSEUDO-CODE
+
+    // For now, we use mock data to demonstrate the structure.
+    // This mock data will be removed once the hook is implemented.
+    const mockProps: AnalysisPageProps = {
+        isLoading: false,
+        error: null,
+        stats: [
+            { key: 'completedTasks', title: 'Completed Tasks', value: '124', icon: 'CircleCheck', variant: 'success' },
+            { key: 'activeTasks', title: 'Active Tasks', value: '18', icon: 'Clock', variant: 'info' },
+            { key: 'budgetUsed', title: 'Budget Used', value: '72%', icon: 'Banknote', variant: 'warning' },
+            { key: 'teamSatisfaction', title: 'Team Satisfaction', value: '94%', icon: 'Smile', variant: 'special' },
+        ],
+        performanceData: [
+            { name: 'Sara', completed: 30 },
+            { name: 'Ali', completed: 25 },
+            { name: 'Maryam', completed: 40 },
+            { name: 'Reza', completed: 29 },
+        ],
+        tasksByStatusData: [
+            { name: 'To Do', value: 15 },
+            { name: 'In Progress', value: 18 },
+            { name: 'Done', value: 124 },
+            { name: 'Backlog', value: 5 },
+        ],
+    };
+
+    return <AnalysisPage {...mockProps} />;
+}
+
+
+export default AnalysisPageContainer;

@@ -54,7 +54,7 @@
   }
 
   .btn-primary {
-    @apply btn bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-3 text-base font-bold;
+    @apply btn bg-primary text-primary-foreground hover:bg-primary/90 font-bold;
     box-shadow: 0 0 15px -5px hsl(var(--primary) / 0.7);
   }
   .btn-primary:hover:not(:disabled) {
@@ -63,7 +63,7 @@
   }
 
   .btn-secondary {
-    @apply btn bg-secondary text-secondary-foreground hover:bg-secondary/80 px-6 py-3 text-base font-bold;
+    @apply btn bg-secondary text-secondary-foreground hover:bg-secondary/80 font-bold;
   }
 
   .btn-special {
@@ -101,6 +101,35 @@
   }
   .btn-special:hover::after {
     top: 50%;
+  }
+
+
+  /* New Variants */
+  .btn-destructive {
+    @apply btn bg-destructive text-destructive-foreground hover:bg-destructive/90;
+  }
+  .btn-outline {
+    @apply btn border border-input bg-transparent hover:bg-accent hover:text-accent-foreground;
+  }
+  .btn-ghost {
+    @apply btn hover:bg-accent hover:text-accent-foreground;
+  }
+  .btn-link {
+    @apply btn text-primary underline-offset-4 hover:underline justify-start; /* `justify-start` is good for links */
+  }
+
+  /* --- Button Sizes --- */
+  .btn-default-size {
+    @apply h-11 px-6 text-base;
+  }
+  .btn-sm-size {
+    @apply h-9 rounded-md px-4 text-sm;
+  }
+  .btn-lg-size {
+    @apply h-12 rounded-lg px-8 text-lg;
+  }
+  .btn-icon-size {
+    @apply h-11 w-11; /* For icon-only buttons */
   }
 
   /* --- Forms --- */

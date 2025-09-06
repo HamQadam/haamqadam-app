@@ -5,8 +5,9 @@
 
 import { icons, LucideProps } from 'lucide-react';
 
+export type IconName = keyof typeof icons
 interface IconProps extends LucideProps {
-    name: keyof typeof icons;
+    name: IconName;
 }
 
 const Icon = ({ name, ...props }: IconProps) => {
@@ -15,7 +16,6 @@ const Icon = ({ name, ...props }: IconProps) => {
     if (!LucideIcon) {
         return null; // Or return a default icon
     }
-
     return <LucideIcon {...props} />;
 };
 

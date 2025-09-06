@@ -1,63 +1,22 @@
-/**
- * @file Reports & Analytics Page.
- * Displays charts and key metrics about project progress and team performance.
- * @version 1.0.0
- */
-
+// src/app/panel/reports/page.tsx
 "use client";
+import { useState } from 'react';
+import ReportsPage from './ReportsPage.presentational';
 
-import { useAppContext } from "@/context/AppContext";
-import Icon from '@/components/atoms/Icon';
-import SectionCard from '@/components/organisms/SectionCard';
+const MOCK_STATS = [
+    { title: "تسک‌های انجام شده", value: "۱۲۴", icon: "CheckCircle", variant: 'success' },
+    { title: "تسک‌های در حال انجام", value: "۱۸", icon: "Clock", variant: 'info' },
+    { title: "بودجه مصرف شده", value: "٪۷۲", icon: "Banknote", variant: 'warning' },
+    { title: "رضایت تیم", value: "٪۹۴", icon: "Smile", variant: 'special' },
+];
+const MOCK_CHARTS = [
+    { id: 'c1', title: 'عملکرد تیم در بازه زمانی', description: 'نمودار تسک‌های تکمیل شده بر اساس عضو تیم' },
+    { id: 'c2', title: 'وضعیت کلی تسک‌ها', description: 'نمودار دایره‌ای وضعیت تسک‌ها' },
+];
 
-// This would typically be a charting library component
-const ChartPlaceholder = ({ title }: { title: string }) => (
-    <div className="h-80 bg-bg-tertiary rounded-2xl flex items-center justify-center">
-        <p className="text-text-secondary">{title}</p>
-    </div>
-);
-
-const StatCard = ({ title, value, icon, iconColor }: { title: string; value: string; icon: React.ComponentProps<typeof Icon>['name']; iconColor: string; }) => (
-    <div className="bg-bg-tertiary p-6 rounded-2xl flex items-center gap-4">
-        <div className={`w-12 h-12 rounded-full flex items-center justify-center ${iconColor}`}>
-            <Icon name={icon} className="w-6 h-6 text-white" />
-        </div>
-        <div>
-            <p className="text-text-secondary font-semibold">{title}</p>
-            <p className="text-2xl font-bold text-text-primary">{value}</p>
-        </div>
-    </div>
-);
-
-
-const ReportsPage = () => {
-    const { t } = useAppContext();
-
-    return (
-        <div>
-            <h1 className="text-4xl font-black mb-8">{t('sidebar.reports')}</h1>
-
-            {/* Key Statistics */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                <StatCard title="تسک‌های انجام شده" value="۱۲۴" icon="CircleCheck" iconColor="bg-green-500" />
-                <StatCard title="تسک‌های در حال انجام" value="۱۸" icon="Clock" iconColor="bg-blue-500" />
-                <StatCard title="بودجه مصرف شده" value="٪۷۲" icon="Banknote" iconColor="bg-yellow-500" />
-                <StatCard title="رضایت تیم" value="٪۹۴" icon="Smile" iconColor="bg-pink-500" />
-            </div>
-
-            {/* Charts */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <SectionCard>
-                    <h2 className="text-xl font-bold mb-4">عملکرد تیم در بازه زمانی</h2>
-                    <ChartPlaceholder title="نمودار تسک‌های تکمیل شده بر اساس عضو تیم" />
-                </SectionCard>
-                <SectionCard>
-                    <h2 className="text-xl font-bold mb-4">وضعیت کلی تسک‌ها</h2>
-                    <ChartPlaceholder title="نمودار دایره‌ای وضعیت تسک‌ها" />
-                </SectionCard>
-            </div>
-        </div>
-    );
+const ReportsContainer = () => {
+    const [stats, setStats] = useState(MOCK_STATS);
+    const [charts, setCharts] = useState(MOCK_CHARTS);
+    return <ReportsPage stats={stats as any} charts={charts} />;
 };
-
-export default ReportsPage;
+export default ReportsContainer;

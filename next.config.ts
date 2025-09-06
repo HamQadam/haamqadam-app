@@ -10,6 +10,24 @@ const nextConfig: NextConfig = {
             },
         ];
     },
+
+    images: {
+        remotePatterns: [
+            {
+                protocol: 'https',
+                hostname: 'images.unsplash.com',
+                port: '',
+                pathname: '/**',
+            },
+            {
+                protocol: 'https',
+                hostname: 'i.pravatar.cc',
+                port: '',
+                pathname: '/**',
+            },
+            // Add any other domains you might use for images here in the future
+        ],
+    },
 };
 
 export default nextConfig;

@@ -1,13 +1,15 @@
+// src/components/atoms/Button/Button.tsx (Refactored)
+
 /**
- * @file src/components/atoms/Button/index.tsx
- * @version 4.0.0
- * @description A fully standardized button component that directly leverages the powerful,
- * theme-aware classes defined in globals.css, including the 'special' variant
- * for primary conversion actions.
+ * @file Button Component
+ * @version 5.0.0
+ * @description A highly versatile and theme-aware button component with multiple
+ * variants and sizes, built upon a standardized set of CSS classes.
  */
 
 import React from 'react';
 import Icon from '@/components/atoms/Icon';
+import { IconName } from '@/components/atoms/Icon';
 
 // ============================================================================
 // SECTION: Component Props Interface
@@ -15,18 +17,26 @@ import Icon from '@/components/atoms/Icon';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     /**
-     * @description The visual style of the button, corresponding to classes in globals.css.
+     * @description The visual style of the button.
      * @default 'secondary'
      */
-    variant?: 'primary' | 'secondary' | 'special';
+    variant?: 'primary' | 'secondary' | 'special' | 'destructive' | 'outline' | 'ghost' | 'link';
+
     /**
-     * @description Optional icon name from lucide-react to display before the text.
+     * @description The size of the button.
+     * @default 'default'
      */
-    iconName?: React.ComponentProps<typeof Icon>['name'];
+    size?: 'default' | 'sm' | 'lg' | 'icon';
+
     /**
-     * @description The content of the button.
+     * @description Optional icon name from lucide-react.
      */
-    children: React.ReactNode;
+    iconName?: IconName;
+
+    /**
+     * @description The content of the button. Can be empty for icon-only buttons.
+     */
+    children?: React.ReactNode;
 }
 
 // ============================================================================
@@ -34,23 +44,51 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 // ============================================================================
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-    ({ variant = 'secondary', iconName, children, className, ...props }, ref) => {
+    ({
+         variant = 'secondary',
+         size = 'default',
+         iconName,
+         children,
+         className,
+         ...props
+     }, ref) => {
+
+        // --- Class Lookups ---
+        const baseClasses = 'btn'; // A new base class for all common styles
 
         const variantClasses = {
             primary: 'btn-primary',
             secondary: 'btn-secondary',
             special: 'btn-special',
+            destructive: 'btn-destructive',
+            outline: 'btn-outline',
+            ghost: 'btn-ghost',
+            link: 'btn-link',
         };
 
-        // This combines the base class from the variant with any additional classes passed in.
+        const sizeClasses = {
+            default: 'btn-default-size',
+            sm: 'btn-sm-size',
+            lg: 'btn-lg-size',
+            icon: 'btn-icon-size',
+        };
+
+        // --- Icon Styling ---
+        const iconSizeClass = size === 'sm' ? 'w-4 h-4' : 'w-5 h-5';
+        // Add margin only if there is text content next to the icon
+        const iconMarginClass = children ? 'me-2' : '';
+
+        // --- Combine all classes ---
         const combinedClassName = [
+            baseClasses,
             variantClasses[variant],
+            sizeClasses[size],
             className
         ].filter(Boolean).join(' ');
 
         return (
             <button ref={ref} className={combinedClassName} {...props}>
-                {iconName && <Icon name={iconName} className="w-5 h-5 me-2" />}
+                {iconName && <Icon name={iconName} className={`${iconSizeClass} ${iconMarginClass}`} />}
                 {children}
             </button>
         );

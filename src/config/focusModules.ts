@@ -1,0 +1,36 @@
+// src/config/focusModules.ts (New File)
+
+/**
+ * @file Focus Hub Modules Configuration
+ * @description Centralized definition of all available modules for the Focus Hub.
+ * This makes it easy to add, remove, or modify modules without touching component logic.
+ * @version 1.0.0
+ */
+
+import { ComponentType } from 'react';
+import { IconName } from '@/components/atoms/Icon';
+
+// Import the page containers that will act as our focus modules
+import AnalysisPage from '@/app/panel/analysis/page';
+import FinancialsPage from '@/app/panel/financials/page';
+import ContentPage from '@/app/panel/content/page';
+import TeamsPage from '@/app/panel/teams/page';
+import PartnershipsPage from '@/app/panel/partnerships/page';
+
+export type FocusModuleId = 'analysis' | 'financials' | 'content' | 'teams' | 'partnerships';
+
+export interface FocusModule {
+    id: FocusModuleId;
+    icon: IconName;
+    titleKey: string;
+    descriptionKey: string;
+    component: ComponentType;
+}
+
+export const focusModules: FocusModule[] = [
+    { id: 'analysis', icon: 'ChartBar', titleKey: 'focus.modules.analysis.title', descriptionKey: 'focus.modules.analysis.description', component: AnalysisPage },
+    { id: 'financials', icon: 'Landmark', titleKey: 'focus.modules.financials.title', descriptionKey: 'focus.modules.financials.description', component: FinancialsPage },
+    { id: 'content', icon: 'FileText', titleKey: 'focus.modules.content.title', descriptionKey: 'focus.modules.content.description', component: ContentPage },
+    { id: 'teams', icon: 'Users', titleKey: 'focus.modules.teams.title', descriptionKey: 'focus.modules.teams.description', component: TeamsPage },
+    { id: 'partnerships', icon: 'Handshake', titleKey: 'focus.modules.partnerships.title', descriptionKey: 'focus.modules.partnerships.description', component: PartnershipsPage },
+];

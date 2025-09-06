@@ -7,6 +7,7 @@
 // --- Foundational & Internationalization Types ---
 
 import {MotionValue} from "motion-dom";
+import {Task} from "@/types/tasks";
 
 
 // Add these new interfaces to your types file.
@@ -239,21 +240,6 @@ export interface Project {
 }
 
 /**
- * Represents a single task within a project.
- * @interface Task
- */
-export interface Task {
-    id: string;
-    title: I18nString;
-    priority: string;
-    status: 'TODO' | 'IN_PROGRESS' | 'IN_REVIEW' | 'DONE';
-    project: { id: string, name: I18nString }; // Embedded project summary
-    assignee: UserSummary | null;
-    createdAt: string; // ISO Date String
-    updatedAt: string; // ISO Date String
-}
-
-/**
  * Represents a timeline, which is a container for a sequence of entries.
  * @interface Timeline
  */
@@ -428,6 +414,7 @@ export interface AppContextT {
     type: 'MY_WORKSPACE' | 'PROJECT' | 'TEAM' | 'ORGANIZATION' | 'COURSE';
     id: string | null; // Null for MY_WORKSPACE
     name: I18nString;
+    icon?: string | null;
 }
 
 /**
@@ -465,7 +452,7 @@ export interface ProjectSummary {
 
 // Polymorphic type for the activity feed
 export interface FeedItem {
-    type: 'NEW_KUDOS' | 'NEW_MEMBER' | 'TASK_COMPLETED';
+    type: 'NEW_POST' | 'NEW_KUDOS' | 'NEW_MEMBER' | 'TASK_COMPLETED';
     data: any;
 }
 

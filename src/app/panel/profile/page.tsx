@@ -1,75 +1,104 @@
-/**
- * @file User Profile & Settings Page
- * @description The main hub for all user-related settings, featuring a clean tabbed interface.
- * @version 3.0.0
- */
+// src/app/panel/profile/page.tsx (The Final Container)
 "use client";
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useAppContext } from "@/context/AppContext";
-import PublicProfile from './PublicProfile';
-import AccountSettings from './AccountSettings';
-import DangerZone from './DangerZone';
+import { useState, useEffect } from 'react';
+import { useAppContext } from '@/context/AppContext';
+import { ProfileTab, ProfileFormData } from '@/types/profile';
+import ProfilePage from './ProfilePage.presentational';
 
-type ProfileTab = 'profile' | 'account' | 'danger';
+const ProfileContainer = () => {
+    const { t, state, dispatch, notifier } = useAppContext();
+    const { user, language: currentLang } = state;
 
-const ProfilePage = () => {
-    const { t } = useAppContext();
+    // --- MAIN TAB STATE ---
     const [activeTab, setActiveTab] = useState<ProfileTab>('profile');
 
-    const tabs = [
-        { id: 'profile', label: t('settingsPage.tabs.profile') },
-        { id: 'account', label: t('settingsPage.tabs.account') },
-        { id: 'danger', label: t('settingsPage.tabs.dangerZone') }
-    ];
+    // --- STATE FOR PUBLIC PROFILE TAB ---
+    const [editSection, setEditSection] = useState<'bio' | 'skills' | 'links' | null>(null);
+    const [formData, setFormData] = useState<ProfileFormData>({ fullName: {}, bio: {}, skills: [] });
+    const [avatarFile, setAvatarFile] = useState<File | null>(null);
+    const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
+    const [skillInput, setSkillInput] = useState('');
 
-    const renderActiveTab = () => {
-        switch (activeTab) {
-            case 'profile': return <PublicProfile />;
-            case 'account': return <AccountSettings />;
-            case 'danger': return <DangerZone />;
-            default: return <PublicProfile />;
+    // --- STATE FOR DANGER ZONE TAB ---
+    const [confirmationText, setConfirmationText] = useState('');
+
+    useEffect(() => {
+        if (user) {
+            setFormData({
+                fullName: user.fullName || {},
+                bio: user.bio || {},
+                skills: user.skills || [],
+            });
+            setAvatarPreview(user.profilePictureUrl || null);
         }
+    }, [user]);
+
+    // --- HANDLERS FOR PUBLIC PROFILE ---
+    const handleSaveProfileSection = (section: 'bio' | 'skills' | 'links') => {
+        console.log("Saving section:", section, "with data:", formData);
+        const updatedUser = { ...user, bio: formData.bio, skills: formData.skills };
+        dispatch({ type: 'HYDRATE_STATE', payload: { user: updatedUser } });
+        notifier.show(t('profilePage.updateSuccess'), 'success');
+        setEditSection(null);
     };
 
+    // ... other handlers for skill input, avatar change, etc. ...
+
+    // --- HANDLERS FOR ACCOUNT SETTINGS ---
+    const handleUpdatePassword = (passwords: any) => {
+        console.log("Updating password...", passwords);
+        notifier.show("Password updated successfully!", "success");
+    };
+
+    // --- HANDLERS FOR DANGER ZONE ---
+    const handleDeleteAccount = () => {
+        if (confirmationText !== user?.email) return;
+        console.log("DELETING ACCOUNT...");
+        alert('Account deleted!');
+    };
+
+    if (!user) return <div>Loading...</div>;
+
     return (
-        <div className="max-w-5xl mx-auto">
-            <header className="mb-6">
-                <h1 className="text-4xl font-black">{t('sidebar.profile')}</h1>
-                <p className="text-lg text-muted-foreground mt-1">{t('profilePage.description')}</p>
-            </header>
-
-            <div className="border-b border-border mb-8">
-                <nav className="flex space-x-6 rtl:space-x-reverse" aria-label="Tabs">
-                    {tabs.map(tab => (
-                        <button
-                            key={tab.id}
-                            onClick={() => setActiveTab(tab.id as ProfileTab)}
-                            className={`profile-tab-button ${activeTab === tab.id ? 'active' : ''} ${tab.id === 'danger' ? 'text-destructive' : ''}`}
-                        >
-                            {tab.label}
-                            {activeTab === tab.id && (
-                                <motion.div className="active-tab-indicator" layoutId="activeProfileTab" />
-                            )}
-                        </button>
-                    ))}
-                </nav>
-            </div>
-
-            <AnimatePresence mode="wait">
-                <motion.div
-                    key={activeTab}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.2 }}
-                >
-                    {renderActiveTab()}
-                </motion.div>
-            </AnimatePresence>
-        </div>
+        <ProfilePage
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+            publicProfileProps={{
+                formData,
+                avatarPreview,
+                skillInput,
+                editSection,
+                onFormDataChange: (field, value) => setFormData(prev => ({ ...prev, [field]: value })),
+                onAvatarChange: (file) => {
+                    setAvatarFile(file);
+                    setAvatarPreview(URL.createObjectURL(file));
+                },
+                onSkillInputChange: setSkillInput,
+                onSkillAdd: () => {
+                    const newSkill = skillInput.trim();
+                    if (newSkill && !formData.skills.includes(newSkill)) {
+                        setFormData(prev => ({ ...prev, skills: [...prev.skills, newSkill] }));
+                    }
+                    setSkillInput('');
+                },
+                onSkillRemove: (skillToRemove) => {
+                    setFormData(prev => ({ ...prev, skills: prev.skills.filter(s => s !== skillToRemove) }));
+                },
+                onEditSection: setEditSection,
+                onSave: handleSaveProfileSection,
+            }}
+            accountSettingsProps={{
+                onUpdatePassword: handleUpdatePassword,
+            }}
+            dangerZoneProps={{
+                confirmationText,
+                userEmail: user.email || '',
+                onConfirmationTextChange: setConfirmationText,
+                onDeleteAccount: handleDeleteAccount,
+            }}
+        />
     );
 };
 
-export default ProfilePage;
+export default ProfileContainer;
