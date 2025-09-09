@@ -1288,6 +1288,14 @@ export const translations: Record<string, Translations> = {
                     "title": "کاوشگر",
                     "desc": "یادگیری مداوم و کشف دنیاهای نو."
                 },
+                "designer": {
+                    "title": "طراح",
+                    "desc": "خلق تجربه‌های زیبا و کاربردی."
+                },
+                "writer": {
+                    "title": "نویسنده",
+                    "desc": "تنیدن کلمات برای روایت داستان‌ها."
+                }
 
             },
             "step3": {
@@ -1323,6 +1331,10 @@ export const translations: Record<string, Translations> = {
                     "desc": "تمرکز بر یادگیری یک مهارت یا عادت جدید."
                 },
 
+                "book": {
+                    "title": "مسیر نوشتن کتاب",
+                    "desc": "سفر نوشتن، از اولین کلمه تا انتشار."
+                }
             },
             "step4": {
                 "title": "نام مرکز پیشرفت شما",

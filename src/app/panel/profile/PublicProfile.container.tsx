@@ -10,7 +10,7 @@ const PublicProfileContainer = () => {
     const { state: { user } } = useAppContext();
 
     // The hook is now the single source of truth for profile data and form state
-    const { profile, isLoading, formData, setFormData, updateProfile, resetForm } = useUserProfile(user?.id || null);
+    const { profile, isLoading, formData, setFormData, updateProfile, resetForm, uploadProfilePicture } = useUserProfile(user?.id || null);
 
     const [editingSection, setEditingSection] = useState<EditableProfileSection>(null);
     const [skillInput, setSkillInput] = useState('');
@@ -67,6 +67,7 @@ const PublicProfileContainer = () => {
             onAvatarChange={(e) => {
                 if (e.target.files?.[0]) {
                     setAvatarPreview(URL.createObjectURL(e.target.files[0]));
+                    uploadProfilePicture(e.target.files[0]);
                     // Call API to upload avatar here
                 }
             }}

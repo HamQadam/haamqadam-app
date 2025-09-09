@@ -85,6 +85,35 @@ export const useUserProfile = (userIdToView: string | null) => {
         }
     };
 
+    const uploadProfilePicture = async (avatarFile: File) => {
+
+        let profilePictureUrl = loggedInUser?.profilePictureUrl;
+
+        if (avatarFile) {
+            const uploadData = new FormData();
+            uploadData.append('file', avatarFile);
+            // The parent entity for a user's avatar is the user itself
+            uploadData.append('parentEntityType', 'USER');
+            uploadData.append('parentEntityId', loggedInUser!.id);
+            const fileResponse = await apiClient.uploadFile(uploadData);
+            if (fileResponse.isSuccess) {
+                profilePictureUrl = `/core${fileResponse.data?.fileUrl}`;
+            }
+        }
+
+        const payload = {
+            fullName: loggedInUser.fullName,
+            bio: loggedInUser.bio,
+            skills: loggedInUser.skills,
+            profilePictureUrl: profilePictureUrl,
+        };
+
+        const updatedUser = await apiClient.updateMe(payload);
+
+        dispatch({ type: "HYDRATE_STATE", payload: { user: updatedUser } });
+        notifier.show(t('profilePage.updateSuccess'), 'success');
+    }
+
     const resetForm = () => {
         if (profile) {
             setFormData({
@@ -102,6 +131,7 @@ export const useUserProfile = (userIdToView: string | null) => {
         error,
         setFormData,
         updateProfile,
+        uploadProfilePicture,
         resetForm,
     };
 };

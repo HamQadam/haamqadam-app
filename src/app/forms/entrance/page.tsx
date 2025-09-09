@@ -37,6 +37,7 @@ type OnboardingData = {
  */
 const mapIdentityToRole = (identity: string): JourneyRole => {
     switch (identity) {
+        case 'designer': return 'DESIGNER';
         case 'builder': return 'BUILDER';
         case 'solver': return 'PROBLEM_SOLVER';
         case 'explorer': return 'EXPLORER';
@@ -235,6 +236,10 @@ const GamifiedRegistrationFlow = () => {
                             <ChoiceCard icon="Blocks" title={t('onboarding.identities.builder.title')} description={t('onboarding.identities.builder.desc')} onClick={() => handleChoiceSelect('identity', 'builder')} />
                             <ChoiceCard icon="Puzzle" title={t('onboarding.identities.solver.title')} description={t('onboarding.identities.solver.desc')} onClick={() => handleChoiceSelect('identity', 'solver')} />
                             <ChoiceCard icon="Compass" title={t('onboarding.identities.explorer.title')} description={t('onboarding.identities.explorer.desc')} onClick={() => handleChoiceSelect('identity', 'explorer')} />
+
+                            {/* New Cards */}
+                            {/*<ChoiceCard icon="PenTool" title={t('onboarding.identities.designer.title')} description={t('onboarding.identities.designer.desc')} onClick={() => handleChoiceSelect('identity', 'DESIGNER')} />*/}
+                            {/*<ChoiceCard icon="FileText" title={t('onboarding.identities.writer.title')} description={t('onboarding.identities.writer.desc')} onClick={() => handleChoiceSelect('identity', 'WRITER')} />*/}
                         </div>
                     </>
                 );
@@ -246,6 +251,9 @@ const GamifiedRegistrationFlow = () => {
                             <ChoiceCard icon="PackagePlus" title={t('onboarding.paths.product.title')} description={t('onboarding.paths.product.desc')} onClick={() => handleChoiceSelect('path', 'product')} />
                             <ChoiceCard icon="ChartBar" title={t('onboarding.paths.data.title')} description={t('onboarding.paths.data.desc')} onClick={() => handleChoiceSelect('path', 'data')} />
                             <ChoiceCard icon="TrendingUp" title={t('onboarding.paths.growth.title')} description={t('onboarding.paths.growth.desc')} onClick={() => handleChoiceSelect('path', 'growth')} />
+
+                            {/* New Card */}
+                            {/*<ChoiceCard icon="BookMarked" title={t('onboarding.paths.book.title')} description={t('onboarding.paths.book.desc')} onClick={() => handleChoiceSelect('path', 'BOOK_WRITING')} />*/}
                         </div>
                     </>
                 );
