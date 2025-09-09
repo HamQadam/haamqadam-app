@@ -1,10 +1,11 @@
-// next.config.ts
-import type { NextConfig } from 'next';
-import withPWA from 'next-pwa'
+// next.config.ts (Corrected and Final Version)
 
+import type { NextConfig } from 'next';
+import withPWA from '@ducanh2912/next-pwa';
 
 const nextConfig: NextConfig = {
-    async rewrites() {
+    reactStrictMode: true,
+    rewrites: async () => {
         return [
             {
                 source: '/core/:path*',
@@ -12,29 +13,29 @@ const nextConfig: NextConfig = {
             },
         ];
     },
-
     images: {
         remotePatterns: [
             {
                 protocol: 'https',
                 hostname: 'images.unsplash.com',
-                port: '',
-                pathname: '/**',
             },
             {
                 protocol: 'https',
                 hostname: 'i.pravatar.cc',
-                port: '',
-                pathname: '/**',
             },
-            // Add any other domains you might use for images here in the future
         ],
     },
 };
 
-
-export default withPWA({
+// Wrap your nextConfig with the PWA configuration
+const pwaConfig = withPWA({
     dest: 'public',
     register: true,
-    skipWaiting: true,
-})(nextConfig as any)
+    disable: process.env.NODE_ENV === 'development',
+    // The 'skipWaiting' property is now correctly placed inside workboxOptions
+    workboxOptions: {
+        skipWaiting: true,
+    },
+});
+
+export default pwaConfig(nextConfig);
