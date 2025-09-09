@@ -15,7 +15,7 @@ import { AppProvider } from "@/context/AppContext";
 // Import the global styles that include Tailwind directives and all custom styles.
 import './globals.css';
 import UniversalContextMenu from "@/components/organisms/UniversalContextMenu";
-import InstallPrompt from "@/components/layout/InstallPrompt";
+import InstallPrompt from "@/components/organisms/InstallPrompt";
 
 // --- Font Configuration ---
 // The recommended approach in Next.js for performance and avoiding layout shifts.
@@ -56,8 +56,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     return (
         <html lang="fa" dir="rtl" suppressHydrationWarning>
         <head>
-            <link rel="manifest" href="/manifest.json" />
-            <meta name="theme-color" content="#000000" />
+            <link rel="manifest" href="/manifest.webmanifest" />
+            <meta name="theme-color" content="8b5cf6" />
         </head>
 
         {/*

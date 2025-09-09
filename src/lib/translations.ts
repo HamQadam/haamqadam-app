@@ -1350,6 +1350,14 @@ export const translations: Record<string, Translations> = {
 
             "handleAvailable": "این نام در دسترس است!",
         },
+
+
+        "pwa": {
+            "install_title": "اپلیکیشن همقدم رو نصب کن",
+            "install_description": "برای تجربه بهتر و دسترسی سریع‌تر، اپلیکیشن ما رو به صفحه اصلی اضافه کن.",
+            "install_button": "نصب",
+            "dismiss_button": "بستن"
+        }
     },
     en: {
         dir: 'ltr',
@@ -2677,6 +2685,14 @@ export const translations: Record<string, Translations> = {
                 "subtitle": "Create your account to save your journey and get started.",
                 "cta": "Complete Registration & Begin"
             }
+        },
+
+
+        "pwa": {
+            "install_title": "Install the Ham-Qadam App",
+            "install_description": "Add our app to your home screen for a better experience and quick access.",
+            "install_button": "Install",
+            "dismiss_button": "Dismiss"
         }
     },
     ar: {
