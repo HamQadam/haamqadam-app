@@ -1292,7 +1292,7 @@ export const translations: Record<string, Translations> = {
             },
             "step3": {
                 // "title": "مسیر خود را انتخاب کنید"
-                "title": "یک مسیر را برای پیشرفت انتخاب می‌کنید؟"
+                "title": "کدام مسیر را برای پیشرفت انتخاب می‌کنید؟"
             },
             "paths": {
                 "github": {
