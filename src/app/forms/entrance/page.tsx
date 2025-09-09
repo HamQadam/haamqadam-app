@@ -395,7 +395,7 @@ interface ChoiceCardProps {
 const ChoiceCard = ({ icon, title, description, onClick }: ChoiceCardProps) => (
     <div
         onClick={onClick}
-        className="group relative text-right w-full p-5 bg-background hover:bg-card-hover border border-border rounded-lg cursor-pointer transition-all duration-300 hover:border-primary hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-1"
+        className="group relative text-start w-full p-5 bg-background hover:bg-card-hover border border-border rounded-lg cursor-pointer transition-all duration-300 hover:border-primary hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-1"
     >
         <div className="flex items-center gap-4">
             <div className="flex-shrink-0 bg-primary/10 text-primary p-3 rounded-md">

@@ -2647,15 +2647,15 @@ export const translations: Record<string, Translations> = {
             "identities": {
                 "builder": {
                     "title": "Builder",
-                    "description": "You love to create, build, and bring ideas to life."
+                    "desc": "You love to create, build, and bring ideas to life."
                 },
                 "solver": {
                     "title": "Problem Solver",
-                    "description": "You enjoy tackling challenges and finding unique solutions."
+                    "desc": "You enjoy tackling challenges and finding unique solutions."
                 },
                 "explorer": {
                     "title": "Explorer",
-                    "description": "You are driven by curiosity and the thrill of discovery."
+                    "desc": "You are driven by curiosity and the thrill of discovery."
                 }
             },
 
@@ -3937,15 +3937,15 @@ export const translations: Record<string, Translations> = {
             "identities": {
                 "builder": {
                     "title": "الباني",
-                    "description": "أنت تحب الإبداع والبناء وتحويل الأفكار إلى حقيقة."
+                    "desc": "أنت تحب الإبداع والبناء وتحويل الأفكار إلى حقيقة."
                 },
                 "solver": {
                     "title": "حلّال المشاكل",
-                    "description": "تستمتع بمواجهة التحديات وإيجاد حلول فريدة."
+                    "desc": "تستمتع بمواجهة التحديات وإيجاد حلول فريدة."
                 },
                 "explorer": {
                     "title": "المستكشف",
-                    "description": "أنت مدفوع بالفضول وإثارة الاكتشاف."
+                    "desc": "أنت مدفوع بالفضول وإثارة الاكتشاف."
                 }
             },
             "step3": {
