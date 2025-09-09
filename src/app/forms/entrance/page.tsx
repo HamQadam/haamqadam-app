@@ -320,7 +320,7 @@ const GamifiedRegistrationFlow = () => {
                         //     </div>
                         // ) :
                             (
-                            <form onSubmit={handleSubmit(onFinalSubmit)} className="space-y-4 w-full mt-6 text-right">
+                            <form onSubmit={handleSubmit(onFinalSubmit)} className="space-y-4 w-full mt-6 text-start">
                                 <fieldset disabled={isSubmitting}>
                                     <div>
                                         <label className="input-label">{t('forms.fullName')}</label>
