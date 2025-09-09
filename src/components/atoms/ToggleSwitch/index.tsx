@@ -7,13 +7,17 @@
  */
 "use client";
 
+import {useAppContext} from "@/context/AppContext";
+
 interface ToggleSwitchProps {
     enabled: boolean;
     setEnabled: (enabled: boolean) => void;
 }
 
-const ToggleSwitch = ({ enabled, setEnabled }: ToggleSwitchProps) => (
-    <button
+const ToggleSwitch = ({ enabled, setEnabled }: ToggleSwitchProps) => {
+    const {t} = useAppContext()
+
+    return <button
         type="button"
         role="switch"
         aria-checked={enabled}
@@ -22,9 +26,9 @@ const ToggleSwitch = ({ enabled, setEnabled }: ToggleSwitchProps) => (
     >
         <span
             aria-hidden="true"
-            className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${enabled ? 'translate-x-5' : 'translate-x-0'}`}
+            className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${enabled ? `${t('dir') === 'rtl' ? '-' : ''}translate-x-5` : 'translate-x-0'}`}
         />
     </button>
-);
+};
 
 export default ToggleSwitch;

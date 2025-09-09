@@ -5,10 +5,15 @@ import { useState, useEffect } from 'react';
 import { useAppContext } from '@/context/AppContext';
 import { ProfileTab, ProfileFormData } from '@/types/profile';
 import ProfilePage from './ProfilePage.presentational';
+import {useUserProfile} from "@/hooks/features/useUserProfile";
 
 const ProfileContainer = () => {
-    const { t, state, dispatch, notifier } = useAppContext();
-    const { user, language: currentLang } = state;
+    const { state, notifier } = useAppContext();
+    const { user } = state;
+
+    // --- All profile data and logic now comes from our new hook! ---
+    const { profile, updateProfile } = useUserProfile(user?.id || null);
+
 
     // --- MAIN TAB STATE ---
     const [activeTab, setActiveTab] = useState<ProfileTab>('profile');
@@ -23,25 +28,29 @@ const ProfileContainer = () => {
     // --- STATE FOR DANGER ZONE TAB ---
     const [confirmationText, setConfirmationText] = useState('');
 
-    useEffect(() => {
-        if (user) {
-            setFormData({
-                fullName: user.fullName || {},
-                bio: user.bio || {},
-                skills: user.skills || [],
-            });
-            setAvatarPreview(user.profilePictureUrl || null);
-        }
-    }, [user]);
 
-    // --- HANDLERS FOR PUBLIC PROFILE ---
-    const handleSaveProfileSection = (section: 'bio' | 'skills' | 'links') => {
-        console.log("Saving section:", section, "with data:", formData);
-        const updatedUser = { ...user, bio: formData.bio, skills: formData.skills };
-        dispatch({ type: 'HYDRATE_STATE', payload: { user: updatedUser } });
-        notifier.show(t('profilePage.updateSuccess'), 'success');
-        setEditSection(null);
+    // Sync local form data when the profile data is loaded from the hook
+    useEffect(() => {
+        if (profile) {
+            setFormData({
+                fullName: profile.fullName || {},
+                bio: profile.bio || {},
+                skills: profile.skills || [],
+            });
+        }
+    }, [profile]);
+
+
+    // --- HANDLERS ---
+    const handleSaveProfileSection = async (section: 'bio' | 'skills') => {
+        console.log(section);
+        console.log(avatarFile)
+        const success = await updateProfile();
+        if (success) {
+            setEditSection(null); // Exit edit mode only on successful save
+        }
     };
+
 
     // ... other handlers for skill input, avatar change, etc. ...
 

@@ -24,7 +24,7 @@ const ContentPageContainer = () => {
 
     // --- STATE MANAGEMENT ---
     const [posts, setPosts] = useState<Post[]>(MOCK_POSTS);
-    const [isLoading, setIsLoading] = useState(false);
+    const [isLoading] = useState(false);
 
     // --- EVENT HANDLERS ---
     const handleNewPost = () => {

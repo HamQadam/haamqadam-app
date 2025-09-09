@@ -7,7 +7,6 @@
 
 import { motion } from 'framer-motion';
 import { useState } from 'react';
-import { useAppContext } from "@/context/AppContext";
 
 export const mockTimelineData = [
     { label: "مهر ۱۴۰۴", date: new Date(2025, 9, 1), type: 'MONTH' },
@@ -22,7 +21,6 @@ interface UniversalTimelineProps {
 }
 
 const UniversalTimeline = ({ onDateChange }: UniversalTimelineProps) => {
-    const { t } = useAppContext();
     const [activeIndex, setActiveIndex] = useState(
         mockTimelineData.findIndex(item => item.type === 'MONTH_CURRENT')
     );

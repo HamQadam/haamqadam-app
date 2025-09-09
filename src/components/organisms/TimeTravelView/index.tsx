@@ -9,10 +9,9 @@
 "use client";
 
 import { useState, useCallback, useMemo, useRef } from 'react';
-import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import TimeBlock from "@/components/organisms/TimeBlock";
-import { Task } from '@/types';
+import { Task } from '@/types/tasks';
 import TimelineControls, { ZoomLevel } from '@/components/organisms/TimelineControls';
 import FloatingActionButton from "@/components/organisms/FloatingActionButton";
 
@@ -58,7 +57,6 @@ const getDays = (count = 15) => {
 // ============================================================================
 
 const TimeTravelView = () => {
-    const { t } = useAppContext();
     const [zoomLevel, setZoomLevel] = useState<ZoomLevel>('day');
     const todayRef = useRef<HTMLDivElement>(null); // Ref to scroll to the 'today' block
 

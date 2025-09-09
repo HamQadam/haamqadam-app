@@ -82,7 +82,7 @@ type AppContextValue = {
  */
 const initialState: AppState = {
     // UI State
-    theme: "ham-qadam-dark",
+    theme: "ham-qadam-light",
     language: "fa",
     isLoading: true, // App is loading/hydrating initial data
     isSidebarCollapsed: false,
@@ -330,7 +330,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
      * Hydrates state from localStorage and validates the user's session token.
      */
     useEffect(() => {
-        const storedTheme = (localStorage.getItem("theme") as 'ham-qadam-light' | 'ham-qadam-dark') || "ham-qadam-dark";
+        const storedTheme = (localStorage.getItem("theme") as 'ham-qadam-light' | 'ham-qadam-dark') || "ham-qadam-light";
         const storedLanguage = (localStorage.getItem("language") as 'fa' | 'en' | 'ar') || "fa";
         const storedSidebarCollapse = localStorage.getItem('sidebarCollapsed') === 'true';
 
@@ -383,6 +383,9 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     useEffect(() => {
         const handleResize = () => {
             const isNowMobile = window.innerWidth < 640; // Example: sm breakpoint in Tailwind
+            if (isNowMobile) {
+                dispatch({ type: 'SET_STATE', payload: { key: 'isSidebarOpen', value: true } });
+            }
             if (state.isMobileView !== isNowMobile) {
                 dispatch({ type: 'SET_STATE', payload: { key: 'isMobileView', value: isNowMobile } });
             }

@@ -1,28 +1,47 @@
-// src/app/panel/projects/page.tsx
+// src/app/panel/projects/page.tsx (Final Version with Real Hook)
+
 "use client";
+
 import { useState } from 'react';
-import { Project } from '@/types';
+import { I18nString } from '@/types';
 import CreateProjectModal from "@/components/organisms/CreateProjectModal";
 import ProjectsPage from './ProjectsPage.presentational';
-
-const MOCK_PROJECTS: Project[] = [
-    { id: 'proj-1', name: { fa: 'پروژه آلفا', en: 'Project Alpha' } } as Project,
-    { id: 'proj-2', name: { fa: 'پروژه گاما', en: 'Project Gamma' } } as Project,
-];
+import { useProjects } from '@/hooks/features/useProjects'; // <-- Import the hook
+import LoadingComponent from '@/components/organisms/LoadingComponent';
 
 const ProjectsContainer = () => {
-    const [projects, setProjects] = useState<Project[]>(MOCK_PROJECTS);
+    // --- All core logic is now in the hook! ---
+    const { projects, isLoading, error, createProject, refresh } = useProjects();
+
+    // UI-specific state for the modal
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
-    const handleCreateProject = (newProject: Project) => {
-        setProjects(prev => [newProject, ...prev]);
-        setIsCreateModalOpen(false);
+    const handleCreateProject = async (newProjectData: { name: I18nString }) => {
+        const success = await createProject(newProjectData);
+        if (success) {
+            setIsCreateModalOpen(false); // Close modal only on successful creation
+        }
     };
+
+    if (error) {
+        return <div>{error} <button onClick={refresh}>Try Again</button></div>;
+    }
+
+    if (isLoading) {
+        return <LoadingComponent />;
+    }
 
     return (
         <>
-            <ProjectsPage projects={projects} onNewProject={() => setIsCreateModalOpen(true)} />
-            <CreateProjectModal isOpen={isCreateModalOpen} onClose={() => setIsCreateModalOpen(false)} onCreate={handleCreateProject} />
+            <ProjectsPage
+                projects={projects}
+                onNewProject={() => setIsCreateModalOpen(true)}
+            />
+            <CreateProjectModal
+                isOpen={isCreateModalOpen}
+                onClose={() => setIsCreateModalOpen(false)}
+                onCreate={handleCreateProject}
+            />
         </>
     );
 };

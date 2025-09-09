@@ -1,8 +1,9 @@
 import SectionCard from "@/components/organisms/SectionCard";
-import {Task, UserSummary} from "@/types";
+import {UserSummary} from "@/types";
 import Icon from "@/components/atoms/Icon";
 import {motion} from "framer-motion";
 import UserAvatar from "@/components/atoms/UserAvatar";
+import {Task} from "@/types/tasks";
 
 const mockTimelineItems: any[] = [
     { id: 'phase1', type: 'PHASE', title: 'فاز ۱: تحقیق', start: new Date(2025, 7, 20), end: new Date(2025, 8, 10) },

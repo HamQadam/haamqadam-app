@@ -32,7 +32,7 @@ const LandingPage = () => {
             {/* Header for the landing page */}
             <header className="absolute top-0 left-0 right-0 z-10 p-6 flex justify-between items-center">
                 <div className="flex items-center gap-2">
-                    <Icon name="SquareKanban" className="h-8 w-8 text-primary"/>
+                    <Icon name="Footprints" className="h-8 w-8 text-primary"/>
                     <span className="text-2xl font-bold gradient-text">{t('appName')}</span>
                 </div>
                 <div className="relative">

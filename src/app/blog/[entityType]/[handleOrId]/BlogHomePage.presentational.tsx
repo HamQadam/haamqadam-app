@@ -8,7 +8,6 @@
 "use client";
 
 import { useAppContext } from "@/context/AppContext";
-import { EnrichedPost } from '@/types/blog';
 import LoadingComponent from "@/components/organisms/LoadingComponent";
 import Link from "next/link";
 import Image from "next/image";

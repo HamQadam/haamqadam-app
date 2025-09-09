@@ -22,7 +22,6 @@ const TimelinesPage = ({
                            visibleTimelines,
                            entriesByTimeline,
                            visibleTimelineIds,
-                           isLoading,
                            onTimelineToggle,
                            onNewTimeline
                        }: TimelinesPageProps) => {

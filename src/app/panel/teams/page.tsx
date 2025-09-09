@@ -1,29 +1,49 @@
-// src/app/panel/teams/page.tsx
+// src/app/panel/teams/page.tsx (Final Version with Real Hook)
+
 "use client";
+
 import { useState } from 'react';
-import { Team } from '@/types';
+import { I18nString } from '@/types';
 import CreateTeamModal from '@/components/organisms/CreateTeamModal';
 import TeamsPage from './TeamsPage.presentational';
-import { TeamWithStats } from '@/types/teams';
-
-const MOCK_TEAMS: TeamWithStats[] = [
-    { id: 'team-1', name: { fa: 'تیم طراحی' }, members: [{ id: 'u1', fullName: { fa: 'سارا' } }, { id: 'u2', fullName: { fa: 'علی' } }] as any, projectCount: 3, progress: 80 } as any,
-    { id: 'team-2', name: { fa: 'تیم بک‌اند' }, members: [{ id: 'u3', fullName: { fa: 'مریم' } }] as any, projectCount: 5, progress: 65 } as any,
-];
+import { useTeams } from '@/hooks/features/useTeams'; // <-- Import the hook
+import LoadingComponent from '@/components/organisms/LoadingComponent';
 
 const TeamsContainer = () => {
-    const [teams, setTeams] = useState(MOCK_TEAMS);
+    // --- All core logic is now in the hook! ---
+    const { teams, isLoading, error, createTeam, refresh } = useTeams();
+
+    // UI-specific state for the modal
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
-    const handleCreateTeam = (newTeam: Team) => {
-        setTeams(prev => [...prev, { ...newTeam, members: (newTeam as any).members || [], projectCount: 0, progress: 0 }]);
-        setIsCreateModalOpen(false);
+    const handleCreateTeam = async (newTeamData: { name: I18nString, handle: string }) => {
+        const success = await createTeam(newTeamData);
+        if (success) {
+            setIsCreateModalOpen(false); // Close modal only on successful creation
+        }
     };
+
+    if (error) {
+        return <div>{error} <button onClick={refresh}>Try Again</button></div>;
+    }
+
+    // We can pass the loading state down to the presentational component
+    // or handle it here for a full-page loader.
+    if (isLoading) {
+        return <LoadingComponent />;
+    }
 
     return (
         <>
-            <TeamsPage teams={teams} onNewTeam={() => setIsCreateModalOpen(true)} />
-            <CreateTeamModal isOpen={isCreateModalOpen} onClose={() => setIsCreateModalOpen(false)} onCreate={handleCreateTeam} />
+            <TeamsPage
+                teams={teams as any} // Cast might be needed if TeamWithStats is used in Presentational
+                onNewTeam={() => setIsCreateModalOpen(true)}
+            />
+            <CreateTeamModal
+                isOpen={isCreateModalOpen}
+                onClose={() => setIsCreateModalOpen(false)}
+                onCreate={handleCreateTeam}
+            />
         </>
     );
 };

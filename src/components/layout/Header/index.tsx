@@ -68,10 +68,12 @@ const Header = () => {
                       from the theme, making it fully theme-aware. The border now uses the
                       main background color for a more robust "cutout" effect.
                     */}
-                    <span className="absolute top-1 right-1 flex h-2.5 w-2.5">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-destructive opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-destructive border-2 border-background"></span>
-                    </span>
+                    {false && (<span className="absolute top-1 right-1 flex h-2.5 w-2.5">
+                      <span
+                          className="absolute inline-flex h-full w-full animate-ping rounded-full bg-destructive opacity-75"></span>
+                      <span
+                          className="relative inline-flex rounded-full h-2.5 w-2.5 bg-destructive border-2 border-background"></span>
+                    </span>)}
                 </button>
 
                 <UserMenu />

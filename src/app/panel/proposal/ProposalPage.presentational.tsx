@@ -8,7 +8,6 @@
 "use client";
 
 import { useAppContext } from "@/context/AppContext";
-import { Post, User } from '@/types';
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import LoadingComponent from "@/components/organisms/LoadingComponent";

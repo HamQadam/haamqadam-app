@@ -35,6 +35,8 @@ const HomePage = ({
                       projectSummaries,
                       notifications,
                       myRecentActivity,
+                      events, onToggleTask,
+                      onEventClick
                   }: HomePageProps) => {
     if (isLoading) {
         return <LoadingComponent />;
@@ -51,25 +53,28 @@ const HomePage = ({
                 <motion.div className="lg:col-span-2 space-y-8" variants={containerVariants}>
                     <motion.div variants={itemVariants}>
                         <MyDayWidget
-                            initialTasks={myDay.tasks}
-                            events={myDay.events}
+                            tasks={myDay.tasks}
+                            events={events}
+                            onToggleTask={onToggleTask}
+                            onEventClick={onEventClick}
+                            isLoading={isLoading}
                         />
                     </motion.div>
                     <motion.div variants={itemVariants}>
-                        <ActionItemsWidget items={actionItems} />
+                        <ActionItemsWidget onItemClick={() => {}} isLoading={isLoading} items={actionItems} />
                     </motion.div>
                 </motion.div>
 
                 {/* Sidebar Column (Status Zone) */}
                 <motion.div className="lg:col-span-1 space-y-8" variants={containerVariants}>
                     <motion.div variants={itemVariants}>
-                        <ProjectSummaryWidget projects={projectSummaries} />
+                        <ProjectSummaryWidget onProjectClick={() => {}} isLoading={isLoading} projects={projectSummaries} />
                     </motion.div>
                     <motion.div variants={itemVariants}>
-                        <NotificationsWidget items={notifications} />
+                        <NotificationsWidget isLoading={isLoading} onNotificationClick={() => {}} onViewAllClick={() => {}} notifications={notifications} />
                     </motion.div>
                     <motion.div variants={itemVariants}>
-                        <MyActivityWidget items={myRecentActivity} />
+                        <MyActivityWidget isLoading={isLoading} onViewAllClick={() => {}} onActivityClick={() => {}} activities={myRecentActivity} />
                     </motion.div>
                 </motion.div>
             </div>

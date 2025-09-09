@@ -7,10 +7,11 @@
 
 import { useState } from 'react';
 import { useAppContext } from "@/context/AppContext";
-import { Task, UserSummary } from '@/types';
+import { UserSummary } from '@/types';
 import AssigneeSelector from "../../molecules/AssigneeSelector";
 import Modal from '@/components/organisms/Modal';
 import Button from '@/components/atoms/Button/Button';
+import {Task} from "@/types/tasks";
 
 type CreateTaskModalProps = {
     isOpen: boolean;
@@ -20,8 +21,8 @@ type CreateTaskModalProps = {
 
 // Mock Data for demonstration until API is connected
 const mockUsers: UserSummary[] = [
-    { id: 'user-123', fullName: { fa: 'سارا رضایی', en: 'Sara Rezaei' } } as UserSummary,
-    { id: 'user-456', fullName: { fa: 'علی محمدی', en: 'Ali Mohammadi' } } as UserSummary,
+    // { id: 'user-123', fullName: { fa: 'سارا رضایی', en: 'Sara Rezaei' } } as UserSummary,
+    // { id: 'user-456', fullName: { fa: 'علی محمدی', en: 'Ali Mohammadi' } } as UserSummary,
 ];
 
 const CreateTaskModal = ({ isOpen, onClose, onTaskCreate }: CreateTaskModalProps) => {

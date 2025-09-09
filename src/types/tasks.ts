@@ -1,14 +1,7 @@
 // src/types/tasks.ts
 
 import { DropResult } from '@hello-pangea/dnd';
-import {UserSummary} from "@/types/index";
-
-// Assuming I18nString and User models exist
-export interface I18nString {
-    fa: string;
-    en?: string;
-    ar?: string;
-}
+import {I18nString, UserSummary} from "@/types/index";
 
 export interface BoardUser {
     id: string;

@@ -41,11 +41,18 @@ type NavItem =
 // --- Restructured Navigation Items ---
 const navItems: NavItem[] = [
     { type: 'link', href: "/panel/home", icon: "House", labelKey: "sidebar.home" },
+    // { type: 'divider' },
+    // { type: 'header', labelKey: 'sidebar.collaborationHub' },
     { type: 'divider' },
+
+    { type: 'link', href: "/panel/courses", icon: "School", labelKey: "courses.name" },
+    { type: 'link', href: "/panel/roadmaps", icon: "Map", labelKey: "roadmaps_page_name" },
+    { type: 'link', href: "/panel/collaboration", icon: "Handshake", labelKey: "sidebar.collaborationHub" },
+    { type: 'link', href: "/panel/board", icon: "Footprints", labelKey: "sidebar.workflowHub" },
 
     // --- Collaboration Hub ---
     // { type: 'header', labelKey: 'sidebar.collaborationHub' },
-    { type: 'link', href: "/panel/collaboration", icon: "Handshake", labelKey: "sidebar.collaborationHub" },
+    // { type: 'link', href: "/panel/collaboration", icon: "Handshake", labelKey: "sidebar.collaborationHub" },
     // { type: 'link', href: "/panel/communication", icon: "MessageSquare", labelKey: "sidebar.communication" },
     // { type: 'link', href: "/panel/events", icon: "CalendarDays", labelKey: "sidebar.events" },
     // { type: 'link', href: "/panel/teams", icon: "Users", labelKey: "sidebar.teams" },
@@ -55,7 +62,7 @@ const navItems: NavItem[] = [
 
     // --- Workflow Hub ---
     // { type: 'header', labelKey: 'sidebar.workflowHub' },
-    { type: 'link', href: "/panel/workflow", icon: "Footprints", labelKey: "sidebar.workflowHub" },
+    // { type: 'link', href: "/panel/workflow", icon: "Footprints", labelKey: "sidebar.workflowHub" },
     // { type: 'link', href: "/panel/projects", icon: "FolderKanban", labelKey: "sidebar.projects" },
     // { type: 'link', href: "/panel/board", icon: "SquareKanban", labelKey: "sidebar.board" },
     // { type: 'link', href: "/panel/tasks", icon: "ListTodo", labelKey: "sidebar.tasks" },
@@ -64,14 +71,13 @@ const navItems: NavItem[] = [
     // { type: 'link', href: "/panel/reports", icon: "ChartBar", labelKey: "sidebar.reports" },
     // { type: 'link', href: "/panel/analysis", icon: "ChartBar", labelKey: "sidebar.analysis" },
     // { type: 'link', href: "/panel/financials", icon: "Landmark", labelKey: "sidebar.financials" },
-    { type: 'link', href: "/panel/focus", icon: "BrainCircuit", labelKey: "sidebar.focus" },
+    // { type: 'link', href: "/panel/focus", icon: "BrainCircuit", labelKey: "sidebar.focus" },
     { type: 'divider' },
     // { type: 'header', labelKey: 'sidebar.management' },
 
-
     // --- Personal Section ---
     { type: 'link', href: "/panel/profile", icon: "User", labelKey: "sidebar.you" },
-    { type: 'link', href: "/panel/settings", icon: "Settings", labelKey: "sidebar.settings" },
+    // { type: 'link', href: "/panel/settings", icon: "Settings", labelKey: "sidebar.settings" },
 ];
 
 
@@ -136,19 +142,21 @@ export const SidebarContent = () => {
     return (
         <div className="flex flex-col h-full bg-card overflow-hidden">
             <div className={`flex items-center h-20 border-b border-border shrink-0 ${isSidebarCollapsed ? 'justify-center' : 'px-6'}`}>
-                <div className="flex items-center gap-3">
-                    <Icon name="Footprints" className="text-primary h-8 w-8 shrink-0" />
-                    <AnimatePresence>
-                        {!isSidebarCollapsed && (
-                            <motion.span
-                                variants={textVariant} initial="hidden" animate="visible" exit="hidden"
-                                className="text-2xl font-bold gradient-text whitespace-nowrap"
-                            >
-                                {t('appName')}
-                            </motion.span>
-                        )}
-                    </AnimatePresence>
-                </div>
+                <Link href={'/ham-qadam'}>
+                    <div className="flex items-center gap-3 cursor-pointer">
+                        <Icon name="Footprints" className="text-primary h-8 w-8 shrink-0" />
+                        <AnimatePresence>
+                            {!isSidebarCollapsed && (
+                                <motion.span
+                                    variants={textVariant} initial="hidden" animate="visible" exit="hidden"
+                                    className="text-2xl font-bold gradient-text whitespace-nowrap"
+                                >
+                                    {t('appName')}
+                                </motion.span>
+                            )}
+                        </AnimatePresence>
+                    </div>
+                </Link>
             </div>
 
             <motion.nav

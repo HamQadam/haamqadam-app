@@ -5,7 +5,6 @@
  */
 "use client";
 import { useState, useEffect } from 'react';
-import { useAppContext } from "@/context/AppContext";
 import { Event, UserSummary } from '@/types';
 import Icon from '@/components/atoms/Icon';
 import UserAvatar from '@/components/atoms/UserAvatar';
@@ -22,14 +21,13 @@ type EventDetailModalProps = {
 // ... (Mock Data remains the same)
 
 const EventDetailModal = ({ isOpen, onClose, onSave, eventInfo }: EventDetailModalProps) => {
-    const { t } = useAppContext();
     const [title, setTitle] = useState('');
     const [attendees, setAttendees] = useState<UserSummary[]>([]);
 
     useEffect(() => {
         if (eventInfo) {
             setTitle(eventInfo.title?.fa || '');
-            setAttendees((eventInfo as Event).attendees || []);
+            setAttendees((eventInfo as any).attendees || []);
         } else {
             setTitle('');
             setAttendees([]);
@@ -40,8 +38,8 @@ const EventDetailModal = ({ isOpen, onClose, onSave, eventInfo }: EventDetailMod
         const newEvent: Event = {
             id: eventInfo?.id || `evt-${Date.now()}`,
             title: { fa: title, en: title, ar: title },
-            start: eventInfo?.start,
-            end: eventInfo?.end,
+            start: (eventInfo as any)?.start,
+            end: (eventInfo as any)?.end,
             attendees: attendees,
         } as any;
         onSave(newEvent);

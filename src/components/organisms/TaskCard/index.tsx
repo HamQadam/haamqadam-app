@@ -1,8 +1,8 @@
-import {Task} from "@/types";
 import {useAppContext} from "@/context/AppContext";
 import {Draggable} from "@hello-pangea/dnd";
 import Icon from "@/components/atoms/Icon";
 import UserAvatar from "@/components/atoms/UserAvatar";
+import {Task} from "@/types/tasks";
 
 export type TaskStatus = 'TODO' | 'IN_PROGRESS' | 'IN_REVIEW' | 'DONE';
 export const TASK_STATUSES: TaskStatus[] = ['TODO', 'IN_PROGRESS', 'IN_REVIEW', 'DONE'];

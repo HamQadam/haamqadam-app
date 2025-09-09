@@ -8,7 +8,7 @@
 "use client";
 
 import { useState, useMemo } from 'react';
-import { Timeline as HamQadamTimeline, TimelineEntry, UserSummary } from '@/types';
+import { Timeline as HamQadamTimeline, TimelineEntry } from '@/types';
 import TimelinesPage from './TimelinesPage.presentational';
 import CreateTimelineModal from "@/components/organisms/CreateTimelineModal";
 
@@ -19,10 +19,10 @@ const MOCK_ENTRIES: (TimelineEntry & { color: string })[] = [ /* ... mock entrie
 const TimelinesContainer = () => {
     // --- STATE MANAGEMENT ---
     const [allTimelines, setAllTimelines] = useState<HamQadamTimeline[]>(MOCK_TIMELINES);
-    const [allEntries, setAllEntries] = useState<TimelineEntry[]>(MOCK_ENTRIES);
+    const [allEntries] = useState<TimelineEntry[]>(MOCK_ENTRIES);
     const [visibleTimelineIds, setVisibleTimelineIds] = useState<Set<string>>(() => new Set(MOCK_TIMELINES.map(t => t.id)));
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-    const [isLoading, setIsLoading] = useState(false);
+    const [isLoading] = useState(false);
 
     // --- DERIVED STATE / MEMOIZED VALUES ---
     // Filter timelines that should be visible

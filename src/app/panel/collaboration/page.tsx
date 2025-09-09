@@ -10,8 +10,7 @@
 
 import { useState, useEffect } from 'react';
 import CollaborationHubPage from './CollaborationHubPage.presentational';
-import {FeedItem, Kudos, Post, UserSummary, Event} from '@/types';
-import {Task} from "@/types/tasks";
+import {FeedItem, UserSummary, Event} from '@/types';
 import {FeedFilter} from "@/types/collaboration"; // Using the central types file
 
 // Mock data, to be replaced by API call from the hook
@@ -19,20 +18,20 @@ import {FeedFilter} from "@/types/collaboration"; // Using the central types fil
 // This data will eventually come from the `useCollaborationFeed` hook.
 const MOCK_FEED_ITEMS: FeedItem[] = [
     // Note: I'm cleaning up the mock data to better align with the central types
-    { type: 'TASK_COMPLETED', data: { id: 'task-5', title: { fa: 'رفع باگ‌های گزارش شده' }, assignee: { id: 'user2', fullName: { fa: 'علی محمدی' } } } as unknown as Task },
-    { type: 'NEW_POST', data: { id: 'post1', title: { fa: 'چگونه بهترین استفاده را از تایم‌لاین ببریم؟' }, author: { id: 'user1', fullName: { fa: 'سارا رضایی' } } } as unknown as Post },
-    { type: 'NEW_KUDOS', data: { id: 'kudos1', giver: { id: 'user1', fullName: { fa: 'سارا رضایی' } }, receiver: { id: 'user2', fullName: { fa: 'علی محمدی' } }, message: 'برای کمک در حل باگ دیتابیس، ممنونم!' } as unknown as Kudos },
-    { type: 'NEW_MEMBER', data: { teamName: {fa: 'تیم فنی'}, newMember: { fullName: { fa: 'مریم حسینی' } } } as any },
+    // { type: 'TASK_COMPLETED', data: { id: 'task-5', title: { fa: 'رفع باگ‌های گزارش شده' }, assignee: { id: 'user2', fullName: { fa: 'علی محمدی' } } } as unknown as Task },
+    // { type: 'NEW_POST', data: { id: 'post1', title: { fa: 'چگونه بهترین استفاده را از تایم‌لاین ببریم؟' }, author: { id: 'user1', fullName: { fa: 'سارا رضایی' } } } as unknown as Post },
+    // { type: 'NEW_KUDOS', data: { id: 'kudos1', giver: { id: 'user1', fullName: { fa: 'سارا رضایی' } }, receiver: { id: 'user2', fullName: { fa: 'علی محمدی' } }, message: 'برای کمک در حل باگ دیتابیس، ممنونم!' } as unknown as Kudos },
+    // { type: 'NEW_MEMBER', data: { teamName: {fa: 'تیم فنی'}, newMember: { fullName: { fa: 'مریم حسینی' } } } as any },
 ];
 
 const MOCK_UPCOMING_EVENTS: Event[] = [
-    { id: 'e1', title: { fa: 'دموی هفتگی محصول' }, startTime: new Date().toISOString() } as any,
-    { id: 'e2', title: { fa: 'جلسه با مشتری' }, startTime: new Date(Date.now() + 86400000).toISOString() } as any,
+    // { id: 'e1', title: { fa: 'دموی هفتگی محصول' }, startTime: new Date().toISOString() } as any,
+    // { id: 'e2', title: { fa: 'جلسه با مشتری' }, startTime: new Date(Date.now() + 86400000).toISOString() } as any,
 ];
 const MOCK_LEADERBOARD: (UserSummary & { points: number })[] = [
-    { id: 'user-1', fullName: { fa: 'سارا رضایی' }, profilePictureUrl: null, points: 12500 },
-    { id: 'user-2', fullName: { fa: 'علی محمدی' }, profilePictureUrl: null, points: 11800 },
-    { id: 'user-3', fullName: { fa: 'مریم حسینی' }, profilePictureUrl: null, points: 9500 },
+    // { id: 'user-1', fullName: { fa: 'سارا رضایی' }, profilePictureUrl: null, points: 12500 },
+    // { id: 'user-2', fullName: { fa: 'علی محمدی' }, profilePictureUrl: null, points: 11800 },
+    // { id: 'user-3', fullName: { fa: 'مریم حسینی' }, profilePictureUrl: null, points: 9500 },
 ];
 
 const CollaborationHubContainer = () => {
@@ -40,7 +39,7 @@ const CollaborationHubContainer = () => {
     // This will be replaced by: const { feedItems, isLoading, error, ...handlers } = useCollaborationFeed();
     const [feedItems, setFeedItems] = useState<FeedItem[]>([]);
     const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+    const [error] = useState<string | null>(null);
     const [activeFilter, setActiveFilter] = useState<FeedFilter>('all');
 
     // In a real hook, this useEffect would re-fetch data when `activeFilter` changes.

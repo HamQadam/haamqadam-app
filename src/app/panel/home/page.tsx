@@ -1,74 +1,59 @@
-// src/app/panel/home/page.tsx (The Final Container)
+// src/app/panel/home/page.tsx (Final Version with Hook)
 
 /**
  * @file Home Page (User Cockpit) - Container
- * @description Manages state and data fetching for the user's personal dashboard.
- * @version 6.0.0
+ * @description Manages state and data fetching for the user's personal dashboard using the useDashboardData hook.
+ * @version 7.0.0
  */
 "use client";
 
-import { useEffect, useState } from 'react';
 import { useAppContext } from "@/context/AppContext";
-import {DashboardData, Event, I18nString} from '@/types';
+import { I18nString, Event } from '@/types';
 import HomePage from './HomePage.presentational';
-import LoadingComponent from "@/components/organisms/LoadingComponent";
-import {Task} from "@/types/tasks";
+import { useDashboardData } from '@/hooks/features/useDashboardData'; // <-- Import the hook
+import LoadingComponent from '@/components/organisms/LoadingComponent';
+import {useState} from "react";
 
-// MOCK DATA FUNCTION (to be replaced by API call)
-const getMockDashboardData = (): DashboardData & {
-    actionItems: any[];
-    myRecentActivity: any[];
-    notifications: any[];
-} => ({
-    myDay: {
-        upcomingTasks: [
-            { id: 't1', title: {fa: 'طراحی صفحه لاگین جدید', en: 'Design new login page'}, status: 'TODO' } as Task,
-            { id: 't2', title: {fa: 'پیاده‌سازی API احراز هویت', en: 'Implement authentication API'}, status: 'IN_PROGRESS' } as Task,
-        ],
-        upcomingEvents: [
-            {id: 'e1', title: {fa: 'جلسه روزانه استندآپ', en: 'Daily Standup Meeting'}, startTime: '09:00'} as Event,
-            {id: 'e2', title: {fa: 'مرور کد تیم بک‌اند', en: 'Backend Team Code Review'}, startTime: '11:30'} as Event,
-        ]
-    },
-    projectSummaries: [
-        {id: 'p1', title: {fa: 'پروژه کوانتوم', en: 'Project Quantum'}, progress: 75},
-        {id: 'p2', title: {fa: 'کمپین بازاریابی پاییز', en: 'Fall Marketing Campaign'}, progress: 40},
-    ],
-    // New data for the rebuilt home page
-    actionItems: [
-        { type: 'REVIEW_REQUEST', title: 'بازبینی تسک "بهبود عملکرد"', from: { fullName: { fa: 'علی محمدی' } } },
-        { type: 'EXPENSE_APPROVAL', title: 'تایید هزینه "خرید سرور"', amount: '۲,۵۰۰,۰۰۰ تومان' },
-    ],
-    myRecentActivity: [
-        { type: 'TASK_COMPLETED', title: 'شما تسک "رفع باگ‌های گزارش شده" را تکمیل کردید.' },
-        { type: 'KUDOS_RECEIVED', from: { fullName: { fa: 'سارا رضایی' } }, message: 'برای کمک در حل باگ دیتابیس، ممنونم!' },
-        { type: 'COMMENT_ADDED', title: 'شما در پست "معرفی قابلیت‌های جدید" نظر دادید.' },
-    ],
-    notifications: [
-        { type: 'MENTION', text: 'علی محمدی شما را در تسک #۱۲۵ منشن کرد.' },
-        { type: 'NEW_MEMBER', text: 'رضا امینی به تیم فرانت‌اند پیوست.' },
-    ],
-    quickAccess: [],
-    activityFeed: [], // This is intentionally left empty as it's moved to the Collaboration Hub.
-});
 const HomePageContainer = () => {
     const { state } = useAppContext();
-    const [dashboardData, setDashboardData] = useState<any | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
 
-    useEffect(() => {
-        // This will be replaced by an API call:
-        // const data = await apiClient.get('/dashboard/home');
-        // setDashboardData(data);
-        setTimeout(() => { // Simulate network delay
-            setDashboardData(getMockDashboardData());
-            setIsLoading(false);
-        }, 500);
-    }, []);
+    // --- All data logic is now encapsulated in our powerful hook ---
+    const { dashboardData, isLoading, error, refresh } = useDashboardData();
+    const [events] = useState<Event[]>([]);
 
     if (!state.user) {
-        return <LoadingComponent />; // Show loader until user context is available
+        return <LoadingComponent />;
     }
+
+    if (error) {
+        // A simple error state, can be improved with a dedicated error component
+        return (
+            <div className="text-center py-20 text-destructive">
+                <p>{error}</p>
+                <button onClick={refresh} className="btn-primary mt-4">Try Again</button>
+            </div>
+        );
+    }
+
+    // Event handlers are defined in the parent
+    const handleToggleTask = (taskId: string) => {
+        console.log(taskId);
+        // setTasks(currentTasks =>
+        //     currentTasks.map(task =>
+        //         task.id === taskId
+        //             ? { ...task, status: task.status === 'DONE' ? 'IN_PROGRESS' : 'DONE' }
+        //             : task
+        //     )
+        // );
+        // Here you would also call an API to update the task status on the backend
+        // apiClient.updateTaskStatus(taskId, newStatus);
+    };
+
+    const handleEventClick = (eventId: string) => {
+        console.log(`Event with ID: ${eventId} was clicked. Opening details...`);
+        // Logic to open an event detail modal would go here
+    };
+
 
     return (
         <HomePage
@@ -82,6 +67,9 @@ const HomePageContainer = () => {
             projectSummaries={dashboardData?.projectSummaries || []}
             notifications={dashboardData?.notifications || []}
             myRecentActivity={dashboardData?.myRecentActivity || []}
+            events={events}
+            onToggleTask={handleToggleTask}
+            onEventClick={handleEventClick}
         />
     );
 };

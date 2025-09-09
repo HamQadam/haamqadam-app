@@ -18,7 +18,7 @@ const AccountSettings = () => {
             <SectionCard>
                 <h2 className="text-2xl font-bold mb-2">{t('settingsPage.account.changePassword.title')}</h2>
                 <p className="text-muted-foreground mb-6">{t('settingsPage.account.changePassword.description')}</p>
-                <form className="space-y-4 max-w-md">
+                <form className="space-y-4 w-full" onSubmit={e => e.preventDefault()}>
                     <div>
                         <label className="input-label">{t('settingsPage.account.changePassword.current')}</label>
                         <input type="password" className="form-input mt-1" />
@@ -40,7 +40,7 @@ const AccountSettings = () => {
             <SectionCard>
                 <h2 className="text-2xl font-bold mb-2">{t('settingsPage.account.preferences.title')}</h2>
                 <p className="text-muted-foreground mb-6">{t('settingsPage.account.preferences.description')}</p>
-                <div className="space-y-6 max-w-md">
+                <div className="space-y-6 w-full">
                     <div className="flex items-center justify-between">
                         <label className="input-label font-semibold">{t('settingsPage.account.preferences.language')}</label>
                         <div className="w-48">

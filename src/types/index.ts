@@ -478,3 +478,59 @@ export interface ApiResponse<T = string> {
     data: T;
     message: string;
 }
+
+
+/**
+ * Defines the structure for a crash course or event on the platform.
+ */
+export interface Course {
+    /**
+     * Unique identifier for the course.
+     */
+    id: string;
+
+    /**
+     * The title of the course.
+     */
+    title: string;
+
+    /**
+     * The specialized path or category of the course.
+     */
+    path: 'frontend' | 'backend' | 'ml' | 'infra';
+
+    /**
+     * An array of instructors for the course.
+     */
+    instructors: User[];
+
+    /**
+     * The introductory text or description of the course.
+     */
+    introText: string;
+
+    /**
+     * The URL for an introductory video. Optional.
+     */
+    introVideoUrl?: string;
+
+    /**
+     * The URL for an introductory poster image. Optional.
+     */
+    posterUrl?: string;
+
+    /**
+     * The location where the course will be held (e.g., "Online (Google Meet)").
+     */
+    location: string;
+
+    /**
+     * The date and time of the course, formatted as a string.
+     */
+    dateTime: string;
+
+    /**
+     * A list of users who have registered as participants for the course.
+     */
+    participants: User[];
+}

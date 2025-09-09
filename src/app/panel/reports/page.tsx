@@ -15,8 +15,8 @@ const MOCK_CHARTS = [
 ];
 
 const ReportsContainer = () => {
-    const [stats, setStats] = useState(MOCK_STATS);
-    const [charts, setCharts] = useState(MOCK_CHARTS);
+    const [stats] = useState(MOCK_STATS);
+    const [charts] = useState(MOCK_CHARTS);
     return <ReportsPage stats={stats as any} charts={charts} />;
 };
 export default ReportsContainer;

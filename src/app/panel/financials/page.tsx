@@ -1,71 +1,49 @@
-// src/app/panel/financials/page.tsx (The Final Container)
+// src/app/panel/financials/page.tsx (Final Version with Real Hook)
 
 /**
  * @file Financial Management Page - Container
- * @description Manages state and logic for the financials page.
- * @version 4.0.0
+ * @description Manages state and logic for the financials page using the useFinancials hook.
+ * @version 5.0.0
  */
 "use client";
 
 import { useState } from 'react';
 import FinancialsPage from './FinancialsPage.presentational';
 import CreateExpenseModal from '@/components/organisms/CreateExpenseModal';
-import { Expense, FinancialStats } from '@/types/financials'; // Assuming types are defined
-
-// MOCK DATA
-const MOCK_EXPENSES: Expense[] = [
-    {id: '1', description: 'خرید سرور تست', amount: 2500000, status: 'APPROVED', submittedBy: {
-            fullName: {fa: 'علی محمدی'},
-            id: '',
-            profilePictureUrl: ''
-        }, createdAt: new Date().toISOString()},
-    {id: '2', description: 'لایسنس نرم‌افزار طراحی', amount: 1200000, status: 'PENDING', submittedBy: {
-            fullName: {fa: 'سارا رضایی'},
-            id: '',
-            profilePictureUrl: ''
-        }, createdAt: new Date().toISOString()},
-    {id: '3', description: 'هزینه تبلیغات گوگل', amount: 150000, status: 'PENDING', submittedBy: {
-            fullName: {fa: 'علی محمدی'},
-            id: '',
-            profilePictureUrl: ''
-        }, createdAt: new Date().toISOString()},
-];
-
-const MOCK_STATS: FinancialStats = {
-    totalBudget: "۲۰,۰۰۰,۰۰۰",
-    totalSpent: "۳,۸۵۰,۰۰۰",
-    remaining: "۱۶,۱۵۰,۰۰۰",
-};
+import { useFinancials } from '@/hooks/features/useFinancials'; // <-- Import the hook
+import { Expense } from '@/types/financials';
+import LoadingComponent from '@/components/organisms/LoadingComponent';
 
 const FinancialsPageContainer = () => {
-    // --- STATE MANAGEMENT ---
-    const [expenses, setExpenses] = useState<Expense[]>(MOCK_EXPENSES);
-    const [stats, setStats] = useState<FinancialStats>(MOCK_STATS);
+    // --- All core logic is now in the hook! ---
+    const {
+        expenses,
+        stats,
+        isLoading,
+        error,
+        approveExpense,
+        rejectExpense,
+        createExpense,
+        refresh
+    } = useFinancials();
+
+    // UI-specific state for the modal
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
-    // --- EVENT HANDLERS ---
-    const handleApproveExpense = (id: string) => {
-        setExpenses(prev => prev.map(exp => exp.id === id ? { ...exp, status: 'APPROVED' } : exp));
+    const handleCreateExpense = async (newExpenseData: Omit<Expense, 'id' | 'createdAt' | 'submittedBy' | 'status'>) => {
+        const success = await createExpense(newExpenseData);
+        if (success) {
+            setIsCreateModalOpen(false);
+        }
     };
 
-    const handleRejectExpense = (id: string) => {
-        setExpenses(prev => prev.map(exp => exp.id === id ? { ...exp, status: 'REJECTED' } : exp));
-    };
+    if (error) {
+        return <div>{error} <button onClick={refresh}>Try Again</button></div>;
+    }
 
-    const handleCreateExpense = (newExpenseData: Omit<Expense, 'id' | 'createdAt' | 'submittedBy'>) => {
-        const newExpense: Expense = {
-            id: `exp-${Date.now()}`,
-            ...newExpenseData,
-            createdAt: new Date().toISOString(),
-            submittedBy: {
-                fullName: {fa: "شما"},
-                id: '',
-                profilePictureUrl: ''
-            } // Should come from user context
-        };
-        setExpenses(prev => [newExpense, ...prev]);
-        setIsCreateModalOpen(false);
-    };
+    if (isLoading || !stats) {
+        return <LoadingComponent />;
+    }
 
     return (
         <>
@@ -73,8 +51,8 @@ const FinancialsPageContainer = () => {
                 stats={stats}
                 expenses={expenses}
                 onNewExpense={() => setIsCreateModalOpen(true)}
-                onApproveExpense={handleApproveExpense}
-                onRejectExpense={handleRejectExpense}
+                onApproveExpense={approveExpense}
+                onRejectExpense={rejectExpense}
             />
             <CreateExpenseModal
                 isOpen={isCreateModalOpen}

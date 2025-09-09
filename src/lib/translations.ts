@@ -365,6 +365,9 @@ export const translations: Record<string, Translations> = {
 
             "connectTelegramTitle": "برای اتصال تلگرام، وارد شوید",
             "telegramConnectSuccess": "حساب تلگرام با موفقیت متصل شد!",
+
+            "pleaseLogin": "لطفاً برای ادامه وارد شوید."
+
         },
 
         // Header & User Menu
@@ -422,7 +425,12 @@ export const translations: Record<string, Translations> = {
                 ctaButton: "بازگشت به داشبورد"
             },
             "fetchDashboardFailed": "بارگذاری اطلاعات داشبورد با مشکل مواجه شد. لطفاً بعداً تلاش کنید.",
-            "fetchTasksFailed": "خطا در دریافت تسک‌ها."
+            "fetchTasksFailed": "خطا در دریافت تسک‌ها.",
+            "fieldRequired": "این فیلد الزامی است.",
+            "formSubmitFailed": "خطا در ارسال فرم. لطفا دوباره تلاش کنید.",
+
+            "handleTaken": "این نام قبلاً گرفته شده است.",
+            "missingReservationToken": "توکن رزرو سفر یافت نشد. لطفاً به مرحله قبل بازگردید.",
         },
 
         joinPage: {
@@ -537,6 +545,17 @@ export const translations: Record<string, Translations> = {
             "updateSuccess": "پروفایل با موفقیت به‌روزرسانی شد!",
             "updateError": "خطا در به‌روزرسانی پروفایل.",
             "description": "اطلاعات پروفایل، حساب کاربری و تنظیمات حریم خصوصی خود را مدیریت کنید.",
+
+
+            "bioPlaceholder": "کمی درباره خودتان بنویسید...",
+            "avatarUpdateSuccess": "آواتار با موفقیت به‌روزرسانی شد!",
+            "stats": {
+                "tasksCompleted": "تسک‌های انجام شده",
+                "projectContributions": "مشارکت در پروژه‌ها",
+                "kudosPoints": "امتیاز Kudos"
+            }
+
+
         },
         "entity": {
             "user": "کاربر",
@@ -660,6 +679,10 @@ export const translations: Record<string, Translations> = {
                     "theme": "تم برنامه"
                 },
 
+                "sectionTitle": "حساب کاربری",
+                "profileDescription": "اطلاعات عمومی، مهارت‌ها و بیوگرافی خود را مدیریت کنید.",
+                "manageProfileButton": "مدیریت پروفایل"
+
             },
             "danger": {
                 "title": "ناحیه خطر",
@@ -669,11 +692,35 @@ export const translations: Record<string, Translations> = {
                 "confirmationPrompt2": "در کادر زیر وارد کنید.",
             },
 
+            "description": "تجربه کاربری خود را سفارشی کنید، اعلان‌ها را مدیریت کنید و بیشتر.",
+            "appearance": {
+                "sectionTitle": "ظاهر برنامه"
+            },
+            "theme": {
+                "title": "پوسته",
+                "description": "بین پوسته روشن، تیره یا پیش‌فرض سیستم انتخاب کنید.",
+                "customizeTitle": "شخصی‌سازی پوسته",
+                "customizeDescription": "پالت رنگی خود را برای تطابق با سبک خود تنظیم کنید.",
+                "customizeButton": "شخصی‌سازی"
+            },
+            "language": {
+                "sectionTitle": "زبان و منطقه",
+                "title": "زبان رابط کاربری",
+                "description": "زبان مورد نظر خود را برای برنامه انتخاب کنید."
+            },
+            "notifications": {
+                "sectionTitle": "اعلان‌ها",
+                "emailTitle": "اعلان‌های ایمیلی",
+                "emailDescription": "خلاصه‌ها و به‌روزرسانی‌های مهم را از طریق ایمیل دریافت کنید.",
+                "inAppTitle": "اعلان‌های داخل برنامه",
+                "inAppDescription": "هشدارهای لحظه‌ای را در پلتفرم همقدم دریافت کنید."
+            },
         },
 
         "dashboard": {
             "projectSummary": {
-                "title": "خلاصه پروژه‌ها"
+                "title": "خلاصه پروژه‌ها",
+                "noProjects": "پروژه فعالی یافت نشد."
             },
             "greetings": {
                 "morning": "صبح بخیر",
@@ -690,7 +737,8 @@ export const translations: Record<string, Translations> = {
                 "title": "روز من",
                 "tasks": "تسک‌های پیش رو",
                 "events": "رویدادهای امروز",
-                "noTasks": "هیچ وظیفه‌ای برای امروز ندارید. لذت ببرید!"
+                "noTasks": "هیچ وظیفه‌ای برای امروز ندارید. لذت ببرید!",
+                "noEvents": "رویدادی برای امروز برنامه‌ریزی نشده است."
             },
             "activityFeed": {
                 "title": "فید فعالیت‌ها",
@@ -700,14 +748,17 @@ export const translations: Record<string, Translations> = {
             },
 
             "actionItems": {
-                "title": "در انتظار اقدام شما"
+                "title": "در انتظار اقدام شما",
+                "noItems": "موردی برای اقدام شما وجود ندارد. همه چیز به‌روز است!"
             },
             "myActivity": {
-                "title": "فعالیت‌های اخیر من"
+                "title": "فعالیت‌های اخیر من",
+                "noActivity": "فعالیت اخیری برای نمایش وجود ندارد."
             },
 
             "notifications": {
-                "title": "آخرین اعلان‌ها"
+                "title": "آخرین اعلان‌ها",
+                "noNotifications": "شما اعلان خوانده نشده‌ای ندارید. همه چیز به‌روز است!"
             }
         },
 
@@ -856,7 +907,9 @@ export const translations: Record<string, Translations> = {
             "back_to_course_page": "بازگشت به صفحه دوره",
             "what_is_ham_aghaz": "دوره هم‌آغاز چیست؟",
             "registration_not_started_title": "ثبت‌نام هنوز شروع نشده است",
-            "registration_not_started_desc": "زمان باقی‌مانده تا شروع ثبت‌نام:"
+            "registration_not_started_desc": "زمان باقی‌مانده تا شروع ثبت‌نام:",
+
+            "password": "رمز عبور",
         },
         "ham_aghaz": {
             "title": "برنامه آموزشی هم‌آغاز",
@@ -1006,7 +1059,8 @@ export const translations: Record<string, Translations> = {
 
 
         "common": {
-            "close": "بستن"
+            "close": "بستن",
+            "from": "از طرف"
         },
 
         "userMenu": {
@@ -1121,8 +1175,169 @@ export const translations: Record<string, Translations> = {
                     "description": "قراردادهای رسمی و همکاری‌های تجاری را پیشنهاد داده و مدیریت کنید."
                 }
             }
-        }
+        },
 
+
+
+
+        "courses": {
+            name: "دوره‌ها",
+            "title": "دوره‌ها و رویدادها",
+            "subtitle": "دوره‌های آموزشی و رویدادهای همقدم را مرور کنید. برای شرکت، روی دوره کلیک کنید.",
+            "register": "شرکت میکنم",
+            "deregister": "خروج از دوره",
+            "participants": "شرکت‌کنندگان: {count}",
+            "viewDetails": "مشاهده جزئیات",
+            "byInstructors": "مدرس: {instructors}",
+            "coursePaths": {
+                "title": "مسیرهای تخصصی",
+                "all": "همه مسیرها",
+                "frontend": "فرانت‌اند",
+                "backend": "بک‌اند",
+                "ml": "یادگیری ماشین",
+                "infra": "زیرساخت"
+            },
+            "card": {
+                "details": "جزئیات برگزاری",
+                "introText": "متن معرفی",
+                "instructorLabel": "مدرس",
+                "dateLabel": "تاریخ",
+                "locationLabel": "محل برگزاری",
+                "filesLabel": "فایل‌ها و پیوست‌ها",
+                "participants": "شرکت کنندگان"
+            },
+            "registerForm": {
+                "title": "ثبت‌نام در دوره",
+                "subtitle": "برای شرکت در این دوره، اطلاعات خود را ثبت کنید.",
+                "submitSuccess": "شما با موفقیت در دوره ثبت‌نام کردید!",
+                "alreadyRegistered": "شما قبلاً در این دوره ثبت‌نام کرده‌اید."
+            },
+            "courseForm": {
+                "title": "فرم ثبت دوره جدید",
+                "subtitle": "برای ثبت یک دوره جدید، اطلاعات زیر را وارد کنید.",
+                "courseName": "عنوان دوره",
+                "courseNamePlaceholder": "مثال: مقدمه‌ای بر Next.js",
+                "coursePath": "مسیر دوره",
+                "courseDate": "تاریخ و زمان برگزاری",
+                "courseDatePlaceholder": "مثال: پنجشنبه، ۲۵ شهریور ۱۴۰۴، ساعت ۱۸:۰۰",
+                "courseLocation": "محل برگزاری",
+                "courseLocationPlaceholder": "مثال: آنلاین (گوگل میت)",
+                "introText": "متن معرفی دوره",
+                "introVideo": "ویدئو یا پوستر معرفی",
+                "submit": "افزودن جلسه"
+            }
+        },
+
+
+
+        "roadmaps_page_title": "نقشه‌های راه",
+        "roadmaps_page_name": "نقشه",
+        "roadmaps_page_description": "راهنماهای تصویری و مسیرهای یادگیری برای توسعه‌دهندگان.",
+        "roadmap_frontend": "فرانت‌اند",
+        "roadmap_backend": "بک‌اند",
+        "roadmap_devops": "دواپس",
+        "roadmap_full_stack": "فول استک",
+        "roadmap_software_architect": "معمار نرم‌افزار",
+        "roadmap_cyber_security": "امنیت سایبری",
+        "roadmap_ai_agents": "مهندس عامل هوشمند",
+        "roadmap_machine_learning": "یادگیری ماشین",
+        "roadmap_javascript": "جاوااسکریپت",
+        "roadmap_python": "پایتون",
+        "roadmap_go": "گو",
+        "roadmap_java": "جاوا",
+        "roadmap_rust": "راست",
+        "roadmap_react": "ری‌اکت",
+        "roadmap_nodejs": "نود.جی‌اس",
+        "roadmap_vue": "ویو",
+        "roadmap_angular": "انگولار",
+        "roadmap_spring_boot": "اسپرینگ بوت",
+        "roadmap_game_developer": "توسعه‌دهنده بازی",
+        "roadmap_blockchain": "بلاکچین",
+
+
+
+
+
+
+
+        "onboarding": {
+            "step1": {
+                // "title": "آغاز ماجراجویی",
+                "subtitle": "یک قدم تا شروع یک مسیر تازه برای خلق کردن و رشد.",
+                // "cta": "آغاز",
+
+
+                "title": "سفر خود را آغاز کنید",
+                "cta": "شروع ماجراجویی"
+            },
+            "step2": {
+                // "title": "نقش شما چیست؟",
+                "title": "شما در این سفر چه نقشی دارید؟"
+
+            },
+            "identities": {
+                "builder": {
+                    "title": "سازنده (Builder)",
+                    "desc": "خلق ایده‌ها و جان بخشیدن به آنها."
+                },
+                "solver": {
+                    "title": "حلّالِ مسئله (Problem Solver)",
+                    "desc": "لذت بردن از حل چالش‌های پیچیده."
+                },
+                "explorer": {
+                    "title": "کاوشگر (Explorer)",
+                    "desc": "یادگیری مداوم و کشف دنیاهای نو."
+                },
+
+            },
+            "step3": {
+                // "title": "مسیر خود را انتخاب کنید"
+                "title": "یک مسیر را برای پیشرفت انتخاب می‌کنید؟"
+            },
+            "paths": {
+                "github": {
+                    "title": "مسیر گیت‌هاب",
+                    "desc": "داستان پیشرفت در دنیای کدنویسی."
+                },
+                "chess": {
+                    "title": "مسیر شطرنج",
+                    "desc": "تحلیل رشد و استراتژی در صفحه نبرد."
+                },
+                "duolingo": {
+                    "title": "مسیر دولینگو",
+                    "desc": "نمایش بصری سفر یادگیری زبان."
+                },
+                "product": {
+                    "title": "مسیر خلق محصول",
+                    // "desc": "از ایده تا واقعیت. یاد بگیرید چطور یک محصول دیجیتال را از صفر بسازید و به دنیا عرضه کنید."
+                    "description": "ساختن یک محصول از ایده تا عرضه نهایی."
+                },
+                "data": {
+                    "title": "مسیر تحلیل داده",
+                    // "desc": "قدرت پنهان در داده‌ها را کشف کنید. یاد بگیرید چطور الگوها را پیدا کرده و داستان‌ها را از دل اعداد بیرون بکشید."
+                    "description": "کشف بینش‌ها و داستان‌های نهفته در داده‌ها."
+                },
+                "growth": {
+                    "title": "مسیر رشد فردی",
+                    // "desc": "عادت‌های جدید بسازید، مهارت‌های تازه بیاموزید و بهترین نسخه خود را خلق کنید."
+                    "description": "تمرکز بر یادگیری یک مهارت یا عادت جدید."
+                },
+
+            },
+            "step4": {
+                "title": "نام مرکز پیشرفت شما",
+                "cta": "ادامه",
+                // "subtitle": "این نام، آدرس منحصر به فرد شما خواهد بود. یک نام کوتاه و به یاد ماندنی انتخاب کنید.",
+                "subtitle": "یک نام منحصر به فرد و به‌یادماندنی برای خانه سفر خود انتخاب کنید.",
+            },
+            "step5": {
+                "title": "آخرین قدم",
+                "subtitle": "برای تکمیل ثبت نام، اطلاعات خود را وارد کنید.",
+                "cta": "آغاز مأموریت"
+            },
+
+            "handleAvailable": "این نام در دسترس است!",
+        },
     },
     en: {
         dir: 'ltr',
@@ -1477,6 +1692,8 @@ export const translations: Record<string, Translations> = {
 
             "connectTelegramTitle": "Login to Connect Your Telegram",
             "telegramConnectSuccess": "Telegram account connected successfully!",
+
+            "pleaseLogin": "Please log in to continue."
         },
 
         // Header & User Menu
@@ -1535,7 +1752,12 @@ export const translations: Record<string, Translations> = {
                 ctaButton: "Go back to Dashboard"
             },
             "fetchDashboardFailed": "Could not load dashboard data. Please try again later.",
-            "fetchTasksFailed": "Failed to fetch tasks."
+            "fetchTasksFailed": "Failed to fetch tasks.",
+
+            "fieldRequired": "This field is required",
+            "handleTaken": "This name is already taken.",
+            "missingReservationToken": "Journey reservation token is missing. Please go back.",
+            "formSubmitFailed": "Form submission failed. Please try again."
         },
 
 
@@ -1657,6 +1879,15 @@ export const translations: Record<string, Translations> = {
 
 
             "description": "Manage your public profile, account, and privacy settings.",
+
+
+            "bioPlaceholder": "Tell us a little about yourself...",
+            "avatarUpdateSuccess": "Avatar updated!",
+            "stats": {
+                "tasksCompleted": "Tasks Completed",
+                "projectContributions": "Project Contributions",
+                "kudosPoints": "Kudos Points"
+            }
         },
         "entity": {
             "user": "User",
@@ -1778,6 +2009,10 @@ export const translations: Record<string, Translations> = {
                     "language": "Language",
                     "theme": "Theme",
                 },
+
+                "sectionTitle": "Account",
+                "profileDescription": "Manage your public presence, skills, and bio.",
+                "manageProfileButton": "Manage Profile"
             },
             "danger": {
                 "title": "Danger Zone",
@@ -1787,10 +2022,36 @@ export const translations: Record<string, Translations> = {
                 "deleteButton": "I permanently delete my account",
             },
 
+
+
+            "description": "Customize your experience, manage notifications, and more.",
+            "appearance": {
+                "sectionTitle": "Appearance"
+            },
+            "theme": {
+                "title": "Theme",
+                "description": "Choose between light, dark, or system default.",
+                "customizeTitle": "Customize Theme",
+                "customizeDescription": "Fine-tune your color scheme to match your style.",
+                "customizeButton": "Customize"
+            },
+            "language": {
+                "sectionTitle": "Language & Region",
+                "title": "Interface Language",
+                "description": "Select your preferred language for the application."
+            },
+            "notifications": {
+                "sectionTitle": "Notifications",
+                "emailTitle": "Email Notifications",
+                "emailDescription": "Receive summaries and important updates via email.",
+                "inAppTitle": "In-App Notifications",
+                "inAppDescription": "Get real-time alerts within the HamQdam platform."
+            },
         },
         "dashboard": {
             "projectSummary": {
-                "title": "Project Summary"
+                "title": "Project Summary",
+                "noProjects": "No active projects found."
             },
             "greetings": {
                 "morning": "Good morning",
@@ -1802,7 +2063,8 @@ export const translations: Record<string, Translations> = {
                 "title": "My Day",
                 "tasks": "Today's Tasks",
                 "events": "Today's Events",
-                "noTasks": "No tasks for today. Enjoy!"
+                "noTasks": "No tasks for today. Enjoy!",
+                "noEvents": "No events scheduled for today."
             },
             "quickAccess": {
                 "newTask": "New Task",
@@ -1817,13 +2079,16 @@ export const translations: Record<string, Translations> = {
             },
 
             "actionItems": {
-                "title": "Awaiting Your Action"
+                "title": "Awaiting Your Action",
+                "noItems": "No items require your action. You're all caught up!"
             },
             "myActivity": {
-                "title": "My Recent Activity"
+                "title": "My Recent Activity",
+                "noActivity": "You have no recent activity to show."
             },
             "notifications": {
-                "title": "Latest Notifications"
+                "title": "Latest Notifications",
+                "noNotifications": "You're all caught up. No unread notifications!"
             }
         },
 
@@ -1978,7 +2243,8 @@ export const translations: Record<string, Translations> = {
             "back_to_course_page": "Back to Course Page",
             "what_is_ham_aghaz": "What is the Ham-Aghaz course?",
             "registration_not_started_title": "Registration Has Not Started Yet",
-            "registration_not_started_desc": "Time remaining until registration opens:"
+            "registration_not_started_desc": "Time remaining until registration opens:",
+            "password": "Password",
         },
         "ham_aghaz": {
             "title": "Ham-Aghaz Educational Program",
@@ -2128,13 +2394,60 @@ export const translations: Record<string, Translations> = {
 
 
 
-
+        "courses": {
+            name: "Courses",
+            "title": "Courses & Events",
+            "subtitle": "Browse Ham-Qadam courses and events. Click to participate.",
+            "register": "Register for Course",
+            "deregister": "Deregister",
+            "participants": "Participants: {count}",
+            "viewDetails": "View Details",
+            "byInstructors": "Instructor: {instructors}",
+            "coursePaths": {
+                "title": "Specialty Paths",
+                "all": "All Paths",
+                "frontend": "Front-end",
+                "backend": "Back-end",
+                "ml": "Machine Learning",
+                "infra": "Infrastructure"
+            },
+            "card": {
+                "details": "Event Details",
+                "introText": "Introduction Text",
+                "instructorLabel": "Instructor",
+                "dateLabel": "Date",
+                "locationLabel": "Location",
+                "filesLabel": "Files & Attachments",
+                "participants": "Participants"
+            },
+            "registerForm": {
+                "title": "Course Registration",
+                "subtitle": "Register for this course by submitting your information.",
+                "submitSuccess": "You have successfully registered for the course!",
+                "alreadyRegistered": "You are already registered for this course."
+            },
+            "courseForm": {
+                "title": "New Course Submission",
+                "subtitle": "Please enter the details to submit a new course.",
+                "courseName": "Course Title",
+                "courseNamePlaceholder": "Example: Introduction to Next.js",
+                "coursePath": "Course Path",
+                "courseDate": "Date & Time",
+                "courseDatePlaceholder": "Example: Thursday, Sep 16, 2024, 18:00",
+                "courseLocation": "Location",
+                "courseLocationPlaceholder": "Example: Online (Google Meet)",
+                "introText": "Course Introduction Text",
+                "introVideo": "Introductory Video or Poster",
+                "submit": "Submit Course"
+            }
+        },
 
 
 
 
         "common": {
-            "close": "Close"
+            "close": "Close",
+            "from": "From"
         },
 
 
@@ -2250,6 +2563,107 @@ export const translations: Record<string, Translations> = {
                     "title": "Partnerships",
                     "description": "Propose and manage formal agreements and business ventures."
                 }
+            }
+        },
+
+
+        "roadmaps_page_title": "Roadmaps",
+        "roadmaps_page_name": "Roadmaps",
+        "roadmaps_page_description": "Visual guides and learning paths for developers.",
+        "roadmap_frontend": "Frontend",
+        "roadmap_backend": "Backend",
+        "roadmap_devops": "DevOps",
+        "roadmap_full_stack": "Full Stack",
+        "roadmap_software_architect": "Software Architect",
+        "roadmap_cyber_security": "Cyber Security",
+        "roadmap_ai_agents": "AI Agents Engineer",
+        "roadmap_machine_learning": "Machine Learning",
+        "roadmap_javascript": "JavaScript",
+        "roadmap_python": "Python",
+        "roadmap_go": "Go",
+        "roadmap_java": "Java",
+        "roadmap_rust": "Rust",
+        "roadmap_react": "React",
+        "roadmap_nodejs": "Node.js",
+        "roadmap_vue": "Vue",
+        "roadmap_angular": "Angular",
+        "roadmap_spring_boot": "Spring Boot",
+        "roadmap_game_developer": "Game Developer",
+        "roadmap_blockchain": "Blockchain",
+
+
+
+
+        "onboarding": {
+            "step3": {
+                "title": "Choose a Path for Progress",
+            },
+            "paths": {
+                "product": {
+                    "title": "The Product Creation Path",
+                    "desc": "From idea to reality. Learn how to build a digital product from scratch and launch it to the world."
+                },
+                "data": {
+                    "title": "The Data Analysis Path",
+                    "desc": "Discover the hidden power in data. Learn how to find patterns and tell stories with numbers."
+                },
+                "growth": {
+                    "title": "The Personal Growth Path",
+                    "desc": "Build new habits, learn new skills, and create the best version of yourself."
+                },
+
+
+                // "product": {
+                //     "title": "Product Creation",
+                //     "description": "Build a product from idea to launch."
+                // },
+                // "data": {
+                //     "title": "Data Analysis",
+                //     "description": "Uncover insights and stories from data."
+                // },
+                // "growth": {
+                //     "title": "Personal Growth",
+                //     "description": "Focus on learning a new skill or habit."
+                // }
+            },
+            "step4": {
+                "title": "Name Your Progress Hub",
+                "subtitle": "Choose a unique, memorable name for your journey's home.",
+                "cta": "Continue",
+            },
+
+
+
+
+
+            "step1": {
+                "title": "Embark on Your Journey",
+                "subtitle": "Let's begin a new chapter together. Tell us what you want to build.",
+                "cta": "Start the Adventure"
+            },
+            "step2": {
+                "title": "Who are you on this journey?"
+            },
+            "identities": {
+                "builder": {
+                    "title": "Builder",
+                    "description": "You love to create, build, and bring ideas to life."
+                },
+                "solver": {
+                    "title": "Problem Solver",
+                    "description": "You enjoy tackling challenges and finding unique solutions."
+                },
+                "explorer": {
+                    "title": "Explorer",
+                    "description": "You are driven by curiosity and the thrill of discovery."
+                }
+            },
+
+            "handleAvailable": "This name is available!",
+            "step5": {
+                "title": "Just a few more details",
+                "subtitle": "Create your account to save your journey and get started.",
+                "cta": "Complete Registration & Begin"
             }
         }
     },
@@ -2610,6 +3024,8 @@ export const translations: Record<string, Translations> = {
 
             "connectTelegramTitle": "تسجيل الدخول لربط حساب التلجرام",
             "telegramConnectSuccess": "تم ربط حساب التلجرام بنجاح!",
+
+            "pleaseLogin": "يرجى تسجيل الدخول للمتابعة."
         },
 
         // Header & User Menu
@@ -2669,6 +3085,11 @@ export const translations: Record<string, Translations> = {
             },
             "fetchDashboardFailed": "تعذر تحميل بيانات لوحة التحكم. يرجى المحاولة مرة أخرى في وقت لاحق.",
             "fetchTasksFailed": "فشل في جلب المهام.",
+
+            "fieldRequired": "هذا الحقل مطلوب",
+            "handleTaken": "هذا الاسم محجوز بالفعل.",
+            "missingReservationToken": "رمز حجز الرحلة مفقود. يرجى الرجوع.",
+            "formSubmitFailed": "فشل إرسال النموذج. يرجى المحاولة مرة أخرى."
         },
 
         joinPage: {
@@ -2783,6 +3204,15 @@ export const translations: Record<string, Translations> = {
             "updateError": "فشل تحديث الملف الشخصي.",
 
             "description": "إدارة ملفك الشخصي العام وحسابك وإعدادات الخصوصية.",
+
+
+            "bioPlaceholder": "أخبرنا قليلاً عن نفسك...",
+            "avatarUpdateSuccess": "تم تحديث الصورة الرمزية بنجاح!",
+            "stats": {
+                "tasksCompleted": "المهام المنجزة",
+                "projectContributions": "مساهمات المشاريع",
+                "kudosPoints": "نقاط Kudos"
+            }
         },
         "entity": {
             "user": "مستخدم",
@@ -2903,7 +3333,11 @@ export const translations: Record<string, Translations> = {
                     "description": "غير لغة ومظهر المنصة حسب رغبتك.",
                     "language": "اللغة",
                     "theme": "المظهر",
-                }
+                },
+
+                "sectionTitle": "الحساب",
+                "profileDescription": "قم بإدارة حضورك العام ومهاراتك وسيرتك الذاتية.",
+                "manageProfileButton": "إدارة الملف الشخصي"
             },
             "danger": {
                 "title": "منطقة الخطر",
@@ -2913,13 +3347,36 @@ export const translations: Record<string, Translations> = {
                 "deleteButton": "أنا أحذف حسابي بشكل دائم",
             },
 
-
+            "description": "خصص تجربتك، وقم بإدارة الإشعارات، والمزيد.",
+            "appearance": {
+                "sectionTitle": "المظهر"
+            },
+            "theme": {
+                "title": "السمة",
+                "description": "اختر بين السمة الفاتحة، الداكنة، أو الافتراضية للنظام.",
+                "customizeTitle": "تخصيص السمة",
+                "customizeDescription": "اضبط نظام الألوان الخاص بك ليتناسب مع أسلوبك.",
+                "customizeButton": "تخصيص"
+            },
+            "language": {
+                "sectionTitle": "اللغة والمنطقة",
+                "title": "لغة الواجهة",
+                "description": "اختر لغتك المفضلة للتطبيق."
+            },
+            "notifications": {
+                "sectionTitle": "الإشعارات",
+                "emailTitle": "إشعارات البريد الإلكتروني",
+                "emailDescription": "استقبل الملخصات والتحديثات الهامة عبر البريد الإلكتروني.",
+                "inAppTitle": "الإشعارات داخل التطبيق",
+                "inAppDescription": "احصل على تنبيهات فورية داخل منصة همقدم."
+            },
         },
 
 
         "dashboard": {
             "projectSummary": {
-                "title": "ملخص المشاريع"
+                "title": "ملخص المشاريع",
+                "noProjects": "لم يتم العثور على مشاريع نشطة."
             },
             "greetings": {
                 "morning": "صباح الخير",
@@ -2936,7 +3393,8 @@ export const translations: Record<string, Translations> = {
                 "title": "يومي",
                 "tasks": "مهام اليوم",
                 "events": "أحداث اليوم",
-                "noTasks": "لا توجد مهام لهذا اليوم. استمتع!"
+                "noTasks": "لا توجد مهام لهذا اليوم. استمتع!",
+                "noEvents": "لا توجد أحداث مجدولة لهذا اليوم."
             },
             "activityFeed": {
                 "title": "موجز الأنشطة",
@@ -2948,13 +3406,16 @@ export const translations: Record<string, Translations> = {
 
 
             "actionItems": {
-                "title": "في انتظار إجراء منك"
+                "title": "في انتظار إجراء منك",
+                "noItems": "لا توجد بنود تتطلب إجراءً. كل شيء على ما يرام!"
             },
             "myActivity": {
-                "title": "نشاطي الأخير"
+                "title": "نشاطي الأخير",
+                "noActivity": "ليس لديك أي نشاط حديث لعرضه."
             },
             "notifications": {
-                "title": "أحدث الإشعارات"
+                "title": "أحدث الإشعارات",
+                "noNotifications": "ليس لديك إشعارات غير مقروءة. أنت على اطلاع دائم!"
             }
 
         },
@@ -3111,7 +3572,10 @@ export const translations: Record<string, Translations> = {
             "back_to_course_page": "العودة إلى صفحة الدورة",
             "what_is_ham_aghaz": "ما هي دورة هم‌آغاز؟",
             "registration_not_started_title": "التسجيل لم يبدأ بعد",
-            "registration_not_started_desc": "الوقت المتبقي حتى فتح باب التسجيل:"
+            "registration_not_started_desc": "الوقت المتبقي حتى فتح باب التسجيل:",
+
+
+            "password": "كلمة المرور",
         },
         "ham_aghaz": {
             "title": "برنامج هم‌آغاز التعليمي",
@@ -3263,7 +3727,8 @@ export const translations: Record<string, Translations> = {
 
 
         "common": {
-            "close": "إغلاق"
+            "close": "إغلاق",
+            "from": "من"
         },
         "userMenu": {
             "openMenu": "فتح قائمة المستخدم",
@@ -3380,6 +3845,138 @@ export const translations: Record<string, Translations> = {
                     "description": "اقترح وأدر الاتفاقيات الرسمية والمشاريع التجارية."
                 }
             }
-        }
+        },
+
+
+
+        "courses": {
+            name: 'الدورات',
+            "title": "الدورات والفعاليات",
+            "subtitle": "تصفح الدورات والفعاليات في همقدم. انقر للمشاركة.",
+            "register": "التسجيل في الدورة",
+            "deregister": "إلغاء التسجيل",
+            "participants": "المشاركون: {count}",
+            "viewDetails": "عرض التفاصيل",
+            "byInstructors": "المدرب: {instructors}",
+            "coursePaths": {
+                "title": "مسارات التخصص",
+                "all": "جميع المسارات",
+                "frontend": "الواجهة الأمامية",
+                "backend": "الواجهة الخلفية",
+                "ml": "تعلم الآلة",
+                "infra": "البنية التحتية"
+            },
+            "card": {
+                "details": "تفاصيل الفعالية",
+                "introText": "نص تقديمي",
+                "instructorLabel": "المدرب",
+                "dateLabel": "التاريخ",
+                "locationLabel": "الموقع",
+                "filesLabel": "الملفات والمرفقات",
+                "participants": "المشترکین"
+            },
+            "registerForm": {
+                "title": "تسجيل الدورة",
+                "subtitle": "قم بالتسجيل في هذه الدورة عن طريق إرسال معلوماتك.",
+                "submitSuccess": "لقد قمت بالتسجيل في الدورة بنجاح!",
+                "alreadyRegistered": "لقد سجلت بالفعل في هذه الدورة."
+            },
+            "courseForm": {
+                "title": "تقديم دورة جديدة",
+                "subtitle": "يرجى إدخال التفاصيل لتقديم دورة جديدة.",
+                "courseName": "عنوان الدورة",
+                "courseNamePlaceholder": "مثال: مقدمة إلى Next.js",
+                "coursePath": "مسار الدورة",
+                "courseDate": "التاريخ والوقت",
+                "courseDatePlaceholder": "مثال: الخميس، 16 سبتمبر 2024، 18:00",
+                "courseLocation": "الموقع",
+                "courseLocationPlaceholder": "مثال: عبر الإنترنت (Google Meet)",
+                "introText": "نص تقديمي للدورة",
+                "introVideo": "فيديو أو ملصق تقديمي",
+                "submit": "تقديم الدورة"
+            }
+        },
+
+
+
+        "roadmaps_page_title": "خرائط الطريق",
+        "roadmaps_page_name": "الطريق",
+        "roadmaps_page_description": "أدلة مرئية ومسارات تعليمية للمطورين.",
+        "roadmap_frontend": "الواجهة الأمامية (Frontend)",
+        "roadmap_backend": "الواجهة الخلفية (Backend)",
+        "roadmap_devops": "ديف أوبس (DevOps)",
+        "roadmap_full_stack": "مطور شامل (Full Stack)",
+        "roadmap_software_architect": "مهندس برمجيات",
+        "roadmap_cyber_security": "الأمن السيبراني",
+        "roadmap_ai_agents": "مهندس وكلاء الذكاء الاصطناعي",
+        "roadmap_machine_learning": "تعلم الآلة",
+        "roadmap_javascript": "جافاسكريبت",
+        "roadmap_python": "بايثون",
+        "roadmap_go": "غو",
+        "roadmap_java": "جافا",
+        "roadmap_rust": "راست",
+        "roadmap_react": "رياكت",
+        "roadmap_nodejs": "نود.جي.إس",
+        "roadmap_vue": "فيو",
+        "roadmap_angular": "أنجولار",
+        "roadmap_spring_boot": "سبرينج بوت",
+        "roadmap_game_developer": "مطور ألعاب",
+        "roadmap_blockchain": "بلوكتشين",
+
+
+
+        "onboarding": {
+            "step1": {
+                "title": "انطلق في رحلتك",
+                "subtitle": "لنبدأ فصلاً جديدًا معًا. أخبرنا ماذا تريد أن تبني.",
+                "cta": "ابدأ المغامرة"
+            },
+            "step2": {
+                "title": "من أنت في هذه الرحلة؟"
+            },
+            "identities": {
+                "builder": {
+                    "title": "الباني",
+                    "description": "أنت تحب الإبداع والبناء وتحويل الأفكار إلى حقيقة."
+                },
+                "solver": {
+                    "title": "حلّال المشاكل",
+                    "description": "تستمتع بمواجهة التحديات وإيجاد حلول فريدة."
+                },
+                "explorer": {
+                    "title": "المستكشف",
+                    "description": "أنت مدفوع بالفضول وإثارة الاكتشاف."
+                }
+            },
+            "step3": {
+                "title": "أي مسار ستسلك؟"
+            },
+            "paths": {
+                "product": {
+                    "title": "إنشاء منتج",
+                    "description": "بناء منتج من الفكرة إلى الإطلاق."
+                },
+                "data": {
+                    "title": "تحليل البيانات",
+                    "description": "اكتشاف رؤى وقصص من البيانات."
+                },
+                "growth": {
+                    "title": "النمو الشخصي",
+                    "description": "التركيز على تعلم مهارة أو عادة جديدة."
+                }
+            },
+            "step4": {
+                "title": "سمِّ مركزك",
+                "subtitle": "اختر اسمًا فريدًا لا يُنسى لمركز رحلتك.",
+                "cta": "تأكيد ومتابعة"
+            },
+            "handleAvailable": "هذا الاسم متاح!",
+            "step5": {
+                "title": "فقط بعض التفاصيل الإضافية",
+                "subtitle": "أنشئ حسابك لحفظ رحلتك والبدء.",
+                "cta": "إكمال التسجيل والبدء"
+            }
+        },
+
     },
 };

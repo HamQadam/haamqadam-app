@@ -8,7 +8,6 @@
 "use client";
 
 import { useAppContext } from "@/context/AppContext";
-import { Post } from "@/types";
 import { motion } from 'framer-motion';
 import Icon from "@/components/atoms/Icon";
 import Button from '@/components/atoms/Button/Button';

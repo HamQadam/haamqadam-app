@@ -10,7 +10,6 @@
 import { useAppContext } from "@/context/AppContext";
 import { Team, Project, User } from '@/types'; // Assuming you have these base types
 import UserAvatar from '@/components/atoms/UserAvatar';
-import Icon from "@/components/atoms/Icon";
 
 type BlogOwner = (Team | Project | User) & { type: 'TEAM' | 'PROJECT' | 'USER' };
 

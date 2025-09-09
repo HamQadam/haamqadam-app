@@ -25,7 +25,7 @@ const MOCK_PARTNERSHIPS: Partnership[] = [
 ];
 
 const PartnershipsContainer = () => {
-    const [partnerships, setPartnerships] = useState<Partnership[]>(MOCK_PARTNERSHIPS);
+    const [partnerships] = useState<Partnership[]>(MOCK_PARTNERSHIPS);
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
     return (

@@ -4,7 +4,6 @@
  * @version 1.0.0
  */
 "use client";
-import { useState } from 'react';
 import Icon from '@/components/atoms/Icon';
 
 type RichTextEditorProps = {

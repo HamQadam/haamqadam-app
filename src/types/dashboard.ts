@@ -1,7 +1,10 @@
 // src/types/dashboard.ts (New file or add to existing types)
 
-import {Post, User, Event, ProjectSummary, UserSummary} from '@/types';
+import {Event, ProjectSummary, UserSummary} from '@/types';
 import { Task } from '@/types/tasks';
+import {ActionItem} from "@/components/organisms/ActionItemsWidget";
+import {NotificationItemData} from "@/components/organisms/NotificationsWidget";
+import {ActivityItemData} from "@/components/organisms/MyActivityWidget";
 
 // A generic type for list items in widgets like Notifications or Activity
 export interface ListItem {
@@ -23,8 +26,15 @@ export interface HomePageProps {
         tasks: Task[];
         events: Event[];
     };
-    actionItems: ListItem[];
+    actionItems: ActionItem[];
     projectSummaries: ProjectSummary[];
-    notifications: ListItem[];
-    myRecentActivity: ListItem[];
+    notifications: NotificationItemData[];
+    myRecentActivity: ActivityItemData[];
+
+    events: Event[];
+    /** Callback function to handle toggling the completion status of a task. */
+    onToggleTask: (taskId: string) => void;
+    /** Callback function to handle clicking on an event for more details. */
+    onEventClick: (eventId: string) => void;
+
 }

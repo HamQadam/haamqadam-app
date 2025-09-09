@@ -7,7 +7,7 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { Task } from '@/types';
+import { Task } from '@/types/tasks';
 import Icon from '@/components/atoms/Icon';
 import { ZoomLevel } from '../TimelineControls';
 

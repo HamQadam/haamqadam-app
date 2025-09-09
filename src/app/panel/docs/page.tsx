@@ -26,7 +26,7 @@ const DocsPageContainer = () => {
 
     // --- STATE MANAGEMENT ---
     const [docsSections, setDocsSections] = useState<Post[]>(MOCK_DOCS);
-    const [isLoading, setIsLoading] = useState(false);
+    const [isLoading] = useState(false);
 
     // --- EVENT HANDLERS ---
     const handleAddNewSection = () => {

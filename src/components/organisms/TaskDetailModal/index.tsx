@@ -9,11 +9,12 @@ import { useRef, useState, useEffect, ChangeEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAppContext } from "@/context/AppContext";
 import { useOnClickOutside } from '@/hooks/useOnClickOutside';
-import { Task, UserSummary } from '@/types';
+import { UserSummary } from '@/types';
 import Icon from '@/components/atoms/Icon';
 import UserAvatar from '@/components/atoms/UserAvatar';
 import './TaskDetailModal.css';
 import AssigneeSelector from "@/components/molecules/AssigneeSelector";
+import {Task} from "@/types/tasks";
 
 type TaskDetailModalProps = {
     task: Task | null;
@@ -24,8 +25,8 @@ type TaskDetailModalProps = {
 
 // Mock Data
 const mockUsers: UserSummary[] = [
-    { id: 'user-123', fullName: { fa: 'سارا رضایی' } } as UserSummary,
-    { id: 'user-456', fullName: { fa: 'علی محمدی' } } as UserSummary,
+    // { id: 'user-123', fullName: { fa: 'سارا رضایی' } } as UserSummary,
+    // { id: 'user-456', fullName: { fa: 'علی محمدی' } } as UserSummary,
 ];
 type MockComment = { author: UserSummary, text: string };
 type MockAttachment = { name: string, type: 'image' | 'file', url: string };

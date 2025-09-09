@@ -147,8 +147,8 @@ export const createApiClient = (notifier: Notifier, t: Translator) => {
         verifyEmail: { service: 'CORE', path: '/auth/verify-email', method: 'GET', useQuery: true },
         forgotPassword: { service: 'CORE', path: '/auth/password/forgot', method: 'POST' },
         resetPassword: { service: 'CORE', path: '/auth/password/reset', method: 'POST' },
-
-
+        reserveJourneys: { service: 'CORE', path: '/journeys/reserve', method: 'POST' },
+        domainExists: { service: 'CORE', path: '/infrastructures/domains/check/:domainName', method: 'GET' },
 
         // [ADDED] New, simplified Telegram connection endpoints
         /**
@@ -196,6 +196,13 @@ export const createApiClient = (notifier: Notifier, t: Translator) => {
         downloadFile: { service: 'CORE', path: '/files/download/:id', method: 'GET' },
         createTheme: { service: 'CORE', path: '/content/themes', method: 'POST' },
         getTheme: { service: 'CORE', path: '/content/themes', method: 'GET', useQuery: true },
+
+        // --- LMS Subsystem (Courses) ---
+        listCourses: { service: 'CORE', path: '/courses', method: 'GET', useQuery: true },
+        getCourseDetails: { service: 'CORE', path: '/courses/:id', method: 'GET' },
+        submitCourse: { service: 'CORE', path: '/courses/submit', method: 'POST' },
+        registerForCourse: { service: 'CORE', path: '/courses/register', method: 'POST' },
+        deregisterCourse: { service: 'CORE', path: '/courses/:course_id/register', method: 'DELETE' },
 
 
         // --- Workflow Subsystem ---

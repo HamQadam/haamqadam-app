@@ -9,8 +9,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useAppContext } from "@/context/AppContext";
-import { Task, Event, UserSummary } from '@/types';
+import { UserSummary } from '@/types';
 import Icon from '@/components/atoms/Icon';
 import SectionCard from '@/components/organisms/SectionCard';
 import UserAvatar from '@/components/atoms/UserAvatar';
@@ -89,7 +88,6 @@ const TimelineMarker = ({ marker, onEventClick }: any) => (
 // ============================================================================
 
 export const AdvancedTimelineWidget = ({ onTaskClick, onEventClick }: { onTaskClick: (task: any) => void, onEventClick: (event: any) => void }) => {
-    const { t } = useAppContext();
     const [activeLayers, setActiveLayers] = useState<Set<Layer>>(new Set(['myTasks', 'teamTasks', 'events']));
 
     const toggleLayer = (layer: Layer) => {

@@ -2,7 +2,6 @@
 "use client";
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAppContext } from "@/context/AppContext";
-import { Task } from '@/types';
 import Icon from '@/components/atoms/Icon';
 import UserAvatar from '@/components/atoms/UserAvatar';
 import SectionCard from "@/components/organisms/SectionCard";
@@ -10,7 +9,7 @@ import Button from '@/components/atoms/Button/Button';
 import StatusBadge from '@/components/molecules/StatusBadge';
 import { TaskListPageProps } from '@/types/tasks';
 
-const TaskListPage = ({ tasks, filterStatus, onFilterChange, onViewTask, onNewTask }: TaskListPageProps) => {
+const TaskListPage = ({ tasks, onViewTask, onNewTask }: TaskListPageProps) => {
     const { t, state: { language: currentLang } } = useAppContext();
     return (
         <>
@@ -27,7 +26,7 @@ const TaskListPage = ({ tasks, filterStatus, onFilterChange, onViewTask, onNewTa
                             <motion.div key={task.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, x: -20 }} className="list-row hover:bg-muted">
                                 <div className="col-span-6 font-bold text-foreground">{task.title[currentLang]}</div>
                                 <div className="col-span-2">{task.assignee ? <UserAvatar user={task.assignee} size="sm" /> : <span className="text-muted-foreground">-</span>}</div>
-                                <div className="col-span-2 flex justify-center"><StatusBadge status={task.status} domain="tasks" /></div>
+                                <div className="col-span-2 flex justify-center"><StatusBadge status={task.status as any} domain="tasks" /></div>
                                 <div className="col-span-2 flex justify-end">
                                     <Button onClick={() => onViewTask(task)} size="icon" variant="ghost"><Icon name="Eye" /></Button>
                                 </div>

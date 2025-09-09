@@ -3,16 +3,14 @@
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAppContext } from "@/context/AppContext";
-import PublicProfile from './PublicProfile.presentational';
 import AccountSettings from './AccountSettings.presentational';
 import DangerZone from './DangerZone.presentational';
 import { ProfilePageProps, ProfileTab } from '@/types/profile';
+import PublicProfileContainer from "@/app/panel/profile/PublicProfile.container";
 
 const ProfilePage = ({
                          activeTab,
                          onTabChange,
-                         publicProfileProps,
-                         accountSettingsProps,
                          dangerZoneProps,
                      }: ProfilePageProps) => {
     const { t } = useAppContext();
@@ -25,10 +23,10 @@ const ProfilePage = ({
 
     const renderActiveTab = () => {
         switch (activeTab) {
-            case 'profile': return <PublicProfile />
+            case 'profile': return <PublicProfileContainer />
             case 'account': return <AccountSettings />
             case 'danger': return <DangerZone {...dangerZoneProps} />;
-            default: return <PublicProfile />
+            default: return <PublicProfileContainer />
         }
     };
 

@@ -15,7 +15,7 @@ const MOCK_TASKS: Task[] = [
 ];
 
 const TaskListContainer = () => {
-    const [tasks, setTasks] = useState<Task[]>(MOCK_TASKS);
+    const [tasks] = useState<Task[]>(MOCK_TASKS);
     const [selectedTask, setSelectedTask] = useState<Task | null>(null);
     const [filterStatus, setFilterStatus] = useState<TaskFilterStatus>('ALL');
 

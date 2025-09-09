@@ -11,7 +11,7 @@
 import { useRef, useEffect } from "react";
 import { motion } from 'framer-motion';
 import { useAppContext } from "@/context/AppContext";
-import { Task, UserSummary } from '@/types';
+import { Task } from '@/types/tasks';
 import Icon from "@/components/atoms/Icon";
 import SectionCard from "@/components/organisms/SectionCard";
 import Button from "@/components/atoms/Button/Button";

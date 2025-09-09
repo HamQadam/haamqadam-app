@@ -54,7 +54,7 @@
   }
 
   .btn-primary {
-    @apply btn bg-primary text-primary-foreground hover:bg-primary/90 font-bold;
+    @apply btn px-8 py-3 bg-primary text-primary-foreground hover:bg-primary/90 font-bold;
     box-shadow: 0 0 15px -5px hsl(var(--primary) / 0.7);
   }
   .btn-primary:hover:not(:disabled) {
@@ -63,7 +63,7 @@
   }
 
   .btn-secondary {
-    @apply btn bg-secondary text-secondary-foreground hover:bg-secondary/80 font-bold;
+    @apply btn px-8 py-3 bg-secondary text-secondary-foreground hover:bg-secondary/80 font-bold;
   }
 
   .btn-special {

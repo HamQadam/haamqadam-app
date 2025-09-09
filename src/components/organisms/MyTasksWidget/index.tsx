@@ -1,7 +1,8 @@
-import {Task, UserSummary} from "@/types";
+import {UserSummary} from "@/types";
 import Icon from "@/components/atoms/Icon";
 import SectionCard from "@/components/organisms/SectionCard";
 import {motion} from 'framer-motion'
+import {Task} from "@/types/tasks";
 
 
 const mockTimelineItems: any[] = [

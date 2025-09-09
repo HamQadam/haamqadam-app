@@ -34,7 +34,7 @@ const PAGE_TRANSITION: Transition = {
 const MOBILE_NAV_ITEMS = [
     { href: "/panel/home" },
     { href: "/panel/collaboration" },
-    { href: "/panel/workflow" },
+    { href: "/panel/courses" },
     { href: "/panel/profile" },
 ];
 
@@ -120,7 +120,7 @@ const PanelLayout = ({ children }: { children: React.ReactNode; }) => {
     // Return null while redirecting to prevent flashing content
     if (!isAuthenticated) return null;
 
-    const isWorkflowPage = pathname.startsWith('/panel/workflow');
+    // const isWorkflowPage = pathname.startsWith('/panel/workflow');
 
     return (
         <div className={`min-h-screen bg-transparent bg-background ${isMobileView ? 'overflow-x-hidden' : ''}`}>
