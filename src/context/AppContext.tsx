@@ -82,7 +82,7 @@ type AppContextValue = {
  */
 const initialState: AppState = {
     // UI State
-    theme: "ham-qadam-light",
+    theme: "ham-qadam-dark",
     language: "fa",
     isLoading: true, // App is loading/hydrating initial data
     isSidebarCollapsed: false,
@@ -330,7 +330,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
      * Hydrates state from localStorage and validates the user's session token.
      */
     useEffect(() => {
-        const storedTheme = (localStorage.getItem("theme") as 'ham-qadam-light' | 'ham-qadam-dark') || "ham-qadam-light";
+        const storedTheme = (localStorage.getItem("theme") as 'ham-qadam-light' | 'ham-qadam-dark') || "ham-qadam-dark";
         const storedLanguage = (localStorage.getItem("language") as 'fa' | 'en' | 'ar') || "fa";
         const storedSidebarCollapse = localStorage.getItem('sidebarCollapsed') === 'true';
 

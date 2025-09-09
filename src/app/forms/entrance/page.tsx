@@ -182,6 +182,7 @@ const GamifiedRegistrationFlow = () => {
                 fullName: fullNameObj,
                 email: formData.email,
                 password: password,
+                phoneNumber: formData.phoneNumber,
                 journeyReservationToken: reservationToken,
             });
 
@@ -283,8 +284,8 @@ const GamifiedRegistrationFlow = () => {
                                     }}
                                 />
                                 <span className="flex-shrink-0 px-4 text-lg text-muted-foreground group-focus-within:text-foreground transition-colors">
-                        .cityscape.ir
-                    </span>
+                                    .cityscape.ir
+                                </span>
                             </div>
 
                             {/* --- Availability Message --- */}

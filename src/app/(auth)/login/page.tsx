@@ -52,7 +52,6 @@ const LoginPage = () => {
             apiClient.getMe()
                 .then(userProfile => {
                     dispatch({ type: 'LOGIN_SUCCESS', payload: { user: userProfile.data, token: oauthToken } });
-                    handleSuccessfulLogin(oauthToken, userProfile.data);
                     notifier.show(t('auth.loginSuccess'), 'success');
                     router.replace('/panel/home');
                 })
