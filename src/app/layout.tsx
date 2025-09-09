@@ -15,6 +15,7 @@ import { AppProvider } from "@/context/AppContext";
 // Import the global styles that include Tailwind directives and all custom styles.
 import './globals.css';
 import UniversalContextMenu from "@/components/organisms/UniversalContextMenu";
+import InstallPrompt from "@/components/layout/InstallPrompt";
 
 // --- Font Configuration ---
 // The recommended approach in Next.js for performance and avoiding layout shifts.
@@ -54,6 +55,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html lang="fa" dir="rtl" suppressHydrationWarning>
+        <head>
+            <link rel="manifest" href="/manifest.json" />
+            <meta name="theme-color" content="#000000" />
+        </head>
+
         {/*
               The `suppressHydrationWarning` prop is useful here because the theme (dark/light)
               is applied client-side by the AppProvider, which can cause a mismatch with the
@@ -63,6 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             */}
         <body className={`${inter.variable} ${vazirmatn.variable} ${cairo.variable}`}>
         <AppProvider>
+            <InstallPrompt/>
             {/* The animated background from globals.css. It's placed here to be
                         behind all other content rendered by `children`. */}
             <div id="background-wrap">

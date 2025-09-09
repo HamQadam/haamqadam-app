@@ -261,6 +261,16 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     const setTheme = useCallback((theme: "ham-qadam-light" | "ham-qadam-dark") => {
         localStorage.setItem("theme", theme);
         document.documentElement.setAttribute('data-theme', theme);
+
+        // رنگ رو از CSS variable بخون
+        const meta = document.querySelector("meta[name='theme-color']");
+        if (meta) {
+            const themeColor = getComputedStyle(document.documentElement)
+                .getPropertyValue("--background")
+                .trim();
+            meta.setAttribute("content", themeColor);
+        }
+
         dispatch({ type: 'SET_THEME', payload: theme });
     }, []);
 

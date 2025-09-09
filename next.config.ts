@@ -1,5 +1,7 @@
 // next.config.ts
 import type { NextConfig } from 'next';
+import withPWA from 'next-pwa'
+
 
 const nextConfig: NextConfig = {
     async rewrites() {
@@ -30,4 +32,9 @@ const nextConfig: NextConfig = {
     },
 };
 
-export default nextConfig;
+
+export default withPWA({
+    dest: 'public',
+    register: true,
+    skipWaiting: true,
+})(nextConfig as any)
