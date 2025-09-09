@@ -1277,15 +1277,15 @@ export const translations: Record<string, Translations> = {
             },
             "identities": {
                 "builder": {
-                    "title": "سازنده (Builder)",
+                    "title": "سازنده",
                     "desc": "خلق ایده‌ها و جان بخشیدن به آنها."
                 },
                 "solver": {
-                    "title": "حلّالِ مسئله (Problem Solver)",
+                    "title": "حلّالِ مسئله",
                     "desc": "لذت بردن از حل چالش‌های پیچیده."
                 },
                 "explorer": {
-                    "title": "کاوشگر (Explorer)",
+                    "title": "کاوشگر",
                     "desc": "یادگیری مداوم و کشف دنیاهای نو."
                 },
 
