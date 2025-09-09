@@ -96,7 +96,7 @@ const AnalysisPage = ({ stats, performanceData, tasksByStatusData, isLoading, er
                                 fill="#8884d8"
                                 dataKey="value"
                                 nameKey="name"
-                                label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                                label={({ name }) => `${name} ${(10 * 100).toFixed(0)}%`}
                             >
                                 {tasksByStatusData.map((_entry, index) => (
                                     <Cell key={`cell-${index}`} fill={PIE_CHART_COLORS[index % PIE_CHART_COLORS.length]} />
