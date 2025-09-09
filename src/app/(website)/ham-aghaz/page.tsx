@@ -9,10 +9,10 @@
 import { useAppContext } from "@/context/AppContext";
 import SectionCard from "@/components/organisms/SectionCard";
 import Icon from "@/components/atoms/Icon";
-import CountdownTimer from "@/components/molecules/CountdownTimer";
+// import CountdownTimer from "@/components/molecules/CountdownTimer";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 // --- CHILD COMPONENTS (Refactored) ---
 
@@ -90,51 +90,51 @@ const SkillPathComponent = ({ path }: { path: any }) => {
 
 const HamAghazPage = () => {
     const { t } = useAppContext();
-    const [pageState, setPageState] = useState<'before' | 'during' | 'after'>('before');
+    // const [pageState, setPageState] = useState<'before' | 'during' | 'after'>('before');
 
     // --- DATES CONFIGURATION ---
-    const registrationStartDate = "2025-09-11T09:00:00";
-    const registrationEndDate = "2025-09-22T23:59:59";
+    // const registrationStartDate = "2025-09-11T09:00:00";
+    // const registrationEndDate = "2025-09-22T23:59:59";
 
-    useEffect(() => {
-        const now = new Date();
-        const start = new Date(registrationStartDate);
-        const end = new Date(registrationEndDate);
+    // useEffect(() => {
+    //     const now = new Date();
+    //     const start = new Date(registrationStartDate);
+    //     const end = new Date(registrationEndDate);
+    //
+    //     if (now < start) setPageState('before');
+    //     else if (now >= start && now <= end) setPageState('during');
+    //     else setPageState('after');
+    // }, []);
 
-        if (now < start) setPageState('before');
-        else if (now >= start && now <= end) setPageState('during');
-        else setPageState('after');
-    }, []);
-
-    const renderCountdownSection = () => {
-        switch (pageState) {
-            case 'before':
-                return (
-                    <SectionCard className="text-center !py-10">
-                        <h2 className="text-2xl font-semibold mb-2 text-foreground">{t('ham_aghaz.countdown_starts_in_title')}</h2>
-                        <p className="text-muted-foreground mb-6">{t('ham_aghaz.countdown_starts_in_desc')}</p>
-                        <CountdownTimer targetDate={registrationStartDate} />
-                    </SectionCard>
-                );
-            case 'during':
-                return (
-                    <SectionCard className="text-center !py-10 bg-primary/5 border-primary">
-                        <h2 className="text-2xl font-semibold mb-2 text-primary">{t('ham_aghaz.registration_open_title')}</h2>
-                        <p className="text-muted-foreground mb-6">{t('ham_aghaz.countdown_ends_in_desc')}</p>
-                        <CountdownTimer targetDate={registrationEndDate} />
-                    </SectionCard>
-                );
-            case 'after':
-                return (
-                    <SectionCard className="text-center !py-10">
-                        <Icon name="CalendarX" className="mx-auto h-12 w-12 text-muted-foreground" />
-                        <h2 className="text-2xl font-semibold mt-4 text-foreground">{t('ham_aghaz.registration_closed_title')}</h2>
-                        <p className="text-muted-foreground mt-2">{t('ham_aghaz.registration_closed_desc')}</p>
-                    </SectionCard>
-                );
-            default: return null;
-        }
-    };
+    // const renderCountdownSection = () => {
+    //     switch (pageState) {
+    //         case 'before':
+    //             return (
+    //                 <SectionCard className="text-center !py-10">
+    //                     <h2 className="text-2xl font-semibold mb-2 text-foreground">{t('ham_aghaz.countdown_starts_in_title')}</h2>
+    //                     <p className="text-muted-foreground mb-6">{t('ham_aghaz.countdown_starts_in_desc')}</p>
+    //                     <CountdownTimer targetDate={registrationStartDate} />
+    //                 </SectionCard>
+    //             );
+    //         case 'during':
+    //             return (
+    //                 <SectionCard className="text-center !py-10 bg-primary/5 border-primary">
+    //                     <h2 className="text-2xl font-semibold mb-2 text-primary">{t('ham_aghaz.registration_open_title')}</h2>
+    //                     <p className="text-muted-foreground mb-6">{t('ham_aghaz.countdown_ends_in_desc')}</p>
+    //                     <CountdownTimer targetDate={registrationEndDate} />
+    //                 </SectionCard>
+    //             );
+    //         case 'after':
+    //             return (
+    //                 <SectionCard className="text-center !py-10">
+    //                     <Icon name="CalendarX" className="mx-auto h-12 w-12 text-muted-foreground" />
+    //                     <h2 className="text-2xl font-semibold mt-4 text-foreground">{t('ham_aghaz.registration_closed_title')}</h2>
+    //                     <p className="text-muted-foreground mt-2">{t('ham_aghaz.registration_closed_desc')}</p>
+    //                 </SectionCard>
+    //             );
+    //         default: return null;
+    //     }
+    // };
 
     const howItWorksItems: any[] = Object.values(t('ham_aghaz.how_it_works.items') || {});
     // Updated to fetch 'skill_paths'
@@ -162,9 +162,9 @@ const HamAghazPage = () => {
                 className="max-w-4xl mx-auto space-y-16"
             >
                 {/* --- DYNAMIC COUNTDOWN & CTA --- */}
-                {renderCountdownSection()}
-                {pageState !== 'after' && (
-                    <div className="flex flex-col sm:flex-row justify-center gap-4 -mt-8">
+                {/*{renderCountdownSection()}*/}
+                {/*{pageState !== 'after' && (*/}
+                    <div className="flex flex-col sm:flex-row justify-center gap-4 mt-8">
                         <Link href="/forms/entrance" className="btn-special flex gap-2 justify-center items-center btn-lg w-full sm:w-auto">
                             <Icon name="UserPlus" /> {t('ham_aghaz.cta_register')}
                         </Link>
@@ -172,7 +172,7 @@ const HamAghazPage = () => {
                             <Icon name="Briefcase" /> {t('ham_aghaz.cta_professionals')}
                         </Link>
                     </div>
-                )}
+                {/*)}*/}
 
                 {/* --- HOW IT WORKS (PUZZLE MODEL) --- */}
                 <SectionCard>
