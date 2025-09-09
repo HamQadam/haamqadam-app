@@ -288,7 +288,7 @@ const GamifiedRegistrationFlow = () => {
                             </div>
 
                             {/* --- Availability Message --- */}
-                            <div className="h-6 mt-2 flex items-center justify-start gap-2">
+                            <div className="h-6 mt-2 flex items-center justify-start gap-2" dir={t("dir")}>
                                 {getAvailabilityIndicator()}
                                 {hubAvailability === 'unavailable' && (
                                     <p className="text-sm text-destructive">{t('errors.handleTaken')}</p>

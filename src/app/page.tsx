@@ -9,23 +9,21 @@
 import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
-import { useState, useEffect } from "react";
-import CountdownTimer from "@/components/molecules/CountdownTimer"; // کامپوننت تایمر را وارد کنید
 
 const LandingPage = () => {
     const { t } = useAppContext();
-    const [isPreLaunch, setIsPreLaunch] = useState(true);
+    // const [isPreLaunch, setIsPreLaunch] = useState(true);
 
     // تاریخ عرضه پلتفرم (همان تاریخ هم‌آغاز)
-    const platformLaunchDate = "2025-09-11T09:00:00";
+    // const platformLaunchDate = "2025-09-11T09:00:00";
 
-    useEffect(() => {
-        const now = new Date();
-        const launch = new Date(platformLaunchDate);
-        if (now >= launch) {
-            setIsPreLaunch(false);
-        }
-    }, []);
+    // useEffect(() => {
+    //     const now = new Date();
+    //     const launch = new Date(platformLaunchDate);
+    //     if (now >= launch) {
+    //         setIsPreLaunch(false);
+    //     }
+    // }, []);
 
     return (
         <>
@@ -57,16 +55,16 @@ const LandingPage = () => {
                         {t('landing_page.description')}
                     </p>
                     {/* Pre-launch countdown section */}
-                    {isPreLaunch && (
-                        <div className="mt-10">
-                            <h2 className="text-2xl font-bold text-foreground">{t('landing_page.pre_launch_title')}</h2>
-                            <p className="text-muted-foreground mt-2 mb-4">{t('landing_page.auth_disabled_note')}</p>
-                            <CountdownTimer targetDate={platformLaunchDate} />
-                        </div>
-                    )}
+                    {/*{isPreLaunch && (*/}
+                    {/*    <div className="mt-10">*/}
+                    {/*        <h2 className="text-2xl font-bold text-foreground">{t('landing_page.pre_launch_title')}</h2>*/}
+                    {/*        <p className="text-muted-foreground mt-2 mb-4">{t('landing_page.auth_disabled_note')}</p>*/}
+                    {/*        <CountdownTimer targetDate={platformLaunchDate} />*/}
+                    {/*    </div>*/}
+                    {/*)}*/}
 
                     <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <Link href="/register" className="btn-special w-full sm:w-auto">
+                        <Link href="/forms/entrance" className="btn-special w-full sm:w-auto">
                             {t('landing_page.cta_start')}
                         </Link>
                         <Link href="/ham-qadam" className="btn-secondary w-full sm:w-auto flex items-center justify-center gap-2">

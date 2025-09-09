@@ -165,7 +165,7 @@ const HamAghazPage = () => {
                 {renderCountdownSection()}
                 {pageState !== 'after' && (
                     <div className="flex flex-col sm:flex-row justify-center gap-4 -mt-8">
-                        <Link href="/forms/hamaqaz-registration" className="btn-special flex gap-2 justify-center items-center btn-lg w-full sm:w-auto">
+                        <Link href="/forms/entrance" className="btn-special flex gap-2 justify-center items-center btn-lg w-full sm:w-auto">
                             <Icon name="UserPlus" /> {t('ham_aghaz.cta_register')}
                         </Link>
                         <Link href="/forms/hamaqaz-professionals" className="btn-secondary flex gap-2 justify-center items-center btn-lg w-full sm:w-auto">

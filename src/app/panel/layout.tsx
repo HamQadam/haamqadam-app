@@ -33,8 +33,8 @@ const PAGE_TRANSITION: Transition = {
 
 const MOBILE_NAV_ITEMS = [
     { href: "/panel/home" },
-    { href: "/panel/collaboration" },
     { href: "/panel/courses" },
+    { href: "/panel/roadmaps" },
     { href: "/panel/profile" },
 ];
 

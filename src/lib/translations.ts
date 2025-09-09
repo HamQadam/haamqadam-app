@@ -1049,7 +1049,7 @@ export const translations: Record<string, Translations> = {
         "landing_page": {
             "headline": "پلتفرم یکپارچه مدیریت و توسعه پروژه",
             "description": "از ایده‌پردازی تا اجرا، تیم خود را هماهنگ نگه دارید و پروژه‌های خود را به بهترین شکل به سرانجام برسانید.",
-            "cta_start": "شروع کنید",
+            "cta_start": "رایگان شروع کنید",
             "cta_features": "مشاهده امکانات",
             "pre_launch_title": "پلتفرم به زودی راه‌اندازی می‌شود!",
             "auth_disabled_note": "پلتفرم در حال حاضر در مراحل پایانی توسعه قرار دارد. قابلیت ورود و ثبت‌نام همزمان با عرضه عمومی فعال خواهد شد."
@@ -1263,7 +1263,7 @@ export const translations: Record<string, Translations> = {
         "onboarding": {
             "step1": {
                 // "title": "آغاز ماجراجویی",
-                "subtitle": "یک قدم تا شروع یک مسیر تازه برای خلق کردن و رشد.",
+                "subtitle": "چند قدم تا شروع یک مسیر تازه برای خلق کردن و رشد.",
                 // "cta": "آغاز",
 
 

@@ -1,6 +1,6 @@
 // In file: src/app/(auth)/login/page.tsx
 "use client";
-import { useEffect, useState } from 'react';
+import {useCallback, useEffect, useState} from 'react';
 import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
@@ -21,32 +21,7 @@ const LoginPage = () => {
     // Check for the new connect_token from the URL
     const connectToken = searchParams.get('connect_token');
 
-    // Effect for handling OAuth2 redirect token remains the same.
-    useEffect(() => {
-        const oauthToken = searchParams.get('oauth_token');
-        const error = searchParams.get('error');
-
-        if (oauthToken) {
-            localStorage.setItem('authToken', oauthToken);
-            apiClient.getMe()
-                .then(userProfile => {
-                    dispatch({ type: 'LOGIN_SUCCESS', payload: { user: userProfile.data, token: oauthToken } });
-                    notifier.show(t('auth.loginSuccess'), 'success');
-                    router.replace('/panel/home');
-                })
-                .catch(err => {
-                    console.error("Failed to fetch profile after OAuth login:", err);
-                    notifier.show(t('auth.networkError'), 'error');
-                    router.replace('/login');
-                });
-        }
-        if (error) {
-            notifier.show(t('auth.errors.oauthFailed'), 'error');
-            router.replace('/login');
-        }
-    }, [searchParams, apiClient, dispatch, notifier, router, t]);
-
-    const handleSuccessfulLogin = async (accessToken: string, user: User) => {
+    const handleSuccessfulLogin = useCallback(async (accessToken: string, user: User) => {
         // 1. Store auth token and update app state
         localStorage.setItem('authToken', accessToken);
         dispatch({ type: 'HYDRATE_STATE', payload: { isAuthenticated: true, authToken: accessToken, user } });
@@ -65,7 +40,34 @@ const LoginPage = () => {
 
         // 3. Redirect to the main panel
         router.push('/panel/home');
-    };
+    }, [apiClient, connectToken, dispatch, notifier, router, t]);
+
+    // Effect for handling OAuth2 redirect token remains the same.
+    useEffect(() => {
+        const oauthToken = searchParams.get('oauth_token');
+        const error = searchParams.get('error');
+
+        if (oauthToken) {
+            localStorage.setItem('authToken', oauthToken);
+            apiClient.getMe()
+                .then(userProfile => {
+                    dispatch({ type: 'LOGIN_SUCCESS', payload: { user: userProfile.data, token: oauthToken } });
+                    handleSuccessfulLogin(oauthToken, userProfile.data);
+                    notifier.show(t('auth.loginSuccess'), 'success');
+                    router.replace('/panel/home');
+                })
+                .catch(err => {
+                    console.error("Failed to fetch profile after OAuth login:", err);
+                    notifier.show(t('auth.networkError'), 'error');
+                    router.replace('/login');
+                });
+        }
+        if (error) {
+            notifier.show(t('auth.errors.oauthFailed'), 'error');
+            router.replace('/login');
+        }
+    }, [searchParams, apiClient, dispatch, notifier, router, t, handleSuccessfulLogin]);
+
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -119,7 +121,7 @@ const LoginPage = () => {
 
             <motion.p variants={itemVariants} className="text-center text-sm text-muted-foreground">
                 {t('auth.dontHaveAccount')}{' '}
-                <Link href="/register" className="font-semibold hover:underline text-primary transition">
+                <Link href="/forms/entrance" className="font-semibold hover:underline text-primary transition">
                     {t('auth.registerLink')}
                 </Link>
             </motion.p>
