@@ -1262,6 +1262,7 @@ export const translations: Record<string, Translations> = {
 
 
         "onboarding": {
+            "hubReservedNotification": "نام مرکز شما رزرو شد! پس از یک بررسی کوتاه، برای عموم قابل دسترس خواهد بود.",
             "step1": {
                 // "title": "آغاز ماجراجویی",
                 "subtitle": "چند قدم تا شروع یک مسیر تازه برای خلق کردن و رشد.",
@@ -2621,6 +2622,7 @@ export const translations: Record<string, Translations> = {
 
 
         "onboarding": {
+            "hubReservedNotification": "Your hub name is secured! It will be made public for everyone after a quick review.",
             "step3": {
                 "title": "Choose a Path for Progress",
             },
@@ -3978,6 +3980,7 @@ export const translations: Record<string, Translations> = {
 
 
         "onboarding": {
+            "hubReservedNotification": "تم تأمين اسم مركزك بنجاح! سيصبح متاحاً للجميع بعد مراجعة سريعة.",
             "step1": {
                 "title": "انطلق في رحلتك",
                 "subtitle": "لنبدأ فصلاً جديدًا معًا. أخبرنا ماذا تريد أن تبني.",

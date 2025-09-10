@@ -153,6 +153,7 @@ const GamifiedRegistrationFlow = () => {
                 creatorRole: mapIdentityToRole(onboardingData.identity)
             };
             const response = await apiClient.reserveJourneys(payload);
+            notifier.show(t("onboarding.hubReservedNotification"), 'success', 4500)
             setReservationToken(response.data.reservationToken);
             nextStep();
         } catch (error) {
@@ -304,7 +305,7 @@ const GamifiedRegistrationFlow = () => {
                             <button onClick={handleReserveJourney} className="btn-primary w-full" disabled={isButtonDisabled}>
                                 {isSubmitting ? <Icon name="Loader" className="animate-spin mx-auto" /> : t('onboarding.step4.cta')}
                             </button>
-                            <button onClick={prevStep} className="btn-secondary w-full sm:w-auto">
+                            <button onClick={prevStep} className="btn-ghost p-4 w-full sm:w-auto">
                                 {t('common.back')}
                             </button>
                         </div>
@@ -343,9 +344,9 @@ const GamifiedRegistrationFlow = () => {
                                 <button type="submit" disabled={isSubmitting || !password} className="btn-special w-full">
                                     {isSubmitting ? <Icon name="Loader" className="animate-spin mx-auto" /> : t('onboarding.step5.cta')}
                                 </button>
-                                <button type="button" onClick={prevStep} className="btn-secondary w-full sm:w-auto" disabled={isSubmitting}>
-                                    {t('common.back')}
-                                </button>
+                                {/*<button type="button" onClick={prevStep} className="btn-secondary w-full sm:w-auto" disabled={isSubmitting}>*/}
+                                {/*    {t('common.back')}*/}
+                                {/*</button>*/}
                             </div>
                         </form>
                     </>
