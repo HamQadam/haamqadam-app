@@ -16,6 +16,7 @@ import LoadingComponent from "@/components/organisms/LoadingComponent";
 import Sidebar, { SidebarContent } from '@/components/layout/Sidebar';
 import Header from '@/components/layout/Header';
 import MobileNav from '@/components/layout/MobileNav';
+import InstallPrompt from "@/components/organisms/InstallPrompt";
 
 // --- Constants (defined outside the component to prevent recreation) ---
 
@@ -190,6 +191,7 @@ const PanelLayout = ({ children }: { children: React.ReactNode; }) => {
                             {/* Scrollable content area within the animated view */}
                             <div className="h-full w-full p-4 sm:p-6 md:p-8 pb-20 sm:pb-8 overflow-y-auto touch-action-pan-y">
                                 {children}
+                                <InstallPrompt />
                             </div>
                         </motion.div>
                     </AnimatePresence>

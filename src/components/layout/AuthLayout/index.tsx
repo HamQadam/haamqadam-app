@@ -9,7 +9,7 @@ import React from "react";
 
 const AuthLayout = ({ children }: { children: React.ReactNode }) => {
     return (
-        <main className="flex min-h-screen w-full items-center justify-center p-4 relative overflow-hidden bg-transparent">
+        <main className="flex min-h-screen w-full items-start justify-center pt-24 p-4 relative overflow-hidden bg-transparent">
             {/* Live Animated Background */}
             <div id="background-wrap">
                 <div className="ball ball-1"></div>
@@ -18,7 +18,7 @@ const AuthLayout = ({ children }: { children: React.ReactNode }) => {
             </div>
 
             {/* Top Right Controls */}
-            <div className="absolute w-full flex items-center justify-center gap-2 z-10 top-8">
+            <div className="absolute w-full flex items-center justify-center gap-2 z-10 top-6">
                 <div className="w-40">
                     <LanguageSwitcher />
                 </div>

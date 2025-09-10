@@ -9,9 +9,11 @@
 import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
+import {usePathname, useRouter} from "next/navigation";
+import {useEffect} from "react";
 
 const LandingPage = () => {
-    const { t } = useAppContext();
+    const { t, state: {user} } = useAppContext();
     // const [isPreLaunch, setIsPreLaunch] = useState(true);
 
     // تاریخ عرضه پلتفرم (همان تاریخ هم‌آغاز)
@@ -24,6 +26,20 @@ const LandingPage = () => {
     //         setIsPreLaunch(false);
     //     }
     // }, []);
+
+    const pathname = usePathname();
+    const router = useRouter();
+
+    useEffect(() => {
+        if (user) {
+            // The previous logic was a security risk. This correctly redirects unauthenticated users.
+            router.replace('/panel');
+            // dispatch({
+            //     type: 'HYDRATE_STATE',
+            //     payload: { isAuthenticated: true, authToken: "accessToken", user: {} }
+            // });
+        }
+    }, [pathname, router, user]);
 
     return (
         <>

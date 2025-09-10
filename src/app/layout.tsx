@@ -15,7 +15,6 @@ import { AppProvider } from "@/context/AppContext";
 // Import the global styles that include Tailwind directives and all custom styles.
 import './globals.css';
 import UniversalContextMenu from "@/components/organisms/UniversalContextMenu";
-import InstallPrompt from "@/components/organisms/InstallPrompt";
 
 // --- Font Configuration ---
 // The recommended approach in Next.js for performance and avoiding layout shifts.
@@ -87,7 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {/* All pages of the application will be rendered here. */}
             {children}
 
-            <InstallPrompt />
+            {/*<InstallPrompt />*/}
             <div id="modal-container"></div>
             <div id="notifier-container" className="fixed top-6 right-6 z-[1000] flex flex-col gap-3"></div>
             <UniversalContextMenu/>

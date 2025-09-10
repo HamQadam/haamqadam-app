@@ -1060,7 +1060,8 @@ export const translations: Record<string, Translations> = {
 
         "common": {
             "close": "بستن",
-            "from": "از طرف"
+            "from": "از طرف",
+            "back": "بازگشت"
         },
 
         "userMenu": {
@@ -1295,7 +1296,7 @@ export const translations: Record<string, Translations> = {
                 "writer": {
                     "title": "نویسنده",
                     "desc": "تنیدن کلمات برای روایت داستان‌ها."
-                }
+                },
 
             },
             "step3": {
@@ -1334,13 +1335,16 @@ export const translations: Record<string, Translations> = {
                 "book": {
                     "title": "مسیر نوشتن کتاب",
                     "desc": "سفر نوشتن، از اولین کلمه تا انتشار."
-                }
+                },
             },
             "step4": {
                 "title": "نام مرکز پیشرفت شما",
-                "cta": "ادامه",
                 // "subtitle": "این نام، آدرس منحصر به فرد شما خواهد بود. یک نام کوتاه و به یاد ماندنی انتخاب کنید.",
                 "subtitle": "یک نام منحصر به فرد و به‌یادماندنی برای خانه سفر خود انتخاب کنید.",
+
+                "cta": "رزرو و ادامه",
+                "explanation": "این نام یک صفحه وب عمومی برای سفر شما ایجاد می‌کند، مانند یک وب‌سایت کوچک. برای مثال: safar.cityscape.ir"
+
             },
             "step5": {
                 "title": "آخرین قدم",
@@ -1777,7 +1781,8 @@ export const translations: Record<string, Translations> = {
             "fieldRequired": "This field is required",
             "handleTaken": "This name is already taken.",
             "missingReservationToken": "Journey reservation token is missing. Please go back.",
-            "formSubmitFailed": "Form submission failed. Please try again."
+            "formSubmitFailed": "Form submission failed. Please try again.",
+
         },
 
 
@@ -2467,7 +2472,8 @@ export const translations: Record<string, Translations> = {
 
         "common": {
             "close": "Close",
-            "from": "From"
+            "from": "From",
+            "back": "Back"
         },
 
 
@@ -2632,6 +2638,10 @@ export const translations: Record<string, Translations> = {
                     "desc": "Build new habits, learn new skills, and create the best version of yourself."
                 },
 
+                "book": {
+                    "title": "Book Writing",
+                    "desc": "The journey of writing, from the first word to publication."
+                },
 
                 // "product": {
                 //     "title": "Product Creation",
@@ -2649,7 +2659,9 @@ export const translations: Record<string, Translations> = {
             "step4": {
                 "title": "Name Your Progress Hub",
                 "subtitle": "Choose a unique, memorable name for your journey's home.",
-                "cta": "Continue",
+                // "cta": "Continue",
+                "cta": "Reserve & Continue",
+                "explanation": "This creates a public web page for your journey, like a mini-website. For example: my-journey.cityscape.ir"
             },
 
 
@@ -2676,7 +2688,16 @@ export const translations: Record<string, Translations> = {
                 "explorer": {
                     "title": "Explorer",
                     "desc": "You are driven by curiosity and the thrill of discovery."
-                }
+                },
+
+                "designer": {
+                    "title": "Designer",
+                    "desc": "You craft beautiful and functional experiences."
+                },
+                "writer": {
+                    "title": "Writer",
+                    "desc": "You weave words to tell compelling stories."
+                },
             },
 
             "handleAvailable": "This name is available!",
@@ -3756,7 +3777,10 @@ export const translations: Record<string, Translations> = {
 
         "common": {
             "close": "إغلاق",
-            "from": "من"
+            "from": "من",
+
+            "back": "رجوع"
+
         },
         "userMenu": {
             "openMenu": "فتح قائمة المستخدم",
@@ -3974,6 +3998,15 @@ export const translations: Record<string, Translations> = {
                 "explorer": {
                     "title": "المستكشف",
                     "desc": "أنت مدفوع بالفضول وإثارة الاكتشاف."
+                },
+
+                "designer": {
+                    "title": "المصمم",
+                    "desc": "أنت تصنع تجارب جميلة وعملية."
+                },
+                "writer": {
+                    "title": "الكاتب",
+                    "desc": "أنت تحيك الكلمات لتروي قصصًا مؤثرة."
                 }
             },
             "step3": {
@@ -3991,12 +4024,20 @@ export const translations: Record<string, Translations> = {
                 "growth": {
                     "title": "النمو الشخصي",
                     "description": "التركيز على تعلم مهارة أو عادة جديدة."
+                },
+
+                "book": {
+                    "title": "مسار كتابة كتاب",
+                    "desc": "رحلة الكتابة، من الكلمة الأولى حتى النشر."
                 }
             },
             "step4": {
                 "title": "سمِّ مركزك",
                 "subtitle": "اختر اسمًا فريدًا لا يُنسى لمركز رحلتك.",
-                "cta": "تأكيد ومتابعة"
+                // "cta": "تأكيد ومتابعة"
+                "cta": "حجز ومتابعة",
+                "explanation": "سيؤدي هذا إلى إنشاء صفحة ويب عامة لرحلتك، مثل موقع ويب صغير. على سبيل المثال: rihlati.cityscape.ir"
+
             },
             "handleAvailable": "هذا الاسم متاح!",
             "step5": {
