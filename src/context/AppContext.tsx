@@ -22,6 +22,7 @@ import { useRouter } from "next/navigation";
 import { createApiClient } from "@/lib/apiClient";
 import { translations } from "@/lib/translations";
 import {User, AppContextT, AppState, ContextMenuState} from '@/types';
+import {ThemeId, themes} from "@/lib/themes";
 
 // ============================================================================
 // SECTION: Type Definitions
@@ -48,7 +49,7 @@ type AppAction =
     | { type: "TOGGLE_SIDEBAR_COLLAPSE" }
     | { type: "SET_USER_MENU"; payload: boolean }
     | { type: "SET_MOBILE_MENU"; payload: boolean }
-    | { type: "SET_THEME"; payload: "ham-qadam-light" | "ham-qadam-dark" }
+    | { type: "SET_THEME"; payload: ThemeId }
     | { type: "LOGIN_SUCCESS"; payload: { user: User; token: string } }
     | { type: "LOGOUT" }
     // --- NEW: Actions for the interaction system ---
@@ -68,7 +69,7 @@ type AppContextValue = {
     logout: () => void;
     changeLanguage: (newLang: 'fa' | 'en' | 'ar') => void;
     toggleTheme: () => void;
-    setTheme: (theme: "ham-qadam-light" | "ham-qadam-dark") => void;
+    setTheme: (theme: ThemeId) => void;
     setActiveContext: (context: AppContextT) => void;
     toggleSidebar: () => void;
 };
@@ -258,21 +259,55 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     /**
      * @description Sets the application theme and persists it.
      */
-    const setTheme = useCallback((theme: "ham-qadam-light" | "ham-qadam-dark") => {
+    const setTheme = useCallback((theme: ThemeId) => {
+
+        // Ensure the theme is one of the valid themes
+        if (!themes.some(t => t.id === theme)) {
+            console.warn(`[ThemeManager] Attempted to set an invalid theme: "${theme}"`);
+            return;
+        }
+
         localStorage.setItem("theme", theme);
         document.documentElement.setAttribute('data-theme', theme);
 
-        // رنگ رو از CSS variable بخون
-        const meta = document.querySelector("meta[name='theme-color']");
-        if (meta) {
-            const themeColor = getComputedStyle(document.documentElement)
-                .getPropertyValue("--background")
-                .trim();
-            meta.setAttribute("content", themeColor);
-        }
+
+        // 2. Update the meta theme-color correctly
+        // A small delay ensures the new CSS variables are applied before we read them.
+        setTimeout(() => {
+            const meta = document.querySelector("meta[name='theme-color']");
+            if (meta) {
+                // Read the raw HSL values (e.g., "236 56% 6%")
+                const backgroundColorHsl = getComputedStyle(document.documentElement)
+                    .getPropertyValue('--background')
+                    .trim();
+
+                // Construct a valid CSS color string: "hsl(236 56% 6%)"
+                const validCssColor = `hsl(${backgroundColorHsl})`;
+
+                // Set the valid color to the meta tag
+                meta.setAttribute('content', validCssColor);
+            }
+        }, 0);
+
 
         dispatch({ type: 'SET_THEME', payload: theme });
     }, []);
+
+    // Effect to initialize theme on app load
+    useEffect(() => {
+        const storedTheme = localStorage.getItem('theme') as ThemeId | null;
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+        // Prioritize stored theme, then system preference, then default
+        const initialTheme = storedTheme || (systemPrefersDark ? 'ham-qadam-dark' : 'ham-qadam-light');
+
+        // Ensure the loaded theme is valid before setting it
+        if (themes.some(t => t.id === initialTheme)) {
+            setTheme(initialTheme);
+        } else {
+            setTheme(initialState.theme); // Fallback to default if stored theme is invalid
+        }
+    }, [setTheme]);
 
     /**
      * @description Toggles the application theme between light and dark.
@@ -340,14 +375,14 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
      * Hydrates state from localStorage and validates the user's session token.
      */
     useEffect(() => {
-        const storedTheme = (localStorage.getItem("theme") as 'ham-qadam-light' | 'ham-qadam-dark') || "ham-qadam-dark";
+        // const storedTheme = (localStorage.getItem("theme") as 'ham-qadam-light' | 'ham-qadam-dark') || "ham-qadam-dark";
         const storedLanguage = (localStorage.getItem("language") as 'fa' | 'en' | 'ar') || "fa";
         const storedSidebarCollapse = localStorage.getItem('sidebarCollapsed') === 'true';
 
         dispatch({
             type: "HYDRATE_STATE",
             payload: {
-                theme: storedTheme,
+                // theme: storedTheme,
                 language: storedLanguage,
                 isSidebarCollapsed: storedSidebarCollapse,
             },
@@ -382,6 +417,24 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
      */
     useEffect(() => {
         document.documentElement.setAttribute("data-theme", state.theme);
+        // 2. Update the meta theme-color correctly
+        // A small delay ensures the new CSS variables are applied before we read them.
+        setTimeout(() => {
+            const meta = document.querySelector("meta[name='theme-color']");
+            if (meta) {
+                // Read the raw HSL values (e.g., "236 56% 6%")
+                const backgroundColorHsl = getComputedStyle(document.documentElement)
+                    .getPropertyValue('--background')
+                    .trim();
+
+                // Construct a valid CSS color string: "hsl(236 56% 6%)"
+                const validCssColor = `hsl(${backgroundColorHsl})`;
+
+                // Set the valid color to the meta tag
+                meta.setAttribute('content', validCssColor);
+            }
+        }, 0);
+
         document.documentElement.lang = state.language;
         document.documentElement.dir = t('dir') ?? 'rtl';
     }, [state.theme, state.language, t]);

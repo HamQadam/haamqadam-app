@@ -1,5 +1,5 @@
-// src/components/organisms/InstallPrompt/index.tsx (or your preferred path)
-
+// The code for InstallPrompt from our previous conversation goes here.
+// (The main logic with useEffect, handlers, and AnimatePresence)
 'use client';
 
 import { useEffect, useState } from "react";
@@ -12,43 +12,29 @@ export default function InstallPrompt() {
 
     useEffect(() => {
         const handler = (e: any) => {
-            // Prevent the mini-infobar from appearing on mobile
             e.preventDefault();
-            // Stash the event so it can be triggered later.
             setDeferredPrompt(e);
-            // Update UI to show the install button
             setShowButton(true);
         };
 
         window.addEventListener("beforeinstallprompt", handler);
 
-        // Cleanup the event listener
         return () => window.removeEventListener("beforeinstallprompt", handler);
     }, []);
 
     const handleInstallClick = async () => {
         if (!deferredPrompt) return;
-
-        // Show the install prompt
         deferredPrompt.prompt();
-
-        // Wait for the user to respond to the prompt
         const { outcome } = await deferredPrompt.userChoice;
-
         if (outcome === "accepted") {
             console.log("User accepted the PWA installation prompt");
-        } else {
-            console.log("User dismissed the PWA installation prompt");
         }
-
-        // We can only use the prompt once, so clear it.
         setDeferredPrompt(null);
         setShowButton(false);
     };
 
     const handleDismissClick = () => {
         setShowButton(false);
-        console.log("User dismissed the PWA installation banner.");
     };
 
     return (

@@ -1,11 +1,5 @@
-// src/components/molecules/InstallBanner/index.tsx
-
-/**
- * @file PWA Install Banner Component
- * @version 1.0.0
- * @description A theme-aware, animated, and dismissible banner to prompt users to install the PWA.
- * It is designed to be non-intrusive and align with the Ham-Qadam UI philosophy.
- */
+// The code for InstallBanner from our previous conversation goes here.
+// (The component with motion.div, Icon, Button, etc.)
 'use client';
 
 import { motion } from 'framer-motion';
@@ -14,13 +8,7 @@ import Icon from '@/components/atoms/Icon';
 import Button from '@/components/atoms/Button/Button';
 
 interface InstallBannerProps {
-    /**
-     * Function to trigger the installation prompt.
-     */
     onInstall: () => void;
-    /**
-     * Function to dismiss the banner.
-     */
     onDismiss: () => void;
 }
 

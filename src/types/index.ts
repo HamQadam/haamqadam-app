@@ -8,6 +8,7 @@
 
 import {MotionValue} from "motion-dom";
 import {Task} from "@/types/tasks";
+import {ThemeId} from "@/lib/themes";
 
 
 // Add these new interfaces to your types file.
@@ -422,7 +423,7 @@ export interface AppContextT {
  * @interface AppState
  */
 export interface AppState {
-    theme: string;
+    theme: ThemeId;
     language: 'fa' | 'en' | 'ar';
     isAuthenticated: boolean;
     authToken: string | null;

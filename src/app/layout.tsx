@@ -45,6 +45,7 @@ const cairo = Cairo({
 export const metadata: Metadata = {
     title: 'همقدم | Ham-Qadam',
     description: 'پلتفرم مدیریت و توسعه پروژه شما | Your Project Management & Development Platform',
+    manifest: '/manifest.json', // Explicitly link the manifest
 };
 
 /**
@@ -56,8 +57,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     return (
         <html lang="fa" dir="rtl" suppressHydrationWarning>
         <head>
-            <link rel="manifest" href="/manifest.webmanifest" />
-            <meta name="theme-color" content="8b5cf6" />
+            {/* PWA Meta Tags for theme and mobile experience */}
+            <meta name="application-name" content="همقدم" />
+            <meta name="apple-mobile-web-app-capable" content="yes" />
+            <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+            <meta name="apple-mobile-web-app-title" content="همقدم" />
+            <meta name="format-detection" content="telephone=no" />
+            <meta name="mobile-web-app-capable" content="yes" />
+            <meta name="theme-color" content="#313C4E" />
         </head>
 
         {/*
@@ -69,7 +76,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             */}
         <body className={`${inter.variable} ${vazirmatn.variable} ${cairo.variable}`}>
         <AppProvider>
-            <InstallPrompt/>
             {/* The animated background from globals.css. It's placed here to be
                         behind all other content rendered by `children`. */}
             <div id="background-wrap">
@@ -80,6 +86,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
             {/* All pages of the application will be rendered here. */}
             {children}
+
+            <InstallPrompt />
             <div id="modal-container"></div>
             <div id="notifier-container" className="fixed top-6 right-6 z-[1000] flex flex-col gap-3"></div>
             <UniversalContextMenu/>

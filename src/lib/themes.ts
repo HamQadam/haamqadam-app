@@ -233,3 +233,5 @@ export const themes: Theme[] = [
     { id: 'fairy-grotto', nameKey: 'themes.fairyGrotto.name', descriptionKey: 'themes.fairyGrotto.description', category: 'narrative' },
     { id: 'scorching-sun', nameKey: 'themes.scorchingSun.name', descriptionKey: 'themes.scorchingSun.description', category: 'mood' },
 ];
+
+export type ThemeId = typeof themes[number]['id']
