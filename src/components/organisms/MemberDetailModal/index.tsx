@@ -7,6 +7,7 @@ import { useOnClickOutside } from '@/hooks/useOnClickOutside';
 import { User } from "@/types";
 import UserAvatar from "@/components/atoms/UserAvatar";
 import { motion, AnimatePresence } from 'framer-motion';
+import {useTranslator} from "@/lib/useTranslator";
 
 type MemberDetailModalProps = {
     member: User | null; // Allow null to enable AnimatePresence exit animation
@@ -14,7 +15,9 @@ type MemberDetailModalProps = {
 };
 
 const MemberDetailModal = ({ member, onClose }: MemberDetailModalProps) => {
-    const { t, state } = useAppContext();
+    const { state } = useAppContext();
+    const t = useTranslator(state.language)
+
     const modalRef = useRef<HTMLDivElement>(null);
     useOnClickOutside(modalRef, onClose);
 

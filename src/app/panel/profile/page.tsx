@@ -1,18 +1,19 @@
 // src/app/panel/profile/page.tsx (The Final Container)
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useAppContext } from '@/context/AppContext';
 import { ProfileTab, ProfileFormData } from '@/types/profile';
 import ProfilePage from './ProfilePage.presentational';
-import {useUserProfile} from "@/hooks/features/useUserProfile";
+import {useNotifier} from "@/context/NotifierContext";
 
 const ProfileContainer = () => {
-    const { state, notifier } = useAppContext();
+    const { state } = useAppContext();
+    const notifier = useNotifier();
     const { user } = state;
 
     // --- All profile data and logic now comes from our new hook! ---
-    const { profile, updateProfile } = useUserProfile(user?.id || null);
+    // const { profile, updateProfile } = useUserProfile(user?.id || null);
 
 
     // --- MAIN TAB STATE ---
@@ -30,25 +31,25 @@ const ProfileContainer = () => {
 
 
     // Sync local form data when the profile data is loaded from the hook
-    useEffect(() => {
-        if (profile) {
-            setFormData({
-                fullName: profile.fullName || {},
-                bio: profile.bio || {},
-                skills: profile.skills || [],
-            });
-        }
-    }, [profile]);
+    // useEffect(() => {
+    //     if (profile) {
+    //         setFormData({
+    //             fullName: profile.fullName || {},
+    //             bio: profile.bio || {},
+    //             skills: profile.skills || [],
+    //         });
+    //     }
+    // }, [profile]);
 
 
     // --- HANDLERS ---
     const handleSaveProfileSection = async (section: 'bio' | 'skills') => {
         console.log(section);
         console.log(avatarFile)
-        const success = await updateProfile();
-        if (success) {
+        // const success = await updateProfile();
+        // if (success) {
             setEditSection(null); // Exit edit mode only on successful save
-        }
+        // }
     };
 
 
@@ -57,7 +58,7 @@ const ProfileContainer = () => {
     // --- HANDLERS FOR ACCOUNT SETTINGS ---
     const handleUpdatePassword = (passwords: any) => {
         console.log("Updating password...", passwords);
-        notifier.show("Password updated successfully!", "success");
+        notifier.show({message: "Password updated successfully!", type: "success"});
     };
 
     // --- HANDLERS FOR DANGER ZONE ---

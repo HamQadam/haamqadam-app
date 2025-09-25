@@ -10,10 +10,12 @@ import { useAppContext } from "@/context/AppContext";
 import SectionCard from '@/components/organisms/SectionCard';
 import FeedCard from '@/components/organisms/FeedCard';
 import Button from '@/components/atoms/Button/Button';
-import FeedSection from '../FeedSection'; // Assuming FeedSection is available
+import FeedSection from '../FeedSection';
+import {useTranslator} from "@/lib/useTranslator"; // Assuming FeedSection is available
 
 export const ActivityFeedWidget = ({ items }: { items: FeedItem[] }) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
 
     // In a real app, these would come from API calls or context
     const handleComment = (itemId: string) => console.log(`Comment on ${itemId}`);

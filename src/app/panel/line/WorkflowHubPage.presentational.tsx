@@ -13,9 +13,11 @@ import WorkflowWidgetsContainer from "@/components/organisms/WorkflowWidgetsCont
 import Icon from "@/components/atoms/Icon";
 import { WorkLinePageProps } from '@/types/workLine';
 import "./workflow.css";
+import {useTranslator} from "@/lib/useTranslator";
 
 const WorkLinePage = ({ selectedDate, onDateChange }: WorkLinePageProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
 
     return (
         <div className="flex flex-col h-full">

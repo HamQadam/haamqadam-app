@@ -13,6 +13,7 @@ import { useAppContext } from '@/context/AppContext';
 import { useOnClickOutside } from '@/hooks/useOnClickOutside';
 import Icon from '@/components/atoms/Icon';
 import { InteractableEntity } from '@/types';
+import {useTranslator} from "@/lib/useTranslator";
 
 type MenuItem = {
     labelKey: string;
@@ -23,9 +24,10 @@ type MenuItem = {
 };
 
 const UniversalContextMenu = () => {
-    const { state, dispatch, t } = useAppContext();
+    const { state, dispatch } = useAppContext();
     const { isOpen, position, entity } = state.contextMenu;
     const menuRef = React.useRef<HTMLDivElement>(null);
+    const t = useTranslator(state.language)
 
     const closeMenu = () => dispatch({ type: 'CLOSE_CONTEXT_MENU' });
     useOnClickOutside(menuRef, closeMenu);

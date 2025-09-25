@@ -12,6 +12,7 @@ import Icon, { IconName } from "@/components/atoms/Icon";
 import Button from "@/components/atoms/Button/Button";
 import { motion, AnimatePresence } from "framer-motion";
 import { I18nString, User } from "@/types";
+import {useTranslator} from "@/lib/useTranslator";
 
 // ============================================================================
 // SECTION: Animation Variants
@@ -75,7 +76,8 @@ export interface ActionItemsWidgetProps {
  * @returns {React.ReactElement}
  */
 export const ActionItemsWidget = ({ items, onItemClick, isLoading = false }: ActionItemsWidgetProps) => {
-    const { t, state: { language: currentLang } } = useAppContext();
+    const { state: { language: currentLang } } = useAppContext();
+    const t = useTranslator(currentLang)
 
     /**
      * @description Maps an action item type to a corresponding icon name.

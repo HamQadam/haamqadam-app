@@ -16,6 +16,7 @@ import CreatorComponent from "@/components/organisms/CreatorComponent";
 import LeftSidebarFilters from "@/components/organisms/LeftSidebarFilters";
 import LoadingComponent from '@/components/organisms/LoadingComponent';
 import { CollaborationHubPageProps } from '@/types/collaboration';
+import {useTranslator} from "@/lib/useTranslator";
 
 const containerVariants = {
     hidden: { opacity: 0 },
@@ -33,7 +34,8 @@ const CollaborationHubPage = ({
                                   onComment,
                                   onGiveKudos
                               }: CollaborationHubPageProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
 
     const renderFeed = () => {
         if (isLoading) {

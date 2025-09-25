@@ -23,7 +23,7 @@ const MOCK_SECTIONS: Post[] = [
 ];
 
 const ProposalPageContainer = () => {
-    const { state, apiClient } = useAppContext();
+    const { state } = useAppContext();
 
     // --- STATE MANAGEMENT ---
     const [selectedMember, setSelectedMember] = useState<User | null>(null);
@@ -50,7 +50,7 @@ const ProposalPageContainer = () => {
         } finally {
             setIsLoading(false);
         }
-    }, [apiClient, state.activeContext]);
+    }, [state.activeContext]);
 
     useEffect(() => {
         fetchProposalData();

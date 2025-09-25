@@ -8,6 +8,7 @@
 "use client";
 
 import {useAppContext} from "@/context/AppContext";
+import {useTranslator} from "@/lib/useTranslator";
 
 interface ToggleSwitchProps {
     enabled: boolean;
@@ -15,7 +16,8 @@ interface ToggleSwitchProps {
 }
 
 const ToggleSwitch = ({ enabled, setEnabled }: ToggleSwitchProps) => {
-    const {t} = useAppContext()
+    const {state: {language}} = useAppContext()
+    const t = useTranslator(language)
 
     return <button
         type="button"

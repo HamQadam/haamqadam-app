@@ -9,7 +9,8 @@ import { useState } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import Modal from '@/components/organisms/Modal';
 import { Project } from '@/types';
-import Button from '@/components/atoms/Button/Button'; // <-- Import the new Button component
+import Button from '@/components/atoms/Button/Button';
+import {useTranslator} from "@/lib/useTranslator"; // <-- Import the new Button component
 
 type CreateProjectModalProps = {
     isOpen: boolean;
@@ -18,7 +19,8 @@ type CreateProjectModalProps = {
 };
 
 const CreateProjectModal = ({ isOpen, onClose, onCreate }: CreateProjectModalProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
 

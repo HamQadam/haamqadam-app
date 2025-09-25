@@ -5,9 +5,14 @@ import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import { motion } from 'framer-motion';
 import AuthCard, { itemVariants } from '@/components/organisms/AuthCard';
+import {useTranslator} from "@/lib/useTranslator";
+import {Call} from "@/lib/apiClient";
+import {ForgotPasswordAPI} from "@/config/api/authentication";
 
 const ForgotPasswordPage = () => {
-    const { t, apiClient } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
+
     const [email, setEmail] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
@@ -16,7 +21,7 @@ const ForgotPasswordPage = () => {
         event.preventDefault();
         setIsSubmitting(true);
         try {
-            await apiClient.forgotPassword({ email });
+            await Call(ForgotPasswordAPI, {body: {email}} );
             setIsSubmitted(true);
             // The success message is shown even if the email doesn't exist for security reasons
         } catch (error) {

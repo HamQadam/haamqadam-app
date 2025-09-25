@@ -18,6 +18,7 @@ import EventsMobileView from './EventsMobileView.presentational';
 import EventsDesktopView from './EventsDesktopView.presentational';
 import { useMediaQuery } from '@/hooks/useMediaQuery'; // Assuming a custom hook for responsiveness
 import './calendar-custom.css'
+import {useTranslator} from "@/lib/useTranslator";
 
 // MOCK DATA
 const MOCK_EVENTS: Event[] = [
@@ -27,7 +28,8 @@ const MOCK_EVENTS: Event[] = [
 ];
 
 const EventsPageContainer = () => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
     const isDesktop = useMediaQuery('(min-width: 768px)');
 
     // --- STATE MANAGEMENT ---

@@ -12,6 +12,7 @@ import Icon from '../../atoms/Icon';
 import { I18nString } from "@/types";
 import { motion, AnimatePresence, Variants } from 'framer-motion';
 import { useOnClickOutside } from '@/hooks/useOnClickOutside';
+import {useTranslator} from "@/lib/useTranslator";
 
 // Animation variants remain the same
 const dropdownVariants: Variants = {
@@ -38,7 +39,8 @@ interface ContextItem {
 }
 
 const ContextSwitcher = () => {
-    const { t, state, dispatch } = useAppContext();
+    const { state, dispatch } = useAppContext();
+    const t = useTranslator(state.language)
     const { isMobileView, activeContext, user } = state;
     const [isOpen, setIsOpen] = useState(false);
     const switcherRef = useRef<HTMLDivElement>(null);

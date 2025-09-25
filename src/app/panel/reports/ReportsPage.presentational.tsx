@@ -4,6 +4,7 @@ import { useAppContext } from "@/context/AppContext";
 import SectionCard from '@/components/organisms/SectionCard';
 import StatCard from '@/components/organisms/StatCard';
 import { IconName } from '@/components/atoms/Icon';
+import {useTranslator} from "@/lib/useTranslator";
 
 // This would typically be a charting library component
 const ChartPlaceholder = ({ title }: { title: string }) => (
@@ -21,7 +22,8 @@ interface ReportsPageProps {
 }
 
 const ReportsPage = ({ stats, charts }: ReportsPageProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
     return (
         <div>
             <h1 className="text-4xl font-black mb-8">{t('sidebar.reports')}</h1>

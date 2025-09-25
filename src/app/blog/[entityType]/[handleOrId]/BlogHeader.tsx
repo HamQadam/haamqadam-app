@@ -10,6 +10,7 @@
 import { useAppContext } from "@/context/AppContext";
 import { Team, Project, User } from '@/types'; // Assuming you have these base types
 import UserAvatar from '@/components/atoms/UserAvatar';
+import {useTranslator} from "@/lib/useTranslator";
 
 type BlogOwner = (Team | Project | User) & { type: 'TEAM' | 'PROJECT' | 'USER' };
 
@@ -18,7 +19,8 @@ interface BlogHeaderProps {
 }
 
 const BlogHeader = ({ owner }: BlogHeaderProps) => {
-    const { t, state: { language } } = useAppContext();
+    const { state: { language } } = useAppContext();
+    const t = useTranslator(language);
 
     const getOwnerName = () => {
         if (!owner) return '';

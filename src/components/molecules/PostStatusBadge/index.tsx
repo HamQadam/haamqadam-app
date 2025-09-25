@@ -9,13 +9,15 @@
 
 import { useAppContext } from "@/context/AppContext";
 import { Post } from "@/types";
+import {useTranslator} from "@/lib/useTranslator";
 
 interface PostStatusBadgeProps {
     status: Post['status'];
 }
 
 const PostStatusBadge = ({ status }: PostStatusBadgeProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
 
     const statusMap = {
         PUBLISHED: {

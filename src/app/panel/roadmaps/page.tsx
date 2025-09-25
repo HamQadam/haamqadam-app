@@ -16,6 +16,7 @@ import {JSX, useState} from 'react';
 import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import { Button } from '@/components/atoms/Button/Button';
+import {useTranslator} from "@/lib/useTranslator";
 
 // --- Comprehensive & Categorized List of Roadmaps ---
 
@@ -54,7 +55,8 @@ const roadmapImages = [
 ];
 
 const RoadmapsPage = (): JSX.Element => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
     // Set the initial state to the first item (Frontend)
     const [selectedRoadmap, setSelectedRoadmap] = useState(roadmapImages[0]);
 

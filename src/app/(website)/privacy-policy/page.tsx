@@ -9,9 +9,11 @@
 import { useAppContext } from "@/context/AppContext";
 import SectionCard from "@/components/organisms/SectionCard";
 import Icon from "@/components/atoms/Icon";
+import {useTranslator} from "@/lib/useTranslator";
 
 const PrivacyPolicyPage = () => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
     const sections: { title: string; content: string }[] = Object.values(t('legal_privacy.sections'));
 
     return (

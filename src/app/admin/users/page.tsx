@@ -7,13 +7,11 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import { useAppContext } from "@/context/AppContext";
 import { User } from '@/types';
 import Icon from '@/components/atoms/Icon';
 import LoadingComponent from '@/components/organisms/LoadingComponent';
 
 const AdminUsersPage = () => {
-    const { apiClient } = useAppContext();
     const [users, setUsers] = useState<User[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
@@ -35,7 +33,7 @@ const AdminUsersPage = () => {
             { id: '2', fullName: { fa: 'کاربر تستی', en: 'Test User', ar: '' }, email: 'test@example.com', role: 'member', accountStatus: 'PENDING_VERIFICATION' },
         ] as User[]);
         setIsLoading(false);
-    }, [apiClient]);
+    }, []);
 
     if (isLoading) return <LoadingComponent />;
 

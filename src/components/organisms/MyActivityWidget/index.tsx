@@ -12,6 +12,7 @@ import Button from "@/components/atoms/Button/Button";
 import { motion, AnimatePresence } from "framer-motion";
 import { I18nString } from "@/types";
 import React from "react";
+import {useTranslator} from "@/lib/useTranslator";
 // For time formatting like "2 hours ago", a library like date-fns is recommended.
 // import { formatDistanceToNow } from 'date-fns';
 // import { fa } from 'date-fns/locale'; // For Persian locale
@@ -124,7 +125,9 @@ ActivityItem.displayName = 'ActivityItem';
  * @returns {React.ReactElement}
  */
 export const MyActivityWidget = ({ activities, onActivityClick, onViewAllClick, isLoading = false }: MyActivityWidgetProps) => {
-    const { t, state: { language: currentLang } } = useAppContext();
+    const { state: { language: currentLang } } = useAppContext();
+    const t = useTranslator(currentLang)
+
 
     const renderContent = () => {
         if (isLoading) {

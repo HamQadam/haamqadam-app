@@ -15,6 +15,7 @@ import Button from "@/components/atoms/Button/Button";
 import MessageList from "@/components/organisms/MessageList";
 import MessageComposer from "@/components/organisms/MessageComposer";
 import {MoreVerticalIcon} from "lucide-react";
+import {useTranslator} from "@/lib/useTranslator";
 
 const ChatPanel = ({
                        conversation,
@@ -24,7 +25,8 @@ const ChatPanel = ({
                        onBack,
                        isSendingMessage,
                    }: ChatPanelProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
 
     return (
         <div className="flex flex-col h-full bg-background">

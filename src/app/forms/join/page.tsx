@@ -14,6 +14,8 @@ import Link from "next/link";
 import { motion } from 'framer-motion';
 import AuthCard, { itemVariants } from '@/components/organisms/AuthCard';
 import {SubmitHandler, useForm} from "react-hook-form";
+import {useTranslator} from "@/lib/useTranslator";
+import {useNotifier} from "@/context/NotifierContext";
 
 type Inputs = {
     name: string;
@@ -23,7 +25,9 @@ type Inputs = {
 };
 
 const JoinPage = () => {
-    const { t, apiClient, notifier } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
+    const notifier = useNotifier();
     const [isSubmitting, setIsSubmitting] = useState(false);
     const { register, handleSubmit} = useForm<Inputs>();
     const [isSuccess, setIsSuccess] = useState(false);
@@ -31,11 +35,12 @@ const JoinPage = () => {
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
         setIsSubmitting(true);
         try {
-            await apiClient.submitForm({ formKey: "join", formData: data });
+            // await Call(SubmitFormAPI, { formKey: "join", formData: data });
+            console.log(data)
             setIsSuccess(true);
         } catch (error: any) {
             console.log(error);
-            notifier.show("Failed to submit form.", "error");
+            notifier.show({message: "Failed to submit form.", type: "error"});
         } finally {
             setIsSubmitting(false);
         }

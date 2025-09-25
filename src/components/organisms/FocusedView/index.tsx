@@ -2,13 +2,15 @@ import {FocusModuleId, focusModules} from "@/config/focusModules";
 import {useAppContext} from "@/context/AppContext";
 import {motion} from "framer-motion";
 import Icon from "@/components/atoms/Icon";
+import {useTranslator} from "@/lib/useTranslator";
 
 /**
  * @name FocusedView
  * @description The main workspace view, which renders the selected module and provides a header for switching focus.
  */
 const FocusedView = ({ activeModuleId, onExitFocus }: { activeModuleId: FocusModuleId; onExitFocus: () => void }) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
     const ActiveModule = focusModules.find(m => m.id === activeModuleId)?.component;
     const activeModuleInfo = focusModules.find(m => m.id === activeModuleId);
 

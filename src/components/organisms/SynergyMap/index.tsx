@@ -3,6 +3,7 @@
 import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import {User} from "@/types";
+import {useTranslator} from "@/lib/useTranslator";
 
 const getAvatar = (url: string | null, name: string) => {
     if (url) return url;
@@ -12,7 +13,8 @@ const getAvatar = (url: string | null, name: string) => {
 
 // تابع onMemberClick به پراپ‌های این کامپوننت اضافه شد
 const SynergyColumn = ({ title, members, onMemberClick }: { title: string, members: User[], onMemberClick: (member: User) => void }) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
     if (members.length === 0) return null;
 
     return (
@@ -40,7 +42,8 @@ const SynergyColumn = ({ title, members, onMemberClick }: { title: string, membe
 
 // تابع onMemberClick به پراپ‌های این کامپوننت هم اضافه شد
 const SynergyMap = ({ members, onMemberClick }: { members: User[], onMemberClick: (member: User) => void }) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
 
     const teams = {
         admin: members.filter(m => m.role === 'admin'),

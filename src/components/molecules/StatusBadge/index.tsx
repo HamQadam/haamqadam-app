@@ -8,6 +8,7 @@
 "use client";
 
 import { useAppContext } from '@/context/AppContext';
+import {useTranslator} from "@/lib/useTranslator";
 
 type StatusType = 'PENDING' | 'APPROVED' | 'REJECTED' | 'PUBLISHED' | 'DRAFT' | 'TODO' | 'IN_PROGRESS' | 'DONE';
 type StatusDomain = 'financials' | 'content' | 'tasks';
@@ -18,7 +19,8 @@ interface StatusBadgeProps {
 }
 
 const StatusBadge = ({ status, domain }: StatusBadgeProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
 
     const styleMap: Record<StatusType, string> = {
         PENDING: 'role-tag-warning',

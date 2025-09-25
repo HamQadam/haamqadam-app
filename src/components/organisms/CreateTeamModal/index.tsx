@@ -12,6 +12,7 @@ import { Team, UserSummary } from '@/types';
 import UserAvatar from '@/components/atoms/UserAvatar';
 import Icon from '@/components/atoms/Icon';
 import Button from '@/components/atoms/Button/Button';
+import {useTranslator} from "@/lib/useTranslator";
 
 // Mock Data for demonstration until API is connected
 const mockUsers: UserSummary[] = [
@@ -21,7 +22,8 @@ const mockUsers: UserSummary[] = [
 ];
 
 const CreateTeamModal = ({ isOpen, onClose, onCreate }: { isOpen: boolean; onClose: () => void; onCreate: (newTeam: Team) => void; }) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
     const [selectedMembers, setSelectedMembers] = useState<UserSummary[]>([]);

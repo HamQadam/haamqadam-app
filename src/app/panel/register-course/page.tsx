@@ -17,6 +17,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { CourseSubmitDTO, CoursePath } from "@/types/lms";
+import {useTranslator} from "@/lib/useTranslator";
+import {useNotifier} from "@/context/NotifierContext";
 
 // --- Form Input Interface ---
 interface CourseFormInputs {
@@ -30,7 +32,9 @@ interface CourseFormInputs {
 
 // --- MAIN COMPONENT ---
 const CourseSubmissionPage = () => {
-    const { t, apiClient, notifier } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
+    const notifier = useNotifier();
     const router = useRouter();
     const [isSubmitting, setIsSubmitting] = useState(false);
     const { register, handleSubmit, control, formState: { errors } } = useForm<CourseFormInputs>();
@@ -68,12 +72,13 @@ const CourseSubmissionPage = () => {
                 introVideoUrl: uploadedFileUrl,
             };
 
-            await apiClient.submitCourse(courseSubmitDTO);
-            notifier.show('دوره شما با موفقیت ثبت و برای بررسی ارسال شد.', 'success');
+            console.log(courseSubmitDTO);
+            // await apiClient.submitCourse(courseSubmitDTO);
+            notifier.show({message: 'دوره شما با موفقیت ثبت و برای بررسی ارسال شد.', type: 'success'});
             router.push('/panel/courses');
         } catch (error) {
             console.error("Submission failed:", error);
-            notifier.show('خطا در ثبت دوره. لطفاً دوباره تلاش کنید.', 'error');
+            notifier.show({message: 'خطا در ثبت دوره. لطفاً دوباره تلاش کنید.', type: 'error'});
         } finally {
             setIsSubmitting(false);
         }

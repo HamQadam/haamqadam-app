@@ -12,6 +12,7 @@ import {useState, useCallback, Fragment, Dispatch} from 'react';
 import { useAppContext } from "@/context/AppContext";
 import Icon from "../atoms/Icon";
 import ThemeCustomizerModal from './ThemeCustomizerModal';
+import {useTranslator} from "@/lib/useTranslator";
 
 // ============================================================================
 // SECTION: Component Props Interface
@@ -39,7 +40,8 @@ interface ThemeSwitcherProps {
  */
 const ThemeSwitcher = ({ variant = 'default', onModalChange }: ThemeSwitcherProps) => {
     // --- Hooks: State and Context ---
-    const { state, setTheme, t } = useAppContext();
+    const { state, setTheme } = useAppContext();
+    const t = useTranslator(state.language)
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     // --- Memoized Event Handlers ---

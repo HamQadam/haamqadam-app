@@ -16,10 +16,12 @@ import { MessageBubbleProps } from '@/types/communication';
 import { EntityStub, VoiceContent, TextContent } from '@/types';
 import Link from 'next/link';
 import {useState} from "react";
+import {useTranslator} from "@/lib/useTranslator";
 
 // Helper sub-components remain the same but are now guaranteed to receive correct data types.
 const EntityMentionCard = ({ entity }: { entity: EntityStub }) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
     const entityPath = `/blog/${entity.type.toLowerCase()}/${entity.handle || entity.id}`;
 
     return (

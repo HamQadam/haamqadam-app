@@ -11,6 +11,7 @@ import { useAppContext } from "@/context/AppContext";
 import SectionCard from '@/components/organisms/SectionCard';
 import { motion, AnimatePresence } from 'framer-motion';
 import React from 'react';
+import {useTranslator} from "@/lib/useTranslator";
 
 // ============================================================================
 // SECTION: Animation Variants
@@ -99,7 +100,8 @@ export interface ProjectSummaryWidgetProps {
  * @returns {React.ReactElement}
  */
 export const ProjectSummaryWidget = ({ projects, onProjectClick, isLoading = false }: ProjectSummaryWidgetProps) => {
-    const { t, state: { language: currentLang } } = useAppContext();
+    const { state: { language: currentLang } } = useAppContext();
+    const t = useTranslator(currentLang)
 
     const renderContent = () => {
         if (isLoading) {

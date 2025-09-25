@@ -14,6 +14,7 @@ import { themes } from "@/lib/themes";
 import { useAppContext } from "@/context/AppContext";
 import ThemePreviewCard from './ThemePreviewCard';
 import Icon from '@/components/atoms/Icon';
+import {useTranslator} from "@/lib/useTranslator";
 
 // ============================================================================
 // SECTION: Constants
@@ -56,7 +57,8 @@ interface ThemeCustomizerModalProps {
  */
 const ThemeCustomizerModal = ({ isOpen, onClose }: ThemeCustomizerModalProps) => {
     // --- Hooks: State, Context, and Refs ---
-    const { state, setTheme, t } = useAppContext();
+    const { state, setTheme } = useAppContext();
+    const t = useTranslator(state.language)
     const [searchQuery, setSearchQuery] = useState('');
     const scrollContainerRef = useRef<HTMLDivElement>(null);
     const activeItemRef = useRef<HTMLDivElement>(null);

@@ -15,9 +15,11 @@ import UserAvatar from "@/components/atoms/UserAvatar";
 import Icon from "@/components/atoms/Icon";
 import Podium from "@/components/organisms/Podium";
 import { LeaderboardPageProps } from '@/types/leaderboard';
+import {useTranslator} from "@/lib/useTranslator";
 
 const LeaderboardPage = ({ users, isLoading }: LeaderboardPageProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
 
     if (isLoading) {
         return <LoadingComponent />;

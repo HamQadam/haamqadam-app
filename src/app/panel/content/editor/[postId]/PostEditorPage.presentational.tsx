@@ -6,6 +6,7 @@ import Icon from '@/components/atoms/Icon';
 import PostEditorCore from '@/components/organisms/PostEditorCore';
 import PostSettingsSidebar from '@/components/organisms/PostSettingsSidebar';
 import { Post } from '@/types';
+import {useTranslator} from "@/lib/useTranslator";
 
 // Define props for the Presentational Page
 interface PostEditorPageProps {
@@ -27,7 +28,8 @@ interface PostEditorPageProps {
 }
 
 const PostEditorPage = ({ postData, isNewPost, handlers }: PostEditorPageProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
 
     return (
         <div className="flex flex-col lg:flex-row gap-8">

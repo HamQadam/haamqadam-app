@@ -3,12 +3,15 @@ import {Draggable} from "@hello-pangea/dnd";
 import Icon from "@/components/atoms/Icon";
 import UserAvatar from "@/components/atoms/UserAvatar";
 import {Task} from "@/types/tasks";
+import {useTranslator} from "@/lib/useTranslator";
 
 export type TaskStatus = 'TODO' | 'IN_PROGRESS' | 'IN_REVIEW' | 'DONE';
 export const TASK_STATUSES: TaskStatus[] = ['TODO', 'IN_PROGRESS', 'IN_REVIEW', 'DONE'];
 
 const TaskCard = ({ task, index, onCardClick }: { task: Task; index: number; onCardClick: (task: Task) => void }) => {
-    const { t, state: { language: currentLang } } = useAppContext();
+    const { state: { language: currentLang } } = useAppContext();
+    const t = useTranslator(currentLang)
+
     const priorityStyles = {
         HIGH: 'border-l-destructive',
         MEDIUM: 'border-l-warning',

@@ -11,9 +11,11 @@ import { useState, useRef } from 'react';
 import { useAppContext } from '@/context/AppContext';
 import Icon from '@/components/atoms/Icon';
 import { MessageComposerProps } from '@/types/communication';
+import {useTranslator} from "@/lib/useTranslator";
 
 const MessageComposer = ({ onSendMessage, isSending }: MessageComposerProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
     const [text, setText] = useState('');
     const [isRecording, setIsRecording] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);

@@ -9,9 +9,11 @@
 
 import Icon from "@/components/atoms/Icon";
 import { useAppContext } from "@/context/AppContext";
+import {useTranslator} from "@/lib/useTranslator";
 
 const ChatPlaceholder = () => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
 
     return (
         <div className="hidden md:flex flex-1 flex-col items-center justify-center text-center text-muted-foreground p-8 bg-background h-full">

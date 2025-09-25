@@ -9,6 +9,10 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useAppContext } from '@/context/AppContext';
 import { Project, I18nString } from '@/types';
+import {useTranslator} from "@/lib/useTranslator";
+import {useNotifier} from "@/context/NotifierContext";
+import {Call} from "@/lib/apiClient";
+import {CreateProjectAPI, GetProjectAPI} from "@/config/api/workflow";
 
 // This interface should align with the CreateProjectRequest DTO in ProjectDtos.kt
 interface CreateProjectPayload {
@@ -17,7 +21,9 @@ interface CreateProjectPayload {
 }
 
 export const useProjects = () => {
-    const { t, apiClient, state: {activeContext}, notifier } = useAppContext();
+    const { state: {activeContext, language} } = useAppContext();
+    const t = useTranslator(language)
+    const notifier = useNotifier()
 
     // --- STATE MANAGEMENT ---
     const [projects, setProjects] = useState<Project[]>([]);
@@ -35,7 +41,7 @@ export const useProjects = () => {
         try {
             // REAL API CALL:
             // This would likely be an endpoint that gets projects for the active context.
-            const response = await apiClient.getProjects({ ownerId: activeContext.id });
+            const response = await Call(GetProjectAPI, {body: { id: activeContext.id }});
             console.log(response);
             // setProjects(response.data);
 
@@ -48,12 +54,12 @@ export const useProjects = () => {
 
         } catch (err) {
             setError(t('errors.fetchProjectsFailed'));
-            notifier.show(t('errors.fetchProjectsFailed'), 'error');
+            notifier.show({message: t('errors.fetchProjectsFailed'), type: 'error'});
             console.error(err);
         } finally {
             setIsLoading(false);
         }
-    }, [apiClient, activeContext?.id, t, notifier]);
+    }, [activeContext?.id, t, notifier]);
 
     useEffect(() => {
         fetchProjects();
@@ -67,13 +73,13 @@ export const useProjects = () => {
                 name: data.name,
             };
             // Using the actual apiClient method, which is already defined.
-            const response = await apiClient.createProject(payload);
+            const response = await Call(CreateProjectAPI, {body: payload});
             const newProject = response.data as Project;
 
             // Add the new project to the list for an instant UI update
             setProjects(prev => [newProject, ...prev]);
 
-            notifier.show(t('projects.createSuccess'), 'success');
+            notifier.show({message: t('projects.createSuccess'), type: 'success'});
             return true; // Indicate success
         } catch (err) {
             // The apiClient will show a generic error. You can add more specific ones here if needed.

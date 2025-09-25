@@ -10,9 +10,11 @@ import { Fragment } from "react";
 import { Listbox, Transition } from "@headlessui/react";
 import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
+import {useTranslator} from "@/lib/useTranslator";
 
 const LanguageSwitcher = () => {
-    const { changeLanguage, state, t, dispatch } = useAppContext();
+    const { changeLanguage, state, dispatch } = useAppContext();
+    const t = useTranslator(state.language)
 
     const languages = [
         { value: 'fa', label: t('language.persian') },

@@ -14,6 +14,8 @@ import { Task } from '@/types/tasks';
 import {ActivityItemData} from "@/components/organisms/MyActivityWidget";
 import {NotificationItemData} from "@/components/organisms/NotificationsWidget";
 import {ActionItem} from "@/components/organisms/ActionItemsWidget";
+import {useNotifier} from "@/context/NotifierContext";
+import {useTranslator} from "@/lib/useTranslator";
 
 // This interface should accurately reflect the structure of DashboardDataResponse in ReportingDtos.kt
 interface DashboardAPIResponse {
@@ -90,7 +92,9 @@ const getMockDashboardData = (): DashboardAPIResponse => ({
 
 
 export const useDashboardData = () => {
-    const { t, apiClient, state: {activeContext}, notifier } = useAppContext();
+    const { state: {activeContext, language} } = useAppContext();
+    const t = useTranslator(language)
+    const notifier = useNotifier();
 
     // --- STATE MANAGEMENT ---
     const [dashboardData, setDashboardData] = useState<DashboardAPIResponse | null>(null);
@@ -112,12 +116,12 @@ export const useDashboardData = () => {
             setDashboardData(getMockDashboardData());
         } catch (err) {
             setError(t('errors.fetchDashboardFailed'));
-            notifier.show(t('errors.fetchDashboardFailed'), 'error');
+            notifier.show({message: t('errors.fetchDashboardFailed'), type: 'error'});
             console.error("Dashboard data fetch failed:", err);
         } finally {
             setIsLoading(false);
         }
-    }, [apiClient, activeContext, t, notifier]);
+    }, [activeContext, t, notifier]);
 
     useEffect(() => {
         fetchData();

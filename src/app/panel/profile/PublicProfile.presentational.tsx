@@ -15,6 +15,7 @@ import { I18nString, User } from '@/types';
 import { motion, AnimatePresence } from 'framer-motion';
 import React from 'react';
 import Button from "@/components/atoms/Button/Button";
+import {useTranslator} from "@/lib/useTranslator";
 
 // ============================================================================
 // SECTION: Type Definitions
@@ -57,7 +58,8 @@ export interface PublicProfileProps {
 // ============================================================================
 
 const EditControls = React.memo(({ onSave, onCancel }: { onSave: () => void, onCancel: () => void, section: EditableProfileSection }) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
     return (
         <div className="flex justify-end gap-2 mt-4">
             <Button variant="ghost" onClick={onCancel}>{t('actions.cancel')}</Button>
@@ -89,7 +91,8 @@ export const PublicProfile = ({
                                   onSave,
                                   onCancel
                               }: PublicProfileProps) => {
-    const { t, state: { language: currentLang } } = useAppContext();
+    const { state: { language: currentLang } } = useAppContext();
+    const t = useTranslator(currentLang);
 
     const handleSkillKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
         if ((e.key === ',' || e.key === 'Enter')) {

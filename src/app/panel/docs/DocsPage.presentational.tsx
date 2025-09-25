@@ -14,6 +14,7 @@ import Button from '@/components/atoms/Button/Button';
 import SectionCard from "@/components/organisms/SectionCard";
 import LoadingComponent from "@/components/organisms/LoadingComponent";
 import { DocsPageProps } from "@/types/docs";
+import {useTranslator} from "@/lib/useTranslator";
 
 const DocsPage = ({
                       docsSections,
@@ -23,7 +24,8 @@ const DocsPage = ({
                       onEditSection,
                       onDeleteSection
                   }: DocsPageProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
 
     if (isLoading) {
         return <LoadingComponent message={t('docsPage.loading')} />;

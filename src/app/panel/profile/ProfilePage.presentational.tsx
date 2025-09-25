@@ -6,14 +6,15 @@ import { useAppContext } from "@/context/AppContext";
 import AccountSettings from './AccountSettings.presentational';
 import DangerZone from './DangerZone.presentational';
 import { ProfilePageProps, ProfileTab } from '@/types/profile';
-import PublicProfileContainer from "@/app/panel/profile/PublicProfile.container";
+import {useTranslator} from "@/lib/useTranslator";
 
 const ProfilePage = ({
                          activeTab,
                          onTabChange,
                          dangerZoneProps,
                      }: ProfilePageProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
 
     const tabs = [
         { id: 'profile', label: t('settingsPage.tabs.profile') },
@@ -23,10 +24,10 @@ const ProfilePage = ({
 
     const renderActiveTab = () => {
         switch (activeTab) {
-            case 'profile': return <PublicProfileContainer />
+            // case 'profile': return <PublicProfileContainer />
             case 'account': return <AccountSettings />
             case 'danger': return <DangerZone {...dangerZoneProps} />;
-            default: return <PublicProfileContainer />
+            // default: return <PublicProfileContainer />
         }
     };
 

@@ -11,10 +11,12 @@ import { useAppContext } from "@/context/AppContext";
 import ContextSwitcher from "../ContextSwitcher";
 import Icon from "../../atoms/Icon";
 import UserMenu from "../UserMenu";
+import {useTranslator} from "@/lib/useTranslator";
 
 const Header = () => {
     // Now using `t` for localization of aria-labels
-    const { dispatch, t } = useAppContext();
+    const { dispatch, state: {language} } = useAppContext();
+    const t = useTranslator(language)
     const [hasScrolled, setHasScrolled] = useState(false);
 
     // Effect for handling the scroll-based shadow on the header

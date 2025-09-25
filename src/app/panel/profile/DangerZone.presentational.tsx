@@ -5,9 +5,11 @@ import { useAppContext } from "@/context/AppContext";
 import SectionCard from '@/components/organisms/SectionCard';
 import Button from '@/components/atoms/Button/Button';
 import { DangerZoneProps } from '@/types/profile';
+import {useTranslator} from "@/lib/useTranslator";
 
 const DangerZone = ({ confirmationText, userEmail, onConfirmationTextChange, onDeleteAccount }: DangerZoneProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
     const isConfirmationMatch = confirmationText === userEmail;
 
     return (

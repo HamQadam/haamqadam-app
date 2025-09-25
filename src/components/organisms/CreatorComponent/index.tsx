@@ -3,13 +3,15 @@ import SectionCard from "@/components/organisms/SectionCard";
 import UserAvatar from "@/components/atoms/UserAvatar";
 import Button from "@/components/atoms/Button/Button";
 import Icon from "@/components/atoms/Icon";
+import {useTranslator} from "@/lib/useTranslator";
 
 /**
  * @name CreatorComponent
  * @description A component for creating new content, placed at the top of the central feed.
  */
 const CreatorComponent = () => {
-    const { t, state } = useAppContext();
+    const { state } = useAppContext();
+    const t = useTranslator(state.language)
     return (
         <SectionCard className="mb-6">
             <div className="flex items-start gap-4">

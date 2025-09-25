@@ -9,9 +9,11 @@ import SectionCard from '@/components/organisms/SectionCard';
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher';
 import ThemeSwitcher from '@/components/theme/ThemeSwitcher';
 import Button from '@/components/atoms/Button/Button';
+import {useTranslator} from "@/lib/useTranslator";
 
 const AccountSettings = () => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
 
     return (
         <div className="space-y-8">

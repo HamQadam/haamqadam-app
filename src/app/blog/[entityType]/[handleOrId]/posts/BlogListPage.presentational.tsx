@@ -17,10 +17,12 @@ import AuthorChip from '@/components/molecules/AuthorChip';
 import Tag from '@/components/atoms/Tag';
 import Image from 'next/image';
 import Link from 'next/link';
-import '@/app/blog/blog.css'; // Import custom styles
+import '@/app/blog/blog.css';
+import {useTranslator} from "@/lib/useTranslator";
 
 const BlogListPage = ({ featuredPost, posts, isLoading }: BlogListPageProps) => {
-    const { t, state: { language } } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
 
     if (isLoading) {
         return <LoadingComponent message={t('blog.loadingPosts')} />;

@@ -17,6 +17,7 @@ import Sidebar, { SidebarContent } from '@/components/layout/Sidebar';
 import Header from '@/components/layout/Header';
 import MobileNav from '@/components/layout/MobileNav';
 import InstallPrompt from "@/components/organisms/InstallPrompt";
+import {useTranslator} from "@/lib/useTranslator";
 
 // --- Constants (defined outside the component to prevent recreation) ---
 
@@ -46,7 +47,9 @@ const SWIPE_VELOCITY_THRESHOLD = 0.3; // Adjusted for smoother swipes
 
 const PanelLayout = ({ children }: { children: React.ReactNode; }) => {
     // --- Hooks ---
-    const { state, dispatch, t } = useAppContext();
+    const { state, dispatch } = useAppContext();
+    const t = useTranslator(state.language);
+
     const router = useRouter();
     const pathname = usePathname();
     const [animationDirection, setAnimationDirection] = useState(0);

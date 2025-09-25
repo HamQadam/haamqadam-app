@@ -15,6 +15,7 @@ import SectionCard from "@/components/organisms/SectionCard";
 import Button from '@/components/atoms/Button/Button';
 import PostStatusBadge from '@/components/molecules/PostStatusBadge';
 import LoadingComponent from '@/components/organisms/LoadingComponent';
+import {useTranslator} from "@/lib/useTranslator";
 
 // --- Component Prop Types ---
 interface ContentPageProps {
@@ -26,7 +27,8 @@ interface ContentPageProps {
 }
 
 const ContentPage = ({ posts, isLoading, onNewPost, onEditPost, onDeletePost }: ContentPageProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
 
     return (
         <div>

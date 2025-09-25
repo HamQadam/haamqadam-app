@@ -12,6 +12,7 @@ import Link from 'next/link';
 import { useAppContext } from '@/context/AppContext';
 import Icon from "@/components/atoms/Icon";
 import { motion } from 'framer-motion';
+import {useTranslator} from "@/lib/useTranslator";
 
 interface NavItem {
     href: string;
@@ -28,7 +29,8 @@ const navItems: NavItem[] = [
 
 const MobileNav = () => {
     const pathname = usePathname();
-    const { t, state } = useAppContext();
+    const { state } = useAppContext();
+    const t = useTranslator(state.language)
     const { language } = state;
 
     return (

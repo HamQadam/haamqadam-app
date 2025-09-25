@@ -14,9 +14,11 @@ import Image from "next/image";
 import Button from "@/components/atoms/Button/Button";
 import PostCard from "@/components/organisms/PostCard"; // <-- Reusing our standard component
 import { BlogHomePageProps } from '@/types/blog';
+import {useTranslator} from "@/lib/useTranslator";
 
 const BlogHomePage = ({ ownerName, featuredPost, latestPosts, isLoading }: BlogHomePageProps) => {
-    const { t, state: { language } } = useAppContext();
+    const { state: { language } } = useAppContext();
+    const t = useTranslator(language);
 
     if (isLoading) {
         return <LoadingComponent />;

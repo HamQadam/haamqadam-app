@@ -13,6 +13,7 @@ import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import {useTranslator} from "@/lib/useTranslator";
 
 // --- CHILD COMPONENTS (Refactored) ---
 
@@ -89,7 +90,8 @@ const SkillPathComponent = ({ path }: { path: any }) => {
 // --- MAIN PAGE COMPONENT ---
 
 const HamAghazPage = () => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
     // const [pageState, setPageState] = useState<'before' | 'during' | 'after'>('before');
 
     // --- DATES CONFIGURATION ---

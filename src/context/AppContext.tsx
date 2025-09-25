@@ -19,25 +19,15 @@ import {
     Dispatch,
 } from "react";
 import { useRouter } from "next/navigation";
-import { createApiClient } from "@/lib/apiClient";
-import { translations } from "@/lib/translations";
 import {User, AppContextT, AppState, ContextMenuState} from '@/types';
 import {ThemeId, themes} from "@/lib/themes";
+import {Call} from "@/lib/apiClient";
+import {GetMeAPI} from "@/config/api/identity";
+import {useTranslator} from "@/lib/useTranslator";
 
 // ============================================================================
 // SECTION: Type Definitions
 // ============================================================================
-
-/**
- * @description Defines the shape of the notifier utility for user feedback.
- */
-type Notifier = {
-    show: (
-        message: string,
-        type?: "success" | "error" | "info" | "warning",
-        duration?: number
-    ) => void;
-};
 
 /**
  * @description A union of all possible action types for the app reducer.
@@ -63,12 +53,8 @@ type AppAction =
 type AppContextValue = {
     state: AppState;
     dispatch: Dispatch<AppAction>;
-    apiClient: ReturnType<typeof createApiClient>;
-    notifier: Notifier;
-    t: (key: string, params?: Record<string, string | number>) => any;
     logout: () => void;
     changeLanguage: (newLang: 'fa' | 'en' | 'ar') => void;
-    toggleTheme: () => void;
     setTheme: (theme: ThemeId) => void;
     setActiveContext: (context: AppContextT) => void;
     toggleSidebar: () => void;
@@ -206,38 +192,10 @@ const AppContext = createContext<AppContextValue | null>(null);
 export const AppProvider = ({ children }: { children: ReactNode }) => {
     const router = useRouter();
     const [state, dispatch] = useReducer(appReducer, initialState);
-
+    const t = useTranslator(state.language)
     // --- Memoized Callbacks for Actions & Translations ---
 
-    /**
-     * @description Translation function. Retrieves a string from the translation
-     * library based on the current language and interpolates parameters.
-     */
-    const t = useCallback((key: string, params: Record<string, string | number | boolean> = {}): string => {
-        const lang = state.language;
-        const keys = key.split('.');
-        let result: any = translations[lang];
 
-        for (const k of keys) {
-            if (result && typeof result === 'object' && result.hasOwnProperty(k)) {
-                result = result[k];
-            } else {
-                return key; // Return the key if translation is not found
-            }
-        }
-
-        // If the result is a string, perform parameter replacement
-        if (typeof result === 'string') {
-            return Object.entries(params).reduce(
-                (acc, [paramKey, paramValue]) => acc.replace(new RegExp(`{${paramKey}}`, "g"), String(paramValue)),
-                result
-            );
-        }
-
-        // If the result is an object or array, return it directly
-        // This replaces the need for { returnObjects: true }
-        return result;
-    }, [state.language]);
 
     /**
      * @description Logs the user out, clears session data, and redirects to the login page.
@@ -310,14 +268,6 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     }, [setTheme]);
 
     /**
-     * @description Toggles the application theme between light and dark.
-     */
-    const toggleTheme = useCallback(() => {
-        const newTheme = state.theme === "ham-qadam-dark" ? "ham-qadam-light" : "ham-qadam-dark";
-        setTheme(newTheme);
-    }, [state.theme, setTheme]);
-
-    /**
      * @description Toggles the sidebar collapsed state and persists it.
      */
     const toggleSidebar = useCallback(() => {
@@ -335,40 +285,31 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
 
     // --- Memoized Values for Performance ---
 
-    /**
-     * @description Notifier utility to show toast messages.
-     * Memoized to prevent re-creation on every render.
-     */
-    const notifier: Notifier = useMemo(() => ({
-        show: (message, type = "success", duration = 4000) => {
-            const container = document.getElementById("notifier-container");
-            if (!container) return;
 
-            const toast = document.createElement("div");
-            const typeClasses = {
-                success: 'bg-green-500',
-                error: 'bg-red-500',
-                info: 'bg-blue-500',
-                warning: 'bg-yellow-500',
-            };
-
-            toast.className = `p-4 rounded-lg shadow-lg text-white ${typeClasses[type]}`;
-            toast.textContent = t(message) || message; // Translate the message
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.remove();
-            }, duration);
-        },
-    }), [t]);
-
-    /**
-     * @description API client instance.
-     * Memoized and recreated only when dependencies change.
-     */
-    const apiClient = useMemo(() => createApiClient(notifier, t), [notifier, t, logout]);
+    // /**
+    //  * @description API client instance.
+    //  * Memoized and recreated only when dependencies change.
+    //  */
+    // const apiClient = useMemo(() => createApiClient(notifier, t), [notifier, t, logout]);
 
     // --- Side Effects ---
+
+    useEffect(() => {
+        // تابع برای آپدیت تم
+        const updateTheme = (e: MediaQueryListEvent | MediaQueryList) => {
+            if (state.theme === 'system-default')
+            setTheme(e.matches ? "dark" : "light")
+        }
+
+        const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
+
+        // گوش دادن به تغییرات
+        // mediaQuery.addEventListener("change", updateTheme)
+
+        return () => {
+            mediaQuery.removeEventListener("change", updateTheme)
+        }
+    }, [])
 
     /**
      * @description Effect for one-time initialization.
@@ -392,7 +333,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         if (token) {
             const validateSession = async () => {
                 try {
-                    const userProfile = await apiClient.getMe();
+                    const userProfile = await Call(GetMeAPI);
                     dispatch({
                         type: "LOGIN_SUCCESS",
                         payload: { user: userProfile.data, token },
@@ -437,7 +378,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
 
         document.documentElement.lang = state.language;
         document.documentElement.dir = t('dir') ?? 'rtl';
-    }, [state.theme, state.language, t]);
+    }, [state.theme, state.language]);
 
     /**
      * @description Effect to handle responsive view changes.
@@ -469,16 +410,12 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     const contextValue = useMemo(() => ({
         state,
         dispatch,
-        apiClient,
-        t,
-        notifier,
         logout,
         changeLanguage,
-        toggleTheme,
         setTheme,
         setActiveContext,
         toggleSidebar,
-    }), [state, apiClient, t, notifier, logout, changeLanguage, toggleTheme, setTheme, setActiveContext, toggleSidebar]);
+    }), [state, logout, changeLanguage, setTheme, setActiveContext, toggleSidebar]);
 
     return (
         <AppContext.Provider value={contextValue}>

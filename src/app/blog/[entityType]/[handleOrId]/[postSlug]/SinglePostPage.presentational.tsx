@@ -16,9 +16,11 @@ import Tag from '@/components/atoms/Tag';
 import PostCard from '@/components/organisms/PostCard';
 import Image from 'next/image';
 import '@/app/blog/blog.css';
+import {useTranslator} from "@/lib/useTranslator";
 
 const SinglePostPage = ({ post, relatedPosts, isLoading }: SinglePostPageProps) => {
-    const { t, state: { language } } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
 
     if (isLoading || !post) {
         return <LoadingComponent message={t('blog.loadingPost')} />;

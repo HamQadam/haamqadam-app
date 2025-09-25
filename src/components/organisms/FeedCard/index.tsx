@@ -14,6 +14,7 @@ import { useAppContext } from "@/context/AppContext";
 import UserAvatar from "@/components/atoms/UserAvatar";
 import { useInteractable } from "@/hooks/useInteractable";
 import {Task} from "@/types/tasks";
+import {useTranslator} from "@/lib/useTranslator";
 
 // The data types remain the same, ready for API data
 type Achievement = { title: I18nString; description: I18nString };
@@ -32,7 +33,9 @@ interface FeedCardProps {
 
 /* --- Content Sub-components --- */
 const NewMemberContent = ({ data }: { data: { user: User; teamName: I18nString } }) => {
-    const { t, state } = useAppContext();
+    const { state } = useAppContext();
+    const t = useTranslator(state.language)
+
     return (
         <div className="flex items-center gap-4">
             <UserAvatar user={data.user} />
@@ -47,7 +50,8 @@ const NewMemberContent = ({ data }: { data: { user: User; teamName: I18nString }
 }
 
 const NewPostContent = ({ data }: { data: Post }) => {
-    const { t, state } = useAppContext();
+    const { state } = useAppContext();
+    const t = useTranslator(state.language)
     return (
         <div>
             <div className="flex items-center gap-3 mb-3">
@@ -64,7 +68,9 @@ const NewPostContent = ({ data }: { data: Post }) => {
 };
 
 const KudosContent = ({ data }: { data: Kudos }) => {
-    const { t, state } = useAppContext();
+    const { state } = useAppContext();
+    const t = useTranslator(state.language)
+
     return (
         <div className="flex items-center gap-4">
             <Icon name="Sparkles" className="w-8 h-8 text-special" />
@@ -79,7 +85,9 @@ const KudosContent = ({ data }: { data: Kudos }) => {
 };
 
 const TaskCompletedContent = ({ data }: { data: Task }) => {
-    const { t, state } = useAppContext();
+    const { state } = useAppContext();
+    const t = useTranslator(state.language)
+
     return (
         <div className="flex items-center gap-4">
             <Icon name="CircleCheckBig" className="w-8 h-8 text-success" />

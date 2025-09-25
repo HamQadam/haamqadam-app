@@ -8,6 +8,7 @@ import LanguageSwitcher from '@/components/layout/LanguageSwitcher';
 import ToggleSwitch from '@/components/atoms/ToggleSwitch';
 import Button from '@/components/atoms/Button/Button';
 import './settings.css';
+import {useTranslator} from "@/lib/useTranslator";
 
 interface SettingsPageProps {
     notificationSettings: {
@@ -20,7 +21,8 @@ interface SettingsPageProps {
 }
 
 const SettingsPage = ({ notificationSettings, onNotificationChange, onCustomizeTheme, onGoToProfile }: SettingsPageProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
     const containerVariants = {
         hidden: { opacity: 0 },
         visible: {

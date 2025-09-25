@@ -9,6 +9,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import AuthCard from "@/components/organisms/AuthCard";
+import {useTranslator} from "@/lib/useTranslator";
+import {useNotifier} from "@/context/NotifierContext";
 
 // ============================================================================
 // --- TYPE DEFINITIONS (to match backend enums) ---
@@ -66,8 +68,9 @@ const mapPathToJourneyPath = (path: string): JourneyPath => {
 // --- MAIN COMPONENT ---
 // ============================================================================
 const GamifiedRegistrationFlow = () => {
-    const { t, state, apiClient, notifier } = useAppContext();
-    const { register, handleSubmit, formState: { errors } } = useForm<FormInputs>();
+    const { state } = useAppContext();
+    const t = useTranslator(state.language);
+    const notifier = useNotifier();    const { register, handleSubmit, formState: { errors } } = useForm<FormInputs>();
 
     // --- Component State ---
     const [currentStep, setCurrentStep] = useState(1);
@@ -79,7 +82,7 @@ const GamifiedRegistrationFlow = () => {
 
     // --- API Flow State ---
     const [password, setPassword] = useState('');
-    const [reservationToken, setReservationToken] = useState<string | null>(null);
+    const [reservationToken] = useState<string | null>(null);
 
     // --- Static Data ---
     const totalSteps = 5;
@@ -101,8 +104,8 @@ const GamifiedRegistrationFlow = () => {
         const debounceTimer = setTimeout(() => {
             const checkAvailability = async () => {
                 try {
-                    const isTaken = await apiClient.domainExists(handle);
-                    if (isTaken.isSuccess) setHubAvailability(isTaken.data ? 'unavailable' : 'available');
+                    // const isTaken = await apiClient.domainExists(handle);
+                    // if (isTaken.isSuccess) setHubAvailability(isTaken.data ? 'unavailable' : 'available');
                 } catch (error) {
                     console.error("Availability check failed:", error);
                     setHubAvailability('idle');
@@ -113,7 +116,7 @@ const GamifiedRegistrationFlow = () => {
 
         return () => clearTimeout(debounceTimer);
 
-    }, [onboardingData.hubName, apiClient]);
+    }, [onboardingData.hubName]);
 
     // --- Navigation Handlers ---
     const nextStep = () => {
@@ -152,9 +155,10 @@ const GamifiedRegistrationFlow = () => {
                 path: mapPathToJourneyPath(onboardingData.path),
                 creatorRole: mapIdentityToRole(onboardingData.identity)
             };
-            const response = await apiClient.reserveJourneys(payload);
-            notifier.show(t("onboarding.hubReservedNotification"), 'success', 4500)
-            setReservationToken(response.data.reservationToken);
+            // const response = await apiClient.reserveJourneys(payload);
+            console.log(payload);
+            notifier.show({message: t("onboarding.hubReservedNotification"), type: 'success', duration: 4500})
+            // setReservationToken(response.data.reservationToken);
             nextStep();
         } catch (error) {
             // Notifier is handled by the apiClient
@@ -170,20 +174,21 @@ const GamifiedRegistrationFlow = () => {
      */
     const onFinalSubmit: SubmitHandler<FormInputs> = async (formData) => {
         if (!reservationToken) {
-            notifier.show("Journey reservation token is missing. Please go back.", "error");
+            notifier.show({message: "Journey reservation token is missing. Please go back.", type: "error"});
             return;
         }
         setIsSubmitting(true);
         try {
             const fullNameObj = { [state.language]: formData.fullName };
-            await apiClient.register({
-                fullName: fullNameObj,
-                email: formData.email,
-                password: password,
-                phoneNumber: formData.phoneNumber,
-                journeyReservationToken: reservationToken,
-            });
-            notifier.show(t('auth.registerSuccess'), 'success');
+            console.log(fullNameObj);
+            // await apiClient.register({
+            //     fullName: fullNameObj,
+            //     email: formData.email,
+            //     password: password,
+            //     phoneNumber: formData.phoneNumber,
+            //     journeyReservationToken: reservationToken,
+            // });
+            notifier.show({message: t('auth.registerSuccess'), type: 'success'});
             setIsSuccess(true);
         } catch (error) {
             console.error("Final registration failed:", error);

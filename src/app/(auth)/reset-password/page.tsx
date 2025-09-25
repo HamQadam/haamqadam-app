@@ -14,9 +14,15 @@ import Link from "next/link";
 import { useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import AuthCard, { itemVariants } from '@/components/organisms/AuthCard';
+import {useTranslator} from "@/lib/useTranslator";
+import {useNotifier} from "@/context/NotifierContext";
+import {Call} from "@/lib/apiClient";
+import {ResetPasswordAPI} from "@/config/api/authentication";
 
 const ResetPasswordPage = () => {
-    const { t, apiClient, notifier } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
+    const notifier = useNotifier();
     const searchParams = useSearchParams();
 
     const [password, setPassword] = useState('');
@@ -50,9 +56,9 @@ const ResetPasswordPage = () => {
         setIsSubmitting(true);
 
         try {
-            await apiClient.resetPassword({ token, password });
+            await Call(ResetPasswordAPI, {body: { token, password }});
             setIsSuccess(true);
-            notifier.show(t('auth.resetPasswordSuccess'), 'success');
+            notifier.show({message: t('auth.resetPasswordSuccess'), type: 'success'});
         } catch (apiError: any) {
             // The notifier will automatically show the error from apiClient,
             // but we can also set a local error state if needed.

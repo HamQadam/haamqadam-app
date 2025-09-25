@@ -1,12 +1,14 @@
 import {useEffect, useState} from "react";
 import {useAppContext} from "@/context/AppContext";
+import {useTranslator} from "@/lib/useTranslator";
 
 /**
  * @name WelcomeHeader
  * @description A personalized greeting that changes based on the time of day.
  */
 export const WelcomeHeader = ({ name }: { name: string }) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
     const [greeting, setGreeting] = useState('');
 
     useEffect(() => {

@@ -3,6 +3,7 @@ import {useAppContext} from "@/context/AppContext";
 import {motion} from "framer-motion";
 import SectionCard from "@/components/organisms/SectionCard";
 import Icon from "@/components/atoms/Icon";
+import {useTranslator} from "@/lib/useTranslator";
 
 
 /**
@@ -10,7 +11,8 @@ import Icon from "@/components/atoms/Icon";
  * @description The initial view of the Focus Hub, displaying a grid of selectable modules.
  */
 const ModuleSelector = ({ onSelectModule }: { onSelectModule: (id: FocusModuleId) => void }) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
     return (
         <motion.div
             initial={{ opacity: 0 }}

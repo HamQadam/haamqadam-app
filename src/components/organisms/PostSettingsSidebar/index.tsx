@@ -12,6 +12,7 @@ import { Post } from "@/types";
 import { themes } from "@/lib/themes";
 import Icon from "@/components/atoms/Icon";
 import Select from "@/components/atoms/Select";
+import {useTranslator} from "@/lib/useTranslator";
 
 interface PostSettingsSidebarProps {
     status: Post['status'];
@@ -22,7 +23,8 @@ interface PostSettingsSidebarProps {
 }
 
 const PostSettingsSidebar = ({ status, featuredImage, onStatusChange, onFeaturedImageChange }: PostSettingsSidebarProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
 
     return (
         <aside className="w-full lg:w-80 shrink-0 bg-card border-l border-border p-6 rounded-lg space-y-8">

@@ -8,9 +8,11 @@ import SectionCard from "@/components/organisms/SectionCard";
 import Button from '@/components/atoms/Button/Button';
 import StatusBadge from '@/components/molecules/StatusBadge';
 import { TaskListPageProps } from '@/types/tasks';
+import {useTranslator} from "@/lib/useTranslator";
 
 const TaskListPage = ({ tasks, onViewTask, onNewTask }: TaskListPageProps) => {
-    const { t, state: { language: currentLang } } = useAppContext();
+    const { state: { language: currentLang } } = useAppContext();
+    const t = useTranslator(currentLang);
     return (
         <>
             <div className="flex justify-between items-center mb-8">

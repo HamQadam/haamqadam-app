@@ -15,9 +15,11 @@ import Button from '@/components/atoms/Button/Button';
 import TaskCard, { TASK_STATUSES } from "@/components/organisms/TaskCard";
 import LoadingComponent from '@/components/organisms/LoadingComponent';
 import { TaskBoardPageProps } from '@/types/tasks';
+import {useTranslator} from "@/lib/useTranslator";
 
 const TaskBoardPage = ({ columns, isLoading, onDragEnd, onTaskClick, onNewTaskClick }: TaskBoardPageProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
 
     if (isLoading) {
         return <LoadingComponent message={t('board.loading')} />;

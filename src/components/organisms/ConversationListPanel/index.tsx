@@ -14,6 +14,7 @@ import UserAvatar from "@/components/atoms/UserAvatar";
 import Icon from "@/components/atoms/Icon";
 import Button from "@/components/atoms/Button/Button";
 import LoadingComponent from "@/components/organisms/LoadingComponent";
+import {useTranslator} from "@/lib/useTranslator";
 
 // A small, local sub-component for list items to keep the main component clean.
 const ConversationListItem = ({
@@ -54,7 +55,8 @@ const ConversationListPanel = ({
                                    onNewConversation,
                                    isLoading
                                }: ConversationListPanelProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
 
     return (
         <div className="flex flex-col h-full bg-card border-r border-border">

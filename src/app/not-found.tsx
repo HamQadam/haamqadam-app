@@ -9,6 +9,7 @@
 
 import Link from 'next/link';
 import { useAppContext } from '@/context/AppContext';
+import {useTranslator} from "@/lib/useTranslator";
 
 /**
  * Renders the 404 Not Found page.
@@ -16,7 +17,8 @@ import { useAppContext } from '@/context/AppContext';
  */
 export default function NotFound() {
     // Access the translation function from the global AppContext.
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
 
     return (
         // The `dir` attribute is removed. It will now correctly inherit the direction

@@ -11,9 +11,12 @@ import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import {usePathname, useRouter} from "next/navigation";
 import {useEffect} from "react";
+import {useTranslator} from "@/lib/useTranslator";
 
 const LandingPage = () => {
-    const { t, state: {user} } = useAppContext();
+    const { state: {user, language} } = useAppContext();
+    const t = useTranslator(language);
+
     // const [isPreLaunch, setIsPreLaunch] = useState(true);
 
     // تاریخ عرضه پلتفرم (همان تاریخ هم‌آغاز)

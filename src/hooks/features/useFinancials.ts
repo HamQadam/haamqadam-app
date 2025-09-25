@@ -1,25 +1,32 @@
-// src/hooks/features/useFinancials.ts (New File)
-
 /**
  * @file useFinancials Hook
  * @description Encapsulates all business logic for the Financials page, including
  * fetching expenses and stats, creating new expenses, and approving/rejecting them.
- * @version 1.0.0
+ * @version 2.0.0
  */
 
 import { useState, useEffect, useCallback } from 'react';
 import { useAppContext } from '@/context/AppContext';
-import { Expense, FinancialStats } from '@/types/financials';
+import {CreateExpensePayload, Expense, FinancialStats} from '@/types/financials';
+import { Call } from '@/lib/apiClient';
+import {
+    ApproveExpenseAPI,
+    CreateExpenseAPI,
+    GetBudgetsAPI,
+    ListExpensesAPI,
+    RejectExpenseAPI
+} from "@/config/api/financial";
+import {useNotifier} from "@/context/NotifierContext";
+import {useTranslator} from "@/lib/useTranslator";
 
-// This interface should align with the CreateExpenseRequest DTO in FinancialDtos.kt
-interface CreateExpensePayload {
-    description: string;
-    amount: number;
-    // contextId and contextType might be needed depending on the backend logic
-}
 
+/**
+ * A custom hook for managing financial data like expenses and budgets.
+ */
 export const useFinancials = () => {
-    const { t, apiClient, state: {activeContext}, notifier } = useAppContext();
+    const { state: { activeContext, language } } = useAppContext();
+    const t = useTranslator(language);
+    const notifier = useNotifier();
 
     // --- STATE MANAGEMENT ---
     const [expenses, setExpenses] = useState<Expense[]>([]);
@@ -36,19 +43,21 @@ export const useFinancials = () => {
         setIsLoading(true);
         setError(null);
         try {
-            // Fetch expenses and stats in parallel for better performance
+            const queryParams = { contextId: activeContext.id };
+
+            // Fetch expenses and budgets in parallel
             const [expensesResponse, budgetsResponse] = await Promise.all([
-                apiClient.listExpenses({ contextId: activeContext.id }),
-                apiClient.getBudgets({ contextId: activeContext.id }) // Assuming this endpoint gives us budget info
+                Call(ListExpensesAPI, { query: queryParams }),
+                Call(GetBudgetsAPI, { query: queryParams })
             ]);
 
-            const fetchedExpenses = expensesResponse.data as Expense[];
+            const fetchedExpenses = expensesResponse.data || [];
             setExpenses(fetchedExpenses);
 
-            // Calculate stats based on fetched data (or use data from a dedicated stats endpoint)
-            // This is a simplified calculation logic
+            // Calculate stats based on fetched data
             const totalSpent = fetchedExpenses.reduce((sum, exp) => exp.status === 'APPROVED' ? sum + exp.amount : sum, 0);
-            const totalBudget = budgetsResponse.data?.[0]?.amount || 20000000; // Mock budget
+            const totalBudget = budgetsResponse.data?.[0]?.amount || 0; // Default to 0 if no budget is found
+
             setStats({
                 totalBudget: totalBudget.toLocaleString('fa-IR'),
                 totalSpent: totalSpent.toLocaleString('fa-IR'),
@@ -56,50 +65,65 @@ export const useFinancials = () => {
             });
 
         } catch (err) {
-            setError(t('errors.fetchFinancialsFailed'));
-            notifier.show(t('errors.fetchFinancialsFailed'), 'error');
-            console.error(err);
+            const errorMessage = (err as Error).message || t('errors.fetchFinancialsFailed');
+            setError(errorMessage);
+            notifier.show({message: errorMessage, type: 'error'});
         } finally {
             setIsLoading(false);
         }
-    }, [apiClient, activeContext.id, t, notifier]);
+    }, [activeContext.id, t, notifier]);
 
     useEffect(() => {
         fetchFinancials();
     }, [fetchFinancials]);
 
     // --- ACTIONS ---
+
+    /**
+     * Updates an expense's status and handles optimistic UI updates.
+     * @param id - The ID of the expense to update.
+     * @param status - The new status ('APPROVED' or 'REJECTED').
+     */
     const updateExpenseStatus = async (id: string, status: 'APPROVED' | 'REJECTED') => {
-        // Optimistic update
-        const originalExpenses = expenses;
+        const originalExpenses = [...expenses];
         setExpenses(prev => prev.map(exp => exp.id === id ? { ...exp, status } : exp));
 
         try {
-            if (status === 'APPROVED') {
-                await apiClient.approveExpense(id);
-            } else {
-                // Assuming an `rejectExpense` method exists in apiClient
-                await apiClient.rejectExpense(id);
-            }
-            notifier.show(t('financials.updateSuccess'), 'success');
+            const descriptor = status === 'APPROVED' ? ApproveExpenseAPI : RejectExpenseAPI;
+            await Call(descriptor, { pathParams: { id } });
+            notifier.show({message: t('financials.updateSuccess'), type: 'success'});
+            // Re-fetch to get updated stats
+            await fetchFinancials();
         } catch (err) {
-            console.log(err)
             setExpenses(originalExpenses); // Revert on failure
-            notifier.show(t('errors.updateFinancialsFailed'), 'error');
+            notifier.show({message: (err as Error).message || t('errors.updateFinancialsFailed'), type: 'error'});
         }
     };
 
-    const createExpense = async (data: Omit<Expense, 'id' | 'createdAt' | 'submittedBy' | 'status'>) => {
+    /**
+     * Creates a new expense record.
+     * @param data - The core details of the expense.
+     * @returns True on success, false on failure.
+     */
+    const createExpense = async (data: Omit<Expense, 'id' | 'createdAt' | 'submittedBy' | 'status'>): Promise<boolean> => {
+        if (!activeContext.id || !activeContext.type) {
+            notifier.show({message: t('errors.invalidContext'), type: 'error'});
+            return false;
+        }
         try {
-            const payload: CreateExpensePayload = { description: data.description, amount: data.amount };
-            await apiClient.createExpense(payload);
-            notifier.show(t('financials.createSuccess'), 'success');
-            fetchFinancials(); // Refresh data after creation
-            return true; // Indicate success
+            const payload: CreateExpensePayload = {
+                description: data.description,
+                amount: data.amount,
+                contextId: activeContext.id,
+                contextType: activeContext.type,
+            };
+            await Call(CreateExpenseAPI, { body: payload });
+            notifier.show({message: t('financials.createSuccess'), type: 'success'});
+            await fetchFinancials(); // Refresh data after creation
+            return true;
         } catch (err) {
-            console.log(err)
-            notifier.show(t('errors.createFinancialsFailed'), 'error');
-            return false; // Indicate failure
+            notifier.show({message: (err as Error).message || t('errors.createFinancialsFailed'), type: 'error'});
+            return false;
         }
     };
 

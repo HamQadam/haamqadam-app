@@ -4,9 +4,12 @@ import {motion} from "framer-motion";
 import SectionCard from "@/components/organisms/SectionCard";
 import UserAvatar from "@/components/atoms/UserAvatar";
 import Button from "@/components/atoms/Button/Button";
+import {useTranslator} from "@/lib/useTranslator";
 
 const PartnershipCard = ({ partnership }: { partnership: Partnership }) => {
-    const { t, state } = useAppContext();
+    const { state } = useAppContext();
+    const t = useTranslator(state.language);
+
     const getStatusChipClass = (status: PartnershipStatus) => {
         const map = { ACTIVE: 'role-tag-success', PENDING: 'role-tag-warning', REJECTED: 'role-tag-destructive' };
         return map[status] || 'role-tag-info';

@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 import Icon from "@/components/atoms/Icon";
 import { useState } from "react";
 import Select, {SelectOption} from "@/components/atoms/Select";
+import {useTranslator} from "@/lib/useTranslator";
+import {useNotifier} from "@/context/NotifierContext";
 
 type Inputs = {
     feedbackType: string;
@@ -14,8 +16,9 @@ type Inputs = {
 };
 
 const FeedbackPage = () => {
-    const { t, apiClient, notifier } = useAppContext();
-    const { register, handleSubmit, formState: { errors }} = useForm<Inputs>();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
+    const notifier = useNotifier();    const { register, handleSubmit, formState: { errors }} = useForm<Inputs>();
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
 
@@ -30,11 +33,12 @@ const FeedbackPage = () => {
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
         setIsSubmitting(true);
         try {
-            await apiClient.submitForm({ formKey: "feedback", formData: data });
+            console.log(data)
+            // await apiClient.submitForm({ formKey: "feedback", formData: data });
             setIsSuccess(true);
         } catch (error: any) {
             console.log(error);
-            notifier.show("Failed to submit form.", "error");
+            notifier.show({message: "Failed to submit form.", type: "error"});
         } finally {
             setIsSubmitting(false);
         }

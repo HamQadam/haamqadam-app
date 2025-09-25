@@ -11,6 +11,7 @@
 import React from 'react';
 import { Theme } from "@/lib/themes";
 import { useAppContext } from "@/context/AppContext";
+import {useTranslator} from "@/lib/useTranslator";
 
 // ============================================================================
 // SECTION: Component Props Interface
@@ -55,7 +56,8 @@ const ThemePreviewCard = React.memo(({
                                          onPreview,
                                          onClearPreview
                                      }: ThemePreviewCardProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
 
     /**
      * @description Memoize the event handlers to ensure stable props for the button element,

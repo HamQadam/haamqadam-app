@@ -15,7 +15,8 @@ import UserAvatar from '@/components/atoms/UserAvatar';
 import Button from '@/components/atoms/Button/Button';
 import StatCard from '@/components/organisms/StatCard';
 import StatusBadge from '@/components/molecules/StatusBadge';
-import { Expense, FinancialStats } from '@/types/financials'; // Assuming types are defined
+import { Expense, FinancialStats } from '@/types/financials';
+import {useTranslator} from "@/lib/useTranslator"; // Assuming types are defined
 
 // --- Component Prop Types ---
 interface FinancialsPageProps {
@@ -27,7 +28,8 @@ interface FinancialsPageProps {
 }
 
 const FinancialsPage = ({ stats, expenses, onNewExpense, onApproveExpense, onRejectExpense }: FinancialsPageProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
 
     return (
         <>

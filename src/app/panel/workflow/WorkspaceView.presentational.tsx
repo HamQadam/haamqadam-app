@@ -15,6 +15,7 @@ import KeyDocumentsWidget from "@/components/organisms/KeyDocumentsWidget";
 import { MasterTimelineWidget } from "@/components/organisms/MasterTimelineWidget";
 import KanbanWidget from "@/components/organisms/KanbanWidget";
 import MyTasksWidget from "@/components/organisms/MyTasksWidget";
+import {useTranslator} from "@/lib/useTranslator";
 
 interface WorkspaceViewProps {
     projectName: string;
@@ -24,7 +25,8 @@ interface WorkspaceViewProps {
 }
 
 const WorkspaceView = ({ projectName, timelineItems, onSwitchMode, onTaskClick }: WorkspaceViewProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
 
     return (
         <div>

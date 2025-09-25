@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useAppContext } from '@/context/AppContext';
+import {useTranslator} from "@/lib/useTranslator";
 
 interface CountdownTimerProps {
     targetDate: string;
@@ -9,7 +10,8 @@ interface CountdownTimerProps {
 }
 
 const CountdownTimer = ({ targetDate, onComplete }: CountdownTimerProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
 
     const calculateTimeLeft = () => {
         const difference = +new Date(targetDate) - +new Date();

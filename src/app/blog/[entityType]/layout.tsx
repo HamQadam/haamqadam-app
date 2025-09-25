@@ -8,14 +8,16 @@
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import { useAppContext } from "@/context/AppContext";
-import Button from "@/components/atoms/Button/Button"; // Using our standard button
+import Button from "@/components/atoms/Button/Button";
+import {useTranslator} from "@/lib/useTranslator";
 
 export default function PublicEntityLayout({
                                                children,
                                            }: {
     children: React.ReactNode;
 }) {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
 
     return (
         <div>

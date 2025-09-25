@@ -17,10 +17,14 @@ import { UserResponseDTO } from '@/types/identity';
 import UserAvatar from "@/components/atoms/UserAvatar";
 import Button from "@/components/atoms/Button/Button";
 import Modal from "@/components/organisms/Modal";
+import {useTranslator} from "@/lib/useTranslator";
+import {useNotifier} from "@/context/NotifierContext";
 
 // --- Sub-components ---
 const CourseCard = ({ course, onRegisterClick, onDeregisterClick, onViewDetailsClick }: { course: CourseListResponseDTO, onRegisterClick: () => void, onDeregisterClick: () => void, onViewDetailsClick: () => void }) => {
-    const { t, state } = useAppContext();
+    const { state } = useAppContext();
+    const t = useTranslator(state.language);
+
     const currentLanguage = state.language;
 
     const getFullName = (user: UserResponseDTO) => {
@@ -77,7 +81,9 @@ const CourseCard = ({ course, onRegisterClick, onDeregisterClick, onViewDetailsC
 };
 
 const CourseDetailsModal = ({ isOpen, onClose, course }: { isOpen: boolean, onClose: () => void, course: CourseDetailResponseDTO | null }) => {
-    const { t, state } = useAppContext();
+    const { state } = useAppContext();
+    const t = useTranslator(state.language);
+
     const currentLanguage = state.language;
     if (!course) return null;
 
@@ -117,12 +123,15 @@ const CourseDetailsModal = ({ isOpen, onClose, course }: { isOpen: boolean, onCl
 
 // --- MAIN PAGE COMPONENT ---
 const CoursesPage = () => {
-    const { t, apiClient, notifier, state } = useAppContext();
+    const { state } = useAppContext();
+    const t = useTranslator(state.language);
+    const notifier = useNotifier()
+
     // const router = useRouter();
     const [courses, setCourses] = useState<CourseListResponseDTO[]>([]);
     const [activePath, setActivePath] = useState<CoursePath | 'ALL'>('ALL');
     const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
-    const [selectedCourse, setSelectedCourse] = useState<CourseDetailResponseDTO | null>(null);
+    const [selectedCourse] = useState<CourseDetailResponseDTO | null>(null);
     const [isLoading, setIsLoading] = useState(false);
 
     const coursePaths = useMemo(() => {
@@ -133,11 +142,12 @@ const CoursesPage = () => {
     const fetchCourses = async (path: CoursePath | 'ALL') => {
         setIsLoading(true);
         try {
-            const data: any = await apiClient.listCourses({ path: path !== 'ALL' ? path : undefined, page: 0, size: 50 });
-            setCourses(data.content);
+            console.log(path)
+            // const data: any = await apiClient.listCourses({ path: path !== 'ALL' ? path : undefined, page: 0, size: 50 });
+            // setCourses(data.content);
         } catch (error) {
             console.log(error)
-            notifier.show('Failed to fetch courses.', 'error');
+            notifier.show({message: 'Failed to fetch courses.', type: 'error'});
             setCourses([]);
         } finally {
             setIsLoading(false);
@@ -151,12 +161,13 @@ const CoursesPage = () => {
     const handleViewDetails = async (courseId: string) => {
         setIsLoading(true);
         try {
-            const courseDetails = await apiClient.getCourseDetails(courseId);
-            setSelectedCourse(courseDetails);
+            console.log(courseId);
+            // const courseDetails = await apiClient.getCourseDetails(courseId);
+            // setSelectedCourse(courseDetails);
             setIsDetailsModalOpen(true);
         } catch (error) {
             console.log(error)
-            notifier.show('Failed to fetch course details.', 'error');
+            notifier.show({message: 'Failed to fetch course details.', type: 'error'});
         } finally {
             setIsLoading(false);
         }
@@ -164,35 +175,37 @@ const CoursesPage = () => {
 
     const handleRegisterClick = async (courseId: string) => {
         if (!state.user) {
-            notifier.show('لطفاً ابتدا وارد حساب کاربری خود شوید.', 'info');
+            console.log(courseId);
+            notifier.show({message: 'لطفاً ابتدا وارد حساب کاربری خود شوید.', type: 'info'});
             return;
         }
         try {
-            await apiClient.registerForCourse({ courseId });
-            notifier.show(t('courses.registerForm.submitSuccess'), 'success');
+            // await apiClient.registerForCourse({ courseId });
+            notifier.show({message: t('courses.registerForm.submitSuccess'), type: 'success'});
             fetchCourses(activePath);
         } catch (error) {
             if (error?.message?.includes('already registered')) {
-                notifier.show(t('courses.registerForm.alreadyRegistered'), 'info');
+                notifier.show({message: t('courses.registerForm.alreadyRegistered'), type: 'info'});
             } else {
-                notifier.show('خطا در ثبت‌نام. لطفاً دوباره تلاش کنید.', 'error');
+                notifier.show({message: 'خطا در ثبت‌نام. لطفاً دوباره تلاش کنید.', type: 'error'});
             }
         }
     };
 
     const handleDeregisterClick = async (courseId: string) => {
         if (!state.user) {
-            notifier.show('لطفاً ابتدا وارد حساب کاربری خود شوید.', 'info');
+            console.log(courseId);
+            notifier.show({message: 'لطفاً ابتدا وارد حساب کاربری خود شوید.', type: 'info'});
             return;
         }
         try {
-            await apiClient.deregisterCourse(courseId);
-            notifier.show('شما با موفقیت از دوره خارج شدید.', 'success');
+            // await apiClient.deregisterCourse(courseId);
+            notifier.show({message: 'شما با موفقیت از دوره خارج شدید.', type: 'success'});
             // Re-fetch courses to update participant count
             fetchCourses(activePath);
         } catch (error) {
             console.log(error)
-            notifier.show('خطا در خروج از دوره. لطفاً دوباره تلاش کنید.', 'error');
+            notifier.show({message: 'خطا در خروج از دوره. لطفاً دوباره تلاش کنید.', type: 'error'});
         }
     };
 

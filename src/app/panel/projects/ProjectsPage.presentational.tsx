@@ -5,9 +5,11 @@ import { useAppContext } from "@/context/AppContext";
 import Button from '@/components/atoms/Button/Button';
 import ProjectCard from "@/components/organisms/ProjectCard";
 import { ProjectsPageProps } from '@/types/projects';
+import {useTranslator} from "@/lib/useTranslator";
 
 const ProjectsPage = ({ projects, onNewProject }: ProjectsPageProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
     return (
         <>
             <div className="flex justify-between items-center mb-8">

@@ -12,6 +12,7 @@ import { useAppContext } from "@/context/AppContext";
 import { UserSummary } from '@/types';
 import Icon from '@/components/atoms/Icon';
 import UserAvatar from '@/components/atoms/UserAvatar';
+import {useTranslator} from "@/lib/useTranslator";
 
 type AssigneeSelectorProps = {
     allMembers: UserSummary[];
@@ -20,7 +21,8 @@ type AssigneeSelectorProps = {
 };
 
 const AssigneeSelector = ({ allMembers, currentAssignee, onSelect }: AssigneeSelectorProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
     const [query, setQuery] = useState('');
 
     const filteredMembers =

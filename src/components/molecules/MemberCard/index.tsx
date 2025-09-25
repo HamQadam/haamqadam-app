@@ -8,6 +8,7 @@ import { User } from "@/types";
 import { useAppContext } from "@/context/AppContext";
 import { useInteractable } from "@/hooks/useInteractable";
 import UserAvatar from '@/components/atoms/UserAvatar';
+import {useTranslator} from "@/lib/useTranslator";
 
 interface MemberCardProps {
     member: User;
@@ -15,7 +16,8 @@ interface MemberCardProps {
 }
 
 const MemberCard = ({ member, onClick }: MemberCardProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
     const { wrapperProps } = useInteractable({
         entity: { type: 'USER', id: member.id }
     });

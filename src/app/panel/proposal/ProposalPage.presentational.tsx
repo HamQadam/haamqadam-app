@@ -15,6 +15,7 @@ import SectionCard from "@/components/organisms/SectionCard";
 import MemberCard from "@/components/molecules/MemberCard";
 import Button from "@/components/atoms/Button/Button";
 import { ProposalPageProps } from "@/types/proposal";
+import {useTranslator} from "@/lib/useTranslator";
 
 const ProposalPage = ({
                           title,
@@ -25,7 +26,8 @@ const ProposalPage = ({
                           onSelectMember,
                           onAddNewSection,
                       }: ProposalPageProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
 
     if (isLoading) {
         return <LoadingComponent message={t('proposalPage.loading')} />;

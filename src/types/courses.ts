@@ -31,3 +31,8 @@ export interface Course {
     sessions: CourseSession[];
     coverImageUrl?: string;
 }
+
+export interface CreateSessionPayload {
+    title: I18nString;
+    description: I18nString;
+}

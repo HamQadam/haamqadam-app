@@ -11,9 +11,11 @@ import SectionCard from "@/components/organisms/SectionCard";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import {useTranslator} from "@/lib/useTranslator";
 
 const HamQadamPage = () => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
 
     const features: any[] = Object.values(t('ham_qadam.features.items') || {});
 

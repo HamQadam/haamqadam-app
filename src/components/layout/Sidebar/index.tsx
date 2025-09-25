@@ -11,6 +11,7 @@ import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {motion, AnimatePresence, Variants} from 'framer-motion';
+import {useTranslator} from "@/lib/useTranslator";
 
 // --- Animation Variants (unchanged but essential) ---
 const textVariant: Variants = {
@@ -82,7 +83,8 @@ const navItems: NavItem[] = [
 
 
 export const SidebarContent = () => {
-    const { state, dispatch, t } = useAppContext();
+    const { state, dispatch } = useAppContext();
+    const t = useTranslator(state.language)
     const { isSidebarCollapsed, isMobileView } = state;
     const pathname = usePathname();
     const isRTL = t("dir") === 'rtl';
@@ -184,7 +186,9 @@ export const SidebarContent = () => {
 };
 
 const Sidebar = () => {
-    const { state, t } = useAppContext();
+    const { state } = useAppContext();
+    const t = useTranslator(state.language)
+
     const { isSidebarCollapsed } = state;
 
     return (

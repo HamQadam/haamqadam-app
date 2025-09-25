@@ -13,6 +13,7 @@ import SectionCard from "@/components/organisms/SectionCard";
 import Icon from "@/components/atoms/Icon";
 import UserAvatar from "@/components/atoms/UserAvatar";
 import { Event, UserSummary } from "@/types";
+import {useTranslator} from "@/lib/useTranslator";
 
 interface RightSidebarWidgetsProps {
     upcomingEvents: Event[];
@@ -20,7 +21,9 @@ interface RightSidebarWidgetsProps {
 }
 
 const RightSidebarWidgets = ({ upcomingEvents, leaderboard }: RightSidebarWidgetsProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
+
     return (
         <aside className="hidden lg:block">
             <div className="sticky top-24 space-y-8">

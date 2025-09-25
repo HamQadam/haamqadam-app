@@ -2,7 +2,8 @@
 import { useState } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import { Timeline } from '@/types';
-import Modal from '@/components/organisms/Modal'; // <-- ایمپورت کامپوننت بی‌نقص
+import Modal from '@/components/organisms/Modal';
+import {useTranslator} from "@/lib/useTranslator"; // <-- ایمپورت کامپوننت بی‌نقص
 
 type CreateTimelineModalProps = {
     isOpen: boolean;
@@ -11,7 +12,8 @@ type CreateTimelineModalProps = {
 };
 
 const CreateTimelineModal = ({ isOpen, onClose, onCreate }: CreateTimelineModalProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
     const [title, setTitle] = useState('');
 
     const handleSubmit = (e: React.FormEvent) => {

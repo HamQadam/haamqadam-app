@@ -5,7 +5,9 @@ import { useForm, SubmitHandler } from "react-hook-form";
 import { motion } from "framer-motion";
 import Icon from "@/components/atoms/Icon";
 import { useState } from "react";
-import Link from "next/link"; // Import Link
+import Link from "next/link";
+import {useTranslator} from "@/lib/useTranslator";
+import {useNotifier} from "@/context/NotifierContext"; // Import Link
 
 type Inputs = {
     fullName: string;
@@ -15,19 +17,21 @@ type Inputs = {
 };
 
 const HamaqazProfessionalsPage = () => {
-    const { t, apiClient, notifier } = useAppContext();
-    const { register, handleSubmit} = useForm<Inputs>();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
+    const notifier = useNotifier();    const { register, handleSubmit} = useForm<Inputs>();
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
 
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
         setIsSubmitting(true);
         try {
-            await apiClient.submitForm({ formKey: "hamaqaz-professionals", formData: data });
+            console.log(data)
+            // await apiClient.submitForm({ formKey: "hamaqaz-professionals", formData: data });
             setIsSuccess(true);
         } catch (error: any) {
             console.log(error);
-            notifier.show("Failed to submit form.", "error");
+            notifier.show({message: "Failed to submit form.", type: "error"});
         } finally {
             setIsSubmitting(false);
         }

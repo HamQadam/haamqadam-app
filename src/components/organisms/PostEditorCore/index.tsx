@@ -12,6 +12,7 @@ import { useAppContext } from "@/context/AppContext";
 import ProseEditor from '@/components/organisms/ProseEditor';
 // For a better UX, you can use a library like 'react-textarea-autosize'
 import TextareaAutosize from 'react-textarea-autosize';
+import {useTranslator} from "@/lib/useTranslator";
 
 interface PostEditorCoreProps {
     title: string;
@@ -21,7 +22,8 @@ interface PostEditorCoreProps {
 }
 
 const PostEditorCore = ({ title, content, onTitleChange, onContentChange }: PostEditorCoreProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
 
     return (
         <div className="max-w-4xl mx-auto">

@@ -5,6 +5,7 @@ import { useAppContext } from '@/context/AppContext';
 import { Partnership } from '@/types';
 import Button from '@/components/atoms/Button/Button';
 import PartnershipCard from "@/components/organisms/PartnershipCard";
+import {useTranslator} from "@/lib/useTranslator";
 
 interface PartnershipsPageProps {
     partnerships: Partnership[];
@@ -12,7 +13,9 @@ interface PartnershipsPageProps {
 }
 
 const PartnershipsPage = ({ partnerships, onNewPartnership }: PartnershipsPageProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
+
     return (
         <>
             <header className="flex justify-between items-center mb-8">

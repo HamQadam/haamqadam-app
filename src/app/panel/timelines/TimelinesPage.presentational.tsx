@@ -16,6 +16,7 @@ import Button from '@/components/atoms/Button/Button';
 import { TimelinesPageProps } from '@/types/timelines';
 import './timelines.css';
 import {MoreHorizontalIcon} from "lucide-react";
+import {useTranslator} from "@/lib/useTranslator";
 
 const TimelinesPage = ({
                            allTimelines,
@@ -25,7 +26,9 @@ const TimelinesPage = ({
                            onTimelineToggle,
                            onNewTimeline
                        }: TimelinesPageProps) => {
-    const { t, state: { language: currentLang } } = useAppContext();
+    const { state: { language: currentLang } } = useAppContext();
+    const t = useTranslator(currentLang);
+
 
     return (
         <div className="flex flex-col h-full">

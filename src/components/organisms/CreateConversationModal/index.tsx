@@ -15,7 +15,8 @@ import Icon from '@/components/atoms/Icon';
 import UserAvatar from '@/components/atoms/UserAvatar';
 import { CreateConversationModalProps } from '@/types/communication'; // Using our central types
 import { UserSummary } from '@/types';
-import Button from '@/components/atoms/Button/Button'; // Assuming our new Button is available
+import Button from '@/components/atoms/Button/Button';
+import {useTranslator} from "@/lib/useTranslator"; // Assuming our new Button is available
 
 const CreateConversationModal = ({
                                      isOpen,
@@ -24,7 +25,8 @@ const CreateConversationModal = ({
                                      users,
                                      isCreating
                                  }: CreateConversationModalProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
     const modalRef = useRef<HTMLDivElement>(null);
 
     // Close modal if user clicks outside of it

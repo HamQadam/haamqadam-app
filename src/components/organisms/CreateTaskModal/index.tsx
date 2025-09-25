@@ -12,6 +12,7 @@ import AssigneeSelector from "../../molecules/AssigneeSelector";
 import Modal from '@/components/organisms/Modal';
 import Button from '@/components/atoms/Button/Button';
 import {Task} from "@/types/tasks";
+import {useTranslator} from "@/lib/useTranslator";
 
 type CreateTaskModalProps = {
     isOpen: boolean;
@@ -26,7 +27,8 @@ const mockUsers: UserSummary[] = [
 ];
 
 const CreateTaskModal = ({ isOpen, onClose, onTaskCreate }: CreateTaskModalProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
 
     const [title, setTitle] = useState('');
     const [priority, setPriority] = useState<'LOW' | 'MEDIUM' | 'HIGH'>('MEDIUM');

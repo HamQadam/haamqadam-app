@@ -8,9 +8,16 @@ import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import AuthCard, { itemVariants } from '@/components/organisms/AuthCard';
 import SocialLogins from '@/components/organisms/SocialLogins';
+import {useTranslator} from "@/lib/useTranslator";
+import {useNotifier} from "@/context/NotifierContext";
+import {Call} from "@/lib/apiClient";
+import {RegisterAPI} from "@/config/api/authentication";
 
 const RegisterPage = () => {
-    const { t, state, apiClient, notifier } = useAppContext();
+    const { state } = useAppContext();
+    const t = useTranslator(state.language)
+    const notifier = useNotifier()
+
     const router = useRouter();
 
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -23,8 +30,8 @@ const RegisterPage = () => {
         setIsSubmitting(true);
         try {
             const fullNameObj = { [state.language]: fullName };
-            await apiClient.register({ fullName: fullNameObj, email, password });
-            notifier.show(t('auth.registerSuccess'), 'success');
+            await Call(RegisterAPI, {body: { fullName: fullNameObj, email, password }});
+            notifier.show({message: t('auth.registerSuccess'), type: 'success'});
             // Redirect to login page after successful registration
             // The user will then login and the connection flow will be handled there.
             router.push('/login');

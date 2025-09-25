@@ -6,7 +6,9 @@ import { motion } from "framer-motion";
 import Icon from "@/components/atoms/Icon";
 import { useState } from "react";
 import Link from "next/link";
-import CountdownTimer from "@/components/molecules/CountdownTimer"; // Import the timer
+import CountdownTimer from "@/components/molecules/CountdownTimer";
+import {useTranslator} from "@/lib/useTranslator";
+import {useNotifier} from "@/context/NotifierContext"; // Import the timer
 
 type Inputs = {
     fullName: string;
@@ -15,7 +17,9 @@ type Inputs = {
 };
 
 const HamaqazRegistrationPage = () => {
-    const { t, apiClient, notifier } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
+    const notifier = useNotifier();
     const { register, handleSubmit, formState: { errors } } = useForm<Inputs>();
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
@@ -28,11 +32,12 @@ const HamaqazRegistrationPage = () => {
     const onSubmit: SubmitHandler<Inputs> = async (data) => {
         setIsSubmitting(true);
         try {
-            await apiClient.submitForm({ formKey: "hamaqaz-registration", formData: data });
+            console.log(data)
+            // await apiClient.submitForm({ formKey: "hamaqaz-registration", formData: data });
             setIsSuccess(true);
         } catch (error) {
             console.log(error);
-            notifier.show("Failed to submit form.", "error");
+            notifier.show({message: "Failed to submit form.", type: "error"});
         } finally {
             setIsSubmitting(false);
         }

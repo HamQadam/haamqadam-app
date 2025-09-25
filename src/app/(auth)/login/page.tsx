@@ -9,14 +9,24 @@ import { motion } from 'framer-motion';
 import AuthCard, { itemVariants } from "@/components/organisms/AuthCard";
 import SocialLogins from "@/components/organisms/SocialLogins";
 import {User} from "@/types";
+import {useNotifier} from "@/context/NotifierContext";
+import {useTranslator} from "@/lib/useTranslator";
+import {Call} from "@/lib/apiClient";
+import {CompleteTelegramConnectionAPI, LoginAPI} from "@/config/api/authentication";
+import {GetMeAPI} from "@/config/api/identity";
 
 const LoginPage = () => {
-    const { t, dispatch, apiClient, notifier } = useAppContext();
+    const { dispatch, state: {language} } = useAppContext();
+    const t = useTranslator(language)
+    const notifier = useNotifier();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const router = useRouter();
     const searchParams = useSearchParams();
+
+
+
 
     // Check for the new connect_token from the URL
     const connectToken = searchParams.get('connect_token');
@@ -25,22 +35,22 @@ const LoginPage = () => {
         // 1. Store auth token and update app state
         localStorage.setItem('authToken', accessToken);
         dispatch({ type: 'HYDRATE_STATE', payload: { isAuthenticated: true, authToken: accessToken, user } });
-        notifier.show(t('auth.loginSuccess'), 'success');
+        notifier.show({message: t('auth.loginSuccess'), type: 'success'});
 
         // 2. Check if a telegram connection needs to be made
         if (connectToken) {
             try {
-                await apiClient.completeTelegramConnection({ tempToken: connectToken });
-                notifier.show(t('auth.telegramConnectSuccess'), 'success');
+                await Call(CompleteTelegramConnectionAPI, {body: {tempToken: connectToken}});
+                notifier.show({message: t('auth.telegramConnectSuccess'), type: 'success'});
             } catch (error) {
                 console.error("Telegram connection failed:", error);
-                // notifier.show(t('auth.errors.telegramConnectFailed'), 'error');
+                notifier.show({message: t('auth.errors.telegramConnectFailed'), type: 'error'});
             }
         }
 
         // 3. Redirect to the main panel
         router.push('/panel/home');
-    }, [apiClient, connectToken, dispatch, notifier, router, t]);
+    }, [connectToken, dispatch, notifier, router, t]);
 
     // Effect for handling OAuth2 redirect token remains the same.
     useEffect(() => {
@@ -49,35 +59,35 @@ const LoginPage = () => {
 
         if (oauthToken) {
             localStorage.setItem('authToken', oauthToken);
-            apiClient.getMe()
+            Call(GetMeAPI)
                 .then(userProfile => {
                     dispatch({ type: 'LOGIN_SUCCESS', payload: { user: userProfile.data, token: oauthToken } });
-                    notifier.show(t('auth.loginSuccess'), 'success');
+                    notifier.show({message: t('auth.loginSuccess'), type: 'success'});
                     router.replace('/panel/home');
                 })
                 .catch(err => {
                     console.error("Failed to fetch profile after OAuth login:", err);
-                    notifier.show(t('auth.networkError'), 'error');
+                    notifier.show({message: t('auth.networkError'), type: 'error'});
                     router.replace('/login');
                 });
         }
         if (error) {
-            notifier.show(t('auth.errors.oauthFailed'), 'error');
+            notifier.show({message: t('auth.errors.oauthFailed'), type: 'error'});
             router.replace('/login');
         }
-    }, [searchParams, apiClient, dispatch, notifier, router, t, handleSuccessfulLogin]);
+    }, [searchParams, dispatch, notifier, router, t, handleSuccessfulLogin]);
 
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         setIsSubmitting(true);
         try {
-            const response = await apiClient.login({ email, password });
+            const response = await Call(LoginAPI, {body: {email, password}});
             await handleSuccessfulLogin(response.accessToken, response.user);
         } catch (error) {
             console.error("Login failed:", error);
             // apiClient should show an error, but as a fallback:
-            notifier.show(t('auth.errors.invalidCredentials'), 'error');
+            notifier.show({message: t('auth.errors.invalidCredentials'), type: 'error'});
         } finally {
             setIsSubmitting(false);
         }

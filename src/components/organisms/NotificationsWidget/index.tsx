@@ -12,6 +12,7 @@ import Button from "@/components/atoms/Button/Button";
 import { motion, AnimatePresence } from "framer-motion";
 import { I18nString } from "@/types";
 import React from "react";
+import {useTranslator} from "@/lib/useTranslator";
 
 // ============================================================================
 // SECTION: Animation Variants
@@ -112,7 +113,8 @@ NotificationItem.displayName = 'NotificationItem';
  * @returns {React.ReactElement}
  */
 export const NotificationsWidget = ({ notifications, onNotificationClick, onViewAllClick, isLoading = false }: NotificationsWidgetProps) => {
-    const { t, state: { language: currentLang } } = useAppContext();
+    const { state: { language: currentLang } } = useAppContext();
+    const t = useTranslator(currentLang)
 
     const renderContent = () => {
         if (isLoading) {

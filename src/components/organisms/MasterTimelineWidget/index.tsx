@@ -16,6 +16,7 @@ import Icon from "@/components/atoms/Icon";
 import SectionCard from "@/components/organisms/SectionCard";
 import Button from "@/components/atoms/Button/Button";
 import UserAvatar from "@/components/atoms/UserAvatar";
+import {useTranslator} from "@/lib/useTranslator";
 
 // ============================================================================
 // SECTION: Rich Mock Data & Configuration
@@ -28,7 +29,8 @@ const today = new Date(2025, 8, 2);
 // ============================================================================
 export const MasterTimelineWidget = ({ items, onTaskClick }: { items: any[], onTaskClick: (task: Task) => void }) => {
     // --- FIX: Get the current text direction from the context ---
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
     const isRTL = t('dir') === 'rtl';
 
     const timelineRef = useRef<HTMLDivElement>(null);

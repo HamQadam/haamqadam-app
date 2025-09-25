@@ -15,6 +15,7 @@ import UserAvatar from '@/components/atoms/UserAvatar';
 import './TaskDetailModal.css';
 import AssigneeSelector from "@/components/molecules/AssigneeSelector";
 import {Task} from "@/types/tasks";
+import {useTranslator} from "@/lib/useTranslator";
 
 type TaskDetailModalProps = {
     task: Task | null;
@@ -32,7 +33,8 @@ type MockComment = { author: UserSummary, text: string };
 type MockAttachment = { name: string, type: 'image' | 'file', url: string };
 
 const TaskDetailModal = ({ task: initialTask, isOpen, onClose, onUpdateTask }: TaskDetailModalProps) => {
-    const { t, state: { language: currentLang, user } } = useAppContext();
+    const { state: { language: currentLang, user } } = useAppContext();
+    const t = useTranslator(currentLang)
     const modalRef = useRef<HTMLDivElement>(null);
     useOnClickOutside(modalRef, onClose);
 

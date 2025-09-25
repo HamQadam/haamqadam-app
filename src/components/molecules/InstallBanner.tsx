@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { useAppContext } from '@/context/AppContext';
 import Icon from '@/components/atoms/Icon';
 import Button from '@/components/atoms/Button/Button';
+import {useTranslator} from "@/lib/useTranslator";
 
 /**
  * @interface InstallBannerProps
@@ -25,7 +26,9 @@ interface InstallBannerProps {
  * @returns {JSX.Element} The rendered InstallBanner component.
  */
 const InstallBanner = ({ onInstall, onDismiss }: InstallBannerProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
+
 
     return (
         <motion.div

@@ -12,6 +12,7 @@ export const themes: Theme[] = [
     { id: 'monochrome', nameKey: 'themes.monochrome.name', descriptionKey: 'themes.monochrome.description', category: 'core' },
     { id: 'corporate', nameKey: 'themes.corporate.name', descriptionKey: 'themes.corporate.description', category: 'core' },
     { id: 'slate', nameKey: 'themes.slate.name', descriptionKey: 'themes.slate.description', category: 'core' },
+    // { id: 'system-default', nameKey: 'themes.systemDefault.name', descriptionKey: 'themes.systemDefault.description', category: 'core' },
 
     // --- Creative & Abstract Themes ---
     { id: 'cyberpunk', nameKey: 'themes.cyberpunk.name', descriptionKey: 'themes.cyberpunk.description', category: 'creative' },
@@ -232,6 +233,8 @@ export const themes: Theme[] = [
     { id: 'cybernetics', nameKey: 'themes.cybernetics.name', descriptionKey: 'themes.cybernetics.description', category: 'creative' },
     { id: 'fairy-grotto', nameKey: 'themes.fairyGrotto.name', descriptionKey: 'themes.fairyGrotto.description', category: 'narrative' },
     { id: 'scorching-sun', nameKey: 'themes.scorchingSun.name', descriptionKey: 'themes.scorchingSun.description', category: 'mood' },
+
+
 ];
 
 export type ThemeId = typeof themes[number]['id']

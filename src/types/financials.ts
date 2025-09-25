@@ -36,3 +36,17 @@ export interface FinancialStats {
     totalSpent: string;
     remaining: string;
 }
+
+export interface CreateExpensePayload {
+    description: string;
+    amount: number;
+    contextId: string;
+    contextType: string;
+}
+
+// A simple assumed type for budget responses
+export interface Budget {
+    id: string;
+    amount: number;
+    contextId: string;
+}

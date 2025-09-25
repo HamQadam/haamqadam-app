@@ -14,6 +14,7 @@ import Icon from '@/components/atoms/Icon';
 import { motion, AnimatePresence } from 'framer-motion';
 import React from 'react';
 import {Task} from "@/types/tasks";
+import {useTranslator} from "@/lib/useTranslator";
 
 // ============================================================================
 // SECTION: Animation Variants
@@ -94,7 +95,8 @@ interface EventItemProps {
  * @returns {React.ReactElement}
  */
 const EventItem = React.memo(({ event, onClick }: EventItemProps) => {
-    const { t, state: { language: currentLang } } = useAppContext();
+    const { state: { language: currentLang } } = useAppContext();
+    const t = useTranslator(currentLang)
 
     return (
         <motion.div
@@ -144,7 +146,8 @@ export interface MyDayWidgetProps {
  * @returns {React.ReactElement}
  */
 export const MyDayWidget = ({ tasks, events, onToggleTask, onEventClick, isLoading = false }: MyDayWidgetProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
 
     // The component no longer holds state. It computes everything from props.
     const uncompletedTasks = tasks?.filter(task => task.status !== 'DONE');

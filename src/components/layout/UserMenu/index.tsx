@@ -13,6 +13,7 @@ import { I18nString } from "@/types";
 import { motion, AnimatePresence, Variants } from 'framer-motion'; // <-- CORRECTED IMPORT
 import Link from "next/link";
 import ThemeSwitcher from "@/components/theme/ThemeSwitcher";
+import {useTranslator} from "@/lib/useTranslator";
 
 const dropdownVariants: Variants = {
     hidden: { opacity: 0, scale: 0.95, y: -10 },
@@ -34,7 +35,8 @@ const itemVariants: Variants = {
 };
 
 const UserMenu = () => {
-    const { state, dispatch, t, logout } = useAppContext();
+    const { state, dispatch, logout } = useAppContext();
+    const t = useTranslator(state.language)
     const menuRef = useRef<HTMLDivElement>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
     useOnClickOutside(menuRef, () => {

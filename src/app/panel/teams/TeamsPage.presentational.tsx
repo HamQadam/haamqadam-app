@@ -5,9 +5,11 @@ import { useAppContext } from "@/context/AppContext";
 import Button from '@/components/atoms/Button/Button';
 import TeamCard from "@/components/organisms/TeamCard";
 import { TeamsPageProps } from '@/types/teams';
+import {useTranslator} from "@/lib/useTranslator";
 
 const TeamsPage = ({ teams, onNewTeam }: TeamsPageProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
     return (
         <>
             <div className="flex justify-between items-center mb-8">

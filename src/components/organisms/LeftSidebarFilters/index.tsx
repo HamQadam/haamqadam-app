@@ -13,6 +13,7 @@ import SectionCard from "@/components/organisms/SectionCard";
 import Icon from "@/components/atoms/Icon";
 import { IconName } from "@/components/atoms/Icon";
 import { FeedFilter } from '@/types/collaboration';
+import {useTranslator} from "@/lib/useTranslator";
 
 interface LeftSidebarFiltersProps {
     activeFilter: FeedFilter;
@@ -27,7 +28,8 @@ const FILTERS: { id: FeedFilter, icon: IconName }[] = [
 ];
 
 const LeftSidebarFilters = ({ activeFilter, onFilterChange }: LeftSidebarFiltersProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
 
     return (
         <aside className="hidden lg:block">

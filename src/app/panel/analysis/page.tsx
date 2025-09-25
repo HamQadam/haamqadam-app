@@ -15,7 +15,8 @@ import { useAppContext } from "@/context/AppContext";
 import SectionCard from '@/components/organisms/SectionCard';
 import LoadingComponent from '@/components/organisms/LoadingComponent';
 import StatCard from "@/components/organisms/StatCard";
-import { AnalysisPageProps } from '@/types/analysis'; // Assuming types are in this path
+import { AnalysisPageProps } from '@/types/analysis';
+import {useTranslator} from "@/lib/useTranslator";
 
 // --- Color constants for charts, derived from CSS variables ---
 const primaryColor = `hsl(var(--primary))`;
@@ -26,7 +27,8 @@ const PIE_CHART_COLORS = [primaryColor, secondaryColor, `hsl(var(--warning))`, `
 // --- Main Page Component ---
 
 const AnalysisPage = ({ stats, performanceData, tasksByStatusData, isLoading, error }: AnalysisPageProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
 
     // --- Render states ---
     if (isLoading) {

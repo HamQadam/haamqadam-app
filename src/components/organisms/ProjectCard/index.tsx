@@ -4,9 +4,12 @@ import {useRouter} from "next/navigation";
 import {motion} from "framer-motion";
 import SectionCard from "@/components/organisms/SectionCard";
 import Button from "@/components/atoms/Button/Button";
+import {useTranslator} from "@/lib/useTranslator";
 
 const ProjectCard = ({ project }: { project: Project }) => {
-    const { setActiveContext, t } = useAppContext();
+    const { setActiveContext, state: {language} } = useAppContext();
+    const t = useTranslator(language)
+
     const router = useRouter();
 
     const handleSelectProject = () => {

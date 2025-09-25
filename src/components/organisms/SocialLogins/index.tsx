@@ -9,11 +9,13 @@ import { motion } from 'framer-motion';
 // import { FaGoogle } from "react-icons/fa"; // from Font Awesome
 import { FcGoogle } from "react-icons/fc";
 import {useEffect, useState} from "react";
+import {useTranslator} from "@/lib/useTranslator";
 // import { SiGoogle } from "react-icons/si"; // from Simple Icons
 
 
 const SocialLogins = () => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
     const pathname = usePathname();
     const isLogin = pathname.includes('/login');
     const titleKey = isLogin ? 'auth.orSignInWith' : 'auth.orSignUpWith';

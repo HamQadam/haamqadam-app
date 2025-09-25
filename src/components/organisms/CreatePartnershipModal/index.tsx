@@ -9,6 +9,7 @@ import { useAppContext } from "@/context/AppContext";
 import Modal from '@/components/organisms/Modal';
 import { Partnership } from '@/types';
 import Button from '@/components/atoms/Button/Button';
+import {useTranslator} from "@/lib/useTranslator";
 
 type CreatePartnershipModalProps = {
     isOpen: boolean;
@@ -17,7 +18,8 @@ type CreatePartnershipModalProps = {
 };
 
 const CreatePartnershipModal = ({ isOpen, onClose, onCreate }: CreatePartnershipModalProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
     const [partnerName, setPartnerName] = useState('');
     const [proposal, setProposal] = useState('');
 

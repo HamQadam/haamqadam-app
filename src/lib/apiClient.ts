@@ -1,314 +1,557 @@
+// src/lib/apiClient.ts
 /**
- * @file This file contains the API client for the Ham-Qadam application.
- * It is responsible for all communication with the backend server.
- * It dynamically creates methods for all endpoints defined in the blueprint.
- * @version 2.0.0
+ * API Client (v1)
+ *
+ * - TypeScript-first, zero UI / notifier assumptions.
+ * - Works with path params, query params, body (JSON/FormData).
+ * - Default token comes from localStorage but can be overridden per-call.
+ * - Per-service base URLs configurable.
+ * - Two usage styles:
+ *      1) descriptor-based: define API descriptors and call via client.call(descriptor, opts)
+ *      2) shortcut functions: client.GET('/users', opts)
+ * - Throws ApiError on non-2xx responses (includes status + parsed body if available).
+ *
+ * Usage examples are at the bottom of the file.
  */
 
-'use client';
+type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'HEAD' | 'OPTIONS';
 
-// --- Type Imports ---
-// import { I18nString, User } from '@/types'; // Assuming types are in src/types/index.ts
+export interface ApiClientConfig {
+    /**
+     * Map of service keys to base URLs.
+     * Example: { CORE: '/core/api/v1', AUTH: '/auth' }
+     */
+    baseUrls?: Record<string, string>;
 
-// --- Interfaces ---
+    /**
+     * Default storage key for retrieving auth token from localStorage.
+     * If set to null/undefined, no token will be automatically attached.
+     */
+    tokenStorageKey?: string | null;
 
-/**
- * Defines the contract for the notifier service used to show user-facing messages.
- * @interface Notifier
- */
-interface Notifier {
-    show: (message: string, type?: 'error' | 'success' | 'info' | 'warning', duration?: number) => void;
+    /**
+     * Default storage key for current language from localStorage.
+     * If set to null/undefined, no language will be automatically attached.
+     */
+    languageStorageKey?: string | null;
+
+    /**
+     * Default headers applied to every request (will be merged with per-request headers).
+     */
+    defaultHeaders?: Record<string, string>;
+
+    /**
+     * Optional function that transforms the final URL before fetch.
+     * Useful for proxying, debugging, or switching hosts at runtime.
+     */
+    urlTransform?: (url: string) => string | Promise<string>;
+
+    /**
+     * Optional global fetch implementation (useful for SSR testing).
+     */
+    fetchImpl?: typeof fetch;
 }
 
 /**
- * Defines the contract for the translation function.
- * @type Translator
+ * API descriptor pattern used to declare endpoints in a clean, reusable way.
+ * TReq: request body type (for POST/PUT/PATCH) or ignored for GET.
+ * TRes: expected response body type.
  */
-export type Translator = (key: string, params?: Record<string, string | number>) => string;
-
-/**
- * Defines the structure for an API endpoint's configuration.
- * @interface EndpointConfig
- */
-interface EndpointConfig {
-    service: keyof typeof BASE_URLS;
-    path: string;
-    method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
-    useQuery?: boolean; // If true, sends payload as query params even for POST/PUT
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export interface ApiDescriptor<TReq = unknown, TRes = unknown> {
+    service?: SERVICES; // optional key into baseUrls; if omitted, baseUrl must be provided in call opts
+    path: string; // e.g. '/users/:id/posts'
+    method: HttpMethod;
+    /**
+     * If true, send payload as query params (useful for some endpoints).
+     */
+    useQuery?: boolean;
+    /**
+     * Whether this endpoint expects multipart/form-data when body is FormData.
+     * If true, content-type won't be forced to application/json for FormData.
+     */
+    isFormData?: boolean;
+    /**
+     * Optional default headers for this endpoint.
+     */
+    headers?: Record<string, string>;
 }
 
-// --- Constants ---
+/**
+ * Options passed when calling an ApiDescriptor or shortcut method.
+ */
+export interface CallOptions<TReq = unknown> {
+    /**
+     * Path params replaced into descriptor.path (:id etc).
+     * Example: { id: 123, slug: 'abc' }
+     */
+    pathParams?: Record<string | number, string | number>;
+
+    /**
+     * Query params object to be serialized into URL.
+     */
+    query?: Record<string, any>;
+
+    /**
+     * Request body. If FormData is provided, it will be used as-is.
+     */
+    body?: TReq | FormData | null;
+
+    /**
+     * Additional headers for this request (merged with defaults and descriptor.headers).
+     */
+    headers?: Record<string, string>;
+
+    /**
+     * Per-call token override. If provided, used instead of tokenStorageKey.
+     * - null explicitly means "do not send any Authorization header".
+     */
+    token?: string | null;
+
+    /**
+     * Per-call language override. If provided, used instead of languageStorageKey.
+     * - null explicitly means "do not send any Accept-Language header".
+     */
+    language?: string | null;
+
+    /**
+     * Override service base URL key (uses descriptor.service by default).
+     */
+    service?: string;
+
+    /**
+     * Override base URL entirely (absolute url or path). If provided, will be used as the base.
+     */
+    baseUrl?: string;
+
+    /**
+     * If true, will not attempt to parse JSON response and will return raw Response.
+     */
+    rawResponse?: boolean;
+
+    /**
+     * Additional fetch options (mode, credentials, signal, redirect, etc).
+     */
+    fetchOptions?: Omit<RequestInit, 'method' | 'body' | 'headers'>;
+}
 
 /**
- * Base URLs for different microservices.
+ * Error thrown when API responds with a non-2xx status.
  */
-const BASE_URLS = {
-    CORE: "/core/api/v1" // Assuming a proxy is set up to point /api to the backend
-};
+export class ApiError<T = any> extends Error {
+    public status: number;
+    public body?: T | null;
+    public response?: Response;
 
-// --- API Client Factory ---
+    constructor(message: string, status: number, body?: T | null, response?: Response) {
+        super(message);
+        this.name = 'ApiError';
+        this.status = status;
+        this.body = body;
+        this.response = response;
+    }
+}
+
+
+
+
+
+// apiTypes.ts
 
 /**
- * Creates a fully-featured API client.
- * @param {Notifier} notifier - An instance of a notifier to show messages.
- * @param {Translator} t - The translation function.
- * @returns {Record<string, (...args: any[]) => Promise<any>>} The API client object.
+ * Standardized API response wrapper.
+ * Ensures all responses have a predictable shape.
  */
-export const createApiClient = (notifier: Notifier, t: Translator) => {
+export interface ApiResponse<T> {
+    isSuccess: boolean
+    data?: T
+    error?: ApiErrorBody
+}
 
-    /**
-     * A private helper function to build a query string from a parameters object.
-     * @param {Record<string, unknown>} params - The parameters to serialize.
-     * @returns {string} The generated query string (e.g., "?key=value").
-     */
-    const _buildQueryString = (params: Record<string, unknown>): string => {
-        const usp = new URLSearchParams();
-        for (const key in params) {
-            const value = params[key];
-            if (value !== undefined && value !== null) {
-                if (Array.isArray(value)) {
-                    value.forEach((v) => usp.append(key, String(v)));
-                } else {
-                    usp.append(key, String(value));
-                }
-            }
+/**
+ * Error details returned in a failed API response.
+ */
+export interface ApiErrorBody {
+    status: number
+    message: string
+    validationErrors?: Record<string, string>
+}
+
+/**
+ * Represents paginated responses, aligned with Spring Data Page<T>.
+ */
+export interface PageResponse<T> {
+    content: T[]
+    pageable: Pageable
+    totalElements: number
+    totalPages: number
+    last: boolean
+    size: number
+    number: number
+    sort: Sort
+    numberOfElements: number
+    first: boolean
+    empty: boolean
+}
+
+/**
+ * Pagination metadata.
+ */
+export interface Pageable {
+    sort: Sort
+    offset: number
+    pageNumber: number
+    pageSize: number
+    paged: boolean
+    unpaged: boolean
+}
+
+/**
+ * Sorting metadata.
+ */
+export interface Sort {
+    empty: boolean
+    sorted: boolean
+    unsorted: boolean
+}
+
+/**
+ * Shorthand type for paginated API responses.
+ * Example: ApiResponse<PageResponse<User>>
+ */
+export type PagedApiResponse<T> = ApiResponse<PageResponse<T>>
+
+
+
+
+/**
+ * Utility: build query string from object (supports arrays, nested plain objects via JSON)
+ */
+function buildQueryString(params?: Record<string, any>): string {
+    if (!params) return '';
+    const usp = new URLSearchParams();
+    for (const key of Object.keys(params)) {
+        const val = params[key];
+        if (val === undefined || val === null) continue;
+        if (Array.isArray(val)) {
+            for (const v of val) usp.append(key, String(v));
+        } else if (typeof val === 'object' && !(val instanceof Date) && !(val instanceof File)) {
+            // nested object -> JSON string
+            usp.append(key, JSON.stringify(val));
+        } else {
+            usp.append(key, String(val));
         }
-        const queryString = usp.toString();
-        return queryString ? `?${queryString}` : '';
-    };
+    }
+    const s = usp.toString();
+    return s ? `?${s}` : '';
+}
 
-    /**
-     * A private helper function to perform the actual fetch call.
-     * It handles headers, authentication, error handling, and response parsing.
-     * @param {string} url - The full URL to fetch.
-     * @param {RequestInit} options - The options for the fetch call.
-     * @returns {Promise<any>} The parsed JSON response.
-     */
-    const _call = async (url: string, options: RequestInit = {}): Promise<any> => {
-        const headers: HeadersInit = { ...options.headers };
+/**
+ * Utility: replace :param placeholders with values from pathParams.
+ * If a placeholder is missing, it will be replaced with empty string.
+ */
+function buildPath(path: string, pathParams?: Record<string | number, string | number>): string {
+    if (!pathParams) return path;
+    return path.replace(/:([a-zA-Z0-9_]+)/g, (_, name) => {
+        const val = (pathParams as any)[name];
+        return val === undefined || val === null ? '' : encodeURIComponent(String(val));
+    });
+}
 
-        // Set Content-Type if not a FormData request
-        if (!(options.body instanceof FormData) && !(headers as Record<string, string>)['Content-Type']) {
-            (headers as Record<string, string>)['Content-Type'] = 'application/json';
-        }
+/**
+ * Main API client factory.
+ * Create a single instance for the app and reuse.
+ */
+export function createApiClient(config: ApiClientConfig = {}) {
+    const baseUrls = { ...(config.baseUrls || {}) };
+    const tokenStorageKey = config.tokenStorageKey ?? 'authToken';
+    const languageStorageKey = config.languageStorageKey ?? 'language';
+    const defaultHeaders = { ...(config.defaultHeaders || {}) };
+    const fetchImpl = config.fetchImpl ?? (typeof fetch !== 'undefined' ? fetch.bind(globalThis) : undefined);
 
-        // Attach auth token if available
-        if (typeof window !== 'undefined') {
-            const currentToken = localStorage.getItem('authToken');
-            if (currentToken) {
-                (headers as Record<string, string>)['Authorization'] = `Bearer ${currentToken}`;
-            }
-            const currentLocale = localStorage.getItem('language') || 'fa';
-            if (currentLocale) {
-                (headers as Record<string, string>)['Accept-Language'] = currentLocale;
-            }
-        }
-
-        try {
-            const response = await fetch(url, { ...options, headers });
-
-            // Handle session expiry
-            if (response.status === 401) {
-                notifier.show(t('auth.sessionExpired'), 'error');
-                // In a real app, you would trigger a logout action here
-                window.location.href = '/login';
-                throw new Error('Unauthorized');
-            }
-
-            // Handle other non-successful responses
-            if (!response.ok) {
-                const errorData = await response.json().catch(() => ({ detail: response.statusText }));
-                const errorMessage = t(errorData.detail || errorData.error?.message || `HTTP error ${response.status}`)
-                notifier.show(errorMessage, 'error');
-                throw new Error(`Error from server: ${errorMessage}`);
-            }
-
-            // Handle empty responses
-            return response.status === 204 ? null : response.json();
-        } catch (error) {
-            console.error('API Call Error:', error);
-            if (error.message.startsWith('Error from server: ')) {
-                throw new Error(error.message.replace('Error from server: ', ''));
-            }
-            if ((error as Error).message !== 'Unauthorized') {
-                notifier.show(t('auth.networkError'), 'error');
-            }
-            throw error;
-        }
-    };
-
-    /**
-     * A comprehensive mapping of all API endpoints as defined in the blueprint.
-     */
-    const endpoints: Record<string, EndpointConfig> = {
-        // --- Authentication Subsystem ---
-        login: { service: 'CORE', path: '/auth/login', method: 'POST' },
-        register: { service: 'CORE', path: '/auth/register', method: 'POST' },
-        verifyEmail: { service: 'CORE', path: '/auth/verify-email', method: 'GET', useQuery: true },
-        forgotPassword: { service: 'CORE', path: '/auth/password/forgot', method: 'POST' },
-        resetPassword: { service: 'CORE', path: '/auth/password/reset', method: 'POST' },
-        reserveJourneys: { service: 'CORE', path: '/journeys/reserve', method: 'POST' },
-        domainExists: { service: 'CORE', path: '/infrastructures/domains/check/:domainName', method: 'GET' },
-
-        // [ADDED] New, simplified Telegram connection endpoints
-        /**
-         * Called by the bot to get a temp token and a connection URL for the user.
-         */
-        startTelegramConnection: { service: 'CORE', path: '/auth/telegram/connect/start', method: 'POST' },
-        /**
-         * Called by the frontend AFTER a successful user login to link the accounts.
-         */
-        completeTelegramConnection: { service: 'CORE', path: '/auth/telegram/connect/complete', method: 'POST'},
-
-        // --- Identity Subsystem ---
-        getMe: { service: 'CORE', path: '/identity/me', method: 'GET' },
-        updateMe: { service: 'CORE', path: '/identity/me', method: 'PUT' },
-        getProfile: { service: 'CORE', path: '/identity/profiles/:entityType/:handleOrId', method: 'GET' },
-        createTeam: { service: 'CORE', path: '/identity/teams', method: 'POST' },
-        getTeam: { service: 'CORE', path: '/identity/teams/:id', method: 'GET' },
-        updateTeam: { service: 'CORE', path: '/identity/teams/:id', method: 'PUT' },
-        inviteTeamMember: { service: 'CORE', path: '/identity/teams/:id/members', method: 'POST' },
-        updateTeamMember: { service: 'CORE', path: '/identity/teams/:id/members/:userId', method: 'PUT' },
-        removeTeamMember: { service: 'CORE', path: '/identity/teams/:id/members/:userId', method: 'DELETE' },
-        createOrganization: { service: 'CORE', path: '/identity/organizations', method: 'POST' },
-        getOrganization: { service: 'CORE', path: '/identity/organizations/:id', method: 'GET' },
-        listUsers: { service: 'CORE', path: '/admin/users', method: 'GET' }, // From Admin Subsystem
-
-        // --- RBAC Subsystem ---
-        listRoles: { service: 'CORE', path: '/rbac/roles', method: 'GET' },
-        assignRole: { service: 'CORE', path: '/rbac/assignments', method: 'POST' },
-        revokeRole: { service: 'CORE', path: '/rbac/assignments/:id', method: 'DELETE' },
-        createMembershipRequest: { service: 'CORE', path: '/rbac/requests', method: 'POST' },
-        listMembershipRequests: { service: 'CORE', path: '/rbac/requests', method: 'GET', useQuery: true },
-        acceptMembershipRequest: { service: 'CORE', path: '/rbac/requests/:id/accept', method: 'POST' },
-        rejectMembershipRequest: { service: 'CORE', path: '/rbac/requests/:id/reject', method: 'POST' },
-
-        // --- Content Management Subsystem ---
-        createPost: { service: 'CORE', path: '/content/posts', method: 'POST' },
-        getPosts: { service: 'CORE', path: '/content/posts', method: 'GET', useQuery: true },
-        getPost: { service: 'CORE', path: '/content/posts/:id', method: 'GET' },
-        updatePost: { service: 'CORE', path: '/content/posts/:id', method: 'PUT' },
-        deletePost: { service: 'CORE', path: '/content/posts/:id', method: 'DELETE' },
-        addComment: { service: 'CORE', path: '/content/comments', method: 'POST' },
-        getComments: { service: 'CORE', path: '/content/comments', method: 'GET', useQuery: true },
-        addReaction: { service: 'CORE', path: '/content/reactions', method: 'POST' },
-        uploadFile: { service: 'CORE', path: '/files/upload', method: 'POST' }, // isFormData will be handled in the call
-        downloadFile: { service: 'CORE', path: '/files/download/:id', method: 'GET' },
-        createTheme: { service: 'CORE', path: '/content/themes', method: 'POST' },
-        getTheme: { service: 'CORE', path: '/content/themes', method: 'GET', useQuery: true },
-
-        // --- LMS Subsystem (Courses) ---
-        listCourses: { service: 'CORE', path: '/courses', method: 'GET', useQuery: true },
-        getCourseDetails: { service: 'CORE', path: '/courses/:id', method: 'GET' },
-        submitCourse: { service: 'CORE', path: '/courses/submit', method: 'POST' },
-        registerForCourse: { service: 'CORE', path: '/courses/register', method: 'POST' },
-        deregisterCourse: { service: 'CORE', path: '/courses/:course_id/register', method: 'DELETE' },
-
-
-        // --- Workflow Subsystem ---
-        createProject: { service: 'CORE', path: '/workflow/projects', method: 'POST' },
-        getProject: { service: 'CORE', path: '/workflow/projects/:id', method: 'GET' },
-        getTasksForContext: { service: 'CORE', path: '/workflow/tasks', method: 'GET', useQuery: true },
-        createTask: { service: 'CORE', path: '/workflow/tasks', method: 'POST' },
-        updateTask: { service: 'CORE', path: '/workflow/tasks/:id', method: 'PUT' },
-        createTimeline: { service: 'CORE', path: '/workflow/timelines', method: 'POST' },
-        getTimelines: { service: 'CORE', path: '/workflow/timelines', method: 'GET', useQuery: true },
-        getAggregateTimeline: { service: 'CORE', path: '/workflow/timelines/aggregate', method: 'GET', useQuery: true },
-        addTimelineEntry: { service: 'CORE', path: '/workflow/timeline-entries', method: 'POST' },
-
-        // --- Communication Subsystem ---
-        getConversation: { service: 'CORE', path: '/communication/conversations', method: 'GET', useQuery: true },
-        getMessages: { service: 'CORE', path: '/communication/conversations/:id/messages', method: 'GET' },
-        postMessage: { service: 'CORE', path: '/communication/conversations/:id/messages', method: 'POST' },
-        createPoll: { service: 'CORE', path: '/communication/polls', method: 'POST' },
-        createQuestion: { service: 'CORE', path: '/communication/questions', method: 'POST' },
-        createEvent: { service: 'CORE', path: '/communication/events', method: 'POST' },
-        getEvents: { service: 'CORE', path: '/communication/events', method: 'GET', useQuery: true },
-
-        // --- Gamification Subsystem ---
-        giveKudos: { service: 'CORE', path: '/gamification/kudos', method: 'POST' },
-        getLeaderboard: { service: 'CORE', path: '/gamification/leaderboard', method: 'GET', useQuery: true },
-        getStory: { service: 'CORE', path: '/gamification/stories', method: 'GET', useQuery: true },
-
-        // --- Financial Subsystem ---
-        createExpense: { service: 'CORE', path: '/financials/expenses', method: 'POST' },
-        approveExpense: { service: 'CORE', path: '/financials/expenses/:id/approve', method: 'PATCH' },
-        listExpenses: { service: 'CORE', path: '/financials/expenses', method: 'GET', useQuery: true },
-        createBudget: { service: 'CORE', path: '/financials/budgets', method: 'POST' },
-        getBudgets: { service: 'CORE', path: '/financials/budgets', method: 'GET', useQuery: true },
-
-        // --- Reporting Subsystem ---
-        submitWorklog: { service: 'CORE', path: '/reporting/worklogs', method: 'POST' },
-        submitTeamPulse: { service: 'CORE', path: '/reporting/team-pulses', method: 'POST' },
-        getDashboardData: { service: 'CORE', path: '/reporting/dashboard', method: 'GET', useQuery: true },
-
-        // --- Partnership Subsystem ---
-        createPartnership: { service: 'CORE', path: '/partnerships', method: 'POST' },
-        listPartnerships: { service: 'CORE', path: '/partnerships', method: 'GET' },
-        getPartnership: { service: 'CORE', path: '/partnerships/:id', method: 'GET' },
-        acceptPartnership: { service: 'CORE', path: '/partnerships/:id/accept', method: 'POST' },
-
-        // --- Admin Subsystem ---
-        sendTelegramMessage: { service: 'CORE', path: '/admin/notify/telegram', method: 'POST' },
-        getSettings: { service: 'CORE', path: '/admin/settings', method: 'GET' },
-        updateSettings: { service: 'CORE', path: '/admin/settings', method: 'PUT' },
-
-        // --- Information ---
-        submitForm: { service: 'CORE', path: '/forms/submit', method: 'POST' },
-        getFormSubmissions: { service: 'CORE', path: '/forms/:formKey/submissions', method: 'GET' },
-
-    };
-
-    // Dynamically build the client object
-    const client: Record<string, (...args: any[]) => Promise<any>> = {};
-
-    for (const [name, config] of Object.entries(endpoints)) {
-        client[name] = (...args: any[]): Promise<any> => {
-            let path = config.path;
-            const options: RequestInit = { method: config.method };
-            let urlArgs: any[] = [];
-            let body: any = null;
-            let queryParams: Record<string, unknown> = {};
-
-            // Differentiate between path params, query params, and body
-            if (args.length > 0) {
-                const pathParamCount = (path.match(/:/g) || []).length;
-                urlArgs = args.slice(0, pathParamCount);
-                const remainingArgs = args.slice(pathParamCount);
-
-                if (config.method === 'GET' || config.method === 'DELETE' || config.useQuery) {
-                    queryParams = remainingArgs[0] || {};
-                } else {
-                    body = remainingArgs[0];
-                }
-            }
-
-
-            // Replace path parameters
-            let urlArgIndex = 0;
-            path = path.replace(/:(\w+)/g, () => String(urlArgs[urlArgIndex++]));
-
-            const serviceUrl = BASE_URLS[config.service];
-            if (!serviceUrl) {
-                const errorMsg = `Service URL for '${config.service}' is not defined.`;
-                console.error(errorMsg);
-                notifier.show(errorMsg, 'error');
-                return Promise.reject(new Error(errorMsg));
-            }
-
-            const fullUrl = `${serviceUrl}${path}${_buildQueryString(queryParams)}`;
-
-            // Set body for non-GET requests
-            if (body) {
-                if (body instanceof FormData) {
-                    options.body = body;
-                } else {
-                    options.body = JSON.stringify(body);
-                }
-            }
-            return _call(fullUrl, options);
-        };
+    if (!fetchImpl) {
+        throw new Error('No fetch implementation available. Provide fetchImpl in createApiClient for SSR or testing.');
     }
 
-    return client;
-};
+    async function resolveBaseUrl(service?: string, overrideBase?: string): Promise<string> {
+        if (overrideBase) return overrideBase;
+        if (service && baseUrls[service]) return baseUrls[service];
+        // fallback: empty string (caller must pass absolute path)
+        return '';
+    }
+
+    function getStoredToken(): string | null {
+        try {
+            if (!tokenStorageKey) return null;
+            if (typeof localStorage === 'undefined') return null;
+            return localStorage.getItem(tokenStorageKey);
+        } catch (e) {
+            console.log(e)
+            return null;
+        }
+    }
+
+    function getStoredLanguage(): string | null {
+        try {
+            if (!languageStorageKey) return null;
+            if (typeof localStorage === 'undefined') return null;
+            return localStorage.getItem(languageStorageKey);
+        } catch (e) {
+            console.log(e)
+            return null;
+        }
+    }
+
+    async function _fetch<TRes = unknown, TReq = unknown>(
+        url: string,
+        method: HttpMethod,
+        opts: CallOptions<TReq> = {},
+        descriptorHeaders?: Record<string, string>
+    ): Promise<TRes> {
+        const headers: Record<string, string> = {
+            ...defaultHeaders,
+            ...(descriptorHeaders || {}),
+            ...(opts.headers || {}),
+        };
+
+        // Don't set Content-Type if body is FormData
+        let body: BodyInit | null = null;
+        if (opts.body !== undefined && opts.body !== null) {
+            if (opts.body instanceof FormData) {
+                // browser will set boundary content-type automatically
+                body = opts.body as unknown as BodyInit;
+            } else if (typeof opts.body === 'object') {
+                body = JSON.stringify(opts.body);
+                headers['Content-Type'] = headers['Content-Type'] ?? 'application/json';
+            } else {
+                // primitive (string/number/boolean)
+                body = String(opts.body) as unknown as BodyInit;
+                headers['Content-Type'] = headers['Content-Type'] ?? 'text/plain';
+            }
+        }
+
+        // Attach Authorization header
+        if (opts.token !== undefined) {
+            // token explicitly provided (including null)
+            if (opts.token) {
+                headers['Authorization'] = `Bearer ${opts.token}`;
+            } else {
+                // opts.token === null -> explicitly no token
+                delete headers['Authorization'];
+            }
+        } else {
+            const stored = getStoredToken();
+            if (stored) headers['Authorization'] = `Bearer ${stored}`;
+        }
+
+        // Attach Language header
+        if (opts.language !== undefined) {
+            // token explicitly provided (including null)
+            if (opts.language) {
+                headers['Accept-Language'] = opts.token;
+            } else {
+                // opts.token === null -> explicitly no token
+                delete headers['Accept-Language'];
+            }
+        } else {
+            const stored = getStoredLanguage();
+            if (stored) headers['Accept-Language'] = stored;
+        }
+
+        const finalOptions: RequestInit = {
+            method,
+            headers,
+            body,
+            ...(opts.fetchOptions || {}),
+        };
+
+        // If GET/HEAD, ensure body not present
+        if (method === 'GET' || method === 'HEAD') {
+            delete finalOptions.body;
+        }
+
+        let finalUrl = url;
+        if (config.urlTransform) {
+            finalUrl = await config.urlTransform(finalUrl);
+        }
+
+        const response = await fetchImpl(finalUrl, finalOptions);
+
+        // If caller asked raw response, return it (cast)
+        if (opts.rawResponse) {
+            return (response as unknown) as TRes;
+        }
+
+        // Try parse JSON; if fails, return text
+        const contentType = response.headers.get('content-type') || '';
+        let parsedBody: any = null;
+        const isJson = contentType.includes('application/json') || contentType.includes('+json');
+
+        if (response.status === 204) parsedBody = null;
+        else {
+            try {
+                if (isJson) parsedBody = await response.json();
+                else parsedBody = await response.text();
+            } catch (e) {
+                console.log(e)
+                parsedBody = null;
+            }
+        }
+
+        if (!response.ok) {
+            const message = (parsedBody && (parsedBody.message || parsedBody.detail || JSON.stringify(parsedBody))) || response.statusText;
+            throw new ApiError(message, response.status, parsedBody, response);
+        }
+
+        return parsedBody as TRes;
+    }
+
+    /**
+     * Call an ApiDescriptor with options.
+     * Example:
+     *   await client.call<{name:string}, User>('createUser', { pathParams: { id: 1 }, body: {...} })
+     */
+    async function Call<TReq = unknown, TRes = unknown>(
+        descriptor: ApiDescriptor<TReq, TRes>,
+        opts: CallOptions<TReq> = {}
+    ): Promise<TRes> {
+        const serviceKey = opts.service ?? descriptor.service;
+        const baseUrl = await resolveBaseUrl(serviceKey, opts.baseUrl);
+        const path = buildPath(descriptor.path, opts.pathParams);
+        const qs = buildQueryString(opts.query);
+
+        // if descriptor.useQuery is true and body provided, serialize body into query (for POST/PUT requests that expect query)
+        let finalUrl = `${baseUrl}${path}${qs}`;
+
+        // If method supports body but useQuery requested, append body fields as query
+        if (descriptor.useQuery && opts.body && !(opts.body instanceof FormData)) {
+            const asObj = opts.body as Record<string, any>;
+            const extraQs = buildQueryString(asObj);
+            finalUrl = `${baseUrl}${path}${qs}${extraQs}`;
+        }
+
+        // For GET requests with body passed via opts.body and not useQuery, treat body as query
+        if ((descriptor.method === 'GET' || descriptor.method === 'DELETE') && opts.body && !(opts.body instanceof FormData)) {
+            const extraQs = buildQueryString(opts.body as Record<string, any>);
+            // remove duplicate '?' handling
+            finalUrl = `${baseUrl}${path}${qs}${extraQs}`;
+        }
+
+        return _fetch<TRes, TReq>(finalUrl, descriptor.method, opts, descriptor.headers);
+    }
+
+    // Shortcut helpers for convenience
+    async function request<TRes = unknown, TReq = unknown>(
+        method: HttpMethod,
+        pathOrUrl: string,
+        opts: CallOptions<TReq> = {}
+    ): Promise<TRes> {
+        // If pathOrUrl looks absolute (starts with http or //) use directly, else try resolve using service/baseUrl
+        let finalBase = '';
+        if (opts.baseUrl) finalBase = opts.baseUrl;
+        else if (opts.service) finalBase = await resolveBaseUrl(opts.service);
+        const builtPath = buildPath(pathOrUrl, opts.pathParams);
+        const qs = buildQueryString(opts.query);
+
+        const url = finalBase ? `${finalBase}${builtPath}${qs}` : `${builtPath}${qs}`;
+        return _fetch<TRes, TReq>(url, method, opts);
+    }
+
+    const GET = <TRes = unknown, TReq = unknown>(path: string, opts: CallOptions<TReq> = {}) => request<TRes, TReq>('GET', path, opts);
+    const POST = <TRes = unknown, TReq = unknown>(path: string, opts: CallOptions<TReq> = {}) => request<TRes, TReq>('POST', path, opts);
+    const PUT = <TRes = unknown, TReq = unknown>(path: string, opts: CallOptions<TReq> = {}) => request<TRes, TReq>('PUT', path, opts);
+    const PATCH = <TRes = unknown, TReq = unknown>(path: string, opts: CallOptions<TReq> = {}) => request<TRes, TReq>('PATCH', path, opts);
+    const DELETE = <TRes = unknown, TReq = unknown>(path: string, opts: CallOptions<TReq> = {}) => request<TRes, TReq>('DELETE', path, opts);
+
+    // Exposed API
+    return {
+        // runtime config
+        config: {
+            get baseUrls() {
+                return { ...baseUrls };
+            },
+            setBaseUrl(key: string, url: string) {
+                baseUrls[key] = url;
+            },
+            get tokenStorageKey() {
+                return tokenStorageKey;
+            },
+        },
+
+        // core functions
+        Call,
+        request,
+
+        // shortcuts
+        GET,
+        POST,
+        PUT,
+        PATCH,
+        DELETE,
+
+        // helpers & types
+        buildQueryString,
+        buildPath,
+        ApiError,
+    };
+}
+
+/* ==========================
+   Example usage
+   ==========================
+   // Create a singleton in your app bootstrap (e.g. src/lib/api.ts)
+   import { createApiClient } from './lib/apiClient';
+
+   export const api = createApiClient({
+     baseUrls: { CORE: '/core/api/v1', AUTH: '/auth' },
+     tokenStorageKey: 'authToken',
+     defaultHeaders: { 'X-App-Name': 'Ham-Qadam' }
+   });
+
+   // 1) Descriptor style (recommended for reusability)
+   const CreateUser: ApiDescriptor<{ name: string; email: string }, { id: string; name: string }> = {
+     service: 'CORE',
+     path: '/users',
+     method: 'POST'
+   };
+
+   // call it:
+   const newUser = await api.call(CreateUser, { body: { name: 'Ali', email: 'a@example.com' } });
+
+   // 2) Shortcut style:
+   const users = await api.GET<{ items: { id: string; name: string }[] }>('/users', { service: 'CORE', query: { page: 1 }});
+
+   // 3) Path params:
+   const post = await api.GET<{ id: string; title: string }>('/posts/:id', { pathParams: { id: '123' }, service: 'CORE' });
+
+   // 4) Per-call token override (e.g. call with temporary token)
+   const resp = await api.POST('/some/protected', { body: { x: 1 }, token: 'temp-token-abc' });
+
+   // 5) Explicitly call without token:
+   const publicResp = await api.GET('/public/info', { token: null });
+
+   // 6) Raw response:
+   const raw = await api.GET('/files/export', { rawResponse: true });
+
+   // optional: attach to window for quick global access (not required)
+   // (globalThis as any).api = api;
+*/
+
+export default createApiClient;
+
+export type SERVICES =
+    "CORE" |
+    "AUTH";
+
+export const api = createApiClient({
+    baseUrls: { CORE: '/core/api/v1', AUTH: '/auth/api/v1' },
+    tokenStorageKey: 'authToken',
+    defaultHeaders: { 'X-App-Name': 'Ham-Qadam' }
+});
+
+export const GET = api.GET;
+export const POST = api.POST;
+export const PUT = api.PUT;
+export const PATCH = api.PATCH;
+export const DELETE = api.DELETE;
+export const Call = api.Call;

@@ -3,7 +3,8 @@
 import { SelectHTMLAttributes, forwardRef } from "react";
 import { FieldError } from "react-hook-form";
 import { useAppContext } from "@/context/AppContext";
-import Icon from "../Icon"; // Make sure the path to your Icon component is correct
+import Icon from "../Icon";
+import {useTranslator} from "@/lib/useTranslator"; // Make sure the path to your Icon component is correct
 
 // Define the structure for each option in the select dropdown
 export type SelectOption = {
@@ -24,7 +25,8 @@ interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
  */
 const Select = forwardRef<HTMLSelectElement, SelectProps>(
     ({ label, options, error, name, ...props }, ref) => {
-        const { t } = useAppContext();
+        const { state: {language} } = useAppContext();
+        const t = useTranslator(language)
 
         return (
             <div className="w-full">

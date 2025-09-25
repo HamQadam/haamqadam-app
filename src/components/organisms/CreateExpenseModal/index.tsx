@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import Modal from '@/components/organisms/Modal';
 import Button from '@/components/atoms/Button/Button';
+import {useTranslator} from "@/lib/useTranslator";
 
 type CreateExpenseModalProps = {
     isOpen: boolean;
@@ -16,7 +17,8 @@ type CreateExpenseModalProps = {
 };
 
 const CreateExpenseModal = ({ isOpen, onClose, onCreate }: CreateExpenseModalProps) => {
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language)
     const [description, setDescription] = useState('');
     const [amount, setAmount] = useState('');
 
