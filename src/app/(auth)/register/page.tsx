@@ -36,9 +36,10 @@ const RegisterPage = () => {
             // The user will then login and the connection flow will be handled there.
             router.push('/login');
         } catch (error) {
-            console.error("Registration failed:", error);
+            console.log("Registration failed:", error);
             // The apiClient should ideally show a notifier on error.
             // If not, you can add one here:
+            notifier.show({message: JSON.parse(error.message)?.error?.message, type: 'error'});
             // notifier.show(t('auth.errors.registrationFailed'), 'error');
         } finally {
             setIsSubmitting(false);

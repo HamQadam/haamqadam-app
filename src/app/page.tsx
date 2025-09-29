@@ -83,7 +83,7 @@ const LandingPage = () => {
                     {/*)}*/}
 
                     <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <Link href="/forms/entrance" className="btn-special w-full sm:w-auto">
+                        <Link href="/forms/register" className="btn-special w-full sm:w-auto">
                             {t('landing_page.cta_start')}
                         </Link>
                         <Link href="/ham-qadam" className="btn-secondary w-full sm:w-auto flex items-center justify-center gap-2">

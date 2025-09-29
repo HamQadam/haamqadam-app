@@ -431,6 +431,8 @@ export const translations: Record<string, Translations> = {
 
             "handleTaken": "این نام قبلاً گرفته شده است.",
             "missingReservationToken": "توکن رزرو سفر یافت نشد. لطفاً به مرحله قبل بازگردید.",
+
+            "passwordTooShort": "رمز عبور باید حداقل ۸ کاراکتر باشه"
         },
 
         joinPage: {
@@ -910,6 +912,17 @@ export const translations: Record<string, Translations> = {
             "registration_not_started_desc": "زمان باقی‌مانده تا شروع ثبت‌نام:",
 
             "password": "رمز عبور",
+
+
+            "chooseInterests": "علاقه‌مندی‌هات رو انتخاب کن",
+            "chooseInterests_desc": "می‌خوای بیشتر روی کدوم زمینه‌ها تمرکز کنی؟",
+            "fillInfo": "اطلاعات تماس",
+            "fillInfo_desc": "برای ادامه ثبت‌نام اطلاعاتت رو وارد کن. شماره تماس اختیاریه، ولی یه راه ارتباط نیاز داریم.",
+            "optional": "اختیاری",
+            "interest_frontend": "فرانت‌اند",
+            "interest_backend": "بک‌اند",
+            "interest_ml": "یادگیری ماشین",
+            "interest_infra": "زیرساخت"
         },
         "ham_aghaz": {
             "title": "برنامه آموزشی هم‌آغاز",
@@ -1061,7 +1074,8 @@ export const translations: Record<string, Translations> = {
         "common": {
             "close": "بستن",
             "from": "از طرف",
-            "back": "بازگشت"
+            "back": "بازگشت",
+            "continue": "ادامه",
         },
 
         "userMenu": {
@@ -1362,7 +1376,8 @@ export const translations: Record<string, Translations> = {
             "install_description": "برای تجربه بهتر و دسترسی سریع‌تر، اپلیکیشن ما رو به صفحه اصلی اضافه کن.",
             "install_button": "نصب",
             "dismiss_button": "بستن"
-        }
+        },
+
     },
     en: {
         dir: 'ltr',
@@ -1783,6 +1798,7 @@ export const translations: Record<string, Translations> = {
             "handleTaken": "This name is already taken.",
             "missingReservationToken": "Journey reservation token is missing. Please go back.",
             "formSubmitFailed": "Form submission failed. Please try again.",
+            "passwordTooShort": "Password must be at least 8 characters"
 
         },
 
@@ -2271,6 +2287,17 @@ export const translations: Record<string, Translations> = {
             "registration_not_started_title": "Registration Has Not Started Yet",
             "registration_not_started_desc": "Time remaining until registration opens:",
             "password": "Password",
+
+
+            "chooseInterests": "Choose Your Interests",
+            "chooseInterests_desc": "Which areas are you more interested in?",
+            "fillInfo": "Contact Information",
+            "fillInfo_desc": "To complete your registration, we need some basic info. Phone number is optional but a way to reach you is important.",
+            "optional": "Optional",
+            "interest_frontend": "Frontend Development",
+            "interest_backend": "Backend Development",
+            "interest_ml": "Machine Learning",
+            "interest_infra": "Infrastructure"
         },
         "ham_aghaz": {
             "title": "Ham-Aghaz Educational Program",
@@ -2474,7 +2501,8 @@ export const translations: Record<string, Translations> = {
         "common": {
             "close": "Close",
             "from": "From",
-            "back": "Back"
+            "back": "Back",
+            "continue": "Continue",
         },
 
 
@@ -3140,7 +3168,10 @@ export const translations: Record<string, Translations> = {
             "fieldRequired": "هذا الحقل مطلوب",
             "handleTaken": "هذا الاسم محجوز بالفعل.",
             "missingReservationToken": "رمز حجز الرحلة مفقود. يرجى الرجوع.",
-            "formSubmitFailed": "فشل إرسال النموذج. يرجى المحاولة مرة أخرى."
+            "formSubmitFailed": "فشل إرسال النموذج. يرجى المحاولة مرة أخرى.",
+
+
+            "passwordTooShort": "يجب أن تكون كلمة المرور 8 أحرف على الأقل"
         },
 
         joinPage: {
@@ -3627,6 +3658,18 @@ export const translations: Record<string, Translations> = {
 
 
             "password": "كلمة المرور",
+
+
+
+            "chooseInterests": "اختر اهتماماتك",
+            "chooseInterests_desc": "ما هي المجالات التي تهتم بها أكثر؟",
+            "fillInfo": "معلومات الاتصال",
+            "fillInfo_desc": "لإكمال التسجيل، نحتاج إلى بعض المعلومات الأساسية. رقم الهاتف اختياري ولكن نحتاج إلى وسيلة للتواصل معك.",
+            "optional": "اختياري",
+            "interest_frontend": "تطوير الواجهة الأمامية",
+            "interest_backend": "تطوير الواجهة الخلفية",
+            "interest_ml": "تعلم الآلة",
+            "interest_infra": "البنية التحتية"
         },
         "ham_aghaz": {
             "title": "برنامج هم‌آغاز التعليمي",
@@ -3781,7 +3824,9 @@ export const translations: Record<string, Translations> = {
             "close": "إغلاق",
             "from": "من",
 
-            "back": "رجوع"
+            "back": "رجوع",
+            "continue": "استمرار",
+
 
         },
         "userMenu": {

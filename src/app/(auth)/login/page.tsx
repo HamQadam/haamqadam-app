@@ -130,7 +130,7 @@ const LoginPage = () => {
 
             <motion.p variants={itemVariants} className="text-center text-sm text-muted-foreground">
                 {t('auth.dontHaveAccount')}{' '}
-                <Link href="/forms/entrance" className="font-semibold hover:underline text-primary transition">
+                <Link href="/register" className="font-semibold hover:underline text-primary transition">
                     {t('auth.registerLink')}
                 </Link>
             </motion.p>

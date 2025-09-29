@@ -100,6 +100,13 @@ export const useCourses = (courseId?: string) => {
         }
     };
 
+    // Analyse
+    // Design
+    // Implementation
+    // Operation
+    // Promotion
+
+
     /**
      * Enrolls the current user in the specified course.
      * @param {string} id - The ID of the course to enroll in.

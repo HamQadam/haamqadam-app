@@ -170,11 +170,11 @@
   .role-tag {
     @apply inline-block px-3 py-1 rounded-full text-xs font-medium border;
   }
-  .role-tag-success { @apply border-success text-success bg-success/10; }   /* e.g., for Backend */
-  .role-tag-info { @apply border-info text-info bg-info/10; }         /* e.g., for Frontend */
-  .role-tag-warning { @apply border-warning text-warning bg-warning/10; }   /* e.g., for Lead */
-  .role-tag-special { @apply border-special text-special bg-special/10; } /* e.g., for Design, Bot */
-  .role-tag-destructive { @apply border-destructive text-destructive bg-destructive/10; }
+  .role-tag-success { @apply border-success text-success bg-success-foreground; }   /* e.g., for Backend */
+  .role-tag-info { @apply border-info text-info bg-info-foreground; }         /* e.g., for Frontend */
+  .role-tag-warning { @apply border-warning text-warning bg-warning-foreground; }   /* e.g., for Lead */
+  .role-tag-special { @apply border-special text-special bg-special-foreground; } /* e.g., for Design, Bot */
+  .role-tag-destructive { @apply border-destructive text-destructive bg-destructive-foreground; }
 
   /* --- Synergy Map --- */
   .synergy-column {

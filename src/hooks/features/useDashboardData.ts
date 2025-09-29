@@ -125,7 +125,7 @@ export const useDashboardData = () => {
 
     useEffect(() => {
         fetchData();
-    }, [fetchData]);
+    }, []);
 
     return {
         dashboardData,
