@@ -1,8 +1,8 @@
 /**
  * @file app/(website)/ham-qadam/page.tsx
- * @version 1.0.0
- * @description An informational page explaining the main platform, "Ham-Qadam,"
- * its vision, features, and how programs like "Ham-Aghaz" fit into it.
+ * @version 2.0.0
+ * @description The main landing page for the Ham-Qadam ecosystem.
+ * Explains the overall vision, programs (seasonal courses, real projects), and directs users to the current seasonal program (Ham-Aghaz).
  */
 "use client";
 
@@ -11,13 +11,13 @@ import SectionCard from "@/components/organisms/SectionCard";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {useTranslator} from "@/lib/useTranslator";
+import { useTranslator } from "@/lib/useTranslator";
 
 const HamQadamPage = () => {
-    const { state: {language} } = useAppContext();
-    const t = useTranslator(language)
+    const { state: { language } } = useAppContext();
+    const t = useTranslator(language);
 
-    const features: any[] = Object.values(t('ham_qadam.features.items') || {});
+    const programs: any[] = Object.values(t('ham_qadam.programs.items') || {});
 
     return (
         <div className="container mx-auto py-16 px-4">
@@ -29,7 +29,9 @@ const HamQadamPage = () => {
             >
                 <Icon name="Users" className="mx-auto h-20 w-20 text-primary mb-4" />
                 <h1 className="text-5xl font-extrabold text-foreground tracking-tight">{t('ham_qadam.title')}</h1>
-                <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground">{t('ham_qadam.subtitle')}</p>
+                <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground whitespace-pre-line">
+                    {t('ham_qadam.subtitle')}
+                </p>
             </motion.header>
 
             <motion.div
@@ -38,24 +40,24 @@ const HamQadamPage = () => {
                 transition={{ delay: 0.2 }}
                 className="max-w-4xl mx-auto space-y-16"
             >
-                {/* --- WHAT IS HAM-QADAM --- */}
+                {/* --- OUR VISION --- */}
                 <SectionCard>
-                    <h2 className="text-3xl font-bold text-center mb-4 text-foreground">{t('ham_qadam.what_is_it.title')}</h2>
+                    <h2 className="text-3xl font-bold text-center mb-4 text-foreground">{t('ham_qadam.vision.title')}</h2>
                     <p className="text-center text-card-foreground prose prose-invert max-w-none">
-                        {t('ham_qadam.what_is_it.description')}
+                        {t('ham_qadam.vision.description')}
                     </p>
                 </SectionCard>
 
-                {/* --- FEATURES --- */}
+                {/* --- OUR PROGRAMS --- */}
                 <SectionCard>
-                    <h2 className="text-3xl font-bold text-center mb-8 text-foreground">{t('ham_qadam.features.title')}</h2>
-                    <div className="grid md:grid-cols-2 gap-8">
-                        {features.map((feature, index) => (
+                    <h2 className="text-3xl font-bold text-center mb-8 text-foreground">{t('ham_qadam.programs.title')}</h2>
+                    <div className="grid md:grid-cols-1 gap-8">
+                        {programs.map((program, index) => (
                             <div key={index} className="flex items-start gap-4">
-                                <Icon name={feature.icon} className="h-8 w-8 text-primary flex-shrink-0 mt-1" />
+                                <div className="text-4xl flex-shrink-0 mt-1">{program.icon}</div>
                                 <div>
-                                    <h3 className="font-bold text-lg text-foreground">{feature.title}</h3>
-                                    <p className="text-muted-foreground mt-1">{feature.description}</p>
+                                    <h3 className="font-bold text-xl text-foreground">{program.title}</h3>
+                                    <p className="text-muted-foreground mt-1">{program.description}</p>
                                 </div>
                             </div>
                         ))}

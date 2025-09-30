@@ -883,7 +883,7 @@ export const translations: Record<string, Translations> = {
         "forms": {
             "registration_title": "فرم ثبت‌نام دوره هم‌آغاز",
             "registration_desc": "برای شروع ماجراجویی خود در دوره هم‌آغاز ثبت‌نام کنید.",
-            "professionals_title": "فرم درخواست متخصصین هم‌آغاز",
+            "professionals_title": "فرم درخواست متخصصین همقدم",
             "professionals_desc": "برای پیوستن به شبکه متخصصین ما، فرم زیر را تکمیل کنید.",
             "feedback_title": "فرم بازخورد",
             "feedback_desc": "نظرات شما به ما در بهبود پلتفرم همقدم کمک می‌کند.",
@@ -925,137 +925,130 @@ export const translations: Record<string, Translations> = {
             "interest_infra": "زیرساخت"
         },
         "ham_aghaz": {
-            "title": "برنامه آموزشی هم‌آغاز",
-            "subtitle": "هم‌آغاز، اولین برنامه آموزشی پلتفرم <a href='/ham-qadam' class='text-primary'>همقدم</a> است. اینجا با شرکت در کارگاه‌های عملی (کرش‌کورس) و همراهی منتورها، مهارت‌های لازم برای ورود به دنیای واقعی کار تیمی و پروژه‌های جدی را کسب می‌کنیم.",
-            "countdown_starts_in_title": "ثبت‌نام از ۲۰ شهریور شروع می‌شود!",
-            "countdown_starts_in_desc": "زمان باقی‌مانده تا شروع ثبت‌نام:",
-            "registration_open_title": "ثبت‌نام شروع شد!",
-            "countdown_ends_in_desc": "زمان باقی‌مانده تا پایان مهلت ثبت‌نام:",
-            "registration_closed_title": "ثبت‌نام به پایان رسید",
-            "registration_closed_desc": "از علاقه شما سپاسگزاریم. برای اطلاع از برنامه‌های آینده ما را دنبال کنید.",
-            "cta_register": "ثبت‌نام رایگان",
-            "cta_professionals": "همکاری به‌عنوان متخصص",
-            "how_it_works": {
-                "title": "ساختار یادگیری ما چطور کار می‌کنه؟",
+            "title": "هم‌آغاز: دروازه ورود به هم‌قدم",
+            "subtitle": "این برنامه، دوره فصلی فعلی و اولین قدم برای ورود به اکوسیستم <a href='/ham-qadam' class='text-primary'>هم‌قدم</a> است. در اینجا، شما از طریق دوره‌های عملی و ماژولار که توسط متخصصان در صنعت هدایت می‌شود، مهارت‌های ضروری برای پروژه‌های دنیای واقعی را کسب خواهید کرد.",
+            "cta_register": "ثبت‌نام در دوره‌ها",
+            "cta_professionals": "همکاری به عنوان متخصص",
+            "learning_paths": {
+                "title": "دوره‌های این فصل",
                 "items": {
-                    "0": {
-                        "icon": "📦",
-                        "title": "کرش کورس (دوره)",
-                        "description": "یک دوره فشرده و تک جلسه‌ای که در آن یک مهارت فنی خاص را به صورت کاملاً عملی و پروژه‌محور یاد می‌گیرید."
+                    "ai": {
+                        "title": "مقدمه‌ای بر یادگیری ماشین",
+                        "icon": "BrainCircuit",
+                        "description": "مدرسین: مهرشاد اسدی، امید امینی",
+                        "courses": {
+                            "0": { "title": "یادگیری نظارت‌شده (Supervised) با Scikit-Learn", "details": "طبقه‌بندی، رگرسیون، تنظیم دقیق، پیش‌پردازش و پایپ‌لاین‌ها." },
+                            "1": { "title": "یادگیری بدون نظارت (Unsupervised)", "details": "خوشه‌بندی داده‌ها (از K-Means تا الگوریتم‌های پیشرفته)، کاهش ابعاد (از PCA تا t-SNE)." },
+                            "2": { "title": "یادگیری نیمه‌نظارتی (Semi-Supervised)", "details": "متد Wrapper، پیش‌پردازش بدون نظارت و متدهای مبتنی بر خوشه‌بندی." },
+                            "3": { "title": "یادگیری عمیق (Deep Learning) با تمرکز بر شبکه‌های عصبی", "details": "مبانی شبکه‌های عصبی مصنوعی، معماری‌های کلیدی (MLP, CNN, RNN) و بهینه‌سازی." },
+                            "4": { "title": "یادگیری تقویتی (Reinforcement Learning) با Gymnasium", "details": "یادگیری مبتنی بر مدل، بدون مدل و استراتژی‌های پیشرفته در RL بدون مدل." },
+                            "5": { "title": "یادگیری ماشین در دنیای واقعی", "details": "کاربردها در بانکداری (تشخیص تقلب)، پزشکی (تشخیص بیماری) و کسب‌وکار (سیستم‌های پیشنهادگر)." }
+                        }
                     },
-                    "1": {
-                        "icon": "🌿",
-                        "title": "مسیر مهارت (نقشه راه)",
-                        "description": "مجموعه‌ای از کرش‌کورس‌های پیشنهادی که به شما کمک می‌کند تا در یک حوزه تخصصی، مهارت‌های کلیدی را به دست آورید."
+                    "devops": {
+                        "title": "مفاهیم سیستم‌عامل و ورود به دنیای لینوکس (LPIC-1)",
+                        "icon": "Container",
+                        "description": "مدرسین: امیرمحمد شاهمرادی، عرفان صفری",
+                        "courses": {
+                            "0": { "title": "مفاهیم اصلی سیستم‌عامل", "details": "درک اصول بنیادینی که تمام محاسبات مدرن را قدرت می‌بخشد." },
+                            "1": { "title": "مهارت‌های عملی لینوکس", "details": "ورود عمیق به محیط لینوکس، پوشش کامل سرفصل‌های LPIC-1 و فراتر از آن." }
+                        }
+                    },
+                    "web": {
+                        "title": "توسعه وب (Full-Stack)",
+                        "icon": "Globe",
+                        "description": "مدرس: مهدی قربانی",
+                        "courses": {
+                            "0": { "title": "آشنایی با ابزارهای توسعه وب (DevTools)", "details": "تسلط بر ابزارهای مرورگر برای توسعه و دیباگ کارآمد." },
+                            "1": { "title": "درک فریم‌ورک‌های مدرن وب", "details": "بررسی معماری و مزایای فریم‌ورک‌های مدرن فرانت‌اند و بک‌اند." },
+                            "2": { "title": "طراحی و پیاده‌سازی API", "details": "یادگیری طراحی، ساخت و استفاده از API‌های RESTful و GraphQL." },
+                            "3": { "title": "کار با دیتابیس‌ها و مدل‌سازی داده", "details": "مهارت‌های عملی برای طراحی دیتابیس، کوئری‌نویسی و استفاده از ORM." }
+                        }
+                    },
+                    "software_engineering": {
+                        "title": "مهندسی نرم‌افزار و سیستم",
+                        "icon": "Server",
+                        "description": "مدرس: مهدیار امیدمقدمی",
+                        "courses": {
+                            "0": { "title": "اصول طراحی سیستم‌های مقیاس‌پذیر", "details": "یادگیری مفاهیم اصلی پشت طراحی سیستم‌های نرم‌افزاری قوی و مقیاس‌پذیر." }
+                        }
+                    },
+                    "data": {
+                        "title": "مهندسی و تحلیل داده",
+                        "icon": "Database",
+                        "description": "مدرس: امیر فکاری | جزئیات دوره به‌زودی اعلام می‌شود...",
+                        "courses": {}
+                    },
+                    "product": {
+                        "title": "مدیریت محصول",
+                        "icon": "SquareKanban",
+                        "description": "مدرس: حسین نادری | جزئیات دوره به‌زودی اعلام می‌شود...",
+                        "courses": {}
+                    },
+                    "iot": {
+                        "title": "رباتیک و اینترنت اشیا (IoT)",
+                        "icon": "Bot",
+                        "description": "مدرس: پارسا مترجم‌زاده | جزئیات دوره به‌زودی اعلام می‌شود...",
+                        "courses": {}
                     }
-                }
-            },
-            "skill_paths_title": "مسیرهای مهارت و کرش‌کورس‌ها",
-            "skill_paths": {
-                "web": {
-                    "title": "توسعه وب (Full-Stack)",
-                    "icon": "Globe",
-                    "description": "ساخت کامل یک وب اپلیکیشن مدرن از صفر تا صد.",
-                    "crash_courses": {
-                        "0": { "title": "معرفی ابزارهای توسعه وب (DevTools)", "instructors": "مهدی قربانی" },
-                        "1": { "title": "آشنایی با فریمورک‌های مدرن وب", "instructors": "مهدی قربانی" },
-                        "2": { "title": "جلسه عملی: ساخت یک کامپوننت تعاملی", "instructors": "مهدی قربانی" },
-                        "3": { "title": "طراحی و پیاده‌سازی API", "instructors": "مهدی قربانی" },
-                        "4": { "title": "کار با پایگاه داده و مدل‌سازی دیتا", "instructors": "مهدی قربانی" }
-                    }
-                },
-                "ai": {
-                    "title": "هوش مصنوعی و شبکه عصبی",
-                    "icon": "BrainCircuit",
-                    "description": "ورود به دنیای یادگیری ماشین و شبکه‌های عصبی.",
-                    "crash_courses": {
-                        "0": { "title": "مقدمه‌ای بر یادگیری ماشین", "instructors": "امید امینی، مهرشاد اسدی" },
-                        "1": { "title": "پیاده‌سازی یک شبکه عصبی ساده", "instructors": "امید امینی، مهرشاد اسدی" }
-                    }
-                },
-                "software_engineering": {
-                    "title": "مهندسی نرم‌افزار و سیستم",
-                    "icon": "Server",
-                    "description": "اصول بنیادی مهندسی نرم‌افزار، طراحی سیستم و مفاهیم پایه سیستم‌عامل.",
-                    "crash_courses": {
-                        "0": { "title": "اصول طراحی سیستم‌های مقیاس‌پذیر", "instructors": "مهدیار امیدمقدمی" },
-                    }
-                },
-                "devops": {
-                    "title": "زیرساخت و DevOps",
-                    "icon": "Container",
-                    "description": "یادگیری ابزارها و فرآیندهای دواپس برای خودکارسازی و مدیریت زیرساخت.",
-                    "crash_courses": {
-                        "0": { "title": "مفاهیم پایه سیستم‌عامل لینوکس", "instructors": "امیرمحمد شاهمرادی، عرفان صفری" },
-                        "1": { "title": "آمادگی برای آزمون LPIC-1", "instructors": "امیرمحمد شاهمرادی، عرفان صفری" }
-                    }
-                },
-                "placeholder_iot": {
-                    "title": "رباتیک و اینترنت اشیاء (IoT)",
-                    "icon": "Bot",
-                    "description": "اطلاعات این مسیر به زودی تکمیل می‌شود...",
-                    "crash_courses": {}
                 }
             },
             "instructors": {
                 "title": "مدرسین و منتورها",
                 "profiles": {
-                    "0": { "name": "مهدی قربانی", "imageUrl": "https://ui-avatars.com/api/?name=mahdi&background=8b5cf6&color=fff&bold=true" },
+                    "0": { "name": "مهرشاد اسدی", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
                     "1": { "name": "امید امینی", "imageUrl": "https://ui-avatars.com/api/?name=omid&background=8b5cf6&color=fff&bold=true" },
-                    "2": { "name": "مهرشاد اسدی", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
-                    "3": { "name": "مهدیار امیدمقدمی", "imageUrl": "https://ui-avatars.com/api/?name=mahdiyar&background=8b5cf6&color=fff&bold=true" },
-                    "4": { "name": "امیرمحمد شاهمرادی", "imageUrl": "https://ui-avatars.com/api/?name=amirmohammad&background=8b5cf6&color=fff&bold=true" },
-                    "5": { "name": "عرفان صفری", "imageUrl": "https://ui-avatars.com/api/?name=erfan&background=8b5cf6&color=fff&bold=true" }
+                    "2": { "name": "امیرمحمد شاهمرادی", "imageUrl": "https://ui-avatars.com/api/?name=amirmohammad&background=8b5cf6&color=fff&bold=true" },
+                    "3": { "name": "عرفان صفری", "imageUrl": "https://ui-avatars.com/api/?name=erfan&background=8b5cf6&color=fff&bold=true" },
+                    "4": { "name": "مهدی قربانی", "imageUrl": "https://ui-avatars.com/api/?name=mahdi&background=8b5cf6&color=fff&bold=true" },
+                    "5": { "name": "مهدیار امیدمقدمی", "imageUrl": "https://ui-avatars.com/api/?name=mahdiyar&background=8b5cf6&color=fff&bold=true" },
+                    "6": { "name": "امیر فکاری", "imageUrl": "https://ui-avatars.com/api/?name=amir+fakari&background=8b5cf6&color=fff&bold=true" },
+                    "7": { "name": "حسین نادری", "imageUrl": "https://ui-avatars.com/api/?name=hossein&background=8b5cf6&color=fff&bold=true" },
+                    "8": { "name": "پارسا مترجم‌زاده", "imageUrl": "https://ui-avatars.com/api/?name=parsa&background=8b5cf6&color=fff&bold=true" }
                 }
             },
             "faq": {
                 "title": "سوالات متداول",
                 "items": {
-                    "0": { "q": "نحوه برگزاری جلسات چگونه است؟", "a": "کرش‌کورس‌ها به صورت مجازی و آنلاین (عمدتاً در بستر گوگل میت) برگزار می‌شوند و ممکن است ضبط شوند. در صورت امکان، دورهمی‌ها و جلسات حضوری نیز خواهیم داشت." },
-                    "1": { "q": "مدت زمان هر کرش‌کورس چقدر است؟", "a": "مدت زمان هر کارگاه متغیر است. بسته به موضوع و محتوا، یک جلسه می‌تواند از ۴۵ دقیقه تا ۳ ساعت طول بکشد." },
-                    "2": { "q": "آیا در پایان گواهی داده می‌شود؟", "a": "ما مدرک رسمی ارائه نمی‌دهیم، اما یک گواهی نمادین به عنوان یادبود به شرکت‌کنندگان فعال اهدا خواهد شد. هدف اصلی، کسب مهارت عملی و ساختن یک رزومه واقعی است." },
-                    "3": { "q": "آیا امکان ورود به تیم‌های همقدم وجود دارد؟", "a": "بله! برنامه هم‌آغاز یکی از بهترین راه‌ها برای ورود به تیم‌های مختلف در پلتفرم <a href='/ham-qadam' class='text-primary'>همقدم</a> است. افراد فعال و مستعد، فرصت همکاری در پروژه‌های واقعی را پیدا خواهند کرد." },
-                    "4": { "q": "پشتیبانی به چه صورت است؟", "a": "پشتیبانی از طریق ارتباط مستقیم با مدرسین و منتورها و همچنین از طریق امکانات کامیونیتی در پلتفرم اصلی <a href='/ham-qadam' class='text-primary'>همقدم</a> انجام خواهد شد." }
+                    "0": { "q": "جلسات چگونه برگزار می‌شوند؟", "a": "دوره‌ها به صورت مجازی و آنلاین (عمدتاً در Google Meet) برگزار شده و ممکن است ضبط شوند. در صورت امکان، جلسات و دیدارهای حضوری نیز ترتیب خواهیم داد." },
+                    "1": { "q": "هر ماژول دوره چقدر طول می‌کشد؟", "a": "مدت زمان هر ماژول متفاوت است. بسته به موضوع، یک جلسه می‌تواند از ۴۵ دقیقه تا ۳ ساعت طول بکشد." },
+                    "2": { "q": "آیا مدرکی ارائه می‌شود؟", "a": "ما مدرک رسمی ارائه نمی‌دهیم. هدف اصلی کسب مهارت‌های عملی و ساخت یک رزومه واقعی است. ممکن است گواهی شرکت در دوره به صورت نمادین به شرکت‌کنندگان فعال اهدا شود." },
+                    "3": { "q": "آیا پس از این برنامه می‌توانم به تیم‌های پروژه هم‌قدم بپیوندم؟", "a": "بله! برنامه هم‌آغاز مسیر اصلی برای پیوستن به تیم‌های مختلف پروژه در پلتفرم <a href='/ham-qadam' class='text-primary'>هم‌قدم</a> است. از افراد فعال و ماهر برای همکاری در پروژه‌های واقعی دعوت خواهد شد." },
+                    "4": { "q": "پشتیبانی چگونه ارائه می‌شود؟", "a": "پشتیبانی از طریق ارتباط مستقیم با مدرسین و منتورها و همچنین از طریق امکانات کامیونیتی در پلتفرم اصلی <a href='/ham-qadam' class='text-primary'>هم‌قدم</a> ارائه خواهد شد." }
                 }
             }
         },
-
         "ham_qadam": {
-            "title": "همقدم: پلتفرم رشد و همکاری",
-            "subtitle": "فضایی برای یادگیری، ساختن و رشد کردن در کنار هم. همقدم، یک کامیونیتی برای متخصصان و علاقه‌مندان حوزه تکنولوژی است.",
-            "what_is_it": {
-                "title": "همقدم چیست؟",
-                "description": "همقدم یک اکوسیستم آنلاین است که افراد را برای کار روی پروژه‌های واقعی و معنادار گرد هم می‌آورد. ما باور داریم که بهترین راه یادگیری، ساختن است. در اینجا تیم‌های مختلف روی پروژه‌های گوناگون کار می‌کنند، دانش خود را به اشتراک می‌گذارند و از طریق برنامه‌هایی مانند «هم‌آغاز»، به رشد اعضای جدید کمک می‌کنند. همقدم بستری برای مدیریت پروژه‌ها، برگزاری دوره‌های آموزشی و ایجاد یک شبکه حرفه‌ای قدرتمند است."
+            "title": "هم‌قدم: بستری برای رشد و همکاری",
+            "subtitle": "مسیرت رو تنها پیش نرو،\nهمقدم در کشف، ساخت و حرکت در مسیر تخصصی.",
+            "vision": {
+                "title": "هم‌قدم چیست؟",
+                "description": "ما در هم‌قدم با طراحی و پیشبرد مسیرهای یادگیری در حوزه‌هایی چون Front-end، Back-end، DevOps، Machine Learning و Robotics به رشد تدریجی و کاربردی همدیگه کمک می‌کنیم. اینجا یک اکوسیستم آنلاین است که افراد را برای کار روی پروژه‌های واقعی و معنادار گرد هم می‌آورد، زیرا باور داریم بهترین راه یادگیری، ساختن است."
             },
-            "features": {
-                "title": "در همقدم چه کارهایی می‌توانید انجام دهید؟",
+            "programs": {
+                "title": "برنامه‌های ما",
                 "items": {
                     "0": {
-                        "icon": "School",
-                        "title": "شرکت در برنامه‌های آموزشی",
-                        "description": "در کارگاه‌ها و برنامه‌هایی مثل «هم‌آغاز» شرکت کنید تا مهارت‌های جدیدی یاد بگیرید و برای ورود به تیم‌ها آماده شوید."
+                        "icon": "🔹",
+                        "title": "دوره‌های فصلی (حضوری و آنلاین)",
+                        "description": "هر فصل، دوره‌هایی با ساختار ماژولار و موضوعات مفهومی برگزار می‌کنیم که مسیرهای تخصصی و مهارتی را شکل می‌دهند."
                     },
                     "1": {
-                        "icon": "Briefcase",
-                        "title": "عضویت در تیم‌های پروژه",
-                        "description": "به تیم‌های فعال ما بپیوندید و در توسعه پروژه‌های واقعی مشارکت کنید تا تجربه کاری ارزشمندی کسب کنید."
+                        "icon": "🔹",
+                        "title": "پروژه‌های واقعی با استک‌های متنوع",
+                        "description": "پروژه‌هایی با تکنولوژی‌ها و ایده‌های مختلف تعریف می‌کنیم تا شرکت‌کنندگان تجربه عملی و تیمی کسب کنند."
                     },
                     "2": {
-                        "icon": "Lightbulb",
-                        "title": "همکاری و اشتراک دانش",
-                        "description": "به عنوان منتور، مدرس یا متخصص، دانش و تجربه خود را با دیگران به اشتراک بگذارید و در رشد کامیونیتی سهیم باشید."
-                    },
-                    "3": {
-                        "icon": "Network",
-                        "title": "شبکه‌سازی و ارتباطات",
-                        "description": "با افراد متخصص در حوزه‌های مختلف آشنا شوید، ارتباط برقرار کنید و از یکدیگر یاد بگیرید."
+                        "icon": "🔹",
+                        "title": "زیرساخت و ابزار برای تیم‌ها",
+                        "description": "امکان مدیریت پروژه، تیم‌سازی و پیگیری مسیر شخصی از طریق ابزارها و اپلیکیشن اختصاصی هم‌قدم فراهم است."
                     }
                 }
             },
             "cta": {
-                "title": "به ما بپیوندید",
-                "description": "بهترین نقطه برای شروع ماجراجویی شما در همقدم، شرکت در برنامه «هم‌آغاز» است. آماده‌اید؟",
-                "button": "مشاهده برنامه هم‌آغاز"
+                "title": "آماده پیوستن به ما هستی؟",
+                "description": "بهترین نقطه شروع برای ماجراجویی تو در هم‌قدم، شرکت در برنامه فصلی فعلی ما یعنی «هم‌آغاز» است.",
+                "button": "مشاهده برنامه فعلی"
             }
         },
 
@@ -2259,7 +2252,7 @@ export const translations: Record<string, Translations> = {
         "forms": {
             "registration_title": "Ham-Aghaz Registration Form",
             "registration_desc": "Register to start your adventure in the Ham-Aghaz course.",
-            "professionals_title": "Ham-Aghaz Professionals Application",
+            "professionals_title": "Ham-Qadam Professionals Application",
             "professionals_desc": "Complete the form below to join our network of professionals.",
             "feedback_title": "Feedback Form",
             "feedback_desc": "Your feedback helps us improve the Ham-Qadam platform.",
@@ -2300,97 +2293,96 @@ export const translations: Record<string, Translations> = {
             "interest_infra": "Infrastructure"
         },
         "ham_aghaz": {
-            "title": "Ham-Aghaz Educational Program",
-            "subtitle": "Ham-Aghaz is the first educational program from the <a href='/ham-qadam' class='text-primary'>Ham-Qadam</a> platform. Here, by participating in hands-on workshops (crash courses) and with the guidance of mentors, we gain the necessary skills to enter the real world of teamwork and serious projects.",
-            "countdown_starts_in_title": "Registration opens on September 11th!",
-            "countdown_starts_in_desc": "Time remaining until registration opens:",
-            "registration_open_title": "Registration is Now Open!",
-            "countdown_ends_in_desc": "Time remaining until registration closes:",
-            "registration_closed_title": "Registration Has Closed",
-            "registration_closed_desc": "Thank you for your interest. Follow us for information on future programs.",
-            "cta_register": "Register for Free",
+            "title": "Ham-Aghaz: The Gateway to Ham-Qadam",
+            "subtitle": "This is the current seasonal program and the first step to joining the <a href='/ham-qadam' class='text-primary'>Ham-Qadam</a> ecosystem. Here, you'll gain the essential skills for real-world projects through hands-on, modular courses led by industry experts.",
+            "cta_register": "Register for Courses",
             "cta_professionals": "Collaborate as a Professional",
-            "how_it_works": {
-                "title": "How Does Our Learning Structure Work?",
+            "learning_paths": {
+                "title": "Current Season's Courses",
                 "items": {
-                    "0": {
-                        "icon": "📦",
-                        "title": "Crash Course (Workshop)",
-                        "description": "A single-session, intensive workshop where you learn a specific technical skill in a completely practical and project-based manner."
+                    "ai": {
+                        "title": "Introduction to Machine Learning",
+                        "icon": "BrainCircuit",
+                        "description": "Instructors: Mehrshad Asadi, Omid Amini",
+                        "courses": {
+                            "0": { "title": "Supervised Learning with Scikit-Learn", "details": "Classification, Regression, Fine-Tuning, Preprocessing, and Pipelines." },
+                            "1": { "title": "Unsupervised Learning", "details": "Data Clustering (K-Means to advanced), Dimensionality Reduction (PCA to t-SNE)." },
+                            "2": { "title": "Semi-Supervised Learning", "details": "Wrapper Method, Unsupervised Preprocessing, and Clustering-Based Methods." },
+                            "3": { "title": "Deep Learning with a Focus on Neural Networks", "details": "Fundamentals of ANNs, key architectures (MLP, CNN, RNN), and optimization." },
+                            "4": { "title": "Reinforcement Learning with Gymnasium", "details": "Model-Based, Model-Free, and advanced strategies in Model-Free RL." },
+                            "5": { "title": "Machine Learning in the Real World", "details": "Applications in banking (fraud detection), medicine (diagnosis), and business (recommender systems)." }
+                        }
                     },
-                    "1": {
-                        "icon": "🌿",
-                        "title": "Skill Path (Roadmap)",
-                        "description": "A curated set of crash courses that helps you acquire key skills in a specialized field."
+                    "devops": {
+                        "title": "Operating System Concepts & The World of Linux (LPIC-1)",
+                        "icon": "Container",
+                        "description": "Instructors: Amirmohammad Shahmoradi, Erfan Safari",
+                        "courses": {
+                            "0": { "title": "Core Operating System Concepts", "details": "Understanding the fundamentals that power all modern computing." },
+                            "1": { "title": "Practical Linux Skills", "details": "A deep dive into the Linux environment, covering the full LPIC-1 curriculum and beyond." }
+                        }
+                    },
+                    "web": {
+                        "title": "Web Development (Full-Stack)",
+                        "icon": "Globe",
+                        "description": "Instructor: Mahdi Ghorbani",
+                        "courses": {
+                            "0": { "title": "Intro to Web Development Tools (DevTools)", "details": "Mastering browser tools for efficient development and debugging." },
+                            "1": { "title": "Understanding Modern Web Frameworks", "details": "Exploring the architecture and benefits of modern frontend and backend frameworks." },
+                            "2": { "title": "API Design and Implementation", "details": "Learning to design, build, and consume RESTful and GraphQL APIs." },
+                            "3": { "title": "Working with Databases and Data Modeling", "details": "Practical skills for database design, querying, and ORM usage." }
+                        }
+                    },
+                    "software_engineering": {
+                        "title": "Software & System Engineering",
+                        "icon": "Server",
+                        "description": "Instructor: Mahdiyar Omidmoghadami",
+                        "courses": {
+                            "0": { "title": "Principles of Scalable System Design", "details": "Learn the core concepts behind designing robust and scalable software systems." }
+                        }
+                    },
+                    "data": {
+                        "title": "Data Engineering & Analytics",
+                        "icon": "Database",
+                        "description": "Instructor: Amir Fakari | Course details coming soon...",
+                        "courses": {}
+                    },
+                    "product": {
+                        "title": "Product Management",
+                        "icon": "SquareKanban",
+                        "description": "Instructor: Hossein Naderi | Course details coming soon...",
+                        "courses": {}
+                    },
+                    "iot": {
+                        "title": "Robotics & Internet of Things (IoT)",
+                        "icon": "Bot",
+                        "description": "Instructor: Parsa Motarjemzadeh | Course details coming soon...",
+                        "courses": {}
                     }
-                }
-            },
-            "skill_paths_title": "Skill Paths & Crash Courses",
-            "skill_paths": {
-                "web": {
-                    "title": "Web Development (Full-Stack)",
-                    "icon": "Globe",
-                    "description": "Building a modern web application from scratch.",
-                    "crash_courses": {
-                        "0": { "title": "Intro to Web Development Tools (DevTools)", "instructors": "Mahdi Ghorbani" },
-                        "1": { "title": "Understanding Modern Web Frameworks", "instructors": "Mahdi Ghorbani" },
-                        "2": { "title": "Hands-on Session: Building an Interactive Component", "instructors": "Mahdi Ghorbani" },
-                        "3": { "title": "API Design and Implementation", "instructors": "Mahdi Ghorbani" },
-                        "4": { "title": "Working with Databases and Data Modeling", "instructors": "Mahdi Ghorbani" }
-                    }
-                },
-                "ai": {
-                    "title": "Artificial Intelligence & Neural Networks",
-                    "icon": "BrainCircuit",
-                    "description": "Enter the world of machine learning and neural networks.",
-                    "crash_courses": {
-                        "0": { "title": "Introduction to Machine Learning", "instructors": "Omid Amini, Mehrshad Asadi" },
-                        "1": { "title": "Implementing a Simple Neural Network", "instructors": "Omid Amini, Mehrshad Asadi" }
-                    }
-                },
-                "software_engineering": {
-                    "title": "Software & System Engineering",
-                    "icon": "Server",
-                    "description": "Fundamental principles of software engineering, system design, and core OS concepts.",
-                    "crash_courses": {
-                        "0": { "title": "Principles of Scalable System Design", "instructors": "Mahdiyar Omidmoghadami" },
-                    }
-                },
-                "devops": {
-                    "title": "Infrastructure & DevOps",
-                    "icon": "Container",
-                    "description": "Learning DevOps tools and processes for infrastructure automation and management.",
-                    "crash_courses": {
-                        "0": { "title": "Linux Operating System Fundamentals", "instructors": "Amirmohammad Shahmoradi, Erfan Safari" },
-                        "1": { "title": "Preparation for the LPIC-1 Exam", "instructors": "Amirmohammad Shahmoradi, Erfan Safari" }
-                    }
-                },
-                "placeholder_iot": {
-                    "title": "Robotics & Internet of Things (IoT)",
-                    "icon": "Bot",
-                    "description": "Information for this path will be completed soon...",
-                    "crash_courses": {}
                 }
             },
             "instructors": {
                 "title": "Instructors & Mentors",
                 "profiles": {
-                    "0": { "name": "Mahdi Ghorbani", "imageUrl": "https://ui-avatars.com/api/?name=mahdi&background=8b5cf6&color=fff&bold=true" },
+                    "0": { "name": "Mehrshad Asadi", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
                     "1": { "name": "Omid Amini", "imageUrl": "https://ui-avatars.com/api/?name=omid&background=8b5cf6&color=fff&bold=true" },
-                    "2": { "name": "Mehrshad Asadi", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
-                    "3": { "name": "Mahdiyar Omidmoghadami", "imageUrl": "https://ui-avatars.com/api/?name=mahdiyar&background=8b5cf6&color=fff&bold=true" },
-                    "4": { "name": "Amirmohammad Shahmoradi", "imageUrl": "https://ui-avatars.com/api/?name=amirmohammad&background=8b5cf6&color=fff&bold=true" },
-                    "5": { "name": "Erfan Safari", "imageUrl": "https://ui-avatars.com/api/?name=erfan&background=8b5cf6&color=fff&bold=true" }
+                    "2": { "name": "Amirmohammad Shahmoradi", "imageUrl": "https://ui-avatars.com/api/?name=amirmohammad&background=8b5cf6&color=fff&bold=true" },
+                    "3": { "name": "Erfan Safari", "imageUrl": "https://ui-avatars.com/api/?name=erfan&background=8b5cf6&color=fff&bold=true" },
+                    "4": { "name": "Mahdi Ghorbani", "imageUrl": "https://ui-avatars.com/api/?name=mahdi&background=8b5cf6&color=fff&bold=true" },
+                    "5": { "name": "Mahdiyar Omidmoghadami", "imageUrl": "https://ui-avatars.com/api/?name=mahdiyar&background=8b5cf6&color=fff&bold=true" },
+                    "6": { "name": "Amir Fakari", "imageUrl": "https://ui-avatars.com/api/?name=amir+fakari&background=8b5cf6&color=fff&bold=true" },
+                    "7": { "name": "Hossein Naderi", "imageUrl": "https://ui-avatars.com/api/?name=hossein&background=8b5cf6&color=fff&bold=true" },
+                    "8": { "name": "Parsa Motarjemzadeh", "imageUrl": "https://ui-avatars.com/api/?name=parsa&background=8b5cf6&color=fff&bold=true" }
                 }
             },
             "faq": {
                 "title": "Frequently Asked Questions",
                 "items": {
-                    "0": { "q": "How are the sessions conducted?", "a": "Crash courses are held virtually and online (mostly on Google Meet) and may be recorded. If possible, we will also have in-person meetups and sessions." },
-                    "1": { "q": "How long is each crash course?", "a": "The duration of each workshop varies. Depending on the topic and content, a session can last from 45 minutes to 3 hours." },
-                    "2": { "q": "Is a certificate provided at the end?", "a": "We do not provide an official certificate, but a symbolic certificate of participation will be awarded to active attendees. The main goal is to gain practical skills and build a real resume." },
-                    "3": { "q": "Is it possible to join the Ham-Qadam teams?", "a": "Yes! The Ham-Aghaz program is one of the best ways to join the various teams on the <a href='/ham-qadam' class='text-primary'>Ham-Qadam</a> platform. Active and talented individuals will have the opportunity to collaborate on real projects." },
-                    "4": { "q": "How is support provided?", "a": "Support will be provided through direct communication with instructors and mentors, as well as through the community features on the main <a href='/ham-qadam' class='text-primary'>Ham-Qadam</a> platform." }
+                    "0": { "q": "How are the sessions conducted?", "a": "Courses are held virtually and online (mostly on Google Meet) and may be recorded. Whenever possible, we will also organize in-person meetups and sessions." },
+                    "1": { "q": "How long is each course module?", "a": "The duration of each module varies. Depending on the topic, a session can last from 45 minutes to 3 hours." },
+                    "2": { "q": "Is a certificate provided?", "a": "We do not provide an official certificate. The main goal is to gain practical skills and build a real portfolio for your resume. A symbolic certificate of participation may be awarded to active attendees." },
+                    "3": { "q": "Can I join the Ham-Qadam project teams after this program?", "a": "Yes! The Ham-Aghaz program is the primary pathway to joining the various project teams on the <a href='/ham-qadam' class='text-primary'>Ham-Qadam</a> platform. Active and skilled individuals will be invited to collaborate on real projects." },
+                    "4": { "q": "How is support provided?", "a": "Support is provided through direct communication with instructors and mentors, as well as through the community features on the main <a href='/ham-qadam' class='text-primary'>Ham-Qadam</a> platform." }
                 }
             }
         },
@@ -2432,6 +2424,12 @@ export const translations: Record<string, Translations> = {
                 "button": "View the Ham-Aghaz Program"
             }
         },
+
+
+
+
+
+
 
         "landing_page": {
             "headline": "The Integrated Platform for Project Management and Development",
@@ -3628,7 +3626,7 @@ export const translations: Record<string, Translations> = {
         "forms": {
             "registration_title": "نموذج التسجيل في دورة هم‌آغاز",
             "registration_desc": "سجّل الآن لبدء مغامرتك في دورة هم‌آغاز.",
-            "professionals_title": "طلب انضمام المحترفين في هم‌آغاز",
+            "professionals_title": "طلب انضمام المحترفين في همقدم",
             "professionals_desc": " للانضمام إلى شبكة المحترفين لدينا، يرجى تعبئة النموذج أدناه.",
             "feedback_title": "نموذج الملاحظات",
             "feedback_desc": "تساعدنا ملاحظاتك على تحسين منصة همقدم.",
@@ -3672,137 +3670,130 @@ export const translations: Record<string, Translations> = {
             "interest_infra": "البنية التحتية"
         },
         "ham_aghaz": {
-            "title": "برنامج هم‌آغاز التعليمي",
-            "subtitle": "هم‌آغاز هو أول برنامج تعليمي لمنصة <a href='/ham-qadam' class='text-primary'>همقدم</a>. هنا، من خلال المشاركة في ورش عمل تطبيقية (دورات مكثفة) وبإشراف المرشدين، نكتسب المهارات اللازمة لدخول العالم الحقيقي للعمل الجماعي والمشاريع الجادة.",
-            "countdown_starts_in_title": "التسجيل يبدأ في 11 سبتمبر!",
-            "countdown_starts_in_desc": "الوقت المتبقي حتى بدء التسجيل:",
-            "registration_open_title": "التسجيل مفتوح الآن!",
-            "countdown_ends_in_desc": "الوقت المتبقي حتى إغلاق التسجيل:",
-            "registration_closed_title": "انتهى التسجيل",
-            "registration_closed_desc": "شكراً لاهتمامكم. تابعونا لمعرفة المزيد عن برامجنا المستقبلية.",
-            "cta_register": "تسجيل مجاني",
-            "cta_professionals": "تعاون كمتخصص",
-            "how_it_works": {
-                "title": "كيف تعمل بنيتنا التعليمية؟",
+            "title": "هم‌آغاز: بوابتك إلى عالم هم‌قدم",
+            "subtitle": "هذا هو البرنامج الموسمي الحالي والخطوة الأولى للانضمام إلى منظومة <a href='/ham-qadam' class='text-primary'>هم‌قدم</a>. هنا، ستكتسب المهارات الأساسية للمشاريع الواقعية من خلال دورات عملية ومقسمة يقودها خبراء في هذا المجال.",
+            "cta_register": "التسجيل في الدورات",
+            "cta_professionals": "التعاون كمتخصص",
+            "learning_paths": {
+                "title": "دورات الموسم الحالي",
                 "items": {
-                    "0": {
-                        "icon": "📦",
-                        "title": "دورة مكثفة (ورشة عمل)",
-                        "description": "ورشة عمل مكثفة من جلسة واحدة تتعلم فيها مهارة تقنية محددة بطريقة عملية وقائمة على المشاريع."
+                    "ai": {
+                        "title": "مقدمة في تعلم الآلة",
+                        "icon": "BrainCircuit",
+                        "description": "المدربون: مهرشاد أسدي، أميد أميني",
+                        "courses": {
+                            "0": { "title": "التعلم الخاضع للإشراف (Supervised) باستخدام Scikit-Learn", "details": "التصنيف، الانحدار، الضبط الدقيق، المعالجة المسبقة وخطوط الأنابيب." },
+                            "1": { "title": "التعلم غير الخاضع للإشراف (Unsupervised)", "details": "تجميع البيانات (من K-Means إلى الخوارزميات المتقدمة)، تقليص الأبعاد (من PCA إلى t-SNE)." },
+                            "2": { "title": "التعلم شبه الخاضع للإشراف (Semi-Supervised)", "details": "طريقة Wrapper، المعالجة المسبقة غير الخاضعة للإشراف، والطرق القائمة على التجميع." },
+                            "3": { "title": "التعلم العميق (Deep Learning) مع التركيز على الشبكات العصبية", "details": "أساسيات الشبكات العصبية الاصطناعية، البنى الرئيسية (MLP, CNN, RNN)، والتحسين." },
+                            "4": { "title": "التعلم المعزز (Reinforcement Learning) باستخدام Gymnasium", "details": "التعلم القائم على النموذج، والتعلم بدون نموذج، والاستراتيجيات المتقدمة." },
+                            "5": { "title": "تعلم الآلة في العالم الحقيقي", "details": "تطبيقات في الخدمات المصرفية (كشف الاحتيال)، والطب (تشخيص الأمراض)، والأعمال (أنظمة التوصية)." }
+                        }
                     },
-                    "1": {
-                        "icon": "🌿",
-                        "title": "مسار المهارات (خارطة طريق)",
-                        "description": "مجموعة منتقاة من الدورات المكثفة التي تساعدك على اكتساب المهارات الأساسية في مجال متخصص."
+                    "devops": {
+                        "title": "مفاهيم أنظمة التشغيل وعالم لينكس (LPIC-1)",
+                        "icon": "Container",
+                        "description": "المدربون: أمير محمد شاهمرادي، عرفان صفري",
+                        "courses": {
+                            "0": { "title": "مفاهيم أنظمة التشغيل الأساسية", "details": "فهم المبادئ الأساسية التي تشغل جميع الحوسبة الحديثة." },
+                            "1": { "title": "مهارات لينكس العملية", "details": "تعمق في بيئة لينكس، مع تغطية كاملة لمنهج LPIC-1 وما بعده." }
+                        }
+                    },
+                    "web": {
+                        "title": "تطوير الويب (Full-Stack)",
+                        "icon": "Globe",
+                        "description": "المدرب: مهدي قرباني",
+                        "courses": {
+                            "0": { "title": "مقدمة إلى أدوات تطوير الويب (DevTools)", "details": "إتقان أدوات المتصفح لتطوير وتصحيح أخطاء فعال." },
+                            "1": { "title": "فهم أطر عمل الويب الحديثة", "details": "استكشاف بنية ومزايا أطر عمل الواجهات الأمامية والخلفية الحديثة." },
+                            "2": { "title": "تصميم وتنفيذ واجهات برمجة التطبيقات (API)", "details": "تعلم تصميم وبناء واستهلاك واجهات برمجة التطبيقات من نوع RESTful و GraphQL." },
+                            "3": { "title": "العمل مع قواعد البيانات ونمذجة البيانات", "details": "مهارات عملية لتصميم قواعد البيانات، كتابة الاستعلامات، واستخدام ORM." }
+                        }
+                    },
+                    "software_engineering": {
+                        "title": "هندسة البرمجيات والنظم",
+                        "icon": "Server",
+                        "description": "المدرب: مهديار أميدمقدمي",
+                        "courses": {
+                            "0": { "title": "مبادئ تصميم النظم القابلة للتوسع", "details": "تعلم المفاهيم الأساسية وراء تصميم أنظمة برمجية قوية وقابلة للتوسع." }
+                        }
+                    },
+                    "data": {
+                        "title": "هندسة وتحليل البيانات",
+                        "icon": "Database",
+                        "description": "المدرب: أمير فكاري | تفاصيل الدورة قريباً...",
+                        "courses": {}
+                    },
+                    "product": {
+                        "title": "إدارة المنتجات",
+                        "icon": "SquareKanban",
+                        "description": "المدرب: حسين نادري | تفاصيل الدورة قريباً...",
+                        "courses": {}
+                    },
+                    "iot": {
+                        "title": "الروبوتات وإنترنت الأشياء (IoT)",
+                        "icon": "Bot",
+                        "description": "المدرب: بارسا مترجم‌زاده | تفاصيل الدورة قريباً...",
+                        "courses": {}
                     }
-                }
-            },
-            "skill_paths_title": "مسارات المهارات والدورات المكثفة",
-            "skill_paths": {
-                "web": {
-                    "title": "تطوير الويب (Full-Stack)",
-                    "icon": "Globe",
-                    "description": "بناء تطبيق ويب حديث من الصفر.",
-                    "crash_courses": {
-                        "0": { "title": "مقدمة إلى أدوات تطوير الويب (DevTools)", "instructors": "مهدي قرباني" },
-                        "1": { "title": "التعرف على أطر عمل الويب الحديثة", "instructors": "مهدي قرباني" },
-                        "2": { "title": "جلسة عملية: بناء مكون تفاعلي", "instructors": "مهدي قرباني" },
-                        "3": { "title": "تصميم وتنفيذ واجهات برمجة التطبيقات (API)", "instructors": "مهدي قرباني" },
-                        "4": { "title": "التعامل مع قواعد البيانات ونمذجة البيانات", "instructors": "مهدي قرباني" }
-                    }
-                },
-                "ai": {
-                    "title": "الذكاء الاصطناعي والشبكات العصبية",
-                    "icon": "BrainCircuit",
-                    "description": "ادخل عالم تعلم الآلة والشبكات العصبية.",
-                    "crash_courses": {
-                        "0": { "title": "مقدمة في تعلم الآلة", "instructors": "اميد اميني، مهرشاد اسدي" },
-                        "1": { "title": "تطبيق شبكة عصبية بسيطة", "instructors": "اميد اميني، مهرشاد اسدي" }
-                    }
-                },
-                "software_engineering": {
-                    "title": "هندسة البرمجيات والنظم",
-                    "icon": "Server",
-                    "description": "المبادئ الأساسية لهندسة البرمجيات، تصميم النظم، ومفاهيم أنظمة التشغيل الجوهرية.",
-                    "crash_courses": {
-                        "0": { "title": "مبادئ تصميم النظم القابلة للتطوير", "instructors": "مهديار اميدمقدمي" },
-                    }
-                },
-                "devops": {
-                    "title": "البنية التحتية و DevOps",
-                    "icon": "Container",
-                    "description": "تعلم أدوات وعمليات DevOps لأتمتة وإدارة البنية التحتية.",
-                    "crash_courses": {
-                        "0": { "title": "أساسيات نظام التشغيل لينكس", "instructors": "اميرمحمد شاهمرادي، عرفان صفري" },
-                        "1": { "title": "التحضير لامتحان LPIC-1", "instructors": "اميرمحمد شاهمرادي، عرفان صفري" }
-                    }
-                },
-                "placeholder_iot": {
-                    "title": "الروبوتات وإنترنت الأشياء (IoT)",
-                    "icon": "Bot",
-                    "description": "سيتم استكمال معلومات هذا المسار قريباً...",
-                    "crash_courses": {}
                 }
             },
             "instructors": {
-
-                "title": "المدربون والمرشدون",
+                "title": "المدربون والموجهون",
                 "profiles": {
-                    "0": { "name": "مهدي قرباني", "imageUrl": "https://ui-avatars.com/api/?name=mahdi&background=8b5cf6&color=fff&bold=true" },
-                    "1": { "name": "اميد اميني", "imageUrl": "https://ui-avatars.com/api/?name=omid&background=8b5cf6&color=fff&bold=true" },
-                    "2": { "name": "مهرشاد اسدي", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
-                    "3": { "name": "مهديار اميدمقدمي", "imageUrl": "https://ui-avatars.com/api/?name=mahdiyar&background=8b5cf6&color=fff&bold=true" },
-                    "4": { "name": "اميرمحمد شاهمرادي", "imageUrl": "https://ui-avatars.com/api/?name=amirmohammad&background=8b5cf6&color=fff&bold=true" },
-                    "5": { "name": "عرفان صفري", "imageUrl": "https://ui-avatars.com/api/?name=erfan&background=8b5cf6&color=fff&bold=true" }
+                    "0": { "name": "مهرشاد أسدي", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
+                    "1": { "name": "أميد أميني", "imageUrl": "https://ui-avatars.com/api/?name=omid&background=8b5cf6&color=fff&bold=true" },
+                    "2": { "name": "أمير محمد شاهمرادي", "imageUrl": "https://ui-avatars.com/api/?name=amirmohammad&background=8b5cf6&color=fff&bold=true" },
+                    "3": { "name": "عرفان صفري", "imageUrl": "https://ui-avatars.com/api/?name=erfan&background=8b5cf6&color=fff&bold=true" },
+                    "4": { "name": "مهدي قرباني", "imageUrl": "https://ui-avatars.com/api/?name=mahdi&background=8b5cf6&color=fff&bold=true" },
+                    "5": { "name": "مهديار أميدمقدمي", "imageUrl": "https://ui-avatars.com/api/?name=mahdiyar&background=8b5cf6&color=fff&bold=true" },
+                    "6": { "name": "أمير فكاري", "imageUrl": "https://ui-avatars.com/api/?name=amir+fakari&background=8b5cf6&color=fff&bold=true" },
+                    "7": { "name": "حسين نادري", "imageUrl": "https://ui-avatars.com/api/?name=hossein&background=8b5cf6&color=fff&bold=true" },
+                    "8": { "name": "بارسا مترجم‌زاده", "imageUrl": "https://ui-avatars.com/api/?name=parsa&background=8b5cf6&color=fff&bold=true" }
                 }
             },
             "faq": {
                 "title": "الأسئلة الشائعة",
                 "items": {
-                    "0": { "q": "كيف تُعقد الجلسات؟", "a": "تُعقد الدورات المكثفة افتراضيًا وعبر الإنترنت (غالبًا عبر Google Meet) وقد يتم تسجيلها. إذا أمكن، سنعقد أيضًا لقاءات وجلسات حضورية." },
-                    "1": { "q": "ما هي مدة كل دورة مكثفة؟", "a": "تختلف مدة كل ورشة عمل. بناءً على الموضوع والمحتوى، يمكن أن تستمر الجلسة من 45 دقيقة إلى 3 ساعات." },
-                    "2": { "q": "هل يتم تقديم شهادة في النهاية؟", "a": "لا نقدم شهادة رسمية، ولكن سيتم منح شهادة رمزية للمشاركين النشطين. الهدف الرئيسي هو اكتساب المهارات العملية وبناء سيرة ذاتية حقيقية." },
-                    "3": { "q": "هل يمكن الانضمام إلى فرق همقدم؟", "a": "نعم! برنامج هم‌آغاز هو أحد أفضل الطرق للانضمام إلى الفرق المختلفة في منصة <a href='/ham-qadam' class='text-primary'>همقدم</a>. سيحصل الأفراد النشطون والموهوبون على فرصة للتعاون في مشاريع حقيقية." },
-                    "4": { "q": "كيف يتم تقديم الدعم؟", "a": "سيتم تقديم الدعم من خلال التواصل المباشر مع المدربين والمرشدين، وكذلك من خلال ميزات المجتمع في منصة <a href='/ham-qadam' class='text-primary'>همقدم</a> الرئيسية." }
+                    "0": { "q": "كيف تُعقد الجلسات؟", "a": "تُعقد الدورات افتراضيًا وعبر الإنترنت (غالبًا على Google Meet) وقد يتم تسجيلها. كلما أمكن، سننظم أيضًا لقاءات وجلسات حضورية." },
+                    "1": { "q": "كم تستغرق كل وحدة دراسية؟", "a": "تختلف مدة كل وحدة. اعتمادًا على الموضوع، يمكن أن تستمر الجلسة من 45 دقيقة إلى 3 ساعات." },
+                    "2": { "q": "هل يتم تقديم شهادة؟", "a": "نحن لا نقدم شهادة رسمية. الهدف الرئيسي هو اكتساب المهارات العملية وبناء سيرة ذاتية حقيقية. قد يتم منح شهادة مشاركة رمزية للحاضرين النشطين." },
+                    "3": { "q": "هل يمكنني الانضمام إلى فرق مشاريع هم‌قدم بعد هذا البرنامج؟", "a": "نعم! برنامج هم‌آغاز هو المسار الأساسي للانضمام إلى فرق المشاريع المختلفة على منصة <a href='/ham-qadam' class='text-primary'>هم‌قدم</a>. سيتم دعوة الأفراد النشطين والمهرة للتعاون في مشاريع حقيقية." },
+                    "4": { "q": "كيف يتم تقديم الدعم؟", "a": "يتم تقديم الدعم من خلال التواصل المباشر مع المدربين والموجهين، وكذلك من خلال ميزات المجتمع على منصة <a href='/ham-qadam' class='text-primary'>هم‌قدم</a> الرئيسية." }
                 }
             }
         },
         "ham_qadam": {
-            "title": "همقدم: منصة للنمو والتعاون",
-            "subtitle": "مساحة للتعلم والبناء والنمو معًا. همقدم هو مجتمع للمحترفين والمتحمسين في مجال التكنولوجيا.",
-            "what_is_it": {
-                "title": "ما هو همقدم؟",
-                "description": "همقدم هو نظام بيئي عبر الإنترنت يجمع الناس للعمل على مشاريع حقيقية وذات معنى. نؤمن بأن أفضل طريقة للتعلم هي من خلال التطبيق العملي. هنا، تعمل فرق مختلفة على مشاريع متنوعة، وتشارك معرفتها، وتساعد الأعضاء الجدد على النمو من خلال برامج مثل 'هم‌آغاز'. همقدم هي منصة لإدارة المشاريع، وتنظيم الدورات التدريبية، وبناء شبكة مهنية قوية."
+            "title": "هم‌قدم: منصة للنمو والتعاون",
+            "subtitle": "لا تمشِ طريقك وحيداً،\nكن رفيقنا في اكتشاف وبناء والتقدم في مسارك التخصصي.",
+            "vision": {
+                "title": "ما هي منصة هم‌قدم؟",
+                "description": "في هم‌قدم، نساعد بعضنا البعض على النمو بشكل تدريجي وعملي من خلال تصميم وتطوير مسارات تعليمية في مجالات مثل Front-end، Back-end، DevOps، تعلم الآلة، والروبوتات. إنها منظومة إلكترونية تجمع الأفراد للعمل على مشاريع حقيقية وهادفة، لأننا نؤمن بأن أفضل طريقة للتعلم هي من خلال التطبيق العملي."
             },
-            "features": {
-                "title": "ماذا يمكنك أن تفعل في همقدم؟",
+            "programs": {
+                "title": "برامجنا",
                 "items": {
                     "0": {
-                        "icon": "School",
-                        "title": "المشاركة في البرامج التعليمية",
-                        "description": "شارك في ورش العمل والبرامج مثل 'هم‌آغاز' لتعلم مهارات جديدة والاستعداد للانضمام إلى فرقنا."
+                        "icon": "🔹",
+                        "title": "دورات موسمية (حضورياً وعبر الإنترنت)",
+                        "description": "في كل موسم، نقدم دورات ذات هيكل وحدات ومواضيع مفاهيمية تشكل مسارات تخصصية ومهارية."
                     },
                     "1": {
-                        "icon": "Briefcase",
-                        "title": "الانضمام إلى فرق المشاريع",
-                        "description": "انضم إلى فرقنا النشطة وشارك في تطوير مشاريع حقيقية لاكتساب خبرة عمل قيمة."
+                        "icon": "🔹",
+                        "title": "مشاريع حقيقية بتقنيات متنوعة",
+                        "description": "نحدد مشاريع يتم تنفيذها بتقنيات وأفكار متنوعة، مما يسمح للمشاركين باكتساب خبرة عملية وجماعية."
                     },
                     "2": {
-                        "icon": "Lightbulb",
-                        "title": "التعاون ومشاركة المعرفة",
-                        "description": "كمرشد أو مدرب أو خبير، شارك معرفتك وخبرتك مع الآخرين وساهم في نمو المجتمع."
-                    },
-                    "3": {
-                        "icon": "Network",
-                        "title": "التواصل وبناء العلاقات",
-                        "description": "تعرف على محترفين في مختلف المجالات وتواصل معهم وتعلم منهم."
+                        "icon": "🔹",
+                        "title": "بنية تحتية وأدوات للفرق",
+                        "description": "نوفر إدارة المشاريع، وبناء الفرق، وتتبع التقدم الشخصي من خلال أدوات وتطبيق هم‌قدم المخصص."
                     }
                 }
             },
             "cta": {
-                "title": "انضم إلينا",
-                "description": "أفضل نقطة انطلاق لمغامرتك في همقدم هي المشاركة في برنامج 'هم‌آغاز'. هل أنت مستعد؟",
-                "button": "استعراض برنامج هم‌آغاز"
+                "title": "هل أنت مستعد للانضمام إلينا؟",
+                "description": "أفضل نقطة بداية لمغامرتك في هم‌قدم هي المشاركة في برنامجنا الموسمي الحالي «هم‌آغاز».",
+                "button": "استعراض البرنامج الحالي"
             }
         },
 
