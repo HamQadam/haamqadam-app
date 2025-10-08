@@ -46,14 +46,14 @@ const navItems: NavItem[] = [
     // { type: 'header', labelKey: 'sidebar.collaborationHub' },
     { type: 'divider' },
 
-    { type: 'link', href: "/panel/courses", icon: "School", labelKey: "courses.name" },
-    { type: 'link', href: "/panel/roadmaps", icon: "Map", labelKey: "roadmaps_page_name" },
-    { type: 'link', href: "/panel/collaboration", icon: "Handshake", labelKey: "sidebar.collaborationHub" },
-    { type: 'link', href: "/panel/board", icon: "Footprints", labelKey: "sidebar.workflowHub" },
+    // { type: 'link', href: "/panel/courses", icon: "School", labelKey: "courses.name" },
+    // { type: 'link', href: "/panel/roadmaps", icon: "Map", labelKey: "roadmaps_page_name" },
+    // { type: 'link', href: "/panel/collaboration", icon: "Handshake", labelKey: "sidebar.collaborationHub" },
+    // { type: 'link', href: "/panel/board", icon: "Footprints", labelKey: "sidebar.workflowHub" },
 
     // --- Collaboration Hub ---
     // { type: 'header', labelKey: 'sidebar.collaborationHub' },
-    // { type: 'link', href: "/panel/collaboration", icon: "Handshake", labelKey: "sidebar.collaborationHub" },
+    { type: 'link', href: "/panel/collaboration", icon: "Handshake", labelKey: "sidebar.collaborationHub" },
     // { type: 'link', href: "/panel/communication", icon: "MessageSquare", labelKey: "sidebar.communication" },
     // { type: 'link', href: "/panel/events", icon: "CalendarDays", labelKey: "sidebar.events" },
     // { type: 'link', href: "/panel/teams", icon: "Users", labelKey: "sidebar.teams" },
@@ -63,7 +63,7 @@ const navItems: NavItem[] = [
 
     // --- Workflow Hub ---
     // { type: 'header', labelKey: 'sidebar.workflowHub' },
-    // { type: 'link', href: "/panel/workflow", icon: "Footprints", labelKey: "sidebar.workflowHub" },
+    { type: 'link', href: "/panel/workflow", icon: "Footprints", labelKey: "sidebar.workflowHub" },
     // { type: 'link', href: "/panel/projects", icon: "FolderKanban", labelKey: "sidebar.projects" },
     // { type: 'link', href: "/panel/board", icon: "SquareKanban", labelKey: "sidebar.board" },
     // { type: 'link', href: "/panel/tasks", icon: "ListTodo", labelKey: "sidebar.tasks" },
@@ -72,7 +72,7 @@ const navItems: NavItem[] = [
     // { type: 'link', href: "/panel/reports", icon: "ChartBar", labelKey: "sidebar.reports" },
     // { type: 'link', href: "/panel/analysis", icon: "ChartBar", labelKey: "sidebar.analysis" },
     // { type: 'link', href: "/panel/financials", icon: "Landmark", labelKey: "sidebar.financials" },
-    // { type: 'link', href: "/panel/focus", icon: "BrainCircuit", labelKey: "sidebar.focus" },
+    { type: 'link', href: "/panel/focus", icon: "BrainCircuit", labelKey: "sidebar.focus" },
     { type: 'divider' },
     // { type: 'header', labelKey: 'sidebar.management' },
 
@@ -95,8 +95,8 @@ export const SidebarContent = () => {
                 <Link
                     onClick={() => {
                         dispatch({ type: 'SET_MOBILE_MENU', payload: false })
-                        if (!isMobileView) {
-                            dispatch({ type: 'SET_STATE', payload: {key: 'isSidebarCollapsed', value: true} })
+                        if (!isMobileView && !state.isSidebarLocked) {
+                            dispatch({ type: 'SET_STATE', payload: { key: 'isSidebarCollapsed', value: true } })
                         }
                     }}
                     href={item.href}
@@ -172,15 +172,41 @@ export const SidebarContent = () => {
                 ))}
             </motion.nav>
 
-            <div className="px-3 py-4 border-t border-border shrink-0 hidden sm:block">
-                <button
-                    onClick={() => dispatch({ type: 'TOGGLE_SIDEBAR_COLLAPSE' })}
-                    className={`sidebar-link w-full gap-4 ${isSidebarCollapsed ? 'justify-center' : ''}`}
-                    title={isSidebarCollapsed ? t('sidebar.expand') as string : t('sidebar.collapse') as string}
-                >
-                    <Icon name={isSidebarCollapsed ? (isRTL ? "PanelLeftOpen" : "PanelRightOpen") : (isRTL ? "PanelRightOpen" : "PanelLeftOpen")} className="w-6 h-6" />
-                </button>
+            <div className="px-3 py-4 border-t border-border shrink-0 hidden sm:flex items-center justify-center gap-3">
+                <div className={`flex w-full items-center ${!isSidebarCollapsed && 'bg-muted/40'} rounded-full p-1`}>
+                    {/* دکمه قفل */}
+                    { !isSidebarCollapsed && (<>
+                            <button
+                                onClick={() => dispatch({ type: 'TOGGLE_SIDEBAR_LOCK' })}
+                                title={state.isSidebarLocked ? t('sidebar.unlock') as string : t('sidebar.lock') as string}
+                                className={`flex items-center justify-center h-10 w-14 rounded-full transition-all
+                                    ${state.isSidebarLocked ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:bg-muted/70'}`}
+                            >
+                                <Icon name={state.isSidebarLocked ? "Lock" : "LockOpen"} className="w-5 h-5" />
+                            </button>
+                            <div className="w-px h-6 bg-border mx-1" />
+                        </>)
+                    }
+
+                    {/* دکمه باز/بسته کردن */}
+                    <button
+                        onClick={() => dispatch({ type: 'TOGGLE_SIDEBAR_COLLAPSE' })}
+                        title={isSidebarCollapsed ? t('sidebar.expand') as string : t('sidebar.collapse') as string}
+                        className={`flex w-full items-center justify-center h-10 w-10 rounded-full transition-all
+        hover:bg-muted/70 text-muted-foreground`}
+                    >
+                        <Icon
+                            name={
+                                isSidebarCollapsed
+                                    ? (isRTL ? "PanelRightOpen" : "PanelLeftOpen")
+                                    : (isRTL ? "PanelLeftOpen" : "PanelRightOpen")
+                            }
+                            className="w-6 h-6"
+                        />
+                    </button>
+                </div>
             </div>
+
         </div>
     );
 };

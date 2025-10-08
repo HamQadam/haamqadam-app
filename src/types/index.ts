@@ -440,6 +440,7 @@ export interface AppState {
     userPermissions: Permission[];
     // --- NEW: State for the interaction system ---
     contextMenu: ContextMenuState;
+    isSidebarLocked: boolean;
 }
 
 

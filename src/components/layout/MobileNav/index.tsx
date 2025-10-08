@@ -22,8 +22,12 @@ interface NavItem {
 
 const navItems: NavItem[] = [
     { href: "/panel/home", icon: "House", labelKey: "sidebar.home" },
-    { href: "/panel/courses", icon: "School", labelKey: "courses.name" },
-    { href: "/panel/roadmaps", icon: "Map", labelKey: "roadmaps_page_name" },
+    { href: "/panel/collaboration", icon: "Handshake", labelKey: "sidebar.collaborationHub" },
+    { href: "/panel/workflow", icon: "Footprints", labelKey: "sidebar.workflowHub" },
+    // { href: "/panel/courses", icon: "School", labelKey: "courses.name" },
+    { href: "/panel/focus", icon: "BrainCircuit", labelKey: "sidebar.focus" },
+
+    // { href: "/panel/roadmaps", icon: "Map", labelKey: "roadmaps_page_name" },
     { href: "/panel/profile", icon: "User", labelKey: "sidebar.you" },
 ];
 

@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>همقدم در روز شما — React Single File</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Theme tokens (default theme: dark-indigo) */
+            --bg: #0d1117;
+            --surface: #0f1724;
+            --panel: #0b1220;
+            --muted: #94a3b8;
+            --text: #e6eef8;
+            --primary: #6366f1;
+            --primary-600: #4f46e5;
+            --accent: #06b6d4;
+            --success: #16a34a;
+            --danger: #ef4444;
+            --card: #111827;
+            --shadow: rgba(99,102,241,0.22);
+            --border: rgba(148,163,184,0.08);
+            --font-sans: "Vazirmatn", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        .app-root {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        /* Reusable tokens applied to elements */
+        .surface {
+            background-color: var(--surface);
+        }
+        .panel {
+            background-color: var(--panel);
+        }
+        .muted { color: var(--muted); }
+        .primary { color: var(--primary); }
+        .btn-primary {
+            background-color: var(--primary);
+            box-shadow: 0 8px 24px var(--shadow);
+        }
+        .card {
+            background-color: var(--card);
+        }
+
+        /* Drag & drop helpers */
+        .task-item { cursor: grab; transition: transform .18s, box-shadow .18s; }
+        .task-item:hover { box-shadow: 0 6px 18px rgba(0,0,0,0.35); }
+        .dragging { opacity: .5; transform: scale(.98); }
+        .drag-over-indicator { border-top: 2px solid var(--primary); }
+        .kanban-column { transition: background-color .15s, box-shadow .15s; min-height: 240px; padding-bottom: 40px; }
+        .kanban-column.drag-over { box-shadow: 0 0 24px var(--shadow); }
+
+        /* Modal backdrop */
+        .backdrop { background: rgba(0,0,0,0.7); }
+
+        /* Small RTL tweaks */
+        [dir="rtl"] .space-x-reverse { direction: rtl; }
+    </style>
+</head>
+
+<body>
+<div id="root" class="app-root"></div>
+
+<!-- React + ReactDOM + Babel (for JSX in browser) -->
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+<!-- App -->
+<script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    /***** Config: Themes & Translations *****/
+
+    const THEMES = {
+        darkIndigo: {
+            name: 'darkIndigo',
+            tokens: {
+                '--bg': '#0d1117',
+                '--surface': '#0f1724',
+                '--panel': '#0b1220',
+                '--muted': '#94a3b8',
+                '--text': '#e6eef8',
+                '--primary': '#6366f1',
+                '--primary-600': '#4f46e5',
+                '--accent': '#06b6d4',
+                '--success': '#16a34a',
+                '--danger': '#ef4444',
+                '--card': '#0b1220',
+                '--shadow': 'rgba(99,102,241,0.22)',
+                '--border': 'rgba(148,163,184,0.08)',
+            }
+        },
+        lightCyan: {
+            name: 'lightCyan',
+            tokens: {
+                '--bg': '#f8fafc',
+                '--surface': '#f1f5f9',
+                '--panel': '#ffffff',
+                '--muted': '#475569',
+                '--text': '#0f1724',
+                '--primary': '#06b6d4',
+                '--primary-600': '#0891b2',
+                '--accent': '#6366f1',
+                '--success': '#059669',
+                '--danger': '#dc2626',
+                '--card': '#ffffff',
+                '--shadow': 'rgba(6,182,212,0.12)',
+                '--border': 'rgba(15,23,36,0.06)',
+            }
+        }
+    };
+
+    const DICTS = {
+        fa: {
+            dir: 'rtl',
+            ui: {
+                title: 'روز خود را بسازید',
+                subtitle: 'برنامه‌ریزی، اولویت‌بندی و اجرای تسک‌ها',
+                startFlow: 'شروع جریان کار',
+                backToSetup: 'بازگشت به حالت تنظیم',
+                addTask: 'افزودن',
+                addTaskPlaceholder: 'عنوان تسک (مثلاً: پایان دادن به گزارش)',
+                noTasks: 'هنوز تسکی وجود ندارد. یکی اضافه کنید!',
+                setupHeader: 'تشکیل جریان',
+                playHeader: 'اجرای جریان کار',
+                currentPlaceHint: 'این تسک را به یکی از ستون‌های زیر بکشید.',
+                nextTask: 'تسک بعدی',
+                allDone: '🎉 تمام تسک‌ها انجام شدند! برای برنامه‌ریزی بیشتر به حالت تنظیم برگردید.',
+                editTaskTitle: 'ویرایش تسک',
+                cancel: 'لغو',
+                saveChanges: 'ذخیره تغییرات',
+                deleteConfirm: 'آیا از حذف این تسک مطمئنید؟',
+                taskPlaced: 'تسک قرار داده شد. برای ادامه روی "تسک بعدی" کلیک کنید.',
+                noTasksSetup: 'لطفاً حداقل یک تسک قبل از شروع حالت اجرا اضافه کنید.',
+                errors: {
+                    enterTitle: 'لطفاً برای تسک یک عنوان وارد کنید.',
+                    storageError: 'امکان ذخیره داده‌ها به صورت محلی وجود ندارد.'
+                }
+            },
+            columns: {
+                todo: 'لیست انتظار',
+                inprogress: 'در حال انجام',
+                blocked: 'مسدود شده',
+                done: 'انجام شده'
+            }
+        },
+        en: {
+            dir: 'ltr',
+            ui: {
+                title: 'Build Your Day',
+                subtitle: 'Plan, prioritize, and execute tasks.',
+                startFlow: 'Start Flow',
+                backToSetup: 'Back to Setup',
+                addTask: 'Add',
+                addTaskPlaceholder: 'Task title (e.g.: finish report)',
+                noTasks: 'No tasks yet. Add one!',
+                setupHeader: 'Setup Flow',
+                playHeader: 'Play Mode',
+                currentPlaceHint: 'Drag this task into one of the columns below.',
+                nextTask: 'Next Task',
+                allDone: '🎉 All tasks placed! Return to setup to schedule more.',
+                editTaskTitle: 'Edit Task',
+                cancel: 'Cancel',
+                saveChanges: 'Save',
+                deleteConfirm: 'Are you sure you want to delete this task?',
+                taskPlaced: 'Task placed. Click "Next Task" to continue.',
+                noTasksSetup: 'Please add at least one task before starting play mode.',
+                errors: {
+                    enterTitle: 'Please enter a title for the task.',
+                    storageError: 'Unable to save data locally.'
+                }
+            },
+            columns: {
+                todo: 'To Do',
+                inprogress: 'In Progress',
+                blocked: 'Blocked',
+                done: 'Done'
+            }
+        }
+    };
+
+    /***** Helpers *****/
+    const LOCAL_KEY = 'localWorkflowTasks_react';
+
+    function applyTheme(themeObj) {
+        const root = document.documentElement;
+        Object.entries(themeObj.tokens).forEach(([k, v]) => {
+            root.style.setProperty(k, v);
+        });
+    }
+
+    /***** App *****/
+    function App(){
+        // UI config
+        const [themeName, setThemeName] = useState('darkIndigo'); // default
+        const [lang, setLang] = useState('fa'); // default Persian
+        const dict = DICTS[lang];
+
+        // Data/state
+        const [tasks, setTasks] = useState([]);
+        const [view, setView] = useState('setup'); // 'setup' | 'play'
+        const [message, setMessage] = useState(null); // {title, body}
+        const [editModal, setEditModal] = useState({ open: false, id: null, title: '' });
+        const [currentDraggedId, setCurrentDraggedId] = useState(null); // for setup reorder
+        const [currentPlayDragId, setCurrentPlayDragId] = useState(null); // for kanban
+        const [backlogDragSource, setBacklogDragSource] = useState(null); // 'backlog' or 'column'
+        const currentTaskCardRef = useRef(null);
+
+        // On mount, load theme, lang, tasks
+        useEffect(() => {
+            // apply default theme
+            applyTheme(THEMES[themeName]);
+            // load saved theme/lang if present
+            const s = localStorage.getItem('app_prefs_react');
+            if (s) {
+                try {
+                    const prefs = JSON.parse(s);
+                    if (prefs.theme && THEMES[prefs.theme]) setThemeName(prefs.theme);
+                    if (prefs.lang && DICTS[prefs.lang]) setLang(prefs.lang);
+                } catch(e){}
+            }
+        }, []); // eslint-disable-line
+
+        useEffect(()=>{
+            // update HTML direction & lang attribute
+            document.documentElement.lang = lang;
+            document.documentElement.dir = dict.dir || 'ltr';
+            // store prefs
+            localStorage.setItem('app_prefs_react', JSON.stringify({ theme: themeName, lang }));
+            // apply theme tokens when themeName changes
+            if (THEMES[themeName]) applyTheme(THEMES[themeName]);
+        }, [themeName, lang]); // eslint-disable-line
+
+        useEffect(() => {
+            loadTasks();
+        }, []);
+
+        useEffect(() => {
+            // whenever tasks change, persist
+            try {
+                localStorage.setItem(LOCAL_KEY, JSON.stringify(tasks));
+            } catch (e) {
+                showMessage('error', dict.ui.errors.storageError);
+                console.error('localStorage save error', e);
+            }
+        }, [tasks]); // eslint-disable-line
+
+        /***** Storage functions *****/
+        const loadTasks = () => {
+            const raw = localStorage.getItem(LOCAL_KEY);
+            if (!raw) {
+                setTasks([]);
+                return;
+            }
+            try {
+                const parsed = JSON.parse(raw);
+                // ensure statuses and priority exist
+                const normalized = parsed.map((t, idx) => ({
+                    ...t,
+                    status: t.status || 'backlog',
+                    priority: typeof t.priority === 'number' ? t.priority : idx + 1
+                }));
+                // sort by priority
+                normalized.sort((a,b) => (a.priority||0) - (b.priority||0));
+                setTasks(normalized);
+            } catch (e) {
+                console.error('failed to parse tasks', e);
+                setTasks([]);
+            }
+        };
+
+        /***** Messages *****/
+        const showMessage = (title, body) => {
+            setMessage({ title, body });
+            // auto close after 2.6s
+            setTimeout(()=> setMessage(null), 2600);
+        };
+
+        /***** Task CRUD *****/
+        const addTask = (title) => {
+            if (!title || !title.trim()) {
+                showMessage(dict.ui.errors.enterTitle, '');
+                return;
+            }
+            const newTask = {
+                id: crypto.randomUUID(),
+                title: title.trim(),
+                status: 'backlog',
+                createdAt: Date.now(),
+                priority: tasks.filter(t=>t.status==='backlog').length + 1
+            };
+            setTasks(prev => {
+                const result = [...prev, newTask];
+                // keep backlog first by priority (we'll save priorities below)
+                return reindexPriorities(result);
+            });
+            showMessage(dict.ui.added || '', dict.ui.added || '');
+        };
+
+        const updateTask = (id, fields) => {
+            setTasks(prev => {
+                const next = prev.map(t => t.id === id ? { ...t, ...fields } : t);
+                return reindexPriorities(next);
+            });
+        };
+
+        const deleteTask = (id) => {
+            setTasks(prev => {
+                const next = prev.filter(t => t.id !== id);
+                return reindexPriorities(next);
+            });
+            showMessage(dict.ui.deleteSuccess || '', '');
+        };
+
+        const reindexPriorities = (arr) => {
+            // backlog tasks come first with increasing priority, others keep relative order but reindexed after backlog
+            const backlog = arr.filter(t => t.status === 'backlog');
+            backlog.sort((a,b)=> (a.priority||0) - (b.priority||0));
+            const others = arr.filter(t => t.status !== 'backlog');
+            const recombined = [
+                ...backlog.map((t,i)=> ({...t, priority: i+1})),
+                ...others.map((t,i)=> ({...t, priority: backlog.length + i + 1}))
+            ];
+            return recombined;
+        };
+
+        /***** Setup drag & drop (reorder backlog) *****/
+        function onDragStartSetup(e, taskId) {
+            setCurrentDraggedId(taskId);
+            e.dataTransfer.effectAllowed = 'move';
+            try { e.dataTransfer.setData('text/plain', taskId); } catch (err) {}
+        }
+
+        function onDragOverSetup(e, overTaskId) {
+            e.preventDefault();
+            if (!currentDraggedId || currentDraggedId === overTaskId) return;
+            // compute reordered backlog visually and then persist
+            setTasks(prev => {
+                const backlog = prev.filter(t => t.status === 'backlog');
+                const placed = prev.filter(t => t.status !== 'backlog');
+                const dragged = backlog.find(t => t.id === currentDraggedId);
+                if (!dragged) return prev;
+                const filtered = backlog.filter(t => t.id !== currentDraggedId);
+                const idx = filtered.findIndex(t => t.id === overTaskId);
+                if (idx === -1) {
+                    filtered.push(dragged);
+                } else {
+                    filtered.splice(idx, 0, dragged);
+                }
+                const newList = [...filtered, ...placed];
+                return reindexPriorities(newList);
+            });
+        }
+
+        function onDragEndSetup() {
+            setCurrentDraggedId(null);
+        }
+
+        /***** Play Mode drag & drop (backlog -> column) *****/
+        function onDragStartCurrentTask(e, taskId) {
+            setCurrentPlayDragId(taskId);
+            setBacklogDragSource('backlog');
+            try { e.dataTransfer.setData('text/plain', taskId); e.dataTransfer.setData('source-type','backlog'); } catch (err) {}
+        }
+
+        function onDragStartPlacedTask(e, taskId) {
+            setCurrentPlayDragId(taskId);
+            setBacklogDragSource('column');
+            try { e.dataTransfer.setData('text/plain', taskId); e.dataTransfer.setData('source-type','column'); } catch (err) {}
+        }
+
+        function onDropToColumn(e, newStatus) {
+            e.preventDefault();
+            const taskId = e.dataTransfer.getData('text/plain') || currentPlayDragId;
+            if (!taskId) return;
+            updateTask(taskId, { status: newStatus });
+            setCurrentPlayDragId(null);
+            setBacklogDragSource(null);
+            // show placed message
+            showMessage('', dict.ui.taskPlaced || '');
+        }
+
+        function onDragOverColumn(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+        }
+
+        /***** Render helpers *****/
+        const backlogTasks = tasks.filter(t=> t.status === 'backlog').sort((a,b)=> (a.priority||0) - (b.priority||0));
+        const colTasks = (status) => tasks.filter(t=>t.status === status).sort((a,b)=> (a.priority||0) - (b.priority||0));
+
+        /***** View toggles *****/
+        function toggleView() {
+            if (view === 'setup') {
+                if (tasks.length === 0) {
+                    showMessage('', dict.ui.noTasksSetup);
+                    return;
+                }
+                setView('play');
+            } else {
+                setView('setup');
+            }
+        }
+
+        /***** Edit modal *****/
+        function openEdit(id) {
+            const t = tasks.find(x=>x.id===id);
+            setEditModal({ open: true, id, title: t ? t.title : '' });
+        }
+        function closeEdit() { setEditModal({ open:false, id: null, title: '' }); }
+        function saveEdit() {
+            if (!editModal.title.trim()) {
+                showMessage('', dict.ui.errors.enterTitle);
+                return;
+            }
+            updateTask(editModal.id, { title: editModal.title.trim() });
+            closeEdit();
+            showMessage('', dict.ui.updated || '');
+        }
+
+        /***** Misc UI components (inline for single-file) *****/
+        function Header(){
+            return (
+                <header className="mb-6 border-b" style={{ borderColor: 'var(--border)'}}>
+                    <div className="flex justify-between items-start">
+                        <div className="text-right">
+                            <h1 className="text-3xl font-extrabold" style={{ color: 'var(--primary)' }}>{dict.ui.title}</h1>
+                            <p className="muted mt-2">{dict.ui.subtitle}</p>
+                        </div>
+
+                        <div className="flex items-center gap-3">
+                            <select value={lang} onChange={(e)=>setLang(e.target.value)} className="p-2 rounded-md panel text-sm">
+                                <option value="fa">فارسی</option>
+                                <option value="en">English</option>
+                            </select>
+
+                            <select value={themeName} onChange={(e)=>setThemeName(e.target.value)} className="p-2 rounded-md panel text-sm">
+                                {Object.values(THEMES).map(t => <option key={t.name} value={t.name}>{t.name}</option>)}
+                            </select>
+
+                            <button onClick={toggleView} className="px-4 py-2 rounded-full text-white font-bold" style={{ backgroundColor: view==='setup' ? 'var(--primary)' : 'var(--danger)' }}>
+                                {view === 'setup' ? dict.ui.startFlow : dict.ui.backToSetup}
+                            </button>
+                        </div>
+                    </div>
+                </header>
+            );
+        }
+
+        function SetupView(){
+            const titleRef = useRef(null);
+
+            useEffect(()=> {
+                if (view === 'setup' && titleRef.current) titleRef.current.focus();
+            }, [view]);
+
+            function onSubmit(e){
+                e.preventDefault();
+                const v = titleRef.current.value;
+                if (!v || !v.trim()) {
+                    showMessage('', dict.ui.errors.enterTitle);
+                    return;
+                }
+                addTask(v);
+                titleRef.current.value = '';
+            }
+
+            return (
+                <div className="space-y-6">
+                    <div className="flex justify-between items-center">
+                        <h2 className="text-2xl font-bold">{dict.ui.setupHeader}</h2>
+                    </div>
+
+                    <div className="panel p-4 rounded-xl shadow-md">
+                        <form onSubmit={onSubmit} className="flex flex-col sm:flex-row gap-3">
+                            <input ref={titleRef} placeholder={dict.ui.addTaskPlaceholder} className="flex-1 p-3 rounded-lg bg-gray-900 text-white" />
+                            <input type="submit" value={dict.ui.addTask} className="px-5 py-3 rounded-lg font-bold text-white" style={{ backgroundColor: 'var(--primary)' }} />
+                        </form>
+                    </div>
+
+                    <div className="card p-4 rounded-xl shadow-inner border" style={{ borderColor: 'var(--border)' }}>
+                        {backlogTasks.length === 0 ? (
+                            <p className="muted text-center py-6">{dict.ui.noTasks}</p>
+                        ) : (
+                            <div className="space-y-3" role="list" onDragEnd={onDragEndSetup}>
+                                {backlogTasks.map((t, idx) => (
+                                    <div
+                                        key={t.id}
+                                        draggable
+                                        onDragStart={(e)=>onDragStartSetup(e, t.id)}
+                                        onDragOver={(e)=>onDragOverSetup(e, t.id)}
+                                        className="task-item flex items-center justify-between p-4 rounded-lg"
+                                        style={{ backgroundColor: 'var(--card)', borderRight: `4px solid var(--primary)` }}
+                                    >
+                                        <div className="text-right flex-1">{t.title}</div>
+                                        <div className="flex items-center gap-2">
+                                            <button title="ویرایش" onClick={()=>openEdit(t.id)} className="p-2 rounded hover:opacity-90 panel">
+                                                ✏️
+                                            </button>
+                                            <button title="حذف" onClick={()=> deleteTask(t.id)} className="p-2 rounded hover:opacity-90 panel">
+                                                🗑️
+                                            </button>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        function PlayView(){
+            // current backlog top
+            const current = backlogTasks.length > 0 ? backlogTasks[0] : null;
+
+            return (
+                <div className="space-y-6">
+                    <div className="flex justify-between items-center">
+                        <h2 className="text-2xl font-bold">{dict.ui.playHeader}</h2>
+                    </div>
+
+                    <div className="panel p-4 rounded-xl">
+                        <p className="text-sm font-medium" style={{ color: 'var(--primary)' }}>{dict.ui.currentPlaceHint}</p>
+
+                        <div
+                            ref={currentTaskCardRef}
+                            draggable={!!current}
+                            onDragStart={(e)=> current && onDragStartCurrentTask(e, current.id)}
+                            className={`mt-3 p-4 rounded-lg text-center ${current ? 'task-item' : 'opacity-70'}`}
+                            style={{ backgroundColor: current ? 'var(--card)' : 'transparent', borderRight: `4px solid var(--primary)` }}
+                        >
+                            <div className="text-lg font-semibold">{current ? current.title : dict.ui.allDone}</div>
+                        </div>
+
+                        <p className="muted mt-3">{dict.ui.currentPlaceHint}</p>
+                    </div>
+
+                    {/* Kanban board */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        {[
+                            { key: 'To Do', label: dict.columns.todo, color: 'border-blue-500' },
+                            { key: 'In Progress', label: dict.columns.inprogress, color: 'border-yellow-500' },
+                            { key: 'Blocked', label: dict.columns.blocked, color: 'border-red-500' },
+                            { key: 'Done', label: dict.columns.done, color: 'border-green-500' },
+                        ].map(col => (
+                            <div
+                                key={col.key}
+                                onDragOver={onDragOverColumn}
+                                onDrop={(e)=>onDropToColumn(e, col.key)}
+                                className="kanban-column p-4 rounded-xl panel"
+                                style={{ borderTop: `4px solid`, borderTopColor: 'var(--primary)' }}
+                            >
+                                <h3 className="text-lg font-bold mb-3">{col.label}</h3>
+                                <div className="space-y-3 min-h-[80px]">
+                                    {colTasks(col.key).length === 0 ? (
+                                        <div className="muted text-sm">{/* empty */}</div>
+                                    ) : colTasks(col.key).map(t => (
+                                        <div
+                                            key={t.id}
+                                            draggable
+                                            onDragStart={(e)=> onDragStartPlacedTask(e, t.id)}
+                                            onDragEnd={()=> { setCurrentPlayDragId(null); setBacklogDragSource(null); }}
+                                            className="task-item p-3 rounded-lg"
+                                            style={{ backgroundColor: 'var(--card)', borderRight: `4px solid var(--primary)` }}
+                                        >
+                                            <div className="flex justify-between items-center">
+                                                <div className="text-right">{t.title}</div>
+                                                <div className="flex gap-2">
+                                                    <button onClick={()=> openEdit(t.id)} className="panel p-1 rounded">✏️</button>
+                                                    <button onClick={()=> deleteTask(t.id)} className="panel p-1 rounded">🗑️</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="flex justify-center pt-4">
+                        <button onClick={()=> { /* just refresh next */ }} className="px-6 py-2 rounded-full text-white" style={{ backgroundColor: 'var(--success)' }}>
+                            {dict.ui.nextTask}
+                        </button>
+                    </div>
+                </div>
+            );
+        }
+
+        return (
+            <div className="max-w-6xl mx-auto">
+                <Header />
+
+                <main>
+                    {view === 'setup' ? <SetupView /> : <PlayView />}
+                </main>
+
+                {/* Edit Modal */}
+                {editModal.open && (
+                    <div className="fixed inset-0 flex items-center justify-center backdrop z-50" onClick={closeEdit}>
+                        <div className="w-full max-w-lg p-6 rounded-xl panel" onClick={(e)=>e.stopPropagation()}>
+                            <h3 className="text-xl font-bold mb-4">{dict.ui.editTaskTitle}</h3>
+                            <input
+                                value={editModal.title}
+                                onChange={(e)=> setEditModal(prev => ({...prev, title: e.target.value}))}
+                                className="w-full p-3 rounded mb-4"
+                                autoFocus
+                            />
+                            <div className="flex justify-end gap-3">
+                                <button onClick={closeEdit} className="px-4 py-2 rounded panel">{dict.ui.cancel}</button>
+                                <button onClick={saveEdit} className="px-4 py-2 rounded text-white" style={{ backgroundColor: 'var(--success)' }}>{dict.ui.saveChanges}</button>
+                            </div>
+                        </div>
+                    </div>
+                )}
+
+                {/* Message toast/modal */}
+                {message && (
+                    <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white p-4 rounded shadow-lg z-50">
+                        <div>{message.title}</div>
+                        <div className="muted text-sm">{message.body}</div>
+                    </div>
+                )}
+            </div>
+        );
+    }
+
+    // Render
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+</script>
+</body>
+</html>

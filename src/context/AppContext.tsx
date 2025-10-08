@@ -42,6 +42,7 @@ type AppAction =
     | { type: "SET_THEME"; payload: ThemeId }
     | { type: "LOGIN_SUCCESS"; payload: { user: User; token: string } }
     | { type: "LOGOUT" }
+    | { type: "TOGGLE_SIDEBAR_LOCK" }
     // --- NEW: Actions for the interaction system ---
     | { type: "OPEN_CONTEXT_MENU"; payload: Omit<ContextMenuState, 'isOpen'> }
     | { type: "CLOSE_CONTEXT_MENU" };
@@ -58,6 +59,7 @@ type AppContextValue = {
     setTheme: (theme: ThemeId) => void;
     setActiveContext: (context: AppContextT) => void;
     toggleSidebar: () => void;
+
 };
 
 // ============================================================================
@@ -95,6 +97,8 @@ const initialState: AppState = {
         position: { x: 0, y: 0 },
         entity: null,
     },
+
+    isSidebarLocked: false,
 };
 
 /**
@@ -160,6 +164,8 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
                 contextMenu: initialState.contextMenu, // Reset on logout
             };
 
+        case 'TOGGLE_SIDEBAR_LOCK':
+            return { ...state, isSidebarLocked: !state.isSidebarLocked };
         default:
             // This is a type-safe way to ensure all cases are handled.
             // If a new action is added without a case, TypeScript will error.

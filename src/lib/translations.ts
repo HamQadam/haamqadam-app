@@ -287,7 +287,10 @@ export const translations: Record<string, Translations> = {
 
             "personal": "شخصی",
             management: "مدیریت",
-            focus: "تمرکز"
+            focus: "تمرکز",
+
+            "lock": "قفل کردن نوار کناری",
+            "unlock": "باز کردن قفل نوار کناری",
 
 
         },
@@ -1652,6 +1655,9 @@ export const translations: Record<string, Translations> = {
             "personal": "Personal",
             management: "Management",
             focus: "Focus",
+
+            "lock": "Lock sidebar",
+            "unlock": "Unlock sidebar",
         },
 
         // Authentication Pages
@@ -3023,7 +3029,10 @@ export const translations: Record<string, Translations> = {
             "personal": "شخصي",
 
             management: "مدیریت",
-            focus: "تمرکز"
+            focus: "تمرکز",
+
+            "lock": "قفل الشريط الجانبي",
+            "unlock": "إلغاء قفل الشريط الجانبي",
 
 
         },
