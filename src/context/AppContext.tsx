@@ -59,7 +59,7 @@ type AppContextValue = {
     setTheme: (theme: ThemeId) => void;
     setActiveContext: (context: AppContextT) => void;
     toggleSidebar: () => void;
-
+    applyTheme: (themeObj: any) => void;
 };
 
 // ============================================================================
@@ -226,10 +226,10 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     const setTheme = useCallback((theme: ThemeId) => {
 
         // Ensure the theme is one of the valid themes
-        if (!themes.some(t => t.id === theme)) {
-            console.warn(`[ThemeManager] Attempted to set an invalid theme: "${theme}"`);
-            return;
-        }
+        // if (!themes.some(t => t.id === theme)) {
+        //     console.warn(`[ThemeManager] Attempted to set an invalid theme: "${theme}"`);
+        //     return;
+        // }
 
         localStorage.setItem("theme", theme);
         document.documentElement.setAttribute('data-theme', theme);
@@ -256,6 +256,28 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
 
         dispatch({ type: 'SET_THEME', payload: theme });
     }, []);
+
+    function applyTheme(themeObj) {
+        const { name, tokens } = themeObj;
+        const styleId = `theme-${name}`;
+
+        // اگر قبلاً وجود داشت، حذفش کن تا تکراری نشه
+        document.getElementById(styleId)?.remove();
+
+        // ساخت CSS string
+        const cssVars = Object.entries(tokens)
+            .map(([key, val]) => `  ${key}: ${val};`)
+            .join('\n');
+
+        const css = `[data-theme="${name}"] {\n${cssVars}\n}`;
+
+        // افزودن به DOM
+        const style = document.createElement('style');
+        style.id = styleId;
+        style.textContent = css;
+        document.head.appendChild(style);
+    }
+
 
     // Effect to initialize theme on app load
     useEffect(() => {
@@ -418,7 +440,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         dispatch,
         logout,
         changeLanguage,
-        setTheme,
+        setTheme, applyTheme,
         setActiveContext,
         toggleSidebar,
     }), [state, logout, changeLanguage, setTheme, setActiveContext, toggleSidebar]);
