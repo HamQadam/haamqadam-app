@@ -6,7 +6,7 @@ import {ToastContainer} from "@/components/organisms/Toast/ToastContainer";
 
 type ToastOptions = Omit<ToastProps, 'id' | 'onDismiss'>;
 
-interface NotifierContextType {
+export interface NotifierContextType {
     show: (options: ToastOptions) => void;
 }
 

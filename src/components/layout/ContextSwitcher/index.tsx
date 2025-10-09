@@ -50,38 +50,68 @@ const ContextSwitcher = () => {
     // CHANGED: Instead of a hardcoded array, contexts are now dynamically generated
     // from the user's data stored in the global state (AppContext).
     const availableContexts: ContextItem[] = useMemo(() => {
-        if (!user) return [];
+        const userInfo = user as any
+        if (!userInfo) return [];
+        userInfo.teams = [{
+            name: {
+                fa: 'تیم توسعه',
+                en: 'Develop Team',
+            },
+            id: 'team_1'
+        },{
+            name: {
+                fa: 'تیم بیزینس',
+                en: 'Business Team',
+            },
+            id: 'team_2'
+        }]
+        userInfo.projects = [{
+            name: {
+                fa: 'پروژه همقدم',
+                en: 'Ham-Qadam Project'
+            },
+            id: 'project_1'
+        }]
+        userInfo.orgs = []
+        userInfo.courses = [{
+            name: {
+                fa: 'دوره هم‌آغاز',
+                en: 'Ham-Aghaz Course'
+            },
+            id: 'course_1'
+        }]
+        userInfo.journeys = []
         const contexts: ContextItem[] = [
             { type: 'MY_WORKSPACE', id: user.id, name: { en: 'My Workspace', fa: 'فضای کار من', ar: 'مساحة العمل الخاصة بي' }, icon: "SquareUser" },
         ];
 
-        // user.teams?.forEach(team => contexts.push({
-        //     type: 'TEAM',
-        //     id: team.id,
-        //     name: team.name,
-        //     icon: "Users"
-        // }));
-        //
-        // user.projects?.forEach(project => contexts.push({
-        //     type: 'PROJECT',
-        //     id: project.id,
-        //     name: project.name,
-        //     icon: "FolderKanban"
-        // }));
-        //
-        // user.orgs?.forEach(project => contexts.push({
-        //     type: 'ORGANIZATION',
-        //     id: project.id,
-        //     name: project.name,
-        //     icon: "Building2"
-        // }));
-        //
-        // user.cources?.forEach(project => contexts.push({
-        //     type: 'COURSE',
-        //     id: project.id,
-        //     name: project.name,
-        //     icon: "BookOpen"
-        // }));
+        userInfo.teams?.forEach(team => contexts.push({
+            type: 'TEAM',
+            id: team.id,
+            name: team.name,
+            icon: "Users"
+        }));
+
+        userInfo.projects?.forEach(project => contexts.push({
+            type: 'PROJECT',
+            id: project.id,
+            name: project.name,
+            icon: "FolderKanban"
+        }));
+
+        userInfo.orgs?.forEach(project => contexts.push({
+            type: 'ORGANIZATION',
+            id: project.id,
+            name: project.name,
+            icon: "Building2"
+        }));
+
+        userInfo.courses?.forEach(project => contexts.push({
+            type: 'COURSE',
+            id: project.id,
+            name: project.name,
+            icon: "BookOpen"
+        }));
 
         return contexts;
     }, [user]);

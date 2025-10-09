@@ -9,6 +9,8 @@
 import {MotionValue} from "motion-dom";
 import {Task} from "@/types/tasks";
 import {ThemeId} from "@/lib/themes";
+import {userModeTypes} from "@/config/userModes";
+import {Step} from "react-joyride";
 
 
 // Add these new interfaces to your types file.
@@ -441,6 +443,13 @@ export interface AppState {
     // --- NEW: State for the interaction system ---
     contextMenu: ContextMenuState;
     isSidebarLocked: boolean;
+    userMode: userModeTypes;
+
+    activeTour: {
+        run: boolean;
+        steps: Step[];
+        stepIndex: number;
+    }
 }
 
 

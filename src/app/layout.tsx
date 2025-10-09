@@ -16,6 +16,7 @@ import { AppProvider } from "@/context/AppContext";
 import './globals.css';
 import UniversalContextMenu from "@/components/organisms/UniversalContextMenu";
 import {NotifierProvider} from "@/context/NotifierContext";
+import {InteractionHandler} from "@/components/organisms/InteractionHandler";
 
 // --- Font Configuration ---
 // The recommended approach in Next.js for performance and avoiding layout shifts.
@@ -75,32 +76,34 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               Font variables are applied to the body tag for global access.
             */}
         <body className={`${inter.variable} ${vazirmatn.variable} ${cairo.variable}`}>
-        <AppProvider>
-            {/* The animated background from globals.css. It's placed here to be
-                        behind all other content rendered by `children`. */}
-            <div id="background-wrap">
-                <div className="ball ball-1"></div>
-                <div className="ball ball-2"></div>
-                <div className="ball ball-3"></div>
-            </div>
+        <NotifierProvider>
+            <AppProvider>
+                {/* The animated background from globals.css. It's placed here to be
+                            behind all other content rendered by `children`. */}
+                <div id="background-wrap">
+                    <div className="ball ball-1"></div>
+                    <div className="ball ball-2"></div>
+                    <div className="ball ball-3"></div>
+                </div>
 
-            <NotifierProvider>
-                {/* All pages of the application will be rendered here. */}
-                {children}
-            </NotifierProvider>
+                    {/* All pages of the application will be rendered here. */}
+                    {children}
 
-            {/*<InstallPrompt />*/}
-            <div id="modal-container"></div>
-            {/*<div id="notifier-container" className="fixed top-6 right-6 z-[1000] flex flex-col gap-3"></div>*/}
-            <UniversalContextMenu/>
+                {/*<InstallPrompt />*/}
+                <div id="modal-container"></div>
+                {/*<div id="notifier-container" className="fixed top-6 right-6 z-[1000] flex flex-col gap-3"></div>*/}
+                <UniversalContextMenu/>
+                <InteractionHandler />
 
-            {/*
-                  NOTE: The #modal-container and #notifier-container divs are now
-                  rendered directly inside the AppProvider component. This centralizes
-                  the logic and ensures the provider that needs these portals is the one
-                  that creates them.
-                */}
-        </AppProvider>
+                {/*
+                      NOTE: The #modal-container and #notifier-container divs are now
+                      rendered directly inside the AppProvider component. This centralizes
+                      the logic and ensures the provider that needs these portals is the one
+                      that creates them.
+                    */}
+            </AppProvider>
+        </NotifierProvider>
+
         </body>
         </html>
     );

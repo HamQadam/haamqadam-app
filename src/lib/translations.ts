@@ -251,6 +251,7 @@ export const translations: Record<string, Translations> = {
             project: 'پروژه‌ها',
             team: 'تیم‌ها',
             organizations: 'سازمان‌ها',
+            course: 'دوره‌ها',
             selectContext: 'انتخاب فضا...',
         },
 
@@ -1617,6 +1618,7 @@ export const translations: Record<string, Translations> = {
             myworkspace: 'My Workspace',
             project: 'Projects',
             team: 'Teams',
+            course: 'Courses',
             organizations: 'Organizations',
             selectContext: 'Select a context...',
         },

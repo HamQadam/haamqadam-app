@@ -11,11 +11,11 @@ import { ComponentType } from 'react';
 import { IconName } from '@/components/atoms/Icon';
 
 // Import the page containers that will act as our focus modules
-import AnalysisPage from '@/app/panel/analysis/page';
-import FinancialsPage from '@/app/panel/financials/page';
-import ContentPage from '@/app/panel/content/page';
-import TeamsPage from '@/app/panel/teams/page';
-import PartnershipsPage from '@/app/panel/partnerships/page';
+import AnalysisPage from '@/app/panel/(focused)/analysis/page';
+import FinancialsPage from '@/app/panel/(focused)/financials/page';
+import ContentPage from '@/app/panel/(focused)/content/page';
+import TeamsPage from '@/app/panel/(focused)/teams/page';
+import PartnershipsPage from '@/app/panel/(focused)/partnerships/page';
 
 export type FocusModuleId = 'analysis' | 'financials' | 'content' | 'teams' | 'partnerships';
 

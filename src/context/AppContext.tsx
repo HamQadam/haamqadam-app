@@ -24,6 +24,10 @@ import {ThemeId, themes} from "@/lib/themes";
 import {Call} from "@/lib/apiClient";
 import {GetMeAPI} from "@/config/api/identity";
 import {useTranslator} from "@/lib/useTranslator";
+import {InteractionOrchestrator} from "@/lib/interactionOrchestrator";
+import {useNotifier} from "@/context/NotifierContext";
+import {userModeTypes} from "@/config/userModes";
+import {Step} from "react-joyride";
 
 // ============================================================================
 // SECTION: Type Definitions
@@ -42,6 +46,9 @@ type AppAction =
     | { type: "SET_THEME"; payload: ThemeId }
     | { type: "LOGIN_SUCCESS"; payload: { user: User; token: string } }
     | { type: "LOGOUT" }
+    | { type: "START_TOUR", payload: { run: boolean; steps: Step[]; stepIndex: number; } }
+    | { type: "UPDATE_TOUR_STEP", payload: { stepIndex: number } }
+    | { type: "END_TOUR" }
     | { type: "TOGGLE_SIDEBAR_LOCK" }
     // --- NEW: Actions for the interaction system ---
     | { type: "OPEN_CONTEXT_MENU"; payload: Omit<ContextMenuState, 'isOpen'> }
@@ -60,6 +67,8 @@ type AppContextValue = {
     setActiveContext: (context: AppContextT) => void;
     toggleSidebar: () => void;
     applyTheme: (themeObj: any) => void;
+    interaction: InteractionOrchestrator;
+    setUserMode: (mode: userModeTypes) => void;
 };
 
 // ============================================================================
@@ -71,8 +80,8 @@ type AppContextValue = {
  */
 const initialState: AppState = {
     // UI State
-    theme: "ham-qadam-dark",
-    language: "fa",
+    theme: null,
+    language: null,
     isLoading: true, // App is loading/hydrating initial data
     isSidebarCollapsed: false,
     isUserMenuOpen: false,
@@ -97,8 +106,10 @@ const initialState: AppState = {
         position: { x: 0, y: 0 },
         entity: null,
     },
+    activeTour: { run: false, steps: [], stepIndex: 0 },
 
     isSidebarLocked: false,
+    userMode: 'happy'
 };
 
 /**
@@ -152,6 +163,23 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
                     isOpen: false,
                 },
             };
+
+        case 'START_TOUR':
+            return { ...state, activeTour: action.payload };
+        // --- اضافه شد ---
+        case 'UPDATE_TOUR_STEP':
+            // وضعیت تور فعلی را با ایندکس جدید آپدیت کن
+            if (!state.activeTour) return state;
+            return {
+                ...state,
+                activeTour: { ...state.activeTour, stepIndex: action.payload.stepIndex }
+            };
+        // --- پایان بخش اضافه شده ---
+
+        case 'END_TOUR':
+            return { ...state, activeTour: { run: false, steps: [], stepIndex: 0 } };
+
+
         case "LOGOUT":
             return {
                 ...state,
@@ -165,6 +193,7 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
             };
 
         case 'TOGGLE_SIDEBAR_LOCK':
+            localStorage.setItem('sidebarLocked', String(!state.isSidebarLocked));
             return { ...state, isSidebarLocked: !state.isSidebarLocked };
         default:
             // This is a type-safe way to ensure all cases are handled.
@@ -199,6 +228,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     const router = useRouter();
     const [state, dispatch] = useReducer(appReducer, initialState);
     const t = useTranslator(state.language)
+    const notifier = useNotifier();
     // --- Memoized Callbacks for Actions & Translations ---
 
 
@@ -279,6 +309,19 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     }
 
 
+    const interaction = useMemo(() => {
+        const dependencies = {
+            router,
+            dispatch,
+            notifier,
+            t,
+            // تابعی برای دسترسی به آخرین وضعیت state بدون ایجاد وابستگی مجدد
+            getState: () => state
+        };
+        return new InteractionOrchestrator(dependencies);
+    }, [router, notifier, t, state]); // dispatch و state پایدار هستند و نیازی به افزودن ندارند
+
+
     // Effect to initialize theme on app load
     useEffect(() => {
         const storedTheme = localStorage.getItem('theme') as ThemeId | null;
@@ -303,6 +346,14 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         localStorage.setItem('sidebarCollapsed', String(newCollapsedState));
         dispatch({ type: 'TOGGLE_SIDEBAR_COLLAPSE' });
     }, [state.isSidebarCollapsed]);
+
+    /**
+     * @description Sets the user mode state and persists it.
+     */
+    const setUserMode = useCallback((mode: userModeTypes) => {
+        localStorage.setItem('userMode', String(mode));
+        dispatch({ type: 'SET_STATE', payload: { key: "userMode", value: mode } });
+    }, []);
 
     /**
      * @description Sets the active context (e.g., workspace, project).
@@ -347,6 +398,8 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         // const storedTheme = (localStorage.getItem("theme") as 'ham-qadam-light' | 'ham-qadam-dark') || "ham-qadam-dark";
         const storedLanguage = (localStorage.getItem("language") as 'fa' | 'en' | 'ar') || "fa";
         const storedSidebarCollapse = localStorage.getItem('sidebarCollapsed') === 'true';
+        const storedSidebarLocked = localStorage.getItem('sidebarLocked') === 'true';
+        const storedUserMode = localStorage.getItem('userMode') || 'happy';
 
         dispatch({
             type: "HYDRATE_STATE",
@@ -354,6 +407,8 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
                 // theme: storedTheme,
                 language: storedLanguage,
                 isSidebarCollapsed: storedSidebarCollapse,
+                isSidebarLocked: storedSidebarLocked,
+                userMode: storedUserMode as userModeTypes,
             },
         });
 
@@ -441,13 +496,15 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         logout,
         changeLanguage,
         setTheme, applyTheme,
+        setUserMode,
+        interaction,
         setActiveContext,
         toggleSidebar,
-    }), [state, logout, changeLanguage, setTheme, setActiveContext, toggleSidebar]);
+    }), [applyTheme, setUserMode, interaction, state, logout, changeLanguage, setTheme, setActiveContext, toggleSidebar]);
 
     return (
         <AppContext.Provider value={contextValue}>
-            {children}
+            {state.language && state.theme && children}
             {/* Portals for modals and notifiers */}
             <div id="modal-container"></div>
             <div id="notifier-container" className="fixed top-6 right-6 z-[1000] flex flex-col gap-3"></div>

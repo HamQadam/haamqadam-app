@@ -83,7 +83,7 @@ const navItems: NavItem[] = [
 
 
 export const SidebarContent = () => {
-    const { state, dispatch } = useAppContext();
+    const { state, dispatch, toggleSidebar } = useAppContext();
     const t = useTranslator(state.language)
     const { isSidebarCollapsed, isMobileView } = state;
     const pathname = usePathname();
@@ -96,6 +96,7 @@ export const SidebarContent = () => {
                     onClick={() => {
                         dispatch({ type: 'SET_MOBILE_MENU', payload: false })
                         if (!isMobileView && !state.isSidebarLocked) {
+                            localStorage.setItem('sidebarCollapsed', String(true));
                             dispatch({ type: 'SET_STATE', payload: { key: 'isSidebarCollapsed', value: true } })
                         }
                     }}
@@ -190,7 +191,7 @@ export const SidebarContent = () => {
 
                     {/* دکمه باز/بسته کردن */}
                     <button
-                        onClick={() => dispatch({ type: 'TOGGLE_SIDEBAR_COLLAPSE' })}
+                        onClick={toggleSidebar}
                         title={isSidebarCollapsed ? t('sidebar.expand') as string : t('sidebar.collapse') as string}
                         className={`flex w-full items-center justify-center h-10 w-10 rounded-full transition-all
         hover:bg-muted/70 text-muted-foreground`}

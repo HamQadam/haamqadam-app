@@ -15,6 +15,7 @@ import { useAppContext } from "@/context/AppContext";
 import ThemePreviewCard from './ThemePreviewCard';
 import Icon from '@/components/atoms/Icon';
 import {useTranslator} from "@/lib/useTranslator";
+import {useRouter} from "next/navigation";
 
 // ============================================================================
 // SECTION: Constants
@@ -62,6 +63,7 @@ const ThemeCustomizerModal = ({ isOpen, onClose }: ThemeCustomizerModalProps) =>
     const [searchQuery, setSearchQuery] = useState('');
     const scrollContainerRef = useRef<HTMLDivElement>(null);
     const activeItemRef = useRef<HTMLDivElement>(null);
+    const router = useRouter();
 
     // --- Memoized Data ---
 
@@ -168,13 +170,23 @@ const ThemeCustomizerModal = ({ isOpen, onClose }: ThemeCustomizerModalProps) =>
                                     <Dialog.Title className="text-xl font-bold">{t('theme.customizeTitle')}</Dialog.Title>
                                     <Dialog.Description className="text-muted-foreground mt-1">{t('theme.customizeDescription')}</Dialog.Description>
                                 </div>
-                                <button
-                                    onClick={handleModalClose}
-                                    className="p-2 rounded-full hover:bg-muted transition-colors"
-                                    aria-label={t('common.close')}
-                                >
-                                    <Icon name="X" className="w-6 h-6" />
-                                </button>
+                                <div>
+                                    <button
+                                        onClick={() => router.push('/theme')}
+                                        className="p-2 rounded-full hover:bg-muted transition-colors"
+                                        aria-label={t('common.close')}
+                                    >
+                                        <Icon name="SquarePen" className="w-6 h-6" />
+                                    </button>
+                                    <button
+                                        onClick={handleModalClose}
+                                        className="p-2 rounded-full hover:bg-muted transition-colors"
+                                        aria-label={t('common.close')}
+                                    >
+                                        <Icon name="X" className="w-6 h-6" />
+                                    </button>
+                                </div>
+
                             </header>
 
                             {/* Search Input */}
