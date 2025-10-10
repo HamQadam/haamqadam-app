@@ -13,6 +13,7 @@ import HomePage from './HomePage.presentational';
 import { useDashboardData } from '@/hooks/features/useDashboardData'; // <-- Import the hook
 import LoadingComponent from '@/components/organisms/LoadingComponent';
 import {useState} from "react";
+import useJourneys from "@/hooks/features/useJourneys";
 
 const HomePageContainer = () => {
     const { state } = useAppContext();
@@ -20,6 +21,12 @@ const HomePageContainer = () => {
     // --- All data logic is now encapsulated in our powerful hook ---
     const { dashboardData, isLoading, error, refresh } = useDashboardData();
     const [events] = useState<Event[]>([]);
+
+    const {
+        myJourney,
+        reservation,
+        inviteInfo,
+    } = useJourneys();
 
     if (!state.user) {
         return <LoadingComponent />;

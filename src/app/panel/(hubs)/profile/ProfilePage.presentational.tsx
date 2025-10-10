@@ -7,6 +7,7 @@ import AccountSettings from './AccountSettings.presentational';
 import DangerZone from './DangerZone.presentational';
 import { ProfilePageProps, ProfileTab } from '@/types/profile';
 import {useTranslator} from "@/lib/useTranslator";
+import PublicProfileContainer from "@/app/panel/(hubs)/profile/PublicProfile.container";
 
 const ProfilePage = ({
                          activeTab,
@@ -24,10 +25,10 @@ const ProfilePage = ({
 
     const renderActiveTab = () => {
         switch (activeTab) {
-            // case 'profile': return <PublicProfileContainer />
+            case 'profile': return <PublicProfileContainer />
             case 'account': return <AccountSettings />
             case 'danger': return <DangerZone {...dangerZoneProps} />;
-            // default: return <PublicProfileContainer />
+            default: return <PublicProfileContainer />
         }
     };
 

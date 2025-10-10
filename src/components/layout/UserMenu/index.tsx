@@ -2,7 +2,7 @@
  * @file User Menu component.
  * @version 3.2.0 (Corrected type imports for Variants and Icon)
  */
-"use client";
+ "use client";
 
 import { useAppContext } from "@/context/AppContext";
 import Icon from "../../atoms/Icon";
@@ -44,6 +44,7 @@ const UserMenu = () => {
             dispatch({ type: 'SET_USER_MENU', payload: false })
         }
     });
+
 
     if (!state.user) return null;
 

@@ -1,7 +1,7 @@
 // src/app/panel/profile/page.tsx (The Final Container)
 "use client";
 
-import { useState } from 'react';
+import {useEffect, useState} from 'react';
 import { useAppContext } from '@/context/AppContext';
 import { ProfileTab, ProfileFormData } from '@/types/profile';
 import ProfilePage from './ProfilePage.presentational';
@@ -13,7 +13,7 @@ const ProfileContainer = () => {
     const { user } = state;
 
     // --- All profile data and logic now comes from our new hook! ---
-    // const { profile, updateProfile } = useUserProfile(user?.id || null);
+    const { profile, updateProfile } = useUserProfile(user?.id || null);
 
 
     // --- MAIN TAB STATE ---
@@ -31,25 +31,25 @@ const ProfileContainer = () => {
 
 
     // Sync local form data when the profile data is loaded from the hook
-    // useEffect(() => {
-    //     if (profile) {
-    //         setFormData({
-    //             fullName: profile.fullName || {},
-    //             bio: profile.bio || {},
-    //             skills: profile.skills || [],
-    //         });
-    //     }
-    // }, [profile]);
+    useEffect(() => {
+        if (profile) {
+            setFormData({
+                fullName: profile.fullName || {},
+                bio: profile.bio || {},
+                skills: profile.skills || [],
+            });
+        }
+    }, [profile]);
 
 
     // --- HANDLERS ---
     const handleSaveProfileSection = async (section: 'bio' | 'skills') => {
         console.log(section);
         console.log(avatarFile)
-        // const success = await updateProfile();
-        // if (success) {
-            setEditSection(null); // Exit edit mode only on successful save
-        // }
+        const success = await updateProfile();
+        if (success) {
+            // setEditSection(null); // Exit edit mode only on successful save
+        }
     };
 
 
