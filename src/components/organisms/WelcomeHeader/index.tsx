@@ -21,7 +21,7 @@ export const WelcomeHeader = ({ name }: { name: string }) => {
     return (
         <div className="mb-8">
             <h1 className="text-4xl font-black mb-2">
-                {greeting}, <span className="gradient-text">{name}!</span>
+                {greeting} <span className="gradient-text">{name}!</span>
             </h1>
             <p className="text-lg text-muted-foreground">{t('dashboard.tagline')}</p>
         </div>

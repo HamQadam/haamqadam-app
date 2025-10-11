@@ -10,7 +10,7 @@
 import { useAppContext } from "@/context/AppContext";
 import { Task } from '@/types/tasks';
 import { TimelineItem } from '@/types/workflow';
-import Button from "@/components/atoms/Button/Button";
+import Index from "@/components/atoms/Button";
 import KeyDocumentsWidget from "@/components/organisms/KeyDocumentsWidget";
 import { MasterTimelineWidget } from "@/components/organisms/MasterTimelineWidget";
 import KanbanWidget from "@/components/organisms/KanbanWidget";
@@ -38,10 +38,10 @@ const WorkspaceView = ({ projectName, timelineItems, onSwitchMode, onTaskClick }
                     <p className="mt-2 text-lg text-muted-foreground">{t('workflow.workspace.description')}</p>
                 </div>
                 <div className="flex items-center gap-2">
-                    <Button variant="secondary" iconName="Plus">{t('workflow.workspace.newItem')}</Button>
-                    <Button variant="special" iconName="Footprints" onClick={onSwitchMode}>
+                    <Index variant="secondary" iconName="Plus">{t('workflow.workspace.newItem')}</Index>
+                    <Index variant="special" iconName="Footprints" onClick={onSwitchMode}>
                         {t('workflow.workspace.timeTravelButton')}
-                    </Button>
+                    </Index>
                 </div>
             </header>
 

@@ -7,7 +7,7 @@
 import { useState } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import Modal from '@/components/organisms/Modal';
-import Button from '@/components/atoms/Button/Button';
+import Index from '@/components/atoms/Button';
 import {useTranslator} from "@/lib/useTranslator";
 
 type CreateExpenseModalProps = {
@@ -66,8 +66,8 @@ const CreateExpenseModal = ({ isOpen, onClose, onCreate }: CreateExpenseModalPro
                     </div>
                 </div>
                 <footer className="px-6 py-4 bg-muted/50 flex justify-end gap-2 border-t border-border">
-                    <Button type="button" variant="secondary" onClick={onClose}>{t('actions.cancel')}</Button>
-                    <Button type="submit" variant="primary">{t('actions.submitExpense')}</Button>
+                    <Index type="button" variant="secondary" onClick={onClose}>{t('actions.cancel')}</Index>
+                    <Index type="submit" variant="primary">{t('actions.submitExpense')}</Index>
                 </footer>
             </form>
         </Modal>

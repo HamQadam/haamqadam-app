@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useAppContext } from '@/context/AppContext';
 // import { useUserProfile } from '@/hooks/features/useUserProfile';
 import {EditableProfileSection, ProfileStat, PublicProfile} from './PublicProfile.presentational';
+import {useUserProfile} from "@/hooks/features/useProfile";
 
 const PublicProfileContainer = () => {
     const { state: { user } } = useAppContext();

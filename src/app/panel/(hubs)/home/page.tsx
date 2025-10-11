@@ -23,9 +23,7 @@ const HomePageContainer = () => {
     const [events] = useState<Event[]>([]);
 
     const {
-        myJourney,
-        reservation,
-        inviteInfo,
+
     } = useJourneys();
 
     if (!state.user) {

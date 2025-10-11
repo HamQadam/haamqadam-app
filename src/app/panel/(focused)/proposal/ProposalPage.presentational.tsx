@@ -13,7 +13,7 @@ import Link from "next/link";
 import LoadingComponent from "@/components/organisms/LoadingComponent";
 import SectionCard from "@/components/organisms/SectionCard";
 import MemberCard from "@/components/molecules/MemberCard";
-import Button from "@/components/atoms/Button/Button";
+import Index from "@/components/atoms/Button";
 import { ProposalPageProps } from "@/types/proposal";
 import {useTranslator} from "@/lib/useTranslator";
 
@@ -42,9 +42,9 @@ const ProposalPage = ({
                     <span className="gradient-text">{title}</span>
                 </h1>
                 {isAdmin && (
-                    <Button variant="primary" iconName="Plus" onClick={onAddNewSection}>
+                    <Index variant="primary" iconName="Plus" onClick={onAddNewSection}>
                         {t('proposalPage.addNewSection')}
-                    </Button>
+                    </Index>
                 )}
             </header>
 

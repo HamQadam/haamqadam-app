@@ -9,7 +9,7 @@ import { FeedItem } from '@/types';
 import { useAppContext } from "@/context/AppContext";
 import SectionCard from '@/components/organisms/SectionCard';
 import FeedCard from '@/components/organisms/FeedCard';
-import Button from '@/components/atoms/Button/Button';
+import Index from '@/components/atoms/Button';
 import FeedSection from '../FeedSection';
 import {useTranslator} from "@/lib/useTranslator"; // Assuming FeedSection is available
 
@@ -25,7 +25,7 @@ export const ActivityFeedWidget = ({ items }: { items: FeedItem[] }) => {
         <SectionCard>
             <div className="flex justify-between items-center mb-6">
                 <h2 className="text-2xl font-bold">{t('dashboard.activityFeed.title')}</h2>
-                <Button variant="secondary" className="!py-1 !px-3 !text-xs">{t('actions.viewAll')}</Button>
+                <Index variant="secondary" className="!py-1 !px-3 !text-xs">{t('actions.viewAll')}</Index>
             </div>
 
             {/* Using FeedSection provides consistent headers and stagger animations */}

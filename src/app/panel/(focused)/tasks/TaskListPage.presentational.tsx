@@ -5,7 +5,7 @@ import { useAppContext } from "@/context/AppContext";
 import Icon from '@/components/atoms/Icon';
 import UserAvatar from '@/components/atoms/UserAvatar';
 import SectionCard from "@/components/organisms/SectionCard";
-import Button from '@/components/atoms/Button/Button';
+import Index from '@/components/atoms/Button';
 import StatusBadge from '@/components/molecules/StatusBadge';
 import { TaskListPageProps } from '@/types/tasks';
 import {useTranslator} from "@/lib/useTranslator";
@@ -17,7 +17,7 @@ const TaskListPage = ({ tasks, onViewTask, onNewTask }: TaskListPageProps) => {
         <>
             <div className="flex justify-between items-center mb-8">
                 <h1 className="text-4xl font-black">{t('sidebar.tasks')}</h1>
-                <Button variant="special" iconName="Plus" onClick={onNewTask}>{t('board.newTask')}</Button>
+                <Index variant="special" iconName="Plus" onClick={onNewTask}>{t('board.newTask')}</Index>
             </div>
             <div className="list-filters">{/* ... Filter buttons with onFilterChange ... */}</div>
             <SectionCard className="!p-2">
@@ -30,7 +30,7 @@ const TaskListPage = ({ tasks, onViewTask, onNewTask }: TaskListPageProps) => {
                                 <div className="col-span-2">{task.assignee ? <UserAvatar user={task.assignee} size="sm" /> : <span className="text-muted-foreground">-</span>}</div>
                                 <div className="col-span-2 flex justify-center"><StatusBadge status={task.status as any} domain="tasks" /></div>
                                 <div className="col-span-2 flex justify-end">
-                                    <Button onClick={() => onViewTask(task)} size="icon" variant="ghost"><Icon name="Eye" /></Button>
+                                    <Index onClick={() => onViewTask(task)} size="icon" variant="ghost"><Icon name="Eye" /></Index>
                                 </div>
                             </motion.div>
                         ))}

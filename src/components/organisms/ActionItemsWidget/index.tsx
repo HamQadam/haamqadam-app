@@ -9,7 +9,7 @@
 import { useAppContext } from "@/context/AppContext";
 import SectionCard from "@/components/organisms/SectionCard";
 import Icon, { IconName } from "@/components/atoms/Icon";
-import Button from "@/components/atoms/Button/Button";
+import Index from "@/components/atoms/Button";
 import { motion, AnimatePresence } from "framer-motion";
 import { I18nString, User } from "@/types";
 import {useTranslator} from "@/lib/useTranslator";
@@ -137,13 +137,13 @@ export const ActionItemsWidget = ({ items, onItemClick, isLoading = false }: Act
                                     </p>
                                 )}
                             </div>
-                            <Button
+                            <Index
                                 variant='secondary'
                                 size='sm'
                                 onClick={() => onItemClick(item.id)}
                             >
                                 {t('actions.view')}
-                            </Button>
+                            </Index>
                         </motion.div>
                     ))}
                 </AnimatePresence>

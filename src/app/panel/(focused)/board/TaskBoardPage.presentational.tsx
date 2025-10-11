@@ -11,7 +11,7 @@
 import { DragDropContext, Droppable } from '@hello-pangea/dnd';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAppContext } from "@/context/AppContext";
-import Button from '@/components/atoms/Button/Button';
+import Index from '@/components/atoms/Button';
 import TaskCard, { TASK_STATUSES } from "@/components/organisms/TaskCard";
 import LoadingComponent from '@/components/organisms/LoadingComponent';
 import { TaskBoardPageProps } from '@/types/tasks';
@@ -30,9 +30,9 @@ const TaskBoardPage = ({ columns, isLoading, onDragEnd, onTaskClick, onNewTaskCl
             {/* Page Header */}
             <div className="flex justify-between items-center mb-8">
                 <h1 className="text-4xl font-black">{t('sidebar.board')}</h1>
-                <Button variant="special" iconName="Plus" onClick={onNewTaskClick}>
+                <Index variant="special" iconName="Plus" onClick={onNewTaskClick}>
                     {t('board.newTask')}
-                </Button>
+                </Index>
             </div>
 
             {/* Kanban Board */}

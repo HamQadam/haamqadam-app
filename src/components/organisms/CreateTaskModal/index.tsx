@@ -10,7 +10,7 @@ import { useAppContext } from "@/context/AppContext";
 import { UserSummary } from '@/types';
 import AssigneeSelector from "../../molecules/AssigneeSelector";
 import Modal from '@/components/organisms/Modal';
-import Button from '@/components/atoms/Button/Button';
+import Index from '@/components/atoms/Button';
 import {Task} from "@/types/tasks";
 import {useTranslator} from "@/lib/useTranslator";
 
@@ -94,12 +94,12 @@ const CreateTaskModal = ({ isOpen, onClose, onTaskCreate }: CreateTaskModalProps
                     </div>
                 </div>
                 <footer className="px-6 py-4 bg-muted/50 flex justify-end gap-2 border-t border-border">
-                    <Button type="button" variant="secondary" onClick={onClose}>
+                    <Index type="button" variant="secondary" onClick={onClose}>
                         {t('actions.cancel')}
-                    </Button>
-                    <Button type="submit" variant="primary">
+                    </Index>
+                    <Index type="submit" variant="primary">
                         {t('tasks.createTask')}
-                    </Button>
+                    </Index>
                 </footer>
             </form>
         </Modal>

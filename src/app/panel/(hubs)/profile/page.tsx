@@ -6,6 +6,7 @@ import { useAppContext } from '@/context/AppContext';
 import { ProfileTab, ProfileFormData } from '@/types/profile';
 import ProfilePage from './ProfilePage.presentational';
 import {useNotifier} from "@/context/NotifierContext";
+import {useUserProfile} from "@/hooks/features/useProfile";
 
 const ProfileContainer = () => {
     const { state } = useAppContext();

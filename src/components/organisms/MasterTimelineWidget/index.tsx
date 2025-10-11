@@ -14,7 +14,7 @@ import { useAppContext } from "@/context/AppContext";
 import { Task } from '@/types/tasks';
 import Icon from "@/components/atoms/Icon";
 import SectionCard from "@/components/organisms/SectionCard";
-import Button from "@/components/atoms/Button/Button";
+import Index from "@/components/atoms/Button";
 import UserAvatar from "@/components/atoms/UserAvatar";
 import {useTranslator} from "@/lib/useTranslator";
 
@@ -78,7 +78,7 @@ export const MasterTimelineWidget = ({ items, onTaskClick }: { items: any[], onT
         <SectionCard className="!p-0 overflow-hidden">
             <div className="flex justify-between items-center p-4 border-b border-border">
                 <h3 className="widget-header !mb-0"><Icon name="SquareChartGantt" /> تایم‌لاین فرماندهی</h3>
-                <Button variant="secondary" iconName="Calendar" onClick={handleGoToToday}>برو به امروز</Button>
+                <Index variant="secondary" iconName="Calendar" onClick={handleGoToToday}>برو به امروز</Index>
             </div>
 
             <div ref={timelineRef} className="horizontal-scrollbar p-4 relative" style={{ backgroundSize: `${DAY_WIDTH}px 100%` }}>

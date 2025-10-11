@@ -729,9 +729,9 @@ export const translations: Record<string, Translations> = {
                 "noProjects": "پروژه فعالی یافت نشد."
             },
             "greetings": {
-                "morning": "صبح بخیر",
-                "afternoon": "عصر بخیر",
-                "evening": "شب بخیر"
+                "morning": "صبح بخیر،",
+                "afternoon": "عصر بخیر،",
+                "evening": "شب بخیر،"
             },
             "tagline": "به کاکپیت شخصی خود خوش آمدید. کار خود را با تمرکز شروع کنید.",
             "quickAccess": {
@@ -1179,13 +1179,33 @@ export const translations: Record<string, Translations> = {
                     "description": "پست‌های بلاگ، اسناد و مقالات دانش‌بنیان را ایجاد و ویرایش کنید."
                 },
                 "teams": {
-                    "title": "مدیریت تیم‌ها",
+                    "title": "مدیریت اعضا",
                     "description": "تیم‌های جدید بسازید، اعضا را دعوت کرده و عملکرد کلی آن‌ها را مشاهده کنید."
                 },
                 "partnerships": {
                     "title": "مدیریت مشارکت‌ها",
                     "description": "قراردادهای رسمی و همکاری‌های تجاری را پیشنهاد داده و مدیریت کنید."
-                }
+                },
+                "customers": {
+                    "title": "مدیریت مشتریان",
+                    "description": "درباره مشتریان خود بینش پیدا کنید و برنامه‌های خود را مدیریت کنید."
+                },
+                "infrastructure": {
+                    "title": "مدیریت زیرساخت",
+                    "description": "زیرساخت، دامنه‌ها و منابع را مشاهده و مدیریت کنید."
+                },
+                "staffs": {
+                    "title": "مدیریت اعضا",
+                    "description": "دسترسی‌ها، مجوزها و کارکنان را مدیریت کنید."
+                },
+                "planning": {
+                    "title": "برنامه‌ریزی",
+                    "description": "تسک‌ها، جریان کار، دغدغه‌ها،‌ دست آوردها، فازها و اسپرینت‌ها رو مدیریت کنید."
+                },
+                "product": {
+                    "title": "مدیریت محصول",
+                    "description": "سناریوها، فیچرها، قابلیت های محصول خود را تحلیل و طراحی کنید."
+                },
             }
         },
 
@@ -2097,9 +2117,9 @@ export const translations: Record<string, Translations> = {
                 "noProjects": "No active projects found."
             },
             "greetings": {
-                "morning": "Good morning",
-                "afternoon": "Good afternoon",
-                "evening": "Good evening"
+                "morning": "Good morning,",
+                "afternoon": "Good afternoon,",
+                "evening": "Good evening,"
             },
             "tagline": "Welcome to your personal cockpit. Start your day with focus.",
             "myDay": {
@@ -3470,9 +3490,9 @@ export const translations: Record<string, Translations> = {
                 "noProjects": "لم يتم العثور على مشاريع نشطة."
             },
             "greetings": {
-                "morning": "صباح الخير",
-                "afternoon": "مساء الخير",
-                "evening": "مساء الخير"
+                "morning": "صباح الخير،",
+                "afternoon": "مساء الخير،",
+                "evening": "مساء الخير،"
             },
             "tagline": "أهلاً بك في قمرة القيادة الخاصة بك. ابدأ يومك بتركيز.",
             "quickAccess": {
@@ -3944,7 +3964,7 @@ export const translations: Record<string, Translations> = {
                 "partnerships": {
                     "title": "الشراكات",
                     "description": "اقترح وأدر الاتفاقيات الرسمية والمشاريع التجارية."
-                }
+                },
             }
         },
 

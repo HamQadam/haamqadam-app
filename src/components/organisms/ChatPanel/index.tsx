@@ -11,7 +11,7 @@ import { useAppContext } from "@/context/AppContext";
 import { ChatPanelProps } from "@/types/communication";
 import UserAvatar from "@/components/atoms/UserAvatar";
 import Icon from "@/components/atoms/Icon";
-import Button from "@/components/atoms/Button/Button";
+import Index from "@/components/atoms/Button";
 import MessageList from "@/components/organisms/MessageList";
 import MessageComposer from "@/components/organisms/MessageComposer";
 import {MoreVerticalIcon} from "lucide-react";
@@ -32,14 +32,14 @@ const ChatPanel = ({
         <div className="flex flex-col h-full bg-background">
             {/* Chat Header */}
             <div className="flex items-center gap-3 p-4 border-b border-border flex-shrink-0 bg-card">
-                <Button variant="ghost" size="icon" className="md:hidden" onClick={onBack}>
+                <Index variant="ghost" size="icon" className="md:hidden" onClick={onBack}>
                     <Icon name={t('dir') === 'rtl' ? 'ArrowRight' : 'ArrowLeft'} />
-                </Button>
+                </Index>
                 <UserAvatar user={conversation.participants[0]} />
                 <h2 className="text-lg font-bold flex-1 truncate">{conversation.name}</h2>
-                <Button variant="ghost" size="icon">
+                <Index variant="ghost" size="icon">
                     <MoreVerticalIcon/>
-                </Button>
+                </Index>
             </div>
 
             {/* Message List */}

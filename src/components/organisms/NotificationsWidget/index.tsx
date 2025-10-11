@@ -8,7 +8,7 @@
 import { useAppContext } from "@/context/AppContext";
 import SectionCard from "@/components/organisms/SectionCard";
 import Icon, { IconName } from "@/components/atoms/Icon";
-import Button from "@/components/atoms/Button/Button";
+import Index from "@/components/atoms/Button";
 import { motion, AnimatePresence } from "framer-motion";
 import { I18nString } from "@/types";
 import React from "react";
@@ -156,9 +156,9 @@ export const NotificationsWidget = ({ notifications, onNotificationClick, onView
             <div className="flex justify-between items-center mb-4">
                 <h3 className="text-xl font-bold">{t('dashboard.notifications.title')}</h3>
                 {!isLoading && notifications && notifications.length > 0 && (
-                    <Button variant="ghost" size="sm" onClick={onViewAllClick}>
+                    <Index variant="ghost" size="sm" onClick={onViewAllClick}>
                         {t('actions.viewAll')}
-                    </Button>
+                    </Index>
                 )}
             </div>
             {renderContent()}

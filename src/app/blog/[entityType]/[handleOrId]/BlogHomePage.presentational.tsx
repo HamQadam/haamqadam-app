@@ -11,7 +11,7 @@ import { useAppContext } from "@/context/AppContext";
 import LoadingComponent from "@/components/organisms/LoadingComponent";
 import Link from "next/link";
 import Image from "next/image";
-import Button from "@/components/atoms/Button/Button";
+import Index from "@/components/atoms/Button";
 import PostCard from "@/components/organisms/PostCard"; // <-- Reusing our standard component
 import { BlogHomePageProps } from '@/types/blog';
 import {useTranslator} from "@/lib/useTranslator";
@@ -49,7 +49,7 @@ const BlogHomePage = ({ ownerName, featuredPost, latestPosts, isLoading }: BlogH
                         <h2 className="text-4xl font-bold text-foreground mb-4">{featuredPost.title[language]}</h2>
                         <p className="text-lg text-muted-foreground mb-6">{featuredPost.excerpt?.[language]}</p>
                         <Link href={`/blog/posts/${featuredPost.id}`}>
-                            <Button variant="primary">{t('blog.readMore')}</Button>
+                            <Index variant="primary">{t('blog.readMore')}</Index>
                         </Link>
                     </div>
                 </article>

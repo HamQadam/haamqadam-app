@@ -8,7 +8,7 @@ import { useAppContext } from "@/context/AppContext";
 import SectionCard from '@/components/organisms/SectionCard';
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher';
 import ThemeSwitcher from '@/components/theme/ThemeSwitcher';
-import Button from '@/components/atoms/Button/Button';
+import Index from '@/components/atoms/Button';
 import {useTranslator} from "@/lib/useTranslator";
 
 const AccountSettings = () => {
@@ -34,7 +34,7 @@ const AccountSettings = () => {
                         <input type="password" className="form-input mt-1" />
                     </div>
                     <div className="pt-4 flex justify-end">
-                        <Button type="submit" variant="primary">{t('actions.updatePassword')}</Button>
+                        <Index type="submit" variant="primary">{t('actions.updatePassword')}</Index>
                     </div>
                 </form>
             </SectionCard>

@@ -8,7 +8,7 @@
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import { useAppContext } from "@/context/AppContext";
-import Button from "@/components/atoms/Button/Button";
+import Index from "@/components/atoms/Button";
 import {useTranslator} from "@/lib/useTranslator";
 
 export default function PublicEntityLayout({
@@ -28,9 +28,9 @@ export default function PublicEntityLayout({
                         <span className="text-2xl font-bold gradient-text">{t('appName')}</span>
                     </Link>
                     <Link href="/login">
-                        <Button variant="primary">
+                        <Index variant="primary">
                             {t('actions.loginToPanel')}
-                        </Button>
+                        </Index>
                     </Link>
                 </div>
             </header>

@@ -1,7 +1,7 @@
 import {useAppContext} from "@/context/AppContext";
 import SectionCard from "@/components/organisms/SectionCard";
 import UserAvatar from "@/components/atoms/UserAvatar";
-import Button from "@/components/atoms/Button/Button";
+import Index from "@/components/atoms/Button";
 import Icon from "@/components/atoms/Icon";
 import {useTranslator} from "@/lib/useTranslator";
 
@@ -23,17 +23,17 @@ const CreatorComponent = () => {
             </div>
             <div className="flex justify-between items-center mt-4">
                 <div className="flex items-center gap-2">
-                    <Button variant="secondary" className="!p-2" title={t('collaboration.creator.addImage')}>
+                    <Index variant="secondary" className="!p-2" title={t('collaboration.creator.addImage')}>
                         <Icon name="Image" />
-                    </Button>
-                    <Button variant="secondary" className="!p-2" title={t('collaboration.creator.addPoll')}>
+                    </Index>
+                    <Index variant="secondary" className="!p-2" title={t('collaboration.creator.addPoll')}>
                         <Icon name="ListChecks" />
-                    </Button>
-                    <Button variant="secondary" className="!p-2" title={t('collaboration.creator.mentionTeam')}>
+                    </Index>
+                    <Index variant="secondary" className="!p-2" title={t('collaboration.creator.mentionTeam')}>
                         <Icon name="Users" />
-                    </Button>
+                    </Index>
                 </div>
-                <Button variant="primary">{t('actions.post')}</Button>
+                <Index variant="primary">{t('actions.post')}</Index>
             </div>
         </SectionCard>
     );

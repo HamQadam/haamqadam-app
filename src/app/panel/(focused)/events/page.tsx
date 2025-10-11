@@ -11,7 +11,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import { Event } from '@/types';
-import Button from '@/components/atoms/Button/Button';
+import Index from '@/components/atoms/Button';
 import SectionCard from "@/components/organisms/SectionCard";
 import EventDetailModal from "@/components/organisms/EventDetailModal";
 import EventsMobileView from './EventsMobileView.presentational';
@@ -69,9 +69,9 @@ const EventsPageContainer = () => {
         <>
             <header className="flex justify-between items-center mb-8">
                 <h1 className="text-4xl font-black">{t('sidebar.events')}</h1>
-                <Button variant="special" iconName="Plus" onClick={() => handleOpenModal({})}>
+                <Index variant="special" iconName="Plus" onClick={() => handleOpenModal({})}>
                     {t('events.createNew')}
-                </Button>
+                </Index>
             </header>
 
             <SectionCard>

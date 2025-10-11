@@ -15,7 +15,7 @@
 import {JSX, useState} from 'react';
 import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
-import { Button } from '@/components/atoms/Button/Button';
+import { Index } from '@/components/atoms/Button';
 import {useTranslator} from "@/lib/useTranslator";
 
 // --- Comprehensive & Categorized List of Roadmaps ---
@@ -76,13 +76,13 @@ const RoadmapsPage = (): JSX.Element => {
             {/* Roadmap Selector Buttons */}
             <div className="mb-6 flex flex-wrap gap-2">
                 {roadmapImages.map((roadmap) => (
-                    <Button
+                    <Index
                         key={roadmap.id}
                         variant={selectedRoadmap.id === roadmap.id ? 'primary' : 'outline'}
                         onClick={() => setSelectedRoadmap(roadmap)}
                     >
                         {t(roadmap.nameKey, {defaultValue: roadmap.id})}
-                    </Button>
+                    </Index>
                 ))}
             </div>
 

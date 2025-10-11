@@ -12,7 +12,7 @@ import { Conversation } from "@/types";
 import { ConversationListPanelProps } from "@/types/communication";
 import UserAvatar from "@/components/atoms/UserAvatar";
 import Icon from "@/components/atoms/Icon";
-import Button from "@/components/atoms/Button/Button";
+import Index from "@/components/atoms/Button";
 import LoadingComponent from "@/components/organisms/LoadingComponent";
 import {useTranslator} from "@/lib/useTranslator";
 
@@ -63,9 +63,9 @@ const ConversationListPanel = ({
             {/* Panel Header */}
             <div className="flex items-center justify-between p-4 border-b border-border flex-shrink-0">
                 <h2 className="text-xl font-bold">{t('communicationPage.conversationsTitle')}</h2>
-                <Button variant="ghost" size="icon" onClick={onNewConversation}>
+                <Index variant="ghost" size="icon" onClick={onNewConversation}>
                     <Icon name="Plus" />
-                </Button>
+                </Index>
             </div>
 
             {/* Conversation List */}

@@ -3,7 +3,7 @@
 "use client";
 import { useAppContext } from "@/context/AppContext";
 import SectionCard from '@/components/organisms/SectionCard';
-import Button from '@/components/atoms/Button/Button';
+import Index from '@/components/atoms/Button';
 import { DangerZoneProps } from '@/types/profile';
 import {useTranslator} from "@/lib/useTranslator";
 
@@ -30,14 +30,14 @@ const DangerZone = ({ confirmationText, userEmail, onConfirmationTextChange, onD
             </div>
 
             <div className="mt-6 flex justify-end">
-                <Button
+                <Index
                     onClick={onDeleteAccount}
                     disabled={!isConfirmationMatch}
                     variant="destructive"
                     iconName="Trash2"
                 >
                     {t('settingsPage.danger.deleteButton')}
-                </Button>
+                </Index>
             </div>
         </SectionCard>
     );

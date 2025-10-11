@@ -3,7 +3,7 @@ import {useAppContext} from "@/context/AppContext";
 import {useRouter} from "next/navigation";
 import {motion} from "framer-motion";
 import SectionCard from "@/components/organisms/SectionCard";
-import Button from "@/components/atoms/Button/Button";
+import Index from "@/components/atoms/Button";
 import {useTranslator} from "@/lib/useTranslator";
 
 const ProjectCard = ({ project }: { project: Project }) => {
@@ -31,9 +31,9 @@ const ProjectCard = ({ project }: { project: Project }) => {
         >
             <SectionCard className="h-full flex flex-col group hover:border-primary transition-colors">
                 <h3 className="text-2xl font-bold mb-2 flex-grow">{project.name.fa}</h3>
-                <Button onClick={handleSelectProject} variant="primary" className="w-full mt-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                <Index onClick={handleSelectProject} variant="primary" className="w-full mt-4 opacity-0 group-hover:opacity-100 transition-opacity">
                     {t('projects.selectProject')}
-                </Button>
+                </Index>
             </SectionCard>
         </motion.div>
     );

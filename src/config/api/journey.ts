@@ -19,69 +19,69 @@ import {
 
 /**
  * Create a new journey for the authenticated user.
- * POST /api/v1/journeys
+ * POST /journeys
  * Response: ApiResponse<JourneyResponse> (201 on success)
  */
 export const CreateJourneyAPI: ApiDescriptor<JourneyCreationRequest, ApiResponse<JourneyResponse>> = {
     service: "CORE",
-    path: "/api/v1/journeys",
+    path: "/journeys",
     method: "POST",
 };
 
 /**
  * Get my current journey.
- * GET /api/v1/journeys/me
+ * GET /journeys/me
  * Response: ApiResponse<JourneyResponse>
  */
 export const GetMyJourneyAPI: ApiDescriptor<void, ApiResponse<JourneyResponse>> = {
     service: "CORE",
-    path: "/api/v1/journeys/me",
+    path: "/journeys/me",
     method: "GET",
 };
 
 /**
  * Get journey by id.
- * GET /api/v1/journeys/{journeyId}
+ * GET /journeys/{journeyId}
  * Requires membership (server-side security).
  * Response: ApiResponse<JourneyResponse>
  */
 export const GetJourneyByIdAPI: ApiDescriptor<{ journeyId: string }, ApiResponse<JourneyResponse>> = {
     service: "CORE",
-    path: "/api/v1/journeys/{journeyId}",
+    path: "/journeys/{journeyId}",
     method: "GET",
 };
 
 /**
  * Create an invite for a journey.
- * POST /api/v1/journeys/{journeyId}/invites
+ * POST /journeys/{journeyId}/invites
  * Body may be null / empty for a general link.
  * Response: ApiResponse<JourneyInviteResponse>
  */
 export const CreateJourneyInviteAPI: ApiDescriptor<Partial<JourneyInviteRequest>, ApiResponse<JourneyInviteResponse>> = {
     service: "CORE",
-    path: "/api/v1/journeys/{journeyId}/invites",
+    path: "/journeys/{journeyId}/invites",
     method: "POST",
 };
 
 /**
  * Join a journey using an invite code.
- * POST /api/v1/journeys/join/{inviteCode}
+ * POST /journeys/join/{inviteCode}
  * Response: ApiResponse<JourneyResponse>
  */
 export const JoinJourneyWithInviteAPI: ApiDescriptor<{ inviteCode: string }, ApiResponse<JourneyResponse>> = {
     service: "CORE",
-    path: "/api/v1/journeys/join/{inviteCode}",
+    path: "/journeys/join/{inviteCode}",
     method: "POST",
 };
 
 /**
  * Reserve a journey without an account (anonymous reservation).
- * POST /api/v1/journeys/reserve
+ * POST /journeys/reserve
  * Response: ApiResponse<JourneyReservationResponse>
  */
 export const ReserveJourneyAPI: ApiDescriptor<JourneyReservationRequest, ApiResponse<JourneyReservationResponse>> = {
     service: "CORE",
-    path: "/api/v1/journeys/reserve",
+    path: "/journeys/reserve",
     method: "POST",
 };
 
@@ -89,11 +89,11 @@ export const ReserveJourneyAPI: ApiDescriptor<JourneyReservationRequest, ApiResp
  * Update a journey (not listed in provided controller but usually exists).
  * If your backend exposes a PATCH/PUT endpoint, update the path/method accordingly.
  * Example placeholder:
- * PUT /api/v1/journeys/{journeyId}
+ * PUT /journeys/{journeyId}
  */
 export const UpdateJourneyAPI: ApiDescriptor<{ journeyId: string } & JourneyUpdateRequest, ApiResponse<JourneyResponse>> = {
     service: "CORE",
-    path: "/api/v1/journeys/{journeyId}",
+    path: "/journeys/{journeyId}",
     method: "PUT",
 };
 

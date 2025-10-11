@@ -65,7 +65,7 @@ export const useJourneys = () => {
     // Automatically fetch user's journey on mount
     useEffect(() => {
         fetchMyJourney();
-    }, [fetchMyJourney]);
+    }, []);
 
     // --- ACTIONS ---
 

@@ -15,7 +15,7 @@ import { useState, useMemo, useEffect } from "react";
 import { CourseListResponseDTO, CourseDetailResponseDTO, CoursePath } from "@/types/lms";
 import { UserResponseDTO } from '@/types/identity';
 import UserAvatar from "@/components/atoms/UserAvatar";
-import Button from "@/components/atoms/Button/Button";
+import Index from "@/components/atoms/Button";
 import Modal from "@/components/organisms/Modal";
 import {useTranslator} from "@/lib/useTranslator";
 import {useNotifier} from "@/context/NotifierContext";
@@ -68,11 +68,11 @@ const CourseCard = ({ course, onRegisterClick, onDeregisterClick, onViewDetailsC
                     </div>
                 </div>
                 <footer className="mt-6 flex justify-between">
-                    <Button variant="secondary" onClick={onViewDetailsClick} className="!p-2 !text-sm">{t('courses.viewDetails')}</Button>
+                    <Index variant="secondary" onClick={onViewDetailsClick} className="!p-2 !text-sm">{t('courses.viewDetails')}</Index>
                     {isParticipant ? (
-                        <Button variant="destructive" onClick={onDeregisterClick} className="!p-2 !text-sm">{t('courses.deregister')}</Button>
+                        <Index variant="destructive" onClick={onDeregisterClick} className="!p-2 !text-sm">{t('courses.deregister')}</Index>
                     ) : (
-                        <Button variant="special" onClick={onRegisterClick} className="!p-2 !text-sm">{t('courses.register')}</Button>
+                        <Index variant="special" onClick={onRegisterClick} className="!p-2 !text-sm">{t('courses.register')}</Index>
                     )}
                 </footer>
             </SectionCard>
@@ -115,7 +115,7 @@ const CourseDetailsModal = ({ isOpen, onClose, course }: { isOpen: boolean, onCl
                 </div>
             </div>
             <footer className="p-6 border-t border-border flex justify-end">
-                <Button onClick={onClose} variant="secondary">{t('common.close')}</Button>
+                <Index onClick={onClose} variant="secondary">{t('common.close')}</Index>
             </footer>
         </Modal>
     );
@@ -231,14 +231,14 @@ const CoursesPage = () => {
                     <h2 className="text-xl font-bold mb-4">{t('courses.coursePaths.title')}</h2>
                     <div className="flex flex-wrap gap-2">
                         {coursePaths.map(path => (
-                            <Button
+                            <Index
                                 key={path.id}
                                 variant={activePath === path.id ? 'primary' : 'secondary'}
                                 onClick={() => setActivePath(path.id as CoursePath)}
                                 className="!py-2 !px-4 !text-sm"
                             >
                                 {path.label as any}
-                            </Button>
+                            </Index>
                         ))}
                         <Link href="/panel/register-course" className="btn-special !py-2 !px-4 !text-sm ms-auto">
                             <Icon name="Plus" className="w-4 h-4 me-2" />
