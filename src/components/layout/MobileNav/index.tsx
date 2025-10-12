@@ -28,7 +28,7 @@ const navItems: NavItem[] = [
     { href: "/panel/focus", icon: "BrainCircuit", labelKey: "sidebar.focus" },
 
     // { href: "/panel/roadmaps", icon: "Map", labelKey: "roadmaps_page_name" },
-    { href: "/panel/profile", icon: "User", labelKey: "sidebar.you" },
+    { href: "/panel/profile", icon: "User", labelKey: "sidebar.profile" },
 ];
 
 const MobileNav = () => {

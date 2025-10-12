@@ -39,7 +39,7 @@ interface ContextItem {
 }
 
 const ContextSwitcher = () => {
-    const { state, dispatch } = useAppContext();
+    const { state, setActiveContext } = useAppContext();
     const t = useTranslator(state.language)
     const { isMobileView, activeContext, user } = state;
     const [isOpen, setIsOpen] = useState(false);
@@ -119,7 +119,8 @@ const ContextSwitcher = () => {
     // --- LOGIC ---
     // This handler now dispatches an action to update the global state.
     const handleContextChange = (context: ContextItem) => {
-        dispatch({ type: 'HYDRATE_STATE', payload: { activeContext: context } });
+        setActiveContext(context);
+        // dispatch({ type: 'HYDRATE_STATE', payload: { activeContext: context } });
         setIsOpen(false);
     };
 

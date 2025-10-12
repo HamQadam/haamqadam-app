@@ -77,7 +77,7 @@ const navItems: NavItem[] = [
     // { type: 'header', labelKey: 'sidebar.management' },
 
     // --- Personal Section ---
-    { type: 'link', href: "/panel/profile", icon: "User", labelKey: "sidebar.you" },
+    { type: 'link', href: "/panel/profile", icon: "User", labelKey: "sidebar.profile" },
     // { type: 'link', href: "/panel/settings", icon: "Settings", labelKey: "sidebar.settings" },
 ];
 

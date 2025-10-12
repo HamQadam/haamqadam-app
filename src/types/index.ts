@@ -449,7 +449,9 @@ export interface AppState {
         run: boolean;
         steps: Step[];
         stepIndex: number;
-    }
+    };
+
+    showBgBalls: boolean;
 }
 
 

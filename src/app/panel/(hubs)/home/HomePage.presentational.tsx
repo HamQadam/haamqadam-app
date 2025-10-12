@@ -83,7 +83,7 @@ const IntroPageComponent = ({ onStartJourney }: { onStartJourney: () => void }) 
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1, transition: { delay: 0.6, duration: 0.5, type: "spring", stiffness: 100 } }}
             >
-                <Button variant={'special'} onClick={onStartJourney} className="px-8 gap-3 py-5 text-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <Button variant={'special'} onClick={onStartJourney} className="px-8 gap-3 py-5 shadow-lg hover:shadow-xl transition-shadow duration-300">
                     <Icon name={'Activity'} className="w-6 h-6"/>
                     <span>سفر خود را آغاز کنید!</span>
                 </Button>

@@ -128,7 +128,7 @@ const PanelLayout = ({ children }: { children: React.ReactNode; }) => {
     // const isWorkflowPage = pathname.startsWith('/panel/workflow');
 
     return (
-        <div className={`min-h-screen bg-transparent bg-background ${isMobileView ? 'overflow-x-hidden' : ''}`}>
+        <div className={`min-h-screen ${state.showBgBalls? 'bg-transparent' : ''} bg-background ${isMobileView ? 'overflow-x-hidden' : ''}`}>
             {/* Desktop-only Sidebar */}
             <div className="hidden sm:block"><Sidebar /></div>
 
@@ -193,7 +193,7 @@ const PanelLayout = ({ children }: { children: React.ReactNode; }) => {
                             transition={PAGE_TRANSITION}
                         >
                             {/* Scrollable content area within the animated view */}
-                            <div className="h-full w-full p-4 sm:p-6 md:p-8 pb-20 sm:pb-8 overflow-y-auto touch-action-pan-y">
+                            <div data-lenis-prevent="true" className="h-full w-full p-4 sm:p-6 md:p-8 pb-20 sm:pb-8 overflow-y-auto touch-action-pan-y">
                                 {children}
                                 <InstallPrompt />
                             </div>

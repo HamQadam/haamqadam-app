@@ -69,6 +69,7 @@ type AppContextValue = {
     applyTheme: (themeObj: any) => void;
     interaction: InteractionOrchestrator;
     setUserMode: (mode: userModeTypes) => void;
+    setShowBgBalls: (shown: boolean) => void;
 };
 
 // ============================================================================
@@ -109,7 +110,9 @@ const initialState: AppState = {
     activeTour: { run: false, steps: [], stepIndex: 0 },
 
     isSidebarLocked: false,
-    userMode: 'happy'
+    userMode: 'happy',
+
+    showBgBalls: true,
 };
 
 /**
@@ -356,9 +359,18 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     }, []);
 
     /**
+     * @description Sets the state of showing Background Balls state and persists it.
+     */
+    const setShowBgBalls = useCallback((shown: boolean) => {
+        localStorage.setItem('showBgBalls', String(shown));
+        dispatch({ type: 'SET_STATE', payload: { key: "showBgBalls", value: shown } });
+    }, []);
+
+    /**
      * @description Sets the active context (e.g., workspace, project).
      */
     const setActiveContext = useCallback((context: AppContextT) => {
+        localStorage.setItem('activeContext', JSON.stringify(context));
         dispatch({ type: 'SET_STATE', payload: { key: 'activeContext', value: context } });
     }, []);
 
@@ -400,6 +412,9 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         const storedSidebarCollapse = localStorage.getItem('sidebarCollapsed') === 'true';
         const storedSidebarLocked = localStorage.getItem('sidebarLocked') === 'true';
         const storedUserMode = localStorage.getItem('userMode') || 'happy';
+        const storedShowingBgBalls = (localStorage.getItem('showBgBalls') || 'true') === 'true';
+        const storedActiveContext = localStorage.getItem('activeContext');
+        const defaultActiveContext = { type: 'MY_WORKSPACE', id: null, name: { en: 'My Workspace', fa: 'فضای کار من', ar: 'مساحة العمل الخاصة بي' } }
 
         dispatch({
             type: "HYDRATE_STATE",
@@ -409,6 +424,8 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
                 isSidebarCollapsed: storedSidebarCollapse,
                 isSidebarLocked: storedSidebarLocked,
                 userMode: storedUserMode as userModeTypes,
+                showBgBalls: storedShowingBgBalls,
+                activeContext: storedActiveContext? JSON.parse(storedActiveContext) : defaultActiveContext,
             },
         });
 
@@ -500,7 +517,8 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         interaction,
         setActiveContext,
         toggleSidebar,
-    }), [applyTheme, setUserMode, interaction, state, logout, changeLanguage, setTheme, setActiveContext, toggleSidebar]);
+        setShowBgBalls
+    }), [applyTheme, setUserMode, interaction, state, logout, changeLanguage, setTheme, setActiveContext, toggleSidebar, setShowBgBalls]);
 
     return (
         <AppContext.Provider value={contextValue}>
