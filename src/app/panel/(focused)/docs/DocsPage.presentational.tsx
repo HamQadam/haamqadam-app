@@ -10,7 +10,7 @@
 import { useAppContext } from "@/context/AppContext";
 import { motion } from 'framer-motion';
 import Icon from "@/components/atoms/Icon";
-import Index from '@/components/atoms/Button';
+import Button from '@/components/atoms/Button';
 import SectionCard from "@/components/organisms/SectionCard";
 import LoadingComponent from "@/components/organisms/LoadingComponent";
 import { DocsPageProps } from "@/types/docs";
@@ -34,12 +34,12 @@ const DocsPage = ({
     // This node will be passed to the SectionCard to show admin controls on hover.
     const createAdminControls = (sectionId: string) => (
         <>
-            <Index variant="outline" size="icon" onClick={() => onEditSection(sectionId)}>
+            <Button variant="outline" size="icon" onClick={() => onEditSection(sectionId)}>
                 <Icon name="Pen" />
-            </Index>
-            <Index variant="destructive" size="icon" onClick={() => onDeleteSection(sectionId)}>
+            </Button>
+            <Button variant="destructive" size="icon" onClick={() => onDeleteSection(sectionId)}>
                 <Icon name="Trash2" />
-            </Index>
+            </Button>
         </>
     );
 
@@ -48,9 +48,9 @@ const DocsPage = ({
             <header className="flex justify-between items-center mb-8">
                 <h1 className="text-4xl font-black">{t('sidebar.docs')}</h1>
                 {isAdmin && (
-                    <Index variant="primary" iconName="Plus" onClick={onAddNewSection}>
+                    <Button variant="primary" iconName="Plus" onClick={onAddNewSection}>
                         {t('docsPage.addNewSection')}
-                    </Index>
+                    </Button>
                 )}
             </header>
 

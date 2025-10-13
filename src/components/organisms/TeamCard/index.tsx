@@ -3,7 +3,7 @@ import {useAppContext} from "@/context/AppContext";
 import {motion} from "framer-motion";
 import SectionCard from "@/components/organisms/SectionCard";
 import UserAvatar from "@/components/atoms/UserAvatar";
-import Index from "@/components/atoms/Button";
+import Button from "@/components/atoms/Button";
 
 const TeamCard = ({ team }: { team: (Team & { members: UserSummary[], projectCount: number, progress: number }) }) => {
     const { state: { language: currentLang } } = useAppContext();
@@ -23,7 +23,7 @@ const TeamCard = ({ team }: { team: (Team & { members: UserSummary[], projectCou
                     </div>
                 </div>
                 <footer className="mt-6 flex justify-end">
-                    <Index variant="secondary" className="opacity-0 group-hover:opacity-100 transition-opacity">مدیریت تیم</Index>
+                    <Button variant="secondary" className="opacity-0 group-hover:opacity-100 transition-opacity">مدیریت تیم</Button>
                 </footer>
             </SectionCard>
         </motion.div>

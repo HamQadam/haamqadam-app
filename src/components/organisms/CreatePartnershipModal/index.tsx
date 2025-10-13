@@ -8,7 +8,7 @@ import { useState } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import Modal from '@/components/organisms/Modal';
 import { Partnership } from '@/types';
-import Index from '@/components/atoms/Button';
+import Button from '@/components/atoms/Button';
 import {useTranslator} from "@/lib/useTranslator";
 
 type CreatePartnershipModalProps = {
@@ -63,8 +63,8 @@ const CreatePartnershipModal = ({ isOpen, onClose, onCreate }: CreatePartnership
                     </div>
                 </div>
                 <footer className="px-6 py-4 bg-muted/50 flex justify-end gap-2 border-t border-border">
-                    <Index type="button" variant="secondary" onClick={onClose}>{t('actions.cancel')}</Index>
-                    <Index type="submit" variant="primary">{t('actions.sendProposal')}</Index>
+                    <Button type="button" variant="secondary" onClick={onClose}>{t('actions.cancel')}</Button>
+                    <Button type="submit" variant="primary">{t('actions.sendProposal')}</Button>
                 </footer>
             </form>
         </Modal>

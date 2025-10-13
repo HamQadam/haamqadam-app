@@ -12,7 +12,7 @@ import { useAppContext } from "@/context/AppContext";
 import Icon from '@/components/atoms/Icon';
 import SectionCard from '@/components/organisms/SectionCard';
 import UserAvatar from '@/components/atoms/UserAvatar';
-import Index from '@/components/atoms/Button';
+import Button from '@/components/atoms/Button';
 import StatCard from '@/components/organisms/StatCard';
 import StatusBadge from '@/components/molecules/StatusBadge';
 import { Expense, FinancialStats } from '@/types/financials';
@@ -35,9 +35,9 @@ const FinancialsPage = ({ stats, expenses, onNewExpense, onApproveExpense, onRej
         <>
             <header className="flex justify-between items-center mb-8">
                 <h1 className="text-4xl font-black">{t('sidebar.financials')}</h1>
-                <Index variant="special" iconName="Plus" onClick={onNewExpense}>
+                <Button variant="special" iconName="Plus" onClick={onNewExpense}>
                     {t('financials.newExpense')}
-                </Index>
+                </Button>
             </header>
 
             <motion.div
@@ -79,12 +79,12 @@ const FinancialsPage = ({ stats, expenses, onNewExpense, onApproveExpense, onRej
                                 <div className="col-span-2 flex gap-2 justify-end">
                                     {exp.status === 'PENDING' && (
                                         <>
-                                            <Index size="icon" variant="ghost" className="text-success hover:bg-success/10" onClick={() => onApproveExpense(exp.id)}>
+                                            <Button size="icon" variant="ghost" className="text-success hover:bg-success/10" onClick={() => onApproveExpense(exp.id)}>
                                                 <Icon name="Check" />
-                                            </Index>
-                                            <Index size="icon" variant="ghost" className="text-destructive hover:bg-destructive/10" onClick={() => onRejectExpense(exp.id)}>
+                                            </Button>
+                                            <Button size="icon" variant="ghost" className="text-destructive hover:bg-destructive/10" onClick={() => onRejectExpense(exp.id)}>
                                                 <Icon name="X" />
-                                            </Index>
+                                            </Button>
                                         </>
                                     )}
                                 </div>

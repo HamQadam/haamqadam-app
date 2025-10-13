@@ -11,7 +11,7 @@ import Modal from '@/components/organisms/Modal';
 import { Team, UserSummary } from '@/types';
 import UserAvatar from '@/components/atoms/UserAvatar';
 import Icon from '@/components/atoms/Icon';
-import Index from '@/components/atoms/Button';
+import Button from '@/components/atoms/Button';
 import {useTranslator} from "@/lib/useTranslator";
 
 // Mock Data for demonstration until API is connected
@@ -81,8 +81,8 @@ const CreateTeamModal = ({ isOpen, onClose, onCreate }: { isOpen: boolean; onClo
                     </div>
                 </div>
                 <footer className="px-6 py-4 bg-muted/50 flex justify-end gap-2 border-t border-border">
-                    <Index type="button" variant="secondary" onClick={onClose}>{t('actions.cancel')}</Index>
-                    <Index type="submit" variant="primary">{t('actions.createTeam')}</Index>
+                    <Button type="button" variant="secondary" onClick={onClose}>{t('actions.cancel')}</Button>
+                    <Button type="submit" variant="primary">{t('actions.createTeam')}</Button>
                 </footer>
             </form>
         </Modal>

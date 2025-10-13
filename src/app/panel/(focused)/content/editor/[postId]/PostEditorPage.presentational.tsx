@@ -35,16 +35,16 @@ const PostEditorPage = ({ postData, isNewPost, handlers }: PostEditorPageProps) 
         <div className="flex flex-col lg:flex-row gap-8">
             <main className="flex-grow">
                 <header className="flex justify-between items-center mb-6">
-                    <Index variant="ghost" size="icon" onClick={handlers.handleBack}>
+                    <Button variant="ghost" size="icon" onClick={handlers.handleBack}>
                         <Icon name={t('dir') === 'rtl' ? 'ArrowRight' : 'ArrowLeft'} />
-                    </Index>
+                    </Button>
                     <div className="flex items-center gap-4">
                         <span className="text-sm font-semibold text-muted-foreground">
                             {t('content.statusLabel')}: {t(`content.${postData.status.toLowerCase()}`)}
                         </span>
-                        <Index variant="special" iconName="Save" onClick={handlers.handleSave}>
+                        <Button variant="special" iconName="Save" onClick={handlers.handleSave}>
                             {isNewPost ? t('content.createPost') : t('content.saveChanges')}
-                        </Index>
+                        </Button>
                     </div>
                 </header>
                 <PostEditorCore

@@ -12,7 +12,7 @@ import { useAppContext } from "@/context/AppContext";
 import Icon from '@/components/atoms/Icon';
 import SectionCard from '@/components/organisms/SectionCard';
 import Timeline from "@/components/organisms/Timeline";
-import Index from '@/components/atoms/Button';
+import Button from '@/components/atoms/Button';
 import { TimelinesPageProps } from '@/types/timelines';
 import './timelines.css';
 import {MoreHorizontalIcon} from "lucide-react";
@@ -34,9 +34,9 @@ const TimelinesPage = ({
         <div className="flex flex-col h-full">
             <header className="flex justify-between items-center mb-6 shrink-0">
                 <h1 className="text-4xl font-black">{t('sidebar.timeline')}</h1>
-                <Index variant="special" iconName="Plus" onClick={onNewTimeline}>
+                <Button variant="special" iconName="Plus" onClick={onNewTimeline}>
                     {t('timelines.newTimeline')}
-                </Index>
+                </Button>
             </header>
 
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 flex-grow">

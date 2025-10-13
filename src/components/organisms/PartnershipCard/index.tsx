@@ -3,7 +3,7 @@ import {useAppContext} from "@/context/AppContext";
 import {motion} from "framer-motion";
 import SectionCard from "@/components/organisms/SectionCard";
 import UserAvatar from "@/components/atoms/UserAvatar";
-import Index from "@/components/atoms/Button";
+import Button from "@/components/atoms/Button";
 import {useTranslator} from "@/lib/useTranslator";
 
 const PartnershipCard = ({ partnership }: { partnership: Partnership }) => {
@@ -28,7 +28,7 @@ const PartnershipCard = ({ partnership }: { partnership: Partnership }) => {
                     <div className="flex items-center gap-3"><UserAvatar user={null} /><span className="font-medium text-card-foreground">تیم نوآوران</span></div>
                 </div>
                 <div className="flex items-center justify-end">
-                    <Index variant="secondary">{t('partnerships.viewDetails')}</Index>
+                    <Button variant="secondary">{t('partnerships.viewDetails')}</Button>
                 </div>
             </SectionCard>
         </motion.div>

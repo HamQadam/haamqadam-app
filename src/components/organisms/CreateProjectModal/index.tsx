@@ -72,12 +72,12 @@ const CreateProjectModal = ({ isOpen, onClose, onCreate }: CreateProjectModalPro
                 </div>
                 {/* REFACTOR: The footer now uses the standardized <Button> components */}
                 <footer className="px-6 py-4 bg-muted/50 flex justify-end gap-2 border-t border-border">
-                    <Index type="button" variant="secondary" onClick={onClose}>
+                    <Button type="button" variant="secondary" onClick={onClose}>
                         {t('actions.cancel')}
-                    </Index>
-                    <Index type="submit" variant="primary">
+                    </Button>
+                    <Button type="submit" variant="primary">
                         {t('actions.createProject')}
-                    </Index>
+                    </Button>
                 </footer>
             </form>
         </Modal>

@@ -4,7 +4,7 @@
 import { motion } from 'framer-motion';
 import { useAppContext } from '@/context/AppContext';
 import Icon from '@/components/atoms/Icon';
-import Index from '@/components/atoms/Button';
+import Button from '@/components/atoms/Button';
 import {useTranslator} from "@/lib/useTranslator";
 
 /**
@@ -57,9 +57,9 @@ const InstallBanner = ({ onInstall, onDismiss }: InstallBannerProps) => {
             {/* `flex-shrink-0`: Prevents this container from shrinking when space is limited on desktop. */}
             <div className="flex items-center gap-2 w-full md:w-auto flex-shrink-0">
                 {/* The main install button grows to fill the available space on mobile. */}
-                <Index variant="special" onClick={onInstall} className="flex-grow">
+                <Button variant="special" onClick={onInstall} className="flex-grow">
                     {t('pwa.install_button')}
-                </Index>
+                </Button>
                 <button
                     onClick={onDismiss}
                     aria-label={t('pwa.dismiss_button') as string}

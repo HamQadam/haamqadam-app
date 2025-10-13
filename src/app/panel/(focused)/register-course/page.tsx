@@ -9,7 +9,7 @@
 import { useAppContext } from "@/context/AppContext";
 import SectionCard from "@/components/organisms/SectionCard";
 import Icon from "@/components/atoms/Icon";
-import Index from "@/components/atoms/Button";
+import Button from "@/components/atoms/Button";
 import ProseEditor from "@/components/organisms/ProseEditor"; // Import the custom ProseEditor
 import Select from "@/components/atoms/Select";
 import { SubmitHandler, useForm, Controller } from "react-hook-form";
@@ -189,13 +189,13 @@ const CourseSubmissionPage = () => {
 
                     {/* --- Submit Button --- */}
                     <div className="flex justify-end pt-4">
-                        <Index
+                        <Button
                             type="submit"
                             variant="primary"
                             disabled={isSubmitting}
                         >
                             {isSubmitting ? <Icon name="Loader" className="animate-spin" /> : t('courses.courseForm.submit')}
-                        </Index>
+                        </Button>
                     </div>
                 </form>
             </SectionCard>

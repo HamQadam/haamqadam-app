@@ -15,7 +15,7 @@ import Icon from '@/components/atoms/Icon';
 import UserAvatar from '@/components/atoms/UserAvatar';
 import { CreateConversationModalProps } from '@/types/communication'; // Using our central types
 import { UserSummary } from '@/types';
-import Index from '@/components/atoms/Button';
+import Button from '@/components/atoms/Button';
 import {useTranslator} from "@/lib/useTranslator"; // Assuming our new Button is available
 
 const CreateConversationModal = ({
@@ -61,9 +61,9 @@ const CreateConversationModal = ({
                         {/* Modal Header */}
                         <div className="flex items-center justify-between p-4 border-b border-border">
                             <h2 className="text-xl font-bold text-foreground">{t('communicationPage.newConversation')}</h2>
-                            <Index variant="ghost" size="icon" onClick={onClose} disabled={isCreating}>
+                            <Button variant="ghost" size="icon" onClick={onClose} disabled={isCreating}>
                                 <Icon name="X" />
-                            </Index>
+                            </Button>
                         </div>
 
                         {/* User List */}

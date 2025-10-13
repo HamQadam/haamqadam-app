@@ -14,7 +14,7 @@ import UserAvatar from '@/components/atoms/UserAvatar';
 import { I18nString, User } from '@/types';
 import { motion, AnimatePresence } from 'framer-motion';
 import React from 'react';
-import Index from "@/components/atoms/Button";
+import Button from "@/components/atoms/Button";
 import {useTranslator} from "@/lib/useTranslator";
 
 // ============================================================================
@@ -62,8 +62,8 @@ const EditControls = React.memo(({ onSave, onCancel }: { onSave: () => void, onC
     const t = useTranslator(language);
     return (
         <div className="flex justify-end gap-2 mt-4">
-            <Index variant="ghost" onClick={onCancel}>{t('actions.cancel')}</Index>
-            <Index onClick={() => onSave()}>{t('actions.save')}</Index>
+            <Button variant="ghost" onClick={onCancel}>{t('actions.cancel')}</Button>
+            <Button onClick={() => onSave()}>{t('actions.save')}</Button>
         </div>
     );
 });
@@ -132,7 +132,7 @@ export const PublicProfile = ({
                             ) : (
                                 <motion.div key="view-name" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-3 justify-center md:justify-start">
                                     <h2 className="text-4xl font-bold text-foreground">{user.fullName?.[currentLang]}</h2>
-                                    <Index variant="ghost" size="icon" onClick={() => onSetEditingSection('fullName')}><Icon name="Pen" className="w-5 h-5" /></Index>
+                                    <Button variant="ghost" size="icon" onClick={() => onSetEditingSection('fullName')}><Icon name="Pen" className="w-5 h-5" /></Button>
                                 </motion.div>
                             )}
                         </AnimatePresence>
@@ -154,7 +154,7 @@ export const PublicProfile = ({
             <SectionCard>
                 <div className="flex justify-between items-center mb-4">
                     <h3 className="text-xl font-bold text-foreground">{t('profilePage.bio')}</h3>
-                    {editingSection !== 'bio' && <Index variant="ghost" size="icon" onClick={() => onSetEditingSection('bio')}><Icon name="Pen" className="w-5 h-5" /></Index>}
+                    {editingSection !== 'bio' && <Button variant="ghost" size="icon" onClick={() => onSetEditingSection('bio')}><Icon name="Pen" className="w-5 h-5" /></Button>}
                 </div>
                 <AnimatePresence mode="wait">
                     {editingSection === 'bio' ? (
@@ -179,7 +179,7 @@ export const PublicProfile = ({
             <SectionCard>
                 <div className="flex justify-between items-center mb-4">
                     <h3 className="text-xl font-bold text-foreground">{t('profilePage.skills')}</h3>
-                    {editingSection !== 'skills' && <Index variant="ghost" size="icon" onClick={() => onSetEditingSection('skills')}><Icon name="Pen" className="w-5 h-5" /></Index>}
+                    {editingSection !== 'skills' && <Button variant="ghost" size="icon" onClick={() => onSetEditingSection('skills')}><Icon name="Pen" className="w-5 h-5" /></Button>}
                 </div>
                 <div className="flex flex-wrap gap-2 min-h-[40px]">
                     <AnimatePresence>

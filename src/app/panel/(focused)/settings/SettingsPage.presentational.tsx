@@ -6,7 +6,7 @@ import SectionCard from '@/components/organisms/SectionCard';
 import ThemeSwitcher from '@/components/theme/ThemeSwitcher';
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher';
 import ToggleSwitch from '@/components/atoms/ToggleSwitch';
-import Index from '@/components/atoms/Button';
+import Button from '@/components/atoms/Button';
 import './settings.css';
 import {useTranslator} from "@/lib/useTranslator";
 
@@ -58,7 +58,7 @@ const SettingsPage = ({ notificationSettings, onNotificationChange, onCustomizeT
                                 <h4>{t('settingsPage.theme.customizeTitle')}</h4>
                                 <p>{t('settingsPage.theme.customizeDescription')}</p>
                             </div>
-                            <Index onClick={onCustomizeTheme} variant="secondary" iconName="Palette">{t('settingsPage.theme.customizeButton')}</Index>
+                            <Button onClick={onCustomizeTheme} variant="secondary" iconName="Palette">{t('settingsPage.theme.customizeButton')}</Button>
                         </div>
                     </SectionCard>
                 </motion.div>
@@ -107,7 +107,7 @@ const SettingsPage = ({ notificationSettings, onNotificationChange, onCustomizeT
                                 <h4>{t('settingsPage.tabs.profile')}</h4>
                                 <p>{t('settingsPage.account.profileDescription')}</p>
                             </div>
-                            <Index onClick={onGoToProfile} variant="primary">{t('settingsPage.account.manageProfileButton')}</Index>
+                            <Button onClick={onGoToProfile} variant="primary">{t('settingsPage.account.manageProfileButton')}</Button>
                         </div>
                     </SectionCard>
                 </motion.div>

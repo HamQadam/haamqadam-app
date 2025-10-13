@@ -9,7 +9,7 @@
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { WorkflowHubPageProps } from '@/types/workflow';
-import Index from "@/components/atoms/Button";
+import Button from "@/components/atoms/Button";
 import TimeTravelView from "@/components/organisms/TimeTravelView";
 import WorkspaceView from './WorkspaceView.presentational';
 
@@ -28,9 +28,9 @@ const WorkflowHubPage = ({ mode, projectName, timelineItems, onSwitchMode, onTas
             ) : (
                 <motion.div key="time-travel" className="fixed inset-0 z-40 bg-background" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                     <TimeTravelView />
-                    <Index variant="secondary" iconName="X" onClick={() => onSwitchMode('workspace')} className="!absolute top-6 right-6 z-50 !rounded-full !p-3">
+                    <Button variant="secondary" iconName="X" onClick={() => onSwitchMode('workspace')} className="!absolute top-6 right-6 z-50 !rounded-full !p-3">
                         {/* No text needed for an icon-only close button */}
-                    </Index>
+                    </Button>
                 </motion.div>
             )}
         </AnimatePresence>

@@ -1,5 +1,5 @@
 import './header.css';
-import {Index} from "@/components/atoms/Button";
+import {Button} from "@/components/atoms/Button";
 
 type User = {
   name: string;
@@ -40,12 +40,12 @@ export const Header = ({ user, onLogin, onLogout, onCreateAccount }: HeaderProps
             <span className="welcome">
               Welcome, <b>{user.name}</b>!
             </span>
-            <Index onClick={onLogout}> Log out </Index>
+            <Button onClick={onLogout}> Log out </Button>
           </>
         ) : (
           <>
-            <Index onClick={onLogin}> Log in </Index>
-            <Index onClick={onCreateAccount}>Sign up</Index>
+            <Button onClick={onLogin}> Log in </Button>
+            <Button onClick={onCreateAccount}>Sign up</Button>
           </>
         )}
       </div>

@@ -8,7 +8,7 @@
 import { useAppContext } from "@/context/AppContext";
 import SectionCard from "@/components/organisms/SectionCard";
 import Icon, { IconName } from "@/components/atoms/Icon";
-import Index from "@/components/atoms/Button";
+import Button from "@/components/atoms/Button";
 import { motion, AnimatePresence } from "framer-motion";
 import { I18nString } from "@/types";
 import React from "react";
@@ -172,9 +172,9 @@ export const MyActivityWidget = ({ activities, onActivityClick, onViewAllClick, 
             <div className="flex justify-between items-center mb-4">
                 <h3 className="text-xl font-bold">{t('dashboard.myActivity.title')}</h3>
                 {!isLoading && activities && activities.length > 0 && (
-                    <Index variant="ghost" size="sm" onClick={onViewAllClick}>
+                    <Button variant="ghost" size="sm" onClick={onViewAllClick}>
                         {t('actions.viewAll')}
-                    </Index>
+                    </Button>
                 )}
             </div>
             {renderContent()}

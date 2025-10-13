@@ -43,7 +43,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 // SECTION: Main Component
 // ============================================================================
 
-export const Buton = React.forwardRef<HTMLButtonElement, ButtonProps>(
+export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ({
          variant = 'secondary',
          size = 'default',
@@ -95,6 +95,6 @@ export const Buton = React.forwardRef<HTMLButtonElement, ButtonProps>(
     }
 );
 
-Buton.displayName = 'Button';
+Button.displayName = 'Button';
 
-export default Buton;
+export default Button;

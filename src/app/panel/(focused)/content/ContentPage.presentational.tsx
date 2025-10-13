@@ -12,7 +12,7 @@ import { useAppContext } from "@/context/AppContext";
 import { Post } from '@/types';
 import Icon from '@/components/atoms/Icon';
 import SectionCard from "@/components/organisms/SectionCard";
-import Index from '@/components/atoms/Button';
+import Button from '@/components/atoms/Button';
 import PostStatusBadge from '@/components/molecules/PostStatusBadge';
 import LoadingComponent from '@/components/organisms/LoadingComponent';
 import {useTranslator} from "@/lib/useTranslator";
@@ -34,9 +34,9 @@ const ContentPage = ({ posts, isLoading, onNewPost, onEditPost, onDeletePost }: 
         <div>
             <header className="flex justify-between items-center mb-8">
                 <h1 className="text-4xl font-black">{t('sidebar.content')}</h1>
-                <Index variant="special" iconName="Plus" onClick={onNewPost}>
+                <Button variant="special" iconName="Plus" onClick={onNewPost}>
                     {t('content.newPost')}
-                </Index>
+                </Button>
             </header>
 
             <SectionCard className="!p-0">
@@ -67,12 +67,12 @@ const ContentPage = ({ posts, isLoading, onNewPost, onEditPost, onDeletePost }: 
                                         <td className="p-4"><PostStatusBadge status={post.status} /></td>
                                         <td className="p-4">
                                             <div className="flex gap-2 justify-end">
-                                                <Index variant="ghost" size="icon" onClick={() => onEditPost(post.id)}>
+                                                <Button variant="ghost" size="icon" onClick={() => onEditPost(post.id)}>
                                                     <Icon name="Pen" />
-                                                </Index>
-                                                <Index variant="ghost" size="icon" className="text-destructive hover:bg-destructive/10 hover:text-destructive" onClick={() => onDeletePost(post.id)}>
+                                                </Button>
+                                                <Button variant="ghost" size="icon" className="text-destructive hover:bg-destructive/10 hover:text-destructive" onClick={() => onDeletePost(post.id)}>
                                                     <Icon name="Trash2" />
-                                                </Index>
+                                                </Button>
                                             </div>
                                         </td>
                                     </motion.tr>
