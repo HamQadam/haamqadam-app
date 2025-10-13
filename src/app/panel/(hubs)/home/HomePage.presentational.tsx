@@ -21,7 +21,7 @@ import Button from "@/components/atoms/Button";
 import Icon from "@/components/atoms/Icon";
 import SectionCard from "@/components/organisms/SectionCard";
 import {clsx} from "clsx";
-import {ArrowLeft, Check, Code, Megaphone, Plus, Search, Trash2, X} from "lucide-react";
+import {ArrowLeft, ArrowRight, Check, Code, Megaphone, Plus, Search, Trash2, X} from "lucide-react";
 
 // =======================================================================
 // === تعریف فازهای مختلف برای مدیریت State ===
@@ -448,11 +448,17 @@ const JourneyCreationFlow: FC<JourneyCreationFlowProps> = ({ onClose, onFlowComp
                     <div>
                         {currentStep === 1 ? (
                             <Button variant="ghost" onClick={onClose} className="gap-2">
-                                <ArrowLeft className="h-4 w-4"/><span>{t('journey.backToHome')}</span>
+                                {t('dir') === 'ltr'
+                                    ? <ArrowLeft className="h-4 w-4"/>
+                                    : <ArrowRight className="h-4 w-4"/>}
+                                <span>{t('journey.backToHome')}</span>
                             </Button>
                         ) : (
                             <Button variant="ghost" onClick={prevStep} className="gap-2">
-                                <ArrowLeft className="h-4 w-4"/><span>{t('journey.back')}</span>
+                                {t('dir') === 'ltr'
+                                    ? <ArrowLeft className="h-4 w-4"/>
+                                    : <ArrowRight className="h-4 w-4"/>}
+                                <span>{t('journey.back')}</span>
                             </Button>
                         )}
                     </div>
