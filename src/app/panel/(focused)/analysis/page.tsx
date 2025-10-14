@@ -12,9 +12,9 @@
 
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import { useAppContext } from "@/context/AppContext";
-import SectionCard from '@/components/organisms/SectionCard';
-import LoadingComponent from '@/components/organisms/LoadingComponent';
-import StatCard from "@/components/organisms/StatCard";
+import SectionCard from '../../../../components/organisms/cards/SectionCard';
+import LoadingComponent from '../../../../components/organisms/share/LoadingComponent';
+import StatCard from "../../../../components/organisms/cards/StatCard";
 import { AnalysisPageProps } from '@/types/analysis';
 import {useTranslator} from "@/lib/useTranslator";
 

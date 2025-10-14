@@ -12,7 +12,7 @@ import ContextSwitcher from "../ContextSwitcher";
 import Icon from "../../atoms/Icon";
 import UserMenu from "../UserMenu";
 import {useTranslator} from "@/lib/useTranslator";
-import UserMoodSwitcher from "@/components/organisms/UserMoodSwitcher";
+import UserMoodSwitcher from "../../organisms/share/UserMoodSwitcher";
 
 const Header = () => {
     // Now using `t` for localization of aria-labels

@@ -12,12 +12,12 @@ import { useState, useMemo, useEffect } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import { Event } from '@/types';
 import Button from '@/components/atoms/Button';
-import SectionCard from "@/components/organisms/SectionCard";
-import EventDetailModal from "@/components/organisms/EventDetailModal";
-import EventsMobileView from './EventsMobileView.presentational';
-import EventsDesktopView from './EventsDesktopView.presentational';
+import SectionCard from "../../../../components/organisms/cards/SectionCard";
+import EventDetailModal from "../../../../components/organisms/modals/EventDetailModal";
+import EventsMobileView from './components/EventsMobileView.presentational';
+import EventsDesktopView from './components/EventsDesktopView.presentational';
 import { useMediaQuery } from '@/hooks/useMediaQuery'; // Assuming a custom hook for responsiveness
-import './calendar-custom.css'
+import './components/calendar-custom.css'
 import {useTranslator} from "@/lib/useTranslator";
 
 // MOCK DATA

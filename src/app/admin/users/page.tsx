@@ -9,7 +9,7 @@
 import { useEffect, useState } from 'react';
 import { User } from '@/types';
 import Icon from '@/components/atoms/Icon';
-import LoadingComponent from '@/components/organisms/LoadingComponent';
+import LoadingComponent from '../../../components/organisms/share/LoadingComponent';
 
 const AdminUsersPage = () => {
     const [users, setUsers] = useState<User[]>([]);

@@ -10,10 +10,10 @@
 import { motion } from 'framer-motion';
 import { useAppContext } from "@/context/AppContext";
 import { SinglePostPageProps } from '@/types/blog';
-import LoadingComponent from '@/components/organisms/LoadingComponent';
+import LoadingComponent from '../../../../../components/organisms/share/LoadingComponent';
 import AuthorChip from '@/components/molecules/AuthorChip';
 import Tag from '@/components/atoms/Tag';
-import PostCard from '@/components/organisms/PostCard';
+import PostCard from '../../../../../components/organisms/cards/PostCard';
 import Image from 'next/image';
 import '@/app/blog/blog.css';
 import {useTranslator} from "@/lib/useTranslator";

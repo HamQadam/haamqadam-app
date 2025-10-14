@@ -8,7 +8,7 @@
 "use client";
 
 import { useState } from 'react';
-import WorkLinePage from "./WorkflowHubPage.presentational";
+import WorkLinePage from "./components/WorkflowHubPage.presentational";
 
 const WorkLinePageContainer = () => {
     // The container now owns the state.

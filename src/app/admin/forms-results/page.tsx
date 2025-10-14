@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { useAppContext } from "@/context/AppContext";
-import LoadingComponent from '@/components/organisms/LoadingComponent';
-import SectionCard from '@/components/organisms/SectionCard';
+import LoadingComponent from '../../../components/organisms/share/LoadingComponent';
+import SectionCard from '../../../components/organisms/cards/SectionCard';
 import UserAvatar from '@/components/atoms/UserAvatar';
 import {useTranslator} from "@/lib/useTranslator";
 

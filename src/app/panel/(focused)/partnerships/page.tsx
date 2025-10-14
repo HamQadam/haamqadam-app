@@ -2,8 +2,8 @@
 "use client";
 import { useState } from 'react';
 import { Partnership } from '@/types';
-import CreatePartnershipModal from "@/components/organisms/CreatePartnershipModal";
-import PartnershipsPage from './PartnershipsPage.presentational';
+import CreatePartnershipModal from "../../../../components/organisms/modals/CreatePartnershipModal";
+import PartnershipsPage from './components/PartnershipsPage.presentational';
 
 const MOCK_PARTNERSHIPS: Partnership[] = [
     {

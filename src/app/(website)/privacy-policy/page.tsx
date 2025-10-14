@@ -7,7 +7,7 @@
 "use client";
 
 import { useAppContext } from "@/context/AppContext";
-import SectionCard from "@/components/organisms/SectionCard";
+import SectionCard from "../../../components/organisms/cards/SectionCard";
 import Icon from "@/components/atoms/Icon";
 import {useTranslator} from "@/lib/useTranslator";
 

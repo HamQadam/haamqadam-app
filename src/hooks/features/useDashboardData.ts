@@ -11,9 +11,9 @@ import { useState, useEffect, useCallback } from 'react';
 import { useAppContext } from '@/context/AppContext';
 import {Event, ProjectSummary} from '@/types';
 import { Task } from '@/types/tasks';
-import {ActivityItemData} from "@/components/organisms/MyActivityWidget";
-import {NotificationItemData} from "@/components/organisms/NotificationsWidget";
-import {ActionItem} from "@/components/organisms/ActionItemsWidget";
+import {ActivityItemData} from "../../components/organisms/widgets/MyActivityWidget";
+import {NotificationItemData} from "../../components/organisms/widgets/NotificationsWidget";
+import {ActionItem} from "../../components/organisms/widgets/ActionItemsWidget";
 import {useNotifier} from "@/context/NotifierContext";
 import {useTranslator} from "@/lib/useTranslator";
 

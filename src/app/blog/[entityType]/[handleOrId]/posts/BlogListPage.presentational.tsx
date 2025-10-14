@@ -10,9 +10,9 @@
 import { motion } from 'framer-motion';
 import { useAppContext } from "@/context/AppContext";
 import { BlogListPageProps } from '@/types/blog';
-import LoadingComponent from '@/components/organisms/LoadingComponent';
-import PostCard from '@/components/organisms/PostCard';
-import SectionCard from '@/components/organisms/SectionCard'; // Assuming SectionCard is suitable here
+import LoadingComponent from '../../../../../components/organisms/share/LoadingComponent';
+import PostCard from '../../../../../components/organisms/cards/PostCard';
+import SectionCard from '../../../../../components/organisms/cards/SectionCard'; // Assuming SectionCard is suitable here
 import AuthorChip from '@/components/molecules/AuthorChip';
 import Tag from '@/components/atoms/Tag';
 import Image from 'next/image';

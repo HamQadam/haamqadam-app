@@ -1,7 +1,7 @@
 // src/app/panel/reports/page.tsx
 "use client";
 import { useState } from 'react';
-import ReportsPage from './ReportsPage.presentational';
+import ReportsPage from './components/ReportsPage.presentational';
 
 const MOCK_STATS = [
     { title: "تسک‌های انجام شده", value: "۱۲۴", icon: "CheckCircle", variant: 'success' },

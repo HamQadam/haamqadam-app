@@ -8,7 +8,7 @@ import { useForm, SubmitHandler } from "react-hook-form";
 import { motion, AnimatePresence } from "framer-motion";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
-import AuthCard from "@/components/organisms/AuthCard";
+import AuthCard from "../../../components/organisms/cards/AuthCard";
 import {useTranslator} from "@/lib/useTranslator";
 import {useNotifier} from "@/context/NotifierContext";
 

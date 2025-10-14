@@ -10,8 +10,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import { Post, User } from '@/types';
-import ProposalPage from './ProposalPage.presentational';
-import MemberDetailModal from '@/components/organisms/MemberDetailModal';
+import ProposalPage from './components/ProposalPage.presentational';
+import MemberDetailModal from '../../../../components/organisms/modals/MemberDetailModal';
 
 const MOCK_TEAM_MEMBERS: User[] = [
     { id: '1', name: 'سارا رضایی', avatar: null, confirmed: true, role: 'admin', fullName: { fa: 'سارا رضایی' }, email: '', bio: null, skills: null, profilePictureUrl: null, accountStatus: 'ACTIVE', createdAt: '' },

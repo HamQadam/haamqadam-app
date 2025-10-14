@@ -10,7 +10,7 @@
 import { useEffect } from 'react';
 import {useRouter} from 'next/navigation';
 import { useAppContext } from "@/context/AppContext";
-import LoadingComponent from "@/components/organisms/LoadingComponent";
+import LoadingComponent from "../../components/organisms/share/LoadingComponent";
 import Link from 'next/link';
 import Icon from '@/components/atoms/Icon';
 

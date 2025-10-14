@@ -9,7 +9,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import CollaborationHubPage from './CollaborationHubPage.presentational';
+import CollaborationHubPage from './components/CollaborationHubPage.presentational';
 import {FeedItem, UserSummary, Event} from '@/types';
 import {FeedFilter} from "@/types/collaboration"; // Using the central types file
 

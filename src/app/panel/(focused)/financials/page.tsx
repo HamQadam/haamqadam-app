@@ -8,11 +8,11 @@
 "use client";
 
 import { useState } from 'react';
-import FinancialsPage from './FinancialsPage.presentational';
-import CreateExpenseModal from '@/components/organisms/CreateExpenseModal';
+import FinancialsPage from './components/FinancialsPage.presentational';
+import CreateExpenseModal from '../../../../components/organisms/modals/CreateExpenseModal';
 import { useFinancials } from '@/hooks/features/useFinancials'; // <-- Import the hook
 import { Expense } from '@/types/financials';
-import LoadingComponent from '@/components/organisms/LoadingComponent';
+import LoadingComponent from '../../../../components/organisms/share/LoadingComponent';
 
 const FinancialsPageContainer = () => {
     // --- All core logic is now in the hook! ---

@@ -10,8 +10,8 @@
 import { useState } from "react";
 import { UserSummary } from '@/types';
 import { TimelineItem } from '@/types/workflow';
-import TaskDetailModal from '@/components/organisms/TaskDetailModal';
-import WorkflowHubPage from './WorkflowHubPage.presentational';
+import TaskDetailModal from '../../../../components/organisms/modals/TaskDetailModal';
+import WorkflowHubPage from './components/WorkflowHubPage.presentational';
 import {Task} from "@/types/tasks";
 
 // MOCK DATA

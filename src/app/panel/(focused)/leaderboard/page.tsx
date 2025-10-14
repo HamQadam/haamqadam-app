@@ -8,7 +8,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import LeaderboardPage from './LeaderboardPage.presentational';
+import LeaderboardPage from './components/LeaderboardPage.presentational';
 import { LeaderboardUser } from "@/types/leaderboard";
 
 // MOCK DATA (to be replaced by API call from a hook)

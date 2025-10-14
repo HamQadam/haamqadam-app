@@ -12,7 +12,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { Team, Project, User } from '@/types';
 import BlogHeader from './BlogHeader';
-import LoadingComponent from '@/components/organisms/LoadingComponent';
+import LoadingComponent from '../../../../components/organisms/share/LoadingComponent';
 
 type BlogOwner = (Team | Project | User) & { type: 'TEAM' | 'PROJECT' | 'USER' };
 

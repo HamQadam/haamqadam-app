@@ -2,9 +2,9 @@
 
 import {Event, ProjectSummary, UserSummary} from '@/types';
 import { Task } from '@/types/tasks';
-import {ActionItem} from "@/components/organisms/ActionItemsWidget";
-import {NotificationItemData} from "@/components/organisms/NotificationsWidget";
-import {ActivityItemData} from "@/components/organisms/MyActivityWidget";
+import {ActionItem} from "../components/organisms/widgets/ActionItemsWidget";
+import {NotificationItemData} from "../components/organisms/widgets/NotificationsWidget";
+import {ActivityItemData} from "../components/organisms/widgets/MyActivityWidget";
 
 // A generic type for list items in widgets like Notifications or Activity
 export interface ListItem {

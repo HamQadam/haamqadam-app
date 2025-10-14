@@ -7,7 +7,7 @@ import { useTranslator } from "@/lib/useTranslator";
 import { useNotifier } from "@/context/NotifierContext";
 import { AnimatePresence, motion } from "framer-motion";
 import Icon from "@/components/atoms/Icon";
-import AuthCard from "@/components/organisms/AuthCard";
+import AuthCard from "../../../components/organisms/cards/AuthCard";
 import {Call} from "@/lib/apiClient";
 import {SubmitFormAPI} from "@/config/api/information";
 

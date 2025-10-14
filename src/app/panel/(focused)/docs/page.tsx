@@ -11,7 +11,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAppContext } from '@/context/AppContext';
 import { Post } from '@/types';
-import DocsPage from './DocsPage.presentational';
+import DocsPage from './components/DocsPage.presentational';
 
 // --- MOCK DATA (will be replaced by a hook) ---
 const MOCK_DOCS: Post[] = [

@@ -2,8 +2,8 @@
 "use client";
 import { useState, useMemo } from 'react';
 import { UserSummary} from '@/types';
-import TaskDetailModal from '@/components/organisms/TaskDetailModal';
-import TaskListPage from './TaskListPage.presentational';
+import TaskDetailModal from '../../../../components/organisms/modals/TaskDetailModal';
+import TaskListPage from './components/TaskListPage.presentational';
 import {Task, TaskFilterStatus} from '@/types/tasks';
 
 const MOCK_TASKS: Task[] = [

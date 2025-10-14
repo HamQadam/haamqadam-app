@@ -13,7 +13,7 @@ import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import { useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
-import AuthCard, { itemVariants } from '@/components/organisms/AuthCard';
+import AuthCard, { itemVariants } from '../../../components/organisms/cards/AuthCard';
 import {useTranslator} from "@/lib/useTranslator";
 import {useNotifier} from "@/context/NotifierContext";
 import {Call} from "@/lib/apiClient";

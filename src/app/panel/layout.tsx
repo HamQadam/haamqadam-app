@@ -12,11 +12,11 @@ import { useEffect, useState, useCallback, useMemo } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { AnimatePresence, motion, PanInfo, Transition, Variants } from 'framer-motion';
 import { useAppContext } from "@/context/AppContext";
-import LoadingComponent from "@/components/organisms/LoadingComponent";
+import LoadingComponent from "../../components/organisms/share/LoadingComponent";
 import Sidebar, { SidebarContent } from '@/components/layout/Sidebar';
 import Header from '@/components/layout/Header';
 import MobileNav from '@/components/layout/MobileNav';
-import InstallPrompt from "@/components/organisms/InstallPrompt";
+import InstallPrompt from "../../components/organisms/share/InstallPrompt";
 import {useTranslator} from "@/lib/useTranslator";
 
 // --- Constants (defined outside the component to prevent recreation) ---

@@ -12,7 +12,7 @@ import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import { motion } from 'framer-motion';
-import AuthCard, { itemVariants } from '@/components/organisms/AuthCard';
+import AuthCard, { itemVariants } from '../../../components/organisms/cards/AuthCard';
 import {SubmitHandler, useForm} from "react-hook-form";
 import {useTranslator} from "@/lib/useTranslator";
 import {useNotifier} from "@/context/NotifierContext";

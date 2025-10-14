@@ -8,11 +8,11 @@
 "use client";
 
 import { useAppContext } from "@/context/AppContext";
-import LoadingComponent from "@/components/organisms/LoadingComponent";
+import LoadingComponent from "../../../../components/organisms/share/LoadingComponent";
 import Link from "next/link";
 import Image from "next/image";
 import Button from "@/components/atoms/Button";
-import PostCard from "@/components/organisms/PostCard"; // <-- Reusing our standard component
+import PostCard from "../../../../components/organisms/cards/PostCard"; // <-- Reusing our standard component
 import { BlogHomePageProps } from '@/types/blog';
 import {useTranslator} from "@/lib/useTranslator";
 

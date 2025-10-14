@@ -4,10 +4,10 @@
 
 import { useState } from 'react';
 import { I18nString } from '@/types';
-import CreateProjectModal from "@/components/organisms/CreateProjectModal";
-import ProjectsPage from './ProjectsPage.presentational';
+import CreateProjectModal from "../../../../components/organisms/modals/CreateProjectModal";
+import ProjectsPage from './components/ProjectsPage.presentational';
 import { useProjects } from '@/hooks/features/useProjects'; // <-- Import the hook
-import LoadingComponent from '@/components/organisms/LoadingComponent';
+import LoadingComponent from '../../../../components/organisms/share/LoadingComponent';
 
 const ProjectsContainer = () => {
     // --- All core logic is now in the hook! ---

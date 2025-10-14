@@ -4,8 +4,8 @@
 
 import { useState } from 'react';
 import { I18nString } from '@/types';
-import CreateTeamModal from '@/components/organisms/CreateTeamModal';
-import TeamsPage from './TeamsPage.presentational';
+import CreateTeamModal from '../../../../components/organisms/modals/CreateTeamModal';
+import TeamsPage from './components/TeamsPage.presentational';
 
 const TeamsContainer = () => {
     // --- All core logic is now in the hook! ---

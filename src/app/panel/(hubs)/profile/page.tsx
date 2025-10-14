@@ -4,7 +4,7 @@
 import {useEffect, useState} from 'react';
 import { useAppContext } from '@/context/AppContext';
 import { ProfileTab, ProfileFormData } from '@/types/profile';
-import ProfilePage from './ProfilePage.presentational';
+import ProfilePage from './components/ProfilePage.presentational';
 import {useNotifier} from "@/context/NotifierContext";
 import {useUserProfile} from "@/hooks/features/useProfile";
 

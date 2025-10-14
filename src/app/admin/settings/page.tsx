@@ -6,7 +6,7 @@
 "use client";
 
 // import { useAppContext } from "@/context/AppContext";
-import SectionCard from "@/components/organisms/SectionCard";
+import SectionCard from "../../../components/organisms/cards/SectionCard";
 
 const AdminSettingsPage = () => {
     // const { t } = useAppContext();

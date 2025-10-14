@@ -12,8 +12,8 @@ import { useState, useEffect } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import { Message, Conversation, UserSummary } from '@/types';
 import { NewMessagePayload } from '@/types/communication';
-import CommunicationLayout from './CommunicationLayout.presentational';
-import CreateConversationModal from '@/components/organisms/CreateConversationModal';
+import CommunicationLayout from './components/CommunicationLayout.presentational';
+import CreateConversationModal from '../../../../components/organisms/modals/CreateConversationModal';
 
 // --- MOCK DATA (Should be moved to a separate file or be fetched from the hook) ---
 const MOCK_USERS: UserSummary[] = [ { id: 'current-user-id', fullName: { fa: 'شما' } } as UserSummary ];

@@ -7,10 +7,10 @@
 "use client";
 
 import { useAppContext } from "@/context/AppContext";
-import SectionCard from "@/components/organisms/SectionCard";
+import SectionCard from "../../../../components/organisms/cards/SectionCard";
 import Icon from "@/components/atoms/Icon";
 import Button from "@/components/atoms/Button";
-import ProseEditor from "@/components/organisms/ProseEditor"; // Import the custom ProseEditor
+import ProseEditor from "../content/components/ProseEditor"; // Import the custom ProseEditor
 import Select from "@/components/atoms/Select";
 import { SubmitHandler, useForm, Controller } from "react-hook-form";
 import { useRouter } from "next/navigation";

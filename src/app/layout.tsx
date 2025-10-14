@@ -14,9 +14,9 @@ import { AppProvider } from "@/context/AppContext";
 
 // Import the global styles that include Tailwind directives and all custom styles.
 import './globals.css';
-import UniversalContextMenu from "@/components/organisms/UniversalContextMenu";
+import UniversalContextMenu from "../components/organisms/share/UniversalContextMenu";
 import {NotifierProvider} from "@/context/NotifierContext";
-import {InteractionHandler} from "@/components/organisms/InteractionHandler";
+import {InteractionHandler} from "../components/organisms/share/InteractionHandler";
 
 // --- Font Configuration ---
 // The recommended approach in Next.js for performance and avoiding layout shifts.

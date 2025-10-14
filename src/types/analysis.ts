@@ -1,7 +1,7 @@
 // src/types/analysis.ts
 
 import { IconName } from "@/components/atoms/Icon";
-import { StatCardVariant } from "@/components/organisms/StatCard";
+import { StatCardVariant } from "../components/organisms/cards/StatCard";
 
 /**
  * @interface Stat

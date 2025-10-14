@@ -7,10 +7,10 @@ import { motion } from 'framer-motion';
 import { Plus, FolderOpen, FileUp } from 'lucide-react';
 
 import { useTranslator } from '@/lib/useTranslator';
-import {Note, Session} from "@/app/panel/(focused)/focushub/focus-center";
+import {Note, Session} from "@/app/panel/(focused)/focushub/components/focus-center";
 import {useAppContext} from "@/context/AppContext";
 import Button from "@/components/atoms/Button";
-import ClusterColumn from "@/app/panel/(focused)/focushub/ClusterColumn";
+import ClusterColumn from "@/app/panel/(focused)/focushub/components/ClusterColumn";
 
 
 

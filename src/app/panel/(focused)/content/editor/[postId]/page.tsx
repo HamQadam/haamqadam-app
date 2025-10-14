@@ -4,7 +4,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { Post } from '@/types';
-import PostEditorPage from './PostEditorPage.presentational';
+import PostEditorPage from '../../components/PostEditorPage.presentational';
 
 const PostEditorContainer = () => {
     const router = useRouter();

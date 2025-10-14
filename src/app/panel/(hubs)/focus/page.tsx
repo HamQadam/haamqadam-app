@@ -9,7 +9,7 @@
 
 import { useState } from "react";
 import { FocusModuleId } from "@/config/focusModules";
-import FocusHubPage from './FocusHubPage.presentational';
+import FocusHubPage from './components/FocusHubPage.presentational';
 
 const FocusHubContainer = () => {
     const [activeModule, setActiveModule] = useState<FocusModuleId | null>(null);

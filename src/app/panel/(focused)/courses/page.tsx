@@ -7,7 +7,7 @@
 "use client";
 
 import { useAppContext } from "@/context/AppContext";
-import SectionCard from "@/components/organisms/SectionCard";
+import SectionCard from "../../../../components/organisms/cards/SectionCard";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -16,7 +16,7 @@ import { CourseListResponseDTO, CourseDetailResponseDTO, CoursePath } from "@/ty
 import { UserResponseDTO } from '@/types/identity';
 import UserAvatar from "@/components/atoms/UserAvatar";
 import Button from "@/components/atoms/Button";
-import Modal from "@/components/organisms/Modal";
+import Modal from "../../../../components/organisms/modals/Modal";
 import {useTranslator} from "@/lib/useTranslator";
 import {useNotifier} from "@/context/NotifierContext";
 

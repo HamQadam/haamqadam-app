@@ -9,8 +9,8 @@
 
 import { useState, useMemo } from 'react';
 import { Timeline as HamQadamTimeline, TimelineEntry } from '@/types';
-import TimelinesPage from './TimelinesPage.presentational';
-import CreateTimelineModal from "@/components/organisms/CreateTimelineModal";
+import TimelinesPage from './components/TimelinesPage.presentational';
+import CreateTimelineModal from "../../../../components/organisms/modals/CreateTimelineModal";
 
 // MOCK DATA
 const MOCK_TIMELINES: HamQadamTimeline[] = [ /* ... mock timelines ... */ ];

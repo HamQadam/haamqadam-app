@@ -10,7 +10,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Post } from '@/types';
-import ContentPage from './ContentPage.presentational';
+import ContentPage from './components/ContentPage.presentational';
 
 // --- MOCK DATA (will be replaced by a hook) ---
 const MOCK_POSTS: Post[] = [

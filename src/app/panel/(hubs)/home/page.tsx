@@ -9,9 +9,9 @@
 
 import { useAppContext } from "@/context/AppContext";
 import { I18nString, Event } from '@/types';
-import HomePage from './HomePage.presentational';
+import HomePage from './components/HomePage.presentational';
 import { useDashboardData } from '@/hooks/features/useDashboardData'; // <-- Import the hook
-import LoadingComponent from '@/components/organisms/LoadingComponent';
+import LoadingComponent from '../../../../components/organisms/share/LoadingComponent';
 import {useState} from "react";
 import useJourneys from "@/hooks/features/useJourneys";
 
