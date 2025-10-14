@@ -190,7 +190,7 @@ export const PublicProfile = ({
                                 initial={{ opacity: 0, scale: 0.5 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.5 }}
-                                className="role-tag-special rounded-md flex items-center gap-1.5 p-2 text-sm"
+                                className="role-tag-info rounded-md flex items-center gap-1.5 p-2 text-sm"
                             >
                                 {skill}
                                 {editingSection === 'skills' && (

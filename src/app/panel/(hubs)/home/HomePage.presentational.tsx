@@ -191,11 +191,11 @@ const t = (key: string): string => {
 // 3. UI & FORM COMPONENTS (کامپوننت‌های UI و فرم)
 // ============================================================================
 const Input: FC<React.InputHTMLAttributes<HTMLInputElement>> = ({ className, ...props }) => (
-    <input className={clsx("w-full p-3 rounded-lg bg-muted border border-muted-foreground focus:border-primary focus:ring focus:ring-primary", className)} {...props} />
+    <input className={clsx("form-input", className)} {...props} />
 );
 
 const Textarea: FC<React.TextareaHTMLAttributes<HTMLTextAreaElement>> = ({ className, ...props }) => (
-    <textarea className={clsx("w-full p-3 rounded-lg bg-muted border border-muted-foreground focus:border-primary focus:ring focus:ring-primary resize-none", className)} {...props} />
+    <textarea className={clsx("form-input resize-none", className)} {...props} />
 );
 
 // const Button: FC<React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'special' | 'default' | 'ghost', size?: 'default' | 'icon' }> = ({ className, children, variant = 'default', size = 'default', ...props }) => {
@@ -224,7 +224,7 @@ const Step1_DefineProject: FC<StepProps> = ({ data, updateData }) => (
     <div>
         <h2 className="text-4xl font-bold mb-4">{t('journey.defineTitle')}</h2>
         <p className="text-gray-400 mb-10 max-w-2xl">{t('journey.defineSubtitle')}</p>
-        <div className="space-y-6">
+        <div className="space-y-6 text-start">
             <div>
                 <label htmlFor="projectName" className="block text-sm font-medium mb-2">{t('journey.projectNameLabel')}</label>
                 <Input id="projectName" value={data.projectName} onChange={(e) => updateData({ projectName: e.target.value })} placeholder={t('journey.projectNamePlaceholder')} className="text-lg" />
@@ -255,7 +255,7 @@ const Step2_SetGoals: FC<StepProps> = ({ data, updateData }) => {
         <div>
             <h2 className="text-4xl font-bold mb-4">{t('journey.goalsTitle')}</h2>
             <p className="text-muted-foreground mb-10 max-w-2xl">{t('journey.goalsSubtitle')}</p>
-            <div className="space-y-8">
+            <div className="space-y-8 text-start">
                 <div>
                     <label htmlFor="mission" className="block text-sm font-medium mb-2">{t('journey.missionLabel')}</label>
                     <Textarea id="mission" value={data.mission} onChange={(e) => updateData({ mission: e.target.value })} placeholder={t('journey.missionPlaceholder')} rows={3} />
@@ -265,7 +265,7 @@ const Step2_SetGoals: FC<StepProps> = ({ data, updateData }) => {
                     <div className="space-y-2 mb-4">
                         <AnimatePresence>
                             {data.keyObjectives.map(obj => (
-                                <motion.div key={obj.id} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="flex items-center gap-2 bg-primary-foreground p-2 rounded-md">
+                                <motion.div key={obj.id} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="flex items-center gap-2 bg-primary-foreground py-2 px-4 rounded-md">
                                     <span className="flex-grow">{obj.text}</span>
                                     <Button variant="ghost" size="icon" onClick={() => handleRemoveObjective(obj.id)}><Trash2 className="h-4 w-4 text-red-400" /></Button>
                                 </motion.div>
@@ -274,7 +274,7 @@ const Step2_SetGoals: FC<StepProps> = ({ data, updateData }) => {
                     </div>
                     <div className="flex gap-2 justify-center items-center">
                         <Input value={newObjective} onChange={(e) => setNewObjective(e.target.value)} placeholder={t('journey.objectivePlaceholder')} onKeyDown={(e) => e.key === 'Enter' && handleAddObjective()} />
-                        <Button variant={'primary'} className={'min-w-max h-full relative'} onClick={handleAddObjective}>{t('journey.addObjective')}</Button>
+                        <Button variant={'primary'} className={'min-w-max relative'} onClick={handleAddObjective}>{t('journey.addObjective')}</Button>
                     </div>
                 </div>
             </div>
@@ -308,12 +308,12 @@ const Step3_InviteTeam: FC<StepProps> = ({ data, updateData }) => {
         <div>
             <h2 className="text-4xl font-bold mb-4">{t('journey.teamTitle')}</h2>
             <p className="text-gray-400 mb-10 max-w-2xl">{t('journey.teamSubtitle')}</p>
-            <div className="space-y-8">
+            <div className="space-y-8 text-start">
                 <div>
                     <label htmlFor="invite" className="block text-sm font-medium mb-2">{t('journey.inviteLabel')}</label>
                     <div className="flex gap-2">
                         <Input id="invite" type="email" value={email} onChange={(e) => { setEmail(e.target.value); setError(''); }} placeholder={t('journey.invitePlaceholder')} />
-                        <Button onClick={handleInvite}>{t('journey.inviteButton')}</Button>
+                        <Button variant={'primary'} onClick={handleInvite}>{t('journey.inviteButton')}</Button>
                     </div>
                     {error && <p className="text-red-400 text-sm mt-2">{error}</p>}
                 </div>

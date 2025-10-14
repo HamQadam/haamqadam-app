@@ -28,7 +28,7 @@ const WorkflowHubPage = ({ mode, projectName, timelineItems, onSwitchMode, onTas
             ) : (
                 <motion.div key="time-travel" className="fixed inset-0 z-40 bg-background" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                     <TimeTravelView />
-                    <Button variant="secondary" iconName="X" onClick={() => onSwitchMode('workspace')} className="!absolute top-6 right-6 z-50 !rounded-full !p-3">
+                    <Button variant="secondary" iconName="X" onClick={() => onSwitchMode('workspace')} className="!absolute top-2.5 end-6 z-50 !rounded-full !p-3">
                         {/* No text needed for an icon-only close button */}
                     </Button>
                 </motion.div>

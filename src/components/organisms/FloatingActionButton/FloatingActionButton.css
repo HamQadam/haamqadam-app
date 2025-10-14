@@ -1,14 +1,14 @@
 .fab-container {
-    @apply fixed bottom-24 ltr:right-8 rtl:left-8 z-30 flex flex-col items-center gap-4;
+    @apply fixed bottom-7 start-8 z-30 flex flex-col items-start gap-4;
 }
 .fab-main-button {
-    @apply w-16 h-16 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center;
+    @apply w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center;
 }
 .fab-options {
     @apply flex flex-col gap-3;
 }
 .fab-option-item {
-    @apply flex items-center justify-end gap-3 cursor-pointer;
+    @apply flex flex-row-reverse items-center justify-end gap-3 cursor-pointer;
 }
 .fab-option-item span {
     @apply bg-card text-card-foreground text-sm font-semibold px-3 py-2 rounded-lg shadow-md;

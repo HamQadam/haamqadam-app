@@ -28,7 +28,7 @@ const TimelineControls = ({ currentZoom, onZoomChange, onGoToToday }: TimelineCo
     ];
 
     return (
-        <div className="fixed bottom-20 sm:bottom-8 right-4 sm:right-8 z-20 flex flex-col gap-3">
+        <div className="fixed bottom-20 sm:bottom-8 end-4 sm:end-8 z-20 flex flex-col justify-center items-center gap-3">
             {/* Zoom Controls */}
             <motion.div
                 initial={{ scale: 0.8, opacity: 0 }}
