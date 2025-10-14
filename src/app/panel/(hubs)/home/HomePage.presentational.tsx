@@ -254,7 +254,7 @@ const Step2_SetGoals: FC<StepProps> = ({ data, updateData }) => {
     return (
         <div>
             <h2 className="text-4xl font-bold mb-4">{t('journey.goalsTitle')}</h2>
-            <p className="text-gray-400 mb-10 max-w-2xl">{t('journey.goalsSubtitle')}</p>
+            <p className="text-muted-foreground mb-10 max-w-2xl">{t('journey.goalsSubtitle')}</p>
             <div className="space-y-8">
                 <div>
                     <label htmlFor="mission" className="block text-sm font-medium mb-2">{t('journey.missionLabel')}</label>
@@ -265,16 +265,16 @@ const Step2_SetGoals: FC<StepProps> = ({ data, updateData }) => {
                     <div className="space-y-2 mb-4">
                         <AnimatePresence>
                             {data.keyObjectives.map(obj => (
-                                <motion.div key={obj.id} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="flex items-center gap-2 bg-gray-800 p-2 rounded-md">
+                                <motion.div key={obj.id} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="flex items-center gap-2 bg-primary-foreground p-2 rounded-md">
                                     <span className="flex-grow">{obj.text}</span>
                                     <Button variant="ghost" size="icon" onClick={() => handleRemoveObjective(obj.id)}><Trash2 className="h-4 w-4 text-red-400" /></Button>
                                 </motion.div>
                             ))}
                         </AnimatePresence>
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex gap-2 justify-center items-center">
                         <Input value={newObjective} onChange={(e) => setNewObjective(e.target.value)} placeholder={t('journey.objectivePlaceholder')} onKeyDown={(e) => e.key === 'Enter' && handleAddObjective()} />
-                        <Button onClick={handleAddObjective}>{t('journey.addObjective')}</Button>
+                        <Button variant={'primary'} className={'min-w-max h-full relative'} onClick={handleAddObjective}>{t('journey.addObjective')}</Button>
                     </div>
                 </div>
             </div>
@@ -321,7 +321,7 @@ const Step3_InviteTeam: FC<StepProps> = ({ data, updateData }) => {
                     <h3 className="text-lg font-semibold mb-3">{t('journey.invitedMembers')}</h3>
                     <div className="space-y-2">
                         {data.members.map(member => (
-                            <div key={member.id} className="flex items-center justify-between bg-gray-800 p-2 rounded-md">
+                            <div key={member.id} className="flex items-center justify-between bg-primary-foreground p-2 rounded-md">
                                 <span>{member.email}</span>
                                 <Button variant="ghost" size="icon" onClick={() => handleRemoveMember(member.id)}><X className="h-4 w-4" /></Button>
                             </div>

@@ -10,12 +10,11 @@
 import { useAppContext } from "@/context/AppContext";
 import { Task } from '@/types/tasks';
 import { TimelineItem } from '@/types/workflow';
-import Button from "@/components/atoms/Button";
 import KeyDocumentsWidget from "@/components/organisms/KeyDocumentsWidget";
-import { MasterTimelineWidget } from "@/components/organisms/MasterTimelineWidget";
 import KanbanWidget from "@/components/organisms/KanbanWidget";
 import MyTasksWidget from "@/components/organisms/MyTasksWidget";
 import {useTranslator} from "@/lib/useTranslator";
+import {MasterTimelineWidget} from "@/components/organisms/MasterTimelineWidget";
 
 interface WorkspaceViewProps {
     projectName: string;
@@ -30,23 +29,23 @@ const WorkspaceView = ({ projectName, timelineItems, onSwitchMode, onTaskClick }
 
     return (
         <div>
-            <header className="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
-                <div>
-                    <h1 className="text-4xl font-black">
-                        {t('sidebar.workflowHub')}: <span className="text-primary">{projectName}</span>
-                    </h1>
-                    <p className="mt-2 text-lg text-muted-foreground">{t('workflow.workspace.description')}</p>
-                </div>
-                <div className="flex items-center gap-2">
-                    <Button variant="secondary" iconName="Plus">{t('workflow.workspace.newItem')}</Button>
-                    <Button variant="special" iconName="Footprints" onClick={onSwitchMode}>
-                        {t('workflow.workspace.timeTravelButton')}
-                    </Button>
-                </div>
-            </header>
+            {/*<header className="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">*/}
+            {/*    <div>*/}
+            {/*        <h1 className="text-4xl font-black">*/}
+            {/*            {t('sidebar.workflowHub')}: <span className="text-primary">{projectName}</span>*/}
+            {/*        </h1>*/}
+            {/*        <p className="mt-2 text-lg text-muted-foreground">{t('workflow.workspace.description')}</p>*/}
+            {/*    </div>*/}
+            {/*    <div className="flex items-center gap-2">*/}
+            {/*        <Button variant="secondary" iconName="Plus">{t('workflow.workspace.newItem')}</Button>*/}
+            {/*        <Button variant="special" iconName="Footprints" onClick={onSwitchMode}>*/}
+            {/*            {t('workflow.workspace.timeTravelButton')}*/}
+            {/*        </Button>*/}
+            {/*    </div>*/}
+            {/*</header>*/}
 
             <div className="space-y-8">
-                <MasterTimelineWidget items={timelineItems} onTaskClick={onTaskClick} />
+                <MasterTimelineWidget initialData={{items: timelineItems as any, timelines: []}} onTaskClick={onTaskClick} />
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     <KanbanWidget onTaskClick={onTaskClick} />
                     <div className="space-y-8">
