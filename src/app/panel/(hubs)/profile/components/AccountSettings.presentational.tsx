@@ -7,7 +7,7 @@
 import { useAppContext } from "@/context/AppContext";
 import SectionCard from '../../../../../components/organisms/cards/SectionCard';
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher';
-import ThemeSwitcher from '@/components/theme/ThemeSwitcher';
+import ThemeSwitcher from '@/components/organisms/theme/ThemeSwitcher';
 import Button from '@/components/atoms/Button';
 import {useTranslator} from "@/lib/useTranslator";
 

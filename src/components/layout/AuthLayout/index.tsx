@@ -3,7 +3,7 @@
  * @description Renders the animated background, theme/language controls,
  * and centers the content for a unified look and feel.
  */
-import ThemeSwitcher from "@/components/theme/ThemeSwitcher";
+import ThemeSwitcher from "@/components/organisms/theme/ThemeSwitcher";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 import React from "react";
 

@@ -14,7 +14,7 @@ import KeyDocumentsWidget from "../../../../../components/organisms/widgets/KeyD
 import KanbanWidget from "../../../../../components/organisms/widgets/KanbanWidget";
 import MyTasksWidget from "../../../../../components/organisms/widgets/MyTasksWidget";
 import {useTranslator} from "@/lib/useTranslator";
-import {MasterTimelineWidget} from "../../../../../components/organisms/widgets/MasterTimelineWidget";
+import {MasterTimelineWidget} from "@/components/organisms/widgets/MasterTimelineWidget";
 import Button from "@/components/atoms/Button";
 
 interface WorkspaceViewProps {

@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { useAppContext } from "@/context/AppContext";
 import SectionCard from '../../../../../components/organisms/cards/SectionCard';
-import ThemeSwitcher from '@/components/theme/ThemeSwitcher';
+import ThemeSwitcher from '@/components/organisms/theme/ThemeSwitcher';
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher';
 import ToggleSwitch from '@/components/atoms/ToggleSwitch';
 import Button from '@/components/atoms/Button';

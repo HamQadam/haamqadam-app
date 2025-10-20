@@ -12,7 +12,7 @@ import LanguageSwitcher from "../LanguageSwitcher";
 import { I18nString } from "@/types";
 import { motion, AnimatePresence, Variants } from 'framer-motion'; // <-- CORRECTED IMPORT
 import Link from "next/link";
-import ThemeSwitcher from "@/components/theme/ThemeSwitcher";
+import ThemeSwitcher from "@/components/organisms/theme/ThemeSwitcher";
 import {useTranslator} from "@/lib/useTranslator";
 
 const dropdownVariants: Variants = {

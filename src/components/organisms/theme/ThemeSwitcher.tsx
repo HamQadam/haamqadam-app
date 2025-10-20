@@ -10,7 +10,7 @@
 
 import {useState, useCallback, Fragment, Dispatch} from 'react';
 import { useAppContext } from "@/context/AppContext";
-import Icon from "../atoms/Icon";
+import Icon from "../../atoms/Icon";
 import ThemeCustomizerModal from './ThemeCustomizerModal';
 import {useTranslator} from "@/lib/useTranslator";
 

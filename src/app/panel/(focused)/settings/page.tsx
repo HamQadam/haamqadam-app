@@ -2,7 +2,7 @@
 "use client";
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import ThemeCustomizerModal from '@/components/theme/ThemeCustomizerModal';
+import ThemeCustomizerModal from '@/components/organisms/theme/ThemeCustomizerModal';
 import SettingsPage from './components/SettingsPage.presentational';
 
 const SettingsContainer = () => {
