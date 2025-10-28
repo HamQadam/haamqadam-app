@@ -1,46 +1,46 @@
+// In file: src/app/(auth)/register/page.tsx
 "use client";
 import { useState } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import AuthCard, { itemVariants } from '@/components/organisms/AuthCard';
-import SocialLogins from '@/components/organisms/SocialLogins';
+import AuthCard, { itemVariants } from '../../../components/organisms/cards/AuthCard';
+import SocialLogins from '../../../components/organisms/share/SocialLogins';
+import {useTranslator} from "@/lib/useTranslator";
+import {useNotifier} from "@/context/NotifierContext";
+import {Call} from "@/lib/apiClient";
+import {RegisterAPI} from "@/config/api/authentication";
 
 const RegisterPage = () => {
-    const { t, state, apiClient, notifier } = useAppContext();
+    const { state } = useAppContext();
+    const t = useTranslator(state.language)
+    const notifier = useNotifier()
+
     const router = useRouter();
-    const searchParams = useSearchParams();
-    const tempToken = searchParams.get('token');
 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [fullName, setFullName] = useState('');
-    const [username, setUsername] = useState('');
-
-    // ... (handleAuthSuccess function can be kept from your original code)
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         setIsSubmitting(true);
-        // This combines both telegram and standard registration logic
         try {
-            if (tempToken) {
-                // Telegram completion
-                const response = await apiClient.completeTelegramRegister({ tempToken, email, username, password });
-                console.log(response);
-                // handleAuthSuccess(response); // Handle success
-            } else {
-                // Standard registration
-                const fullNameObj = { [state.language]: fullName };
-                await apiClient.register({ fullName: fullNameObj, email, password });
-                notifier.show(t('auth.registerSuccess'), 'success');
-                router.push('/login');
-            }
+            const fullNameObj = { [state.language]: fullName };
+            await Call(RegisterAPI, {body: { fullName: fullNameObj, email, password }});
+            notifier.show({message: t('auth.registerSuccess'), type: 'success'});
+            // Redirect to login page after successful registration
+            // The user will then login and the connection flow will be handled there.
+            router.push('/login');
         } catch (error) {
-            console.error("Registration failed:", error);
+            console.log("Registration failed:", error);
+            // The apiClient should ideally show a notifier on error.
+            // If not, you can add one here:
+            notifier.show({message: JSON.parse(error.message)?.error?.message, type: 'error'});
+            // notifier.show(t('auth.errors.registrationFailed'), 'error');
         } finally {
             setIsSubmitting(false);
         }
@@ -51,37 +51,23 @@ const RegisterPage = () => {
             <motion.div variants={itemVariants} className="text-center">
                 <Icon name="UserPlus" className="mx-auto h-12 w-12 text-primary" />
                 <h1 className="text-3xl font-bold mt-4 text-foreground">
-                    {tempToken ? t('auth.telegramRegisterTitle') : t('auth.registerTitle')}
+                    {t('auth.registerTitle')}
                 </h1>
             </motion.div>
 
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-                {tempToken ? (
-                    <>
-                        {/* Telegram Fields */}
-                        <motion.p variants={itemVariants} className="text-sm text-center text-muted-foreground -mt-4 mb-2">
-                            {t('auth.telegramRegisterInfo')}
-                        </motion.p>
-                        <motion.div variants={itemVariants}><input name="email" type="email" required value={email} onChange={e => setEmail(e.target.value)} className="form-input" placeholder={t('auth.emailPlaceholder')} /></motion.div>
-                        <motion.div variants={itemVariants}><input name="username" type="text" required value={username} onChange={e => setUsername(e.target.value)} className="form-input" placeholder={t('auth.usernamePlaceholder')} /></motion.div>
-                        <motion.div variants={itemVariants}><input name="password" type="password" required value={password} onChange={e => setPassword(e.target.value)} className="form-input" placeholder={t('auth.passwordPlaceholder')} /></motion.div>
-                    </>
-                ) : (
-                    <>
-                        {/* Standard Fields */}
-                        <motion.div variants={itemVariants}><input name="fullName" type="text" required value={fullName} onChange={e => setFullName(e.target.value)} className="form-input" placeholder={t('auth.fullNamePlaceholder')} /></motion.div>
-                        <motion.div variants={itemVariants}><input name="email" type="email" required value={email} onChange={e => setEmail(e.target.value)} className="form-input" placeholder={t('auth.emailPlaceholder')} /></motion.div>
-                        <motion.div variants={itemVariants}><input name="password" type="password" required value={password} onChange={e => setPassword(e.target.value)} className="form-input" placeholder={t('auth.passwordPlaceholder')} /></motion.div>
-                    </>
-                )}
+                <motion.div variants={itemVariants}><input name="fullName" type="text" required value={fullName} onChange={e => setFullName(e.target.value)} className="form-input" placeholder={t('auth.fullNamePlaceholder')} /></motion.div>
+                <motion.div variants={itemVariants}><input name="email" type="email" required value={email} onChange={e => setEmail(e.target.value)} className="form-input" placeholder={t('auth.emailPlaceholder')} /></motion.div>
+                <motion.div variants={itemVariants}><input name="password" type="password" required value={password} onChange={e => setPassword(e.target.value)} className="form-input" placeholder={t('auth.passwordPlaceholder')} /></motion.div>
+
                 <motion.div variants={itemVariants} className="mt-2">
                     <button type="submit" disabled={isSubmitting} className="btn-special w-full">
-                        {isSubmitting ? <Icon name="Loader" className="animate-spin mx-auto" /> : (tempToken ? t('auth.telegramRegisterButton') : t('auth.registerButton'))}
+                        {isSubmitting ? <Icon name="Loader" className="animate-spin mx-auto" /> : t('auth.registerButton')}
                     </button>
                 </motion.div>
             </form>
 
-            {!tempToken && <SocialLogins />}
+            <SocialLogins />
 
             <motion.p variants={itemVariants} className="text-center text-sm text-muted-foreground">
                 {t('auth.alreadyHaveAccount')}{' '}

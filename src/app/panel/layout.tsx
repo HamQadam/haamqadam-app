@@ -12,10 +12,12 @@ import { useEffect, useState, useCallback, useMemo } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { AnimatePresence, motion, PanInfo, Transition, Variants } from 'framer-motion';
 import { useAppContext } from "@/context/AppContext";
-import LoadingComponent from "@/components/organisms/LoadingComponent";
+import LoadingComponent from "../../components/organisms/share/LoadingComponent";
 import Sidebar, { SidebarContent } from '@/components/layout/Sidebar';
 import Header from '@/components/layout/Header';
 import MobileNav from '@/components/layout/MobileNav';
+import InstallPrompt from "../../components/organisms/share/InstallPrompt";
+import {useTranslator} from "@/lib/useTranslator";
 
 // --- Constants (defined outside the component to prevent recreation) ---
 
@@ -35,6 +37,7 @@ const MOBILE_NAV_ITEMS = [
     { href: "/panel/home" },
     { href: "/panel/collaboration" },
     { href: "/panel/workflow" },
+    { href: "/panel/focus" },
     { href: "/panel/profile" },
 ];
 
@@ -43,25 +46,20 @@ const SWIPE_VELOCITY_THRESHOLD = 0.3; // Adjusted for smoother swipes
 
 // --- Main Layout Component ---
 
-const PortalLayout = ({ children }: { children: React.ReactNode; }) => {
+const PanelLayout = ({ children }: { children: React.ReactNode; }) => {
     // --- Hooks ---
-    const { state, dispatch, t } = useAppContext();
+    const { state, dispatch } = useAppContext();
+    const t = useTranslator(state.language);
+
     const router = useRouter();
     const pathname = usePathname();
     const [animationDirection, setAnimationDirection] = useState(0);
 
     const { isLoading, isAuthenticated, isMobileMenuOpen, isMobileView, isSidebarCollapsed } = state;
 
-    useEffect(() => {
-        if (pathname !== '/forms/join') {
-            // The previous logic was a security risk. This correctly redirects unauthenticated users.
-            router.replace('/forms/join');
-            // dispatch({
-            //     type: 'HYDRATE_STATE',
-            //     payload: { isAuthenticated: true, authToken: "accessToken", user: {} }
-            // });
-        }
-    }, [pathname, router]);
+    // useEffect(() => {
+    //     router.replace('/ham-aghaz');
+    // }, [router]);
 
     // --- Critical Security Fix: Route Protection ---
     useEffect(() => {
@@ -127,10 +125,10 @@ const PortalLayout = ({ children }: { children: React.ReactNode; }) => {
     // Return null while redirecting to prevent flashing content
     if (!isAuthenticated) return null;
 
-    const isWorkflowPage = pathname.startsWith('/panel/workflow');
+    // const isWorkflowPage = pathname.startsWith('/panel/workflow');
 
     return (
-        <div className={`min-h-screen bg- transparent bg-background ${isMobileView ? 'overflow-x-hidden' : ''}`}>
+        <div className={`min-h-screen ${state.showBgBalls? 'bg-transparent' : ''} bg-background ${isMobileView ? 'overflow-x-hidden' : ''}`}>
             {/* Desktop-only Sidebar */}
             <div className="hidden sm:block"><Sidebar /></div>
 
@@ -173,7 +171,7 @@ const PortalLayout = ({ children }: { children: React.ReactNode; }) => {
                 animate={paddingStyles}
                 transition={{ duration: 0.3, ease: 'easeInOut' }}
             >
-                {!isWorkflowPage && <Header />}
+                <Header />
 
                 <main className="flex-grow relative overflow-hidden">
                     <AnimatePresence initial={false} custom={animationDirection}>
@@ -195,8 +193,9 @@ const PortalLayout = ({ children }: { children: React.ReactNode; }) => {
                             transition={PAGE_TRANSITION}
                         >
                             {/* Scrollable content area within the animated view */}
-                            <div className="h-full w-full p-4 sm:p-6 md:p-8 pb-20 sm:pb-8 overflow-y-auto touch-action-pan-y">
+                            <div data-lenis-prevent="true" className="h-full w-full p-4 sm:p-6 md:p-8 pb-20 sm:pb-8 overflow-y-auto touch-action-pan-y">
                                 {children}
+                                <InstallPrompt />
                             </div>
                         </motion.div>
                     </AnimatePresence>
@@ -208,4 +207,4 @@ const PortalLayout = ({ children }: { children: React.ReactNode; }) => {
     );
 };
 
-export default PortalLayout;
+export default PanelLayout;

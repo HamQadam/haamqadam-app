@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from 'react';
 import { useAppContext } from "@/context/AppContext";
-import LoadingComponent from '@/components/organisms/LoadingComponent';
-import SectionCard from '@/components/organisms/SectionCard';
+import LoadingComponent from '../../../components/organisms/share/LoadingComponent';
+import SectionCard from '../../../components/organisms/cards/SectionCard';
 import UserAvatar from '@/components/atoms/UserAvatar';
+import {useTranslator} from "@/lib/useTranslator";
 
 interface Submission {
     id: string;
@@ -21,7 +22,8 @@ const formTypes = [
 ];
 
 const AdminFormsPage = () => {
-    const { t, apiClient } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
     const [selectedForm, setSelectedForm] = useState<string>('');
     const [submissions, setSubmissions] = useState<Submission[]>([]);
     const [isLoading, setIsLoading] = useState(false);
@@ -35,8 +37,8 @@ const AdminFormsPage = () => {
         const fetchSubmissions = async () => {
             setIsLoading(true);
             try {
-                const data = await apiClient.getFormSubmissions(selectedForm);
-                setSubmissions(data);
+                // const {data} = await apiClient.getFormSubmissions(selectedForm);
+                // setSubmissions(data);
             } catch (error) {
                 console.error("Failed to fetch submissions:", error);
             } finally {
@@ -45,7 +47,7 @@ const AdminFormsPage = () => {
         };
 
         fetchSubmissions();
-    }, [selectedForm, apiClient]);
+    }, [selectedForm]);
 
     const renderValue = (value: any) => {
         if (typeof value === 'boolean') return value ? 'Yes' : 'No';

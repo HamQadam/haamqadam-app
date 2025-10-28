@@ -1,0 +1,37 @@
+/*
+ * @file: src/styles/timeline-custom.css
+ * @description: Deeply customized styles for react-calendar-timeline to match the app's theme.
+ */
+
+.react-calendar-timeline {
+    @apply font-sans;
+}
+.rct-sidebar {
+    @apply !border-e !border-border !bg-card;
+}
+.rct-sidebar-group .rct-group-title {
+    @apply !font-bold !text-foreground;
+}
+.rct-header-root {
+    @apply !bg-muted/50 !border-b !border-border;
+}
+.rct-dateHeader {
+    @apply !border-none !text-foreground;
+}
+.rct-vertical-lines .rct-vl,
+.rct-horizontal-lines .rct-hl {
+    @apply !border-border/50;
+}
+.rct-item {
+    @apply rounded-md border-2 !shadow-md transition-all;
+}
+.rct-item:hover {
+    @apply !z-30 scale-105;
+}
+/* Custom item types */
+.timeline-item-phase {
+    @apply !bg-primary/80 !border-primary text-primary-foreground;
+}
+.timeline-item-task {
+    @apply !bg-info/80 !border-info text-info-foreground;
+}

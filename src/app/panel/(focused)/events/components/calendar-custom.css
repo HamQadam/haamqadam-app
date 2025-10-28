@@ -1,0 +1,20 @@
+/*
+ * @file: src/app/panel/events/calendar-custom.css
+ * @description: Fully responsive and theme-aware custom styles for react-big-calendar.
+ * @version: 3.0.0
+ */
+.rbc-calendar { height: 75vh !important; @apply border-none; }
+.rbc-toolbar { @apply mb-4 p-1 rounded-lg bg-muted; }
+.rbc-toolbar button { @apply !transition-colors !duration-200 !border-none !bg-transparent !text-foreground; }
+.rbc-toolbar button:hover:not(.rbc-active) { @apply !bg-card; }
+.rbc-toolbar .rbc-active { @apply !bg-primary !text-primary-foreground !shadow-md; }
+.rbc-toolbar-label { @apply text-2xl font-bold !text-foreground; }
+.rbc-header { @apply p-3 text-center text-sm font-bold text-foreground border-b-2 border-border; }
+.rbc-month-view, .rbc-time-view { @apply !border !border-border rounded-lg; }
+.rbc-month-row { min-height: 120px; }
+.rbc-day-bg { @apply !border-s !border-border/50; }
+.rbc-day-bg:first-child { @apply !border-s-0; }
+.rbc-day-bg.rbc-today { background-color: hsl(var(--primary) / 0.05) !important; }
+.rbc-off-range-bg { background-color: hsl(var(--muted) / 0.3) !important; }
+.rbc-event, .rbc-day-slot .rbc-background-event { background-color: hsl(var(--special)) !important; color: hsl(var(--special-foreground)) !important; @apply p-1 !rounded-md !border-l-4 !border-special/50 transition-all; }
+.rbc-event:hover { @apply scale-[1.02] shadow-lg; }

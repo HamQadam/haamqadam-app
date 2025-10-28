@@ -2,7 +2,7 @@
  * @file User Menu component.
  * @version 3.2.0 (Corrected type imports for Variants and Icon)
  */
-"use client";
+ "use client";
 
 import { useAppContext } from "@/context/AppContext";
 import Icon from "../../atoms/Icon";
@@ -12,7 +12,8 @@ import LanguageSwitcher from "../LanguageSwitcher";
 import { I18nString } from "@/types";
 import { motion, AnimatePresence, Variants } from 'framer-motion'; // <-- CORRECTED IMPORT
 import Link from "next/link";
-import ThemeSwitcher from "@/components/theme/ThemeSwitcher";
+import ThemeSwitcher from "@/components/organisms/theme/ThemeSwitcher";
+import {useTranslator} from "@/lib/useTranslator";
 
 const dropdownVariants: Variants = {
     hidden: { opacity: 0, scale: 0.95, y: -10 },
@@ -34,7 +35,8 @@ const itemVariants: Variants = {
 };
 
 const UserMenu = () => {
-    const { state, dispatch, t, logout } = useAppContext();
+    const { state, dispatch, logout } = useAppContext();
+    const t = useTranslator(state.language)
     const menuRef = useRef<HTMLDivElement>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
     useOnClickOutside(menuRef, () => {
@@ -42,6 +44,7 @@ const UserMenu = () => {
             dispatch({ type: 'SET_USER_MENU', payload: false })
         }
     });
+
 
     if (!state.user) return null;
 

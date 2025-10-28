@@ -19,24 +19,19 @@ import {
     Dispatch,
 } from "react";
 import { useRouter } from "next/navigation";
-import { createApiClient } from "@/lib/apiClient";
-import { translations } from "@/lib/translations";
 import {User, AppContextT, AppState, ContextMenuState} from '@/types';
+import {ThemeId, themes} from "@/lib/themes";
+import {Call} from "@/lib/apiClient";
+import {GetMeAPI} from "@/config/api/identity";
+import {useTranslator} from "@/lib/useTranslator";
+import {InteractionOrchestrator} from "@/lib/interactionOrchestrator";
+import {useNotifier} from "@/context/NotifierContext";
+import {userModeTypes} from "@/config/userModes";
+import {Step} from "react-joyride";
 
 // ============================================================================
 // SECTION: Type Definitions
 // ============================================================================
-
-/**
- * @description Defines the shape of the notifier utility for user feedback.
- */
-type Notifier = {
-    show: (
-        message: string,
-        type?: "success" | "error" | "info" | "warning",
-        duration?: number
-    ) => void;
-};
 
 /**
  * @description A union of all possible action types for the app reducer.
@@ -48,9 +43,13 @@ type AppAction =
     | { type: "TOGGLE_SIDEBAR_COLLAPSE" }
     | { type: "SET_USER_MENU"; payload: boolean }
     | { type: "SET_MOBILE_MENU"; payload: boolean }
-    | { type: "SET_THEME"; payload: "light" | "dark" }
+    | { type: "SET_THEME"; payload: ThemeId }
     | { type: "LOGIN_SUCCESS"; payload: { user: User; token: string } }
     | { type: "LOGOUT" }
+    | { type: "START_TOUR", payload: { run: boolean; steps: Step[]; stepIndex: number; } }
+    | { type: "UPDATE_TOUR_STEP", payload: { stepIndex: number } }
+    | { type: "END_TOUR" }
+    | { type: "TOGGLE_SIDEBAR_LOCK" }
     // --- NEW: Actions for the interaction system ---
     | { type: "OPEN_CONTEXT_MENU"; payload: Omit<ContextMenuState, 'isOpen'> }
     | { type: "CLOSE_CONTEXT_MENU" };
@@ -62,15 +61,15 @@ type AppAction =
 type AppContextValue = {
     state: AppState;
     dispatch: Dispatch<AppAction>;
-    apiClient: ReturnType<typeof createApiClient>;
-    notifier: Notifier;
-    t: (key: string, params?: Record<string, string | number>) => any;
     logout: () => void;
     changeLanguage: (newLang: 'fa' | 'en' | 'ar') => void;
-    toggleTheme: () => void;
-    setTheme: (theme: "light" | "dark") => void;
+    setTheme: (theme: ThemeId) => void;
     setActiveContext: (context: AppContextT) => void;
     toggleSidebar: () => void;
+    applyTheme: (themeObj: any) => void;
+    interaction: InteractionOrchestrator;
+    setUserMode: (mode: userModeTypes) => void;
+    setShowBgBalls: (shown: boolean) => void;
 };
 
 // ============================================================================
@@ -82,8 +81,8 @@ type AppContextValue = {
  */
 const initialState: AppState = {
     // UI State
-    theme: "dark",
-    language: "fa",
+    theme: null,
+    language: null,
     isLoading: true, // App is loading/hydrating initial data
     isSidebarCollapsed: false,
     isUserMenuOpen: false,
@@ -108,6 +107,12 @@ const initialState: AppState = {
         position: { x: 0, y: 0 },
         entity: null,
     },
+    activeTour: { run: false, steps: [], stepIndex: 0 },
+
+    isSidebarLocked: false,
+    userMode: 'happy',
+
+    showBgBalls: true,
 };
 
 /**
@@ -161,6 +166,23 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
                     isOpen: false,
                 },
             };
+
+        case 'START_TOUR':
+            return { ...state, activeTour: action.payload };
+        // --- اضافه شد ---
+        case 'UPDATE_TOUR_STEP':
+            // وضعیت تور فعلی را با ایندکس جدید آپدیت کن
+            if (!state.activeTour) return state;
+            return {
+                ...state,
+                activeTour: { ...state.activeTour, stepIndex: action.payload.stepIndex }
+            };
+        // --- پایان بخش اضافه شده ---
+
+        case 'END_TOUR':
+            return { ...state, activeTour: { run: false, steps: [], stepIndex: 0 } };
+
+
         case "LOGOUT":
             return {
                 ...state,
@@ -173,6 +195,9 @@ const appReducer = (state: AppState, action: AppAction): AppState => {
                 contextMenu: initialState.contextMenu, // Reset on logout
             };
 
+        case 'TOGGLE_SIDEBAR_LOCK':
+            localStorage.setItem('sidebarLocked', String(!state.isSidebarLocked));
+            return { ...state, isSidebarLocked: !state.isSidebarLocked };
         default:
             // This is a type-safe way to ensure all cases are handled.
             // If a new action is added without a case, TypeScript will error.
@@ -205,38 +230,11 @@ const AppContext = createContext<AppContextValue | null>(null);
 export const AppProvider = ({ children }: { children: ReactNode }) => {
     const router = useRouter();
     const [state, dispatch] = useReducer(appReducer, initialState);
-
+    const t = useTranslator(state.language)
+    const notifier = useNotifier();
     // --- Memoized Callbacks for Actions & Translations ---
 
-    /**
-     * @description Translation function. Retrieves a string from the translation
-     * library based on the current language and interpolates parameters.
-     */
-    const t = useCallback((key: string, params: Record<string, string | number | boolean> = {}): string => {
-        const lang = state.language;
-        const keys = key.split('.');
-        let result: any = translations[lang];
 
-        for (const k of keys) {
-            if (result && typeof result === 'object' && result.hasOwnProperty(k)) {
-                result = result[k];
-            } else {
-                return key; // Return the key if translation is not found
-            }
-        }
-
-        // If the result is a string, perform parameter replacement
-        if (typeof result === 'string') {
-            return Object.entries(params).reduce(
-                (acc, [paramKey, paramValue]) => acc.replace(new RegExp(`{${paramKey}}`, "g"), String(paramValue)),
-                result
-            );
-        }
-
-        // If the result is an object or array, return it directly
-        // This replaces the need for { returnObjects: true }
-        return result;
-    }, [state.language]);
 
     /**
      * @description Logs the user out, clears session data, and redirects to the login page.
@@ -258,19 +256,90 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     /**
      * @description Sets the application theme and persists it.
      */
-    const setTheme = useCallback((theme: "light" | "dark") => {
+    const setTheme = useCallback((theme: ThemeId) => {
+
+        // Ensure the theme is one of the valid themes
+        // if (!themes.some(t => t.id === theme)) {
+        //     console.warn(`[ThemeManager] Attempted to set an invalid theme: "${theme}"`);
+        //     return;
+        // }
+
         localStorage.setItem("theme", theme);
         document.documentElement.setAttribute('data-theme', theme);
+
+
+        // 2. Update the meta theme-color correctly
+        // A small delay ensures the new CSS variables are applied before we read them.
+        setTimeout(() => {
+            const meta = document.querySelector("meta[name='theme-color']");
+            if (meta) {
+                // Read the raw HSL values (e.g., "236 56% 6%")
+                const backgroundColorHsl = getComputedStyle(document.documentElement)
+                    .getPropertyValue('--background')
+                    .trim();
+
+                // Construct a valid CSS color string: "hsl(236 56% 6%)"
+                const validCssColor = `hsl(${backgroundColorHsl})`;
+
+                // Set the valid color to the meta tag
+                meta.setAttribute('content', validCssColor);
+            }
+        }, 0);
+
+
         dispatch({ type: 'SET_THEME', payload: theme });
     }, []);
 
-    /**
-     * @description Toggles the application theme between light and dark.
-     */
-    const toggleTheme = useCallback(() => {
-        const newTheme = state.theme === "dark" ? "light" : "dark";
-        setTheme(newTheme);
-    }, [state.theme, setTheme]);
+    function applyTheme(themeObj) {
+        const { name, tokens } = themeObj;
+        const styleId = `theme-${name}`;
+
+        // اگر قبلاً وجود داشت، حذفش کن تا تکراری نشه
+        document.getElementById(styleId)?.remove();
+
+        // ساخت CSS string
+        const cssVars = Object.entries(tokens)
+            .map(([key, val]) => `  ${key}: ${val};`)
+            .join('\n');
+
+        const css = `[data-theme="${name}"] {\n${cssVars}\n}`;
+
+        // افزودن به DOM
+        const style = document.createElement('style');
+        style.id = styleId;
+        style.textContent = css;
+        document.head.appendChild(style);
+    }
+
+
+    const interaction = useMemo(() => {
+        const dependencies = {
+            router,
+            dispatch,
+            notifier,
+            t,
+            // تابعی برای دسترسی به آخرین وضعیت state بدون ایجاد وابستگی مجدد
+            getState: () => state
+        };
+        return new InteractionOrchestrator(dependencies);
+    }, [router, notifier, t, state]); // dispatch و state پایدار هستند و نیازی به افزودن ندارند
+
+
+    // Effect to initialize theme on app load
+    useEffect(() => {
+        const storedTheme = localStorage.getItem('theme') as ThemeId | null;
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+        // Prioritize stored theme, then system preference, then default
+        const initialTheme = storedTheme || (systemPrefersDark ? 'ham-qadam-dark' : 'ham-qadam-light');
+
+        // Ensure the loaded theme is valid before setting it
+        if (themes.some(t => t.id === initialTheme)) {
+            setTheme(initialTheme);
+        } else {
+            setTheme(initialState.theme); // Fallback to default if stored theme is invalid
+        }
+    }, [setTheme]);
 
     /**
      * @description Toggles the sidebar collapsed state and persists it.
@@ -282,64 +351,81 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     }, [state.isSidebarCollapsed]);
 
     /**
+     * @description Sets the user mode state and persists it.
+     */
+    const setUserMode = useCallback((mode: userModeTypes) => {
+        localStorage.setItem('userMode', String(mode));
+        dispatch({ type: 'SET_STATE', payload: { key: "userMode", value: mode } });
+    }, []);
+
+    /**
+     * @description Sets the state of showing Background Balls state and persists it.
+     */
+    const setShowBgBalls = useCallback((shown: boolean) => {
+        localStorage.setItem('showBgBalls', String(shown));
+        dispatch({ type: 'SET_STATE', payload: { key: "showBgBalls", value: shown } });
+    }, []);
+
+    /**
      * @description Sets the active context (e.g., workspace, project).
      */
     const setActiveContext = useCallback((context: AppContextT) => {
+        localStorage.setItem('activeContext', JSON.stringify(context));
         dispatch({ type: 'SET_STATE', payload: { key: 'activeContext', value: context } });
     }, []);
 
     // --- Memoized Values for Performance ---
 
-    /**
-     * @description Notifier utility to show toast messages.
-     * Memoized to prevent re-creation on every render.
-     */
-    const notifier: Notifier = useMemo(() => ({
-        show: (message, type = "success", duration = 4000) => {
-            const container = document.getElementById("notifier-container");
-            if (!container) return;
 
-            const toast = document.createElement("div");
-            const typeClasses = {
-                success: 'bg-green-500',
-                error: 'bg-red-500',
-                info: 'bg-blue-500',
-                warning: 'bg-yellow-500',
-            };
-
-            toast.className = `p-4 rounded-lg shadow-lg text-white ${typeClasses[type]}`;
-            toast.textContent = t(message) || message; // Translate the message
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.remove();
-            }, duration);
-        },
-    }), [t]);
-
-    /**
-     * @description API client instance.
-     * Memoized and recreated only when dependencies change.
-     */
-    const apiClient = useMemo(() => createApiClient(notifier, t), [notifier, t, logout]);
+    // /**
+    //  * @description API client instance.
+    //  * Memoized and recreated only when dependencies change.
+    //  */
+    // const apiClient = useMemo(() => createApiClient(notifier, t), [notifier, t, logout]);
 
     // --- Side Effects ---
+
+    useEffect(() => {
+        // تابع برای آپدیت تم
+        const updateTheme = (e: MediaQueryListEvent | MediaQueryList) => {
+            if (state.theme === 'system-default')
+            setTheme(e.matches ? "dark" : "light")
+        }
+
+        const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
+
+        // گوش دادن به تغییرات
+        // mediaQuery.addEventListener("change", updateTheme)
+
+        return () => {
+            mediaQuery.removeEventListener("change", updateTheme)
+        }
+    }, [])
 
     /**
      * @description Effect for one-time initialization.
      * Hydrates state from localStorage and validates the user's session token.
      */
     useEffect(() => {
-        const storedTheme = (localStorage.getItem("theme") as 'light' | 'dark') || "dark";
+        // const storedTheme = (localStorage.getItem("theme") as 'ham-qadam-light' | 'ham-qadam-dark') || "ham-qadam-dark";
         const storedLanguage = (localStorage.getItem("language") as 'fa' | 'en' | 'ar') || "fa";
         const storedSidebarCollapse = localStorage.getItem('sidebarCollapsed') === 'true';
+        const storedSidebarLocked = localStorage.getItem('sidebarLocked') === 'true';
+        const storedUserMode = localStorage.getItem('userMode') || 'happy';
+        const storedShowingBgBalls = (localStorage.getItem('showBgBalls') || 'true') === 'true';
+        const storedActiveContext = localStorage.getItem('activeContext');
+        const defaultActiveContext = { type: 'MY_WORKSPACE', id: null, name: { en: 'My Workspace', fa: 'فضای کار من', ar: 'مساحة العمل الخاصة بي' } }
 
         dispatch({
             type: "HYDRATE_STATE",
             payload: {
-                theme: storedTheme,
+                // theme: storedTheme,
                 language: storedLanguage,
                 isSidebarCollapsed: storedSidebarCollapse,
+                isSidebarLocked: storedSidebarLocked,
+                userMode: storedUserMode as userModeTypes,
+                showBgBalls: storedShowingBgBalls,
+                activeContext: storedActiveContext? JSON.parse(storedActiveContext) : defaultActiveContext,
             },
         });
 
@@ -347,10 +433,10 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         if (token) {
             const validateSession = async () => {
                 try {
-                    const userProfile = await apiClient.getMe();
+                    const userProfile = await Call(GetMeAPI);
                     dispatch({
                         type: "LOGIN_SUCCESS",
-                        payload: { user: userProfile, token },
+                        payload: { user: userProfile.data, token },
                     });
                 } catch (error) {
                     console.error("Session validation failed:", error);
@@ -372,9 +458,27 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
      */
     useEffect(() => {
         document.documentElement.setAttribute("data-theme", state.theme);
+        // 2. Update the meta theme-color correctly
+        // A small delay ensures the new CSS variables are applied before we read them.
+        setTimeout(() => {
+            const meta = document.querySelector("meta[name='theme-color']");
+            if (meta) {
+                // Read the raw HSL values (e.g., "236 56% 6%")
+                const backgroundColorHsl = getComputedStyle(document.documentElement)
+                    .getPropertyValue('--background')
+                    .trim();
+
+                // Construct a valid CSS color string: "hsl(236 56% 6%)"
+                const validCssColor = `hsl(${backgroundColorHsl})`;
+
+                // Set the valid color to the meta tag
+                meta.setAttribute('content', validCssColor);
+            }
+        }, 0);
+
         document.documentElement.lang = state.language;
         document.documentElement.dir = t('dir') ?? 'rtl';
-    }, [state.theme, state.language, t]);
+    }, [state.theme, state.language]);
 
     /**
      * @description Effect to handle responsive view changes.
@@ -383,6 +487,9 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     useEffect(() => {
         const handleResize = () => {
             const isNowMobile = window.innerWidth < 640; // Example: sm breakpoint in Tailwind
+            if (isNowMobile) {
+                dispatch({ type: 'SET_STATE', payload: { key: 'isSidebarOpen', value: true } });
+            }
             if (state.isMobileView !== isNowMobile) {
                 dispatch({ type: 'SET_STATE', payload: { key: 'isMobileView', value: isNowMobile } });
             }
@@ -403,20 +510,19 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     const contextValue = useMemo(() => ({
         state,
         dispatch,
-        apiClient,
-        t,
-        notifier,
         logout,
         changeLanguage,
-        toggleTheme,
-        setTheme,
+        setTheme, applyTheme,
+        setUserMode,
+        interaction,
         setActiveContext,
         toggleSidebar,
-    }), [state, apiClient, t, notifier, logout, changeLanguage, toggleTheme, setTheme, setActiveContext, toggleSidebar]);
+        setShowBgBalls
+    }), [applyTheme, setUserMode, interaction, state, logout, changeLanguage, setTheme, setActiveContext, toggleSidebar, setShowBgBalls]);
 
     return (
         <AppContext.Provider value={contextValue}>
-            {children}
+            {state.language && state.theme && children}
             {/* Portals for modals and notifiers */}
             <div id="modal-container"></div>
             <div id="notifier-container" className="fixed top-6 right-6 z-[1000] flex flex-col gap-3"></div>

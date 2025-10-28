@@ -11,6 +11,7 @@ import Icon from "@/components/atoms/Icon";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {motion, AnimatePresence, Variants} from 'framer-motion';
+import {useTranslator} from "@/lib/useTranslator";
 
 // --- Animation Variants (unchanged but essential) ---
 const textVariant: Variants = {
@@ -41,38 +42,50 @@ type NavItem =
 // --- Restructured Navigation Items ---
 const navItems: NavItem[] = [
     { type: 'link', href: "/panel/home", icon: "House", labelKey: "sidebar.home" },
+    // { type: 'divider' },
+    // { type: 'header', labelKey: 'sidebar.collaborationHub' },
     { type: 'divider' },
+
+    // { type: 'link', href: "/panel/courses", icon: "School", labelKey: "courses.name" },
+    // { type: 'link', href: "/panel/roadmaps", icon: "Map", labelKey: "roadmaps_page_name" },
+    // { type: 'link', href: "/panel/collaboration", icon: "Handshake", labelKey: "sidebar.collaborationHub" },
+    // { type: 'link', href: "/panel/board", icon: "Footprints", labelKey: "sidebar.workflowHub" },
 
     // --- Collaboration Hub ---
-    { type: 'header', labelKey: 'sidebar.collaborationHub' },
-    { type: 'link', href: "/panel/communication", icon: "MessageSquare", labelKey: "sidebar.communication" },
-    { type: 'link', href: "/panel/events", icon: "CalendarDays", labelKey: "sidebar.events" },
-    { type: 'link', href: "/panel/teams", icon: "Users", labelKey: "sidebar.teams" },
-    { type: 'link', href: "/panel/partnerships", icon: "Handshake", labelKey: "sidebar.partnerships" },
-    { type: 'link', href: "/panel/leaderboard", icon: "Trophy", labelKey: "sidebar.leaderboard" },
-    { type: 'divider' },
+    // { type: 'header', labelKey: 'sidebar.collaborationHub' },
+    { type: 'link', href: "/panel/collaboration", icon: "Handshake", labelKey: "sidebar.collaborationHub" },
+    // { type: 'link', href: "/panel/communication", icon: "MessageSquare", labelKey: "sidebar.communication" },
+    // { type: 'link', href: "/panel/events", icon: "CalendarDays", labelKey: "sidebar.events" },
+    // { type: 'link', href: "/panel/teams", icon: "Users", labelKey: "sidebar.teams" },
+    // { type: 'link', href: "/panel/partnerships", icon: "Handshake", labelKey: "sidebar.partnerships" },
+    // { type: 'link', href: "/panel/leaderboard", icon: "Trophy", labelKey: "sidebar.leaderboard" },
+    // { type: 'divider' },
 
     // --- Workflow Hub ---
-    { type: 'header', labelKey: 'sidebar.workflowHub' },
-    { type: 'link', href: "/panel/projects", icon: "FolderKanban", labelKey: "sidebar.projects" },
-    { type: 'link', href: "/panel/board", icon: "SquareKanban", labelKey: "sidebar.board" },
-    { type: 'link', href: "/panel/tasks", icon: "ListTodo", labelKey: "sidebar.tasks" },
-    { type: 'link', href: "/panel/timelines", icon: "SquareChartGantt", labelKey: "sidebar.timeline" },
-    { type: 'link', href: "/panel/docs", icon: "FileText", labelKey: "sidebar.docs" },
-    { type: 'link', href: "/panel/reports", icon: "ChartBar", labelKey: "sidebar.reports" },
-    { type: 'link', href: "/panel/analysis", icon: "ChartBar", labelKey: "sidebar.analysis" },
-    { type: 'link', href: "/panel/financials", icon: "Landmark", labelKey: "sidebar.financials" },
+    // { type: 'header', labelKey: 'sidebar.workflowHub' },
+    { type: 'link', href: "/panel/workflow", icon: "Footprints", labelKey: "sidebar.workflowHub" },
+    // { type: 'link', href: "/panel/projects", icon: "FolderKanban", labelKey: "sidebar.projects" },
+    // { type: 'link', href: "/panel/board", icon: "SquareKanban", labelKey: "sidebar.board" },
+    // { type: 'link', href: "/panel/tasks", icon: "ListTodo", labelKey: "sidebar.tasks" },
+    // { type: 'link', href: "/panel/timelines", icon: "SquareChartGantt", labelKey: "sidebar.timeline" },
+    // { type: 'link', href: "/panel/docs", icon: "FileText", labelKey: "sidebar.docs" },
+    // { type: 'link', href: "/panel/reports", icon: "ChartBar", labelKey: "sidebar.reports" },
+    // { type: 'link', href: "/panel/analysis", icon: "ChartBar", labelKey: "sidebar.analysis" },
+    // { type: 'link', href: "/panel/financials", icon: "Landmark", labelKey: "sidebar.financials" },
+    { type: 'link', href: "/panel/focus", icon: "BrainCircuit", labelKey: "sidebar.focus" },
     { type: 'divider' },
+    // { type: 'header', labelKey: 'sidebar.management' },
 
     // --- Personal Section ---
     { type: 'link', href: "/panel/profile", icon: "User", labelKey: "sidebar.profile" },
-    { type: 'link', href: "/panel/settings", icon: "Settings", labelKey: "sidebar.settings" },
+    // { type: 'link', href: "/panel/settings", icon: "Settings", labelKey: "sidebar.settings" },
 ];
 
 
 export const SidebarContent = () => {
-    const { state, dispatch, t } = useAppContext();
-    const { isSidebarCollapsed } = state;
+    const { state, dispatch, toggleSidebar } = useAppContext();
+    const t = useTranslator(state.language)
+    const { isSidebarCollapsed, isMobileView } = state;
     const pathname = usePathname();
     const isRTL = t("dir") === 'rtl';
 
@@ -80,7 +93,13 @@ export const SidebarContent = () => {
         if (item.type === 'link') {
             return (
                 <Link
-                    onClick={() => dispatch({ type: 'SET_MOBILE_MENU', payload: false })}
+                    onClick={() => {
+                        dispatch({ type: 'SET_MOBILE_MENU', payload: false })
+                        if (!isMobileView && !state.isSidebarLocked) {
+                            localStorage.setItem('sidebarCollapsed', String(true));
+                            dispatch({ type: 'SET_STATE', payload: { key: 'isSidebarCollapsed', value: true } })
+                        }
+                    }}
                     href={item.href}
                     className={`sidebar-link gap-4 ${pathname.startsWith(item.href) ? 'active' : ''} ${isSidebarCollapsed ? 'justify-center' : ''}`}
                     title={t(item.labelKey) as string}
@@ -126,19 +145,21 @@ export const SidebarContent = () => {
     return (
         <div className="flex flex-col h-full bg-card overflow-hidden">
             <div className={`flex items-center h-20 border-b border-border shrink-0 ${isSidebarCollapsed ? 'justify-center' : 'px-6'}`}>
-                <div className="flex items-center gap-3">
-                    <Icon name="Footprints" className="text-primary h-8 w-8 shrink-0" />
-                    <AnimatePresence>
-                        {!isSidebarCollapsed && (
-                            <motion.span
-                                variants={textVariant} initial="hidden" animate="visible" exit="hidden"
-                                className="text-2xl font-bold gradient-text whitespace-nowrap"
-                            >
-                                {t('appName')}
-                            </motion.span>
-                        )}
-                    </AnimatePresence>
-                </div>
+                <Link href={'/ham-qadam'}>
+                    <div className="flex items-center gap-3 cursor-pointer">
+                        <Icon name="Footprints" className="text-primary h-8 w-8 shrink-0" />
+                        <AnimatePresence>
+                            {!isSidebarCollapsed && (
+                                <motion.span
+                                    variants={textVariant} initial="hidden" animate="visible" exit="hidden"
+                                    className="text-2xl font-bold gradient-text whitespace-nowrap"
+                                >
+                                    {t('appName')}
+                                </motion.span>
+                            )}
+                        </AnimatePresence>
+                    </div>
+                </Link>
             </div>
 
             <motion.nav
@@ -152,21 +173,49 @@ export const SidebarContent = () => {
                 ))}
             </motion.nav>
 
-            <div className="px-3 py-4 border-t border-border shrink-0 hidden sm:block">
-                <button
-                    onClick={() => dispatch({ type: 'TOGGLE_SIDEBAR_COLLAPSE' })}
-                    className={`sidebar-link w-full gap-4 ${isSidebarCollapsed ? 'justify-center' : ''}`}
-                    title={isSidebarCollapsed ? t('sidebar.expand') as string : t('sidebar.collapse') as string}
-                >
-                    <Icon name={isSidebarCollapsed ? (isRTL ? "PanelLeftOpen" : "PanelRightOpen") : (isRTL ? "PanelRightOpen" : "PanelLeftOpen")} className="w-6 h-6" />
-                </button>
+            <div className="px-3 py-4 border-t border-border shrink-0 hidden sm:flex items-center justify-center gap-3">
+                <div className={`flex w-full items-center ${!isSidebarCollapsed && 'bg-muted/40'} rounded-full p-1`}>
+                    {/* دکمه قفل */}
+                    { !isSidebarCollapsed && (<>
+                            <button
+                                onClick={() => dispatch({ type: 'TOGGLE_SIDEBAR_LOCK' })}
+                                title={state.isSidebarLocked ? t('sidebar.unlock') as string : t('sidebar.lock') as string}
+                                className={`flex items-center justify-center h-10 w-14 rounded-full transition-all
+                                    ${state.isSidebarLocked ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:bg-muted/70'}`}
+                            >
+                                <Icon name={state.isSidebarLocked ? "Lock" : "LockOpen"} className="w-5 h-5" />
+                            </button>
+                            <div className="w-px h-6 bg-border mx-1" />
+                        </>)
+                    }
+
+                    {/* دکمه باز/بسته کردن */}
+                    <button
+                        onClick={toggleSidebar}
+                        title={isSidebarCollapsed ? t('sidebar.expand') as string : t('sidebar.collapse') as string}
+                        className={`flex w-full items-center justify-center h-10 w-10 rounded-full transition-all
+        hover:bg-muted/70 text-muted-foreground`}
+                    >
+                        <Icon
+                            name={
+                                isSidebarCollapsed
+                                    ? (isRTL ? "PanelRightOpen" : "PanelLeftOpen")
+                                    : (isRTL ? "PanelLeftOpen" : "PanelRightOpen")
+                            }
+                            className="w-6 h-6"
+                        />
+                    </button>
+                </div>
             </div>
+
         </div>
     );
 };
 
 const Sidebar = () => {
-    const { state, t } = useAppContext();
+    const { state } = useAppContext();
+    const t = useTranslator(state.language)
+
     const { isSidebarCollapsed } = state;
 
     return (

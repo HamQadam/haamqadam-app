@@ -1,12 +1,12 @@
 'use client';
 
 import React, { createContext, useContext, useState, useCallback } from 'react';
-import { ToastProps } from '@/components/organisms/Toast';
-import {ToastContainer} from "@/components/organisms/Toast/ToastContainer";
+import { ToastProps } from '../components/organisms/share/Toast';
+import {ToastContainer} from "@/components/organisms/share/Toast/ToastContainer";
 
 type ToastOptions = Omit<ToastProps, 'id' | 'onDismiss'>;
 
-interface NotifierContextType {
+export interface NotifierContextType {
     show: (options: ToastOptions) => void;
 }
 

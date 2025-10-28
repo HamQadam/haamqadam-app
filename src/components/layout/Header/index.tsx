@@ -11,10 +11,13 @@ import { useAppContext } from "@/context/AppContext";
 import ContextSwitcher from "../ContextSwitcher";
 import Icon from "../../atoms/Icon";
 import UserMenu from "../UserMenu";
+import {useTranslator} from "@/lib/useTranslator";
+import UserMoodSwitcher from "../../organisms/share/UserMoodSwitcher";
 
 const Header = () => {
     // Now using `t` for localization of aria-labels
-    const { dispatch, t } = useAppContext();
+    const { dispatch, state: {language} } = useAppContext();
+    const t = useTranslator(language)
     const [hasScrolled, setHasScrolled] = useState(false);
 
     // Effect for handling the scroll-based shadow on the header
@@ -41,9 +44,9 @@ const Header = () => {
                     type="button"
                     onClick={() => dispatch({ type: 'SET_MOBILE_MENU', payload: true })}
                     aria-label={t('header.openMenu')}
-                    className="sm:hidden flex items-center justify-center h-10 w-10 rounded-full hover:bg-muted transition-colors"
+                    className="sm:hidden flex items-center justify-center h-16 w-16 rounded-full hover:bg-muted transition-colors"
                 >
-                    <Icon name="Menu" className="w-6 h-6" />
+                    <Icon name="Menu" className="w-8 h-8" />
                 </button>
 
                 <div className="hidden sm:block">
@@ -58,21 +61,28 @@ const Header = () => {
 
             {/* Right Section: Notifications & User Menu */}
             <div className="flex items-center gap-3 sm:gap-4">
+                <div className="start-2 relative ">
+                    <UserMoodSwitcher /> {/* 👈 اضافه شد */}
+                </div>
+
                 <button
                     type="button"
                     aria-label={t('header.notifications')}
-                    className="relative flex items-center justify-center h-10 w-10 rounded-full hover:bg-muted transition-colors"
+                    className="relative flex items-center justify-center h-10 w-10 rounded-full hover:bg-accent/40 transition-colors"
                 >
                     <Icon name="Bell" className="w-6 h-6" />
                     {/* SEMANTIC FIX: Notification badge now uses the 'destructive' color token
                       from the theme, making it fully theme-aware. The border now uses the
                       main background color for a more robust "cutout" effect.
                     */}
-                    <span className="absolute top-1 right-1 flex h-2.5 w-2.5">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-destructive opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-destructive border-2 border-background"></span>
-                    </span>
+                    {(<span className="absolute top-1 right-1 flex h-2.5 w-2.5">
+                      <span
+                          className="absolute inline-flex h-full w-full animate-ping rounded-full bg-destructive opacity-75"></span>
+                      <span
+                          className="relative inline-flex rounded-full h-2.5 w-2.5 bg-destructive border-2 border-background"></span>
+                    </span>)}
                 </button>
+
 
                 <UserMenu />
             </div>

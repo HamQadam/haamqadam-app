@@ -9,11 +9,10 @@ export interface Theme {
 
 export const themes: Theme[] = [
     // --- Core Themes ---
-    { id: 'light', nameKey: 'themes.light.name', descriptionKey: 'themes.light.description', category: 'core' },
-    { id: 'dark', nameKey: 'themes.dark.name', descriptionKey: 'themes.dark.description', category: 'core' },
     { id: 'monochrome', nameKey: 'themes.monochrome.name', descriptionKey: 'themes.monochrome.description', category: 'core' },
     { id: 'corporate', nameKey: 'themes.corporate.name', descriptionKey: 'themes.corporate.description', category: 'core' },
     { id: 'slate', nameKey: 'themes.slate.name', descriptionKey: 'themes.slate.description', category: 'core' },
+    // { id: 'system-default', nameKey: 'themes.systemDefault.name', descriptionKey: 'themes.systemDefault.description', category: 'core' },
 
     // --- Creative & Abstract Themes ---
     { id: 'cyberpunk', nameKey: 'themes.cyberpunk.name', descriptionKey: 'themes.cyberpunk.description', category: 'creative' },
@@ -53,6 +52,8 @@ export const themes: Theme[] = [
     { id: 'matcha', nameKey: 'themes.matcha.name', descriptionKey: 'themes.matcha.description', category: 'mood' },
     { id: 'ghost', nameKey: 'themes.ghost.name', descriptionKey: 'themes.ghost.description', category: 'mood' },
     { id: 'coffee', nameKey: 'themes.coffee.name', descriptionKey: 'themes.coffee.description', category: 'mood' },
+    { id: 'light', nameKey: 'themes.light.name', descriptionKey: 'themes.light.description', category: 'core' },
+    { id: 'dark', nameKey: 'themes.dark.name', descriptionKey: 'themes.dark.description', category: 'core' },
     { id: 'strawberry', nameKey: 'themes.strawberry.name', descriptionKey: 'themes.strawberry.description', category: 'mood' },
     { id: 'spooky', nameKey: 'themes.spooky.name', descriptionKey: 'themes.spooky.description', category: 'mood' },
     { id: 'festive', nameKey: 'themes.festive.name', descriptionKey: 'themes.festive.description', category: 'mood' },
@@ -232,4 +233,8 @@ export const themes: Theme[] = [
     { id: 'cybernetics', nameKey: 'themes.cybernetics.name', descriptionKey: 'themes.cybernetics.description', category: 'creative' },
     { id: 'fairy-grotto', nameKey: 'themes.fairyGrotto.name', descriptionKey: 'themes.fairyGrotto.description', category: 'narrative' },
     { id: 'scorching-sun', nameKey: 'themes.scorchingSun.name', descriptionKey: 'themes.scorchingSun.description', category: 'mood' },
+
+
 ];
+
+export type ThemeId = typeof themes[number]['id']

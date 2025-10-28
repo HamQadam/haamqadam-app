@@ -25,10 +25,10 @@ const UserAvatar = ({ user, size = 'md', className }: UserAvatarProps) => {
     const initials = useMemo(() => {
         if (!user || !user.fullName) return '';
         const names = user.fullName.fa?.split(' ');
-        if (names.length > 1) {
+        if (names?.length > 1) {
             return `${names[0][0]}${names[names.length - 1][0]}`.toUpperCase();
         }
-        return names[0].substring(0, 2).toUpperCase();
+        return names?.[0].substring(0, 2).toUpperCase();
     }, [user]);
 
     // CHANGED: Replaced non-standard tokens with 'bg-muted' and 'text-muted-foreground'

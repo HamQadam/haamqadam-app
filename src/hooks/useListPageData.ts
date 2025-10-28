@@ -3,20 +3,21 @@
 import { useState, useEffect, useCallback } from "react";
 import {useAppContext} from "@/context/AppContext";
 import {AppState} from "@/types";
+import {ApiDescriptor, Call} from "@/lib/apiClient";
 
 export function useListPageData<T = Record<string, unknown>>(
-    fetchAction: keyof ReturnType<typeof useAppContext>["apiClient"],
+    fetchAction: ApiDescriptor,
     resourceName: keyof AppState | null,
     fetchParams: Record<string, unknown> = {}
 ) {
-    const { apiClient, dispatch } = useAppContext();
+    const { dispatch } = useAppContext();
     const [data, setData] = useState<T[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
     const loadData = useCallback(async () => {
         setIsLoading(true);
         try {
-            const result = await apiClient[fetchAction](fetchParams);
+            const result = ((await Call(fetchAction, {query: fetchParams})) as any).data;
             const dataArray = result && typeof result === "object" && !Array.isArray(result)
                 ? Object.values(result)
                 : result;
@@ -37,7 +38,7 @@ export function useListPageData<T = Record<string, unknown>>(
         } finally {
             setIsLoading(false);
         }
-    }, [apiClient, fetchAction, fetchParams, resourceName, dispatch]);
+    }, [fetchAction, fetchParams, resourceName, dispatch]);
 
     useEffect(() => {
         loadData();

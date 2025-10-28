@@ -1,0 +1,22 @@
+/* src/app/blog/blog.css (Additions) */
+
+.post-content {
+    /* Uses Tailwind's typography plugin for beautiful article styling */
+    @apply prose prose-lg dark:prose-invert max-w-none;
+}
+
+.post-content h1, .post-content h2, .post-content h3 {
+    @apply font-bold;
+}
+
+.post-content p {
+    @apply leading-relaxed;
+}
+
+.post-content a {
+    @apply text-primary hover:underline;
+}
+
+.post-header {
+    @apply text-center mb-12;
+}

@@ -7,6 +7,10 @@
 // --- Foundational & Internationalization Types ---
 
 import {MotionValue} from "motion-dom";
+import {Task} from "@/types/tasks";
+import {ThemeId} from "@/lib/themes";
+import {userModeTypes} from "@/config/userModes";
+import {Step} from "react-joyride";
 
 
 // Add these new interfaces to your types file.
@@ -42,9 +46,9 @@ export interface Partnership {
  * @interface I18nString
  */
 export interface I18nString {
-    en: string | null;
-    fa: string | null;
-    ar: string | null;
+    en?: string | null;
+    fa?: string | null;
+    ar?: string | null;
 }
 
 // --- NEW: Universal Interaction System Types ---
@@ -239,21 +243,6 @@ export interface Project {
 }
 
 /**
- * Represents a single task within a project.
- * @interface Task
- */
-export interface Task {
-    id: string;
-    title: I18nString;
-    priority: string;
-    status: 'TODO' | 'IN_PROGRESS' | 'IN_REVIEW' | 'DONE';
-    project: { id: string, name: I18nString }; // Embedded project summary
-    assignee: UserSummary | null;
-    createdAt: string; // ISO Date String
-    updatedAt: string; // ISO Date String
-}
-
-/**
  * Represents a timeline, which is a container for a sequence of entries.
  * @interface Timeline
  */
@@ -428,6 +417,7 @@ export interface AppContextT {
     type: 'MY_WORKSPACE' | 'PROJECT' | 'TEAM' | 'ORGANIZATION' | 'COURSE';
     id: string | null; // Null for MY_WORKSPACE
     name: I18nString;
+    icon?: string | null;
 }
 
 /**
@@ -435,7 +425,7 @@ export interface AppContextT {
  * @interface AppState
  */
 export interface AppState {
-    theme: string;
+    theme: ThemeId;
     language: 'fa' | 'en' | 'ar';
     isAuthenticated: boolean;
     authToken: string | null;
@@ -452,6 +442,16 @@ export interface AppState {
     userPermissions: Permission[];
     // --- NEW: State for the interaction system ---
     contextMenu: ContextMenuState;
+    isSidebarLocked: boolean;
+    userMode: userModeTypes;
+
+    activeTour: {
+        run: boolean;
+        steps: Step[];
+        stepIndex: number;
+    };
+
+    showBgBalls: boolean;
 }
 
 
@@ -465,7 +465,7 @@ export interface ProjectSummary {
 
 // Polymorphic type for the activity feed
 export interface FeedItem {
-    type: 'NEW_KUDOS' | 'NEW_MEMBER' | 'TASK_COMPLETED';
+    type: 'NEW_POST' | 'NEW_KUDOS' | 'NEW_MEMBER' | 'TASK_COMPLETED';
     data: any;
 }
 
@@ -478,4 +478,72 @@ export interface DashboardData {
     quickAccess: ('CREATE_TASK' | 'CREATE_POST' | 'VIEW_TIMELINES')[];
     projectSummaries: ProjectSummary[];
     activityFeed: FeedItem[];
+}
+
+
+export interface ConnectTelegramRequest {
+    tempToken: string;
+}
+
+// A generic success response from the backend
+export interface ApiResponse<T = string> {
+    success: boolean;
+    data: T;
+    message: string;
+}
+
+
+/**
+ * Defines the structure for a crash course or event on the platform.
+ */
+export interface Course {
+    /**
+     * Unique identifier for the course.
+     */
+    id: string;
+
+    /**
+     * The title of the course.
+     */
+    title: string;
+
+    /**
+     * The specialized path or category of the course.
+     */
+    path: 'frontend' | 'backend' | 'ml' | 'infra';
+
+    /**
+     * An array of instructors for the course.
+     */
+    instructors: User[];
+
+    /**
+     * The introductory text or description of the course.
+     */
+    introText: string;
+
+    /**
+     * The URL for an introductory video. Optional.
+     */
+    introVideoUrl?: string;
+
+    /**
+     * The URL for an introductory poster image. Optional.
+     */
+    posterUrl?: string;
+
+    /**
+     * The location where the course will be held (e.g., "Online (Google Meet)").
+     */
+    location: string;
+
+    /**
+     * The date and time of the course, formatted as a string.
+     */
+    dateTime: string;
+
+    /**
+     * A list of users who have registered as participants for the course.
+     */
+    participants: User[];
 }

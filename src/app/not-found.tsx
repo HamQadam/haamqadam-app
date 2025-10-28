@@ -9,6 +9,7 @@
 
 import Link from 'next/link';
 import { useAppContext } from '@/context/AppContext';
+import {useTranslator} from "@/lib/useTranslator";
 
 /**
  * Renders the 404 Not Found page.
@@ -16,7 +17,8 @@ import { useAppContext } from '@/context/AppContext';
  */
 export default function NotFound() {
     // Access the translation function from the global AppContext.
-    const { t } = useAppContext();
+    const { state: {language} } = useAppContext();
+    const t = useTranslator(language);
 
     return (
         // The `dir` attribute is removed. It will now correctly inherit the direction
@@ -45,7 +47,7 @@ export default function NotFound() {
               The button now uses the `.btn-primary` component class, ensuring it's
               visually consistent with other primary actions across the application.
             */}
-            <Link href="/panel/dashboard" className="mt-8 btn-primary">
+            <Link href="/panel/home" className="mt-8 btn-primary">
                 <span>{t('errors.404.ctaButton')}</span>
             </Link>
         </div>

@@ -54,7 +54,7 @@
   }
 
   .btn-primary {
-    @apply btn bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-3 text-base font-bold;
+    @apply btn px-8 py-3 bg-primary text-primary-foreground hover:bg-primary/90 font-bold;
     box-shadow: 0 0 15px -5px hsl(var(--primary) / 0.7);
   }
   .btn-primary:hover:not(:disabled) {
@@ -63,7 +63,7 @@
   }
 
   .btn-secondary {
-    @apply btn bg-secondary text-secondary-foreground hover:bg-secondary/80 px-6 py-3 text-base font-bold;
+    @apply btn px-8 py-3 bg-secondary text-secondary-foreground hover:bg-secondary/80 font-bold;
   }
 
   .btn-special {
@@ -101,6 +101,35 @@
   }
   .btn-special:hover::after {
     top: 50%;
+  }
+
+
+  /* New Variants */
+  .btn-destructive {
+    @apply btn bg-destructive text-destructive-foreground hover:bg-destructive/90;
+  }
+  .btn-outline {
+    @apply btn border border-input bg-transparent hover:bg-accent hover:text-accent-foreground;
+  }
+  .btn-ghost {
+    @apply btn hover:bg-accent hover:text-accent-foreground;
+  }
+  .btn-link {
+    @apply btn text-primary underline-offset-4 hover:underline justify-start; /* `justify-start` is good for links */
+  }
+
+  /* --- Button Sizes --- */
+  .btn-default-size {
+    @apply h-11 px-6 text-base;
+  }
+  .btn-sm-size {
+    @apply h-9 rounded-md px-4 text-sm;
+  }
+  .btn-lg-size {
+    @apply h-12 rounded-lg px-8 text-lg;
+  }
+  .btn-icon-size {
+    @apply h-11 w-11; /* For icon-only buttons */
   }
 
   /* --- Forms --- */
@@ -141,11 +170,11 @@
   .role-tag {
     @apply inline-block px-3 py-1 rounded-full text-xs font-medium border;
   }
-  .role-tag-success { @apply border-success text-success bg-success/10; }   /* e.g., for Backend */
-  .role-tag-info { @apply border-info text-info bg-info/10; }         /* e.g., for Frontend */
-  .role-tag-warning { @apply border-warning text-warning bg-warning/10; }   /* e.g., for Lead */
-  .role-tag-special { @apply border-special text-special bg-special/10; } /* e.g., for Design, Bot */
-  .role-tag-destructive { @apply border-destructive text-destructive bg-destructive/10; }
+  .role-tag-success { @apply border-success text-success bg-success-foreground; }   /* e.g., for Backend */
+  .role-tag-info { @apply border-info text-info bg-info-foreground; }         /* e.g., for Frontend */
+  .role-tag-warning { @apply border-warning text-warning bg-warning-foreground; }   /* e.g., for Lead */
+  .role-tag-special { @apply border-special text-special bg-special-foreground; } /* e.g., for Design, Bot */
+  .role-tag-destructive { @apply border-destructive text-destructive bg-destructive-foreground; }
 
   /* --- Synergy Map --- */
   .synergy-column {
@@ -191,6 +220,35 @@
     @apply border-t bg-muted/50 p-4;
   }
 
+
+  /* --- Feed & Content Cards --- */
+  .feed-card-content.achievement {
+    @apply flex flex-col items-center p-4;
+  }
+  .feed-card-footer {
+    @apply border-t border-border pt-3 -mx-5 -mb-5 px-5 pb-3 bg-muted/50 rounded-b-xl flex items-center gap-2;
+  }
+  .feed-action-button {
+    @apply flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-primary transition-colors p-2 rounded-md hover:bg-primary/10;
+  }
+  .kudos-icon {
+    @apply transition-all duration-300;
+  }
+  .kudos-icon.kudosed {
+    @apply text-special scale-125 rotate-[360deg];
+    filter: drop-shadow(0 0 5px hsl(var(--special)));
+  }
+  .entity-card {
+    @apply mt-3 p-4 bg-background rounded-lg border border-border/80 shadow-inner;
+  }
+  .entity-card-header {
+    @apply flex items-center gap-2 text-xs text-muted-foreground font-semibold uppercase tracking-wider;
+  }
+  .entity-card-title {
+    @apply my-2 font-bold text-lg text-foreground;
+  }
+
+
   /* --- Sidebar & Menu Styles --- */
   .sidebar-link {
     @apply flex items-center p-3 rounded-lg text-muted-foreground transition-all duration-200 font-semibold;
@@ -211,6 +269,95 @@
   }
   .menu-item:hover {
     @apply bg-muted text-foreground;
+  }
+
+
+
+
+  /* Enhanced Task Board Styles */
+  .task-column {
+    @apply flex flex-col rounded-xl bg-muted/50 border border-border;
+  }
+  .column-header {
+    @apply p-4 text-center font-bold uppercase text-sm tracking-widest text-muted-foreground border-b border-border;
+  }
+  .column-content {
+    @apply flex-grow p-3 space-y-3 transition-colors duration-300 min-h-[60vh] rounded-b-xl;
+  }
+  .column-content.is-dragging-over {
+    @apply bg-primary/5;
+  }
+  .task-card {
+    @apply rounded-lg border bg-card p-4 shadow-sm transition-all duration-200 cursor-pointer border-l-4;
+  }
+  .task-card.is-dragging {
+    @apply scale-105 shadow-2xl rotate-3;
+    box-shadow: 0 15px 30px -5px hsl(var(--primary) / 0.3);
+  }
+  .task-card:hover {
+    @apply border-primary/80 -translate-y-1;
+  }
+
+
+
+
+
+  /* --- Task List / Financials --- */
+  .list-filters {
+    @apply flex flex-wrap items-center gap-4 mb-6 p-4 bg-card rounded-2xl border border-border;
+  }
+  .list-row {
+    @apply grid grid-cols-12 items-center gap-4 p-3 rounded-lg transition-colors;
+  }
+  .list-row:hover {
+    @apply bg-muted;
+  }
+  .list-header {
+    @apply border-b border-border text-sm font-semibold text-muted-foreground;
+  }
+
+  /* --- Leaderboard --- */
+  .podium-container {
+    @apply grid grid-cols-1 md:grid-cols-3 gap-4 items-end;
+  }
+  .podium-card {
+    @apply flex flex-col items-center text-center p-6 bg-card border-2 rounded-2xl transition-all duration-300;
+  }
+  .podium-rank-2 { @apply md:order-1 md:h-64 border-slate-400; }
+  .podium-rank-1 { @apply md:order-2 md:h-72 border-amber-400 shadow-2xl shadow-amber-500/20; }
+  .podium-rank-3 { @apply md:order-3 md:h-56 border-amber-700; }
+  .podium-rank-icon { @apply text-5xl mb-2; }
+  .podium-points { @apply text-3xl font-black gradient-text mt-2; }
+  .points-cell { @apply col-span-5 md:col-span-3; }
+  .points-bar-bg { @apply w-full bg-muted rounded-full h-2; }
+  .points-bar-fg { @apply h-2 rounded-full bg-gradient-to-r from-primary to-special; }
+  .badges-cell { @apply hidden md:col-span-3 md:flex justify-center items-center gap-2; }
+  .badge-icon { @apply w-8 h-8 p-1 rounded-full bg-muted border border-border hover:scale-110 transition-transform; }
+
+  /* --- Profile / Settings Tabs --- */
+  .profile-tab-button {
+    @apply relative py-3 px-1 text-base font-semibold text-muted-foreground transition-colors;
+  }
+  .profile-tab-button.active { @apply text-primary; }
+  .profile-tab-button.text-destructive.active {
+    /*@apply text-destructive;*/
+  }
+  .active-tab-indicator { @apply absolute bottom-[-1px] left-0 right-0 h-0.5 bg-primary; }
+  .profile-tab-button.text-destructive .active-tab-indicator { @apply bg-destructive; }
+
+
+
+  .install-banner {
+    @apply fixed bottom-4 end-1/2 translate-x-1/2 w-[95%] max-w-2xl
+    flex flex-col md:flex-row items-center justify-between gap-4
+    p-4 rounded-2xl shadow-2xl z-50
+    bg-card/80 border border-border backdrop-blur-lg;
+  }
+  .install-banner-content {
+    @apply flex items-center gap-4;
+  }
+  .install-banner-actions {
+    @apply flex items-center gap-3 flex-shrink-0;
   }
 }
 

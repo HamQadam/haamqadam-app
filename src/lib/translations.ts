@@ -13,8 +13,8 @@ export const translations: Record<string, Translations> = {
     fa: {
         dir: 'rtl',
         // General UI
-        appName: 'هم‌قدم',
-        appDescription: 'پلتفرم یکپارچه شما برای کار تیمی و مدیریت پروژه',
+        appName: 'همقدم',
+        "appDescription": "همقدم یک اکوسیستم آنلاین است که افراد را برای کار روی پروژه‌های واقعی و معنادار گرد هم می‌آورد.",
         loading: 'در حال بارگذاری...',
         error: 'خطایی رخ داد',
         save: 'ذخیره',
@@ -251,6 +251,7 @@ export const translations: Record<string, Translations> = {
             project: 'پروژه‌ها',
             team: 'تیم‌ها',
             organizations: 'سازمان‌ها',
+            course: 'دوره‌ها',
             selectContext: 'انتخاب فضا...',
         },
 
@@ -278,12 +279,21 @@ export const translations: Record<string, Translations> = {
 
             projects: 'پروژه‌ها',
             teams: 'تیم‌ها',
-            profile: 'پروفایل',
+            profile: 'رزومه',
             settings: 'تنظیمات',
 
             collaborationHub: 'همکاری',
             workflowHub: 'جریان کار',
             you: 'شما',
+
+            "personal": "شخصی",
+            management: "مدیریت",
+            focus: "تمرکز",
+
+            "lock": "قفل کردن نوار کناری",
+            "unlock": "باز کردن قفل نوار کناری",
+
+
         },
 
         // Authentication Pages
@@ -344,19 +354,30 @@ export const translations: Record<string, Translations> = {
                 passwordsDoNotMatch: "رمزهای عبور با یکدیگر مطابقت ندارند.",
                 invalidResetToken: "توکن بازیابی نامعتبر است یا منقضی شده.",
                 genericResetError: "خطایی در بازیابی رمز عبور رخ داد.",
-                oauthFailed: 'احراز هویت از طریق سرویس بیرونی ناموفق بود. لطفاً دوباره تلاش کنید.' // For fa
+                oauthFailed: 'احراز هویت از طریق سرویس بیرونی ناموفق بود. لطفاً دوباره تلاش کنید.', // For fa
+
+                "telegramConnectFailed": "اتصال حساب تلگرام ناموفق بود. ممکن است توکن نامعتبر یا منقضی شده باشد. لطفاً دوباره تلاش کنید.",
+                "invalidCredentials": "ایمیل یا رمز عبور نامعتبر است.",
+                "registrationFailed": "ثبت‌نام ناموفق بود. لطفاً بعداً تلاش کنید.",
             },
 
             forgotPasswordInstruction: "ایمیل حساب کاربری خود را وارد کنید.",
             joinSuccessTitle: "درخواست ارسال شد!",
             joinSuccessDescription: "درخواست شما با موفقیت ثبت شد. پس از بررسی با شما تماس گرفته خواهد شد.",
             backToHome: "بازگشت به صفحه اصلی",
+
+
+            "connectTelegramTitle": "برای اتصال تلگرام، وارد شوید",
+            "telegramConnectSuccess": "حساب تلگرام با موفقیت متصل شد!",
+
+            "pleaseLogin": "لطفاً برای ادامه وارد شوید."
+
         },
 
         // Header & User Menu
         header: {
             openMenu: "باز کردن منوی کناری",
-            notifications: "مشاهده اعلان‌ها"
+            notifications: "مشاهده اعلان‌ها",
         },
 
         // Proposal & Docs Pages
@@ -364,7 +385,7 @@ export const translations: Record<string, Translations> = {
             addNewSection: 'افزودن بخش جدید',
             teamIntroTitle: 'معرفی تیم پروژه',
             joinSectionTitle: 'علاقه‌مند به همکاری هستید؟',
-            joinSectionDesc: 'ما همیشه به دنبال افراد بااستعداد برای پیوستن به تیم‌های هم‌قدم هستیم. اگر چشم‌انداز ما برای شما جذاب است، درخواست خود را ارسال کنید.',
+            joinSectionDesc: 'ما همیشه به دنبال افراد بااستعداد برای پیوستن به تیم‌های همقدم هستیم. اگر چشم‌انداز ما برای شما جذاب است، درخواست خود را ارسال کنید.',
             joinButton: 'به تیم ما بپیوندید',
             editContent: 'ویرایش محتوا',
             saveContent: 'ذخیره تغییرات',
@@ -408,7 +429,14 @@ export const translations: Record<string, Translations> = {
                 ctaButton: "بازگشت به داشبورد"
             },
             "fetchDashboardFailed": "بارگذاری اطلاعات داشبورد با مشکل مواجه شد. لطفاً بعداً تلاش کنید.",
-            "fetchTasksFailed": "خطا در دریافت تسک‌ها."
+            "fetchTasksFailed": "خطا در دریافت تسک‌ها.",
+            "fieldRequired": "این فیلد الزامی است.",
+            "formSubmitFailed": "خطا در ارسال فرم. لطفا دوباره تلاش کنید.",
+
+            "handleTaken": "این نام قبلاً گرفته شده است.",
+            "missingReservationToken": "توکن رزرو سفر یافت نشد. لطفاً به مرحله قبل بازگردید.",
+
+            "passwordTooShort": "رمز عبور باید حداقل ۸ کاراکتر باشه"
         },
 
         joinPage: {
@@ -423,7 +451,7 @@ export const translations: Record<string, Translations> = {
 
         "workflow": {
             "newTask": "تسک جدید",
-            "myTasks": "وظایf من",
+            "myTasks": "وظایف من",
             "futureTasks": "وظایف آینده",
             "pastTasks": "وظایف انجام‌شده",
             "noTasksForPeriod": "هیچ وظیفه‌ای برای این بازه زمانی یافت نشد.",
@@ -434,10 +462,24 @@ export const translations: Record<string, Translations> = {
             "weekly": "هفتگی",
             "monthly": "ماهانه",
             "goToToday": "برو به امروز",
-            "weekEndingOn": "هفته منتهی به {date}"
+            "weekEndingOn": "هفته منتهی به {date}",
+
+            "description": "در زمان سفر کنید و وظایف و دستاوردهای خود را در یک نگاه ببینید.",
+
+
+
+            "hubSubtitle": "تمام وظایف، پروژه‌ها و زمان‌بندی‌ها را در یک مکان مدیریت کنید.",
+            "view": {
+                "board": "بورد",
+                "list": "لیست",
+                "timeline": "تایم‌لاین",
+                "gantt": "گانت",
+                "travel": "سفر در زمان"
+            },
+            "timeTravel": "سفر در زمان"
         },
         "collaboration": {
-            "hubSubtitle": "آخرین رویدادها، گفتگوها و فعالیت‌های تیم شما در یک نگاه.",
+            "hubSubtitle": "نبض تیم خود را حس کنید و در جریان آخرین فعالیت‌ها قرار بگیرید.",
             "feed": {
                 "newMemberJoined": "{user} به تیم «{teamName}» پیوست.",
                 "welcome": "خوش آمدید!",
@@ -447,7 +489,24 @@ export const translations: Record<string, Translations> = {
                     "teamActivities": "فعالیت‌های تیم",
                     "projectNews": "اخبار پروژه"
                 }
-            }
+            },
+
+            "creator": {
+                "placeholder": "چه خبر، همقدم؟...",
+                "addImage": "افزودن تصویر",
+                "addPoll": "ایجاد نظرسنجی",
+                "mentionTeam": "منشن کردن تیم",
+            },
+            "filters": {
+                "title": "فیلترها",
+                "all": "همه فعالیت‌ها",
+                "myTeam": "تیم من",
+                "mentions": "منشن‌های من",
+                "posts": "پست‌ها و اسناد"
+            },
+            "events": {
+                "title": "رویدادهای پیش‌رو"
+            },
         },
         "placeholders": {
             "underConstructionTitle": "این فضا در حال ساخت است",
@@ -462,7 +521,15 @@ export const translations: Record<string, Translations> = {
             "view": "مشاهده",
             "updatePassword": "به‌روزرسانی رمز عبور",
             "viewDetails": "مشاهده جزئیات",
-            "viewAll": "مشاهده همه"
+            "viewAll": "مشاهده همه",
+
+            "createProject": "ایجاد پروژه",
+            "submitExpense": "ثبت هزینه",
+            "sendProposal": "ارسال پیشنهاد",
+            "createTeam": "ایجاد تیم",
+            "search": "جستجو...",
+
+            "post": "ارسال",
         },
         "profilePage": {
             "noLinks": "هیچ لینکی ثبت نشده است.",
@@ -482,7 +549,19 @@ export const translations: Record<string, Translations> = {
             "dangerZoneDesc": "مراقب باشید، این اقدامات دائمی و غیرقابل بازگشت هستند.",
             "deleteAccount": "حذف حساب کاربری من",
             "updateSuccess": "پروفایل با موفقیت به‌روزرسانی شد!",
-            "updateError": "خطا در به‌روزرسانی پروفایل."
+            "updateError": "خطا در به‌روزرسانی پروفایل.",
+            "description": "اطلاعات پروفایل، حساب کاربری و تنظیمات حریم خصوصی خود را مدیریت کنید.",
+
+
+            "bioPlaceholder": "کمی درباره خودتان بنویسید...",
+            "avatarUpdateSuccess": "آواتار با موفقیت به‌روزرسانی شد!",
+            "stats": {
+                "tasksCompleted": "تسک‌های انجام شده",
+                "projectContributions": "مشارکت در پروژه‌ها",
+                "kudosPoints": "امتیاز Kudos"
+            }
+
+
         },
         "entity": {
             "user": "کاربر",
@@ -511,8 +590,9 @@ export const translations: Record<string, Translations> = {
             "mock": {
                 "sprintPlanning": "جلسه برنامه‌ریزی اسپرینت",
                 "weeklyDemo": "دموی هفتگی به مشتری",
-                "alphaDeadline": "ددلاین انتشار نسخه آلفا"
-            }
+                "alphaDeadline": "ددلاین انتشار نسخه آلفا",
+                "clientMeeting": "جلسه با مشتری",
+            },
         },
 
         "analysis": {
@@ -536,7 +616,18 @@ export const translations: Record<string, Translations> = {
                 "inProgress": "در حال انجام",
                 "done": "انجام شده",
                 "backlog": "بک‌لاگ"
-            }
+            },
+
+            "titleLabel": "عنوان تسک",
+            "titlePlaceholder": "مثلاً: طراحی صفحه اصلی...",
+            "assigneeLabel": "مسئول",
+            "noAssignee": "بدون مسئول",
+            "unassign": "حذف مسئول",
+            "priorityLabel": "اولویت",
+            "createTask": "ایجاد تسک",
+            "statusLabel": "وضعیت",
+            "all": "همه",
+            "actionsLabel": "اقدامات"
         },
 
         "board": {
@@ -548,13 +639,13 @@ export const translations: Record<string, Translations> = {
                 "TODO": "برای انجام",
                 "IN_PROGRESS": "در حال انجام",
                 "IN_REVIEW": "در حال بازبینی",
-                "DONE": "انجام شده"
+                "DONE": "انجام شده",
             },
             "priority": {
                 "HIGH": "بالا",
                 "MEDIUM": "متوسط",
-                "LOW": "پایین"
-            }
+                "LOW": "پایین",
+            },
         },
 
         "timelines": {
@@ -573,7 +664,7 @@ export const translations: Record<string, Translations> = {
             "tabs": {
                 "profile": "پروفایل عمومی",
                 "account": "حساب کاربری",
-                "dangerZone": "ناحیه خطر"
+                "dangerZone": "ناحیه خطر",
             },
             "profile": {
                 "title": "اطلاعات عمومی",
@@ -585,34 +676,64 @@ export const translations: Record<string, Translations> = {
                     "description": "برای امنیت بیشتر، توصیه می‌شود رمز عبور خود را به صورت دوره‌ای تغییر دهید.",
                     "current": "رمز عبور فعلی",
                     "new": "رمز عبور جدید",
-                    "confirm": "تایید رمز عبور جدید"
+                    "confirm": "تایید رمز عبور جدید",
                 },
                 "preferences": {
-                    "title": "تنظیمات شخصی",
                     "description": "زبان و ظاهر پلتفرم را مطابق سلیقه خود تغییر دهید.",
-                    "language": "زبان",
-                    "theme": "پوسته ظاهری"
-                }
+                    "title": "ترجیحات",
+                    "language": "زبان برنامه",
+                    "theme": "تم برنامه"
+                },
+
+                "sectionTitle": "حساب کاربری",
+                "profileDescription": "اطلاعات عمومی، مهارت‌ها و بیوگرافی خود را مدیریت کنید.",
+                "manageProfileButton": "مدیریت پروفایل"
+
             },
             "danger": {
                 "title": "ناحیه خطر",
                 "description": "اقدامات موجود در این بخش غیرقابل بازگشت هستند. لطفا با احتیاط کامل عمل کنید.",
-                "confirmationPrompt": "برای تایید، لطفاً نام کاربری خود",
-                "confirmationPrompt2": "را در کادر زیر وارد کنید.",
-                "deleteButton": "من حساب کاربری خود را برای همیشه حذف می‌کنم"
-            }
+                "deleteButton": "من حساب کاربری خود را برای همیشه حذف می‌کنم",
+                "confirmationPrompt": "برای تایید، لطفاً ایمیل خود را",
+                "confirmationPrompt2": "در کادر زیر وارد کنید.",
+            },
+
+            "description": "تجربه کاربری خود را سفارشی کنید، اعلان‌ها را مدیریت کنید و بیشتر.",
+            "appearance": {
+                "sectionTitle": "ظاهر برنامه"
+            },
+            "theme": {
+                "title": "پوسته",
+                "description": "بین پوسته روشن، تیره یا پیش‌فرض سیستم انتخاب کنید.",
+                "customizeTitle": "شخصی‌سازی پوسته",
+                "customizeDescription": "پالت رنگی خود را برای تطابق با سبک خود تنظیم کنید.",
+                "customizeButton": "شخصی‌سازی"
+            },
+            "language": {
+                "sectionTitle": "زبان و منطقه",
+                "title": "زبان رابط کاربری",
+                "description": "زبان مورد نظر خود را برای برنامه انتخاب کنید."
+            },
+            "notifications": {
+                "sectionTitle": "اعلان‌ها",
+                "emailTitle": "اعلان‌های ایمیلی",
+                "emailDescription": "خلاصه‌ها و به‌روزرسانی‌های مهم را از طریق ایمیل دریافت کنید.",
+                "inAppTitle": "اعلان‌های داخل برنامه",
+                "inAppDescription": "هشدارهای لحظه‌ای را در پلتفرم همقدم دریافت کنید."
+            },
         },
 
         "dashboard": {
             "projectSummary": {
-                "title": "خلاصه پروژه‌ها"
+                "title": "خلاصه پروژه‌ها",
+                "noProjects": "پروژه فعالی یافت نشد."
             },
             "greetings": {
-                "morning": "صبح بخیر",
-                "afternoon": "ظهر بخیر",
-                "evening": "عصر بخیر"
+                "morning": "صبح بخیر،",
+                "afternoon": "عصر بخیر،",
+                "evening": "شب بخیر،"
             },
-            "tagline": "خلاصه فعالیت‌های امروز شما در یک نگاه.",
+            "tagline": "به کاکپیت شخصی خود خوش آمدید. کار خود را با تمرکز شروع کنید.",
             "quickAccess": {
                 "newTask": "تسک جدید",
                 "newPost": "پست جدید",
@@ -621,11 +742,29 @@ export const translations: Record<string, Translations> = {
             "myDay": {
                 "title": "روز من",
                 "tasks": "تسک‌های پیش رو",
-                "events": "رویدادهای امروز"
+                "events": "رویدادهای امروز",
+                "noTasks": "هیچ وظیفه‌ای برای امروز ندارید. لذت ببرید!",
+                "noEvents": "رویدادی برای امروز برنامه‌ریزی نشده است."
             },
             "activityFeed": {
                 "title": "فید فعالیت‌ها",
-                "placeholder": "آخرین فعالیت‌های تیم در اینجا نمایش داده می‌شود."
+                "placeholder": "آخرین فعالیت‌های تیم در اینجا نمایش داده می‌شود.",
+                "teamActivity": "فعالیت‌های تیم"
+
+            },
+
+            "actionItems": {
+                "title": "در انتظار اقدام شما",
+                "noItems": "موردی برای اقدام شما وجود ندارد. همه چیز به‌روز است!"
+            },
+            "myActivity": {
+                "title": "فعالیت‌های اخیر من",
+                "noActivity": "فعالیت اخیری برای نمایش وجود ندارد."
+            },
+
+            "notifications": {
+                "title": "آخرین اعلان‌ها",
+                "noNotifications": "شما اعلان خوانده نشده‌ای ندارید. همه چیز به‌روز است!"
             }
         },
 
@@ -633,9 +772,7 @@ export const translations: Record<string, Translations> = {
         partnerships: {
             title: 'مشارکت‌ها',
             description: 'توافق‌نامه‌ها و سرمایه‌گذاری‌های مشترک خود را مدیریت کنید.',
-            createButton: 'ایجاد مشارکت جدید',
             status: 'وضعیت',
-            partner: 'طرف قرارداد',
             venture: 'پروژه مشترک',
             equity: 'سهم',
             viewDetails: 'مشاهده جزئیات',
@@ -647,13 +784,21 @@ export const translations: Record<string, Translations> = {
                 ACTIVE: 'فعال',
                 COMPLETED: 'تکمیل شده',
                 REJECTED: 'رد شده'
-            }
+            },
+
+            "newPartnershipTitle": "ایجاد مشارکت جدید",
+            "partnerNameLabel": "نام شریک (تیم یا پروژه)",
+            "partnerNamePlaceholder": "مثلاً: تیم گاما",
+            "proposalLabel": "متن پیشنهاد (اختیاری)",
+            "proposalPlaceholder": "شرح مختصری از اهداف این مشارکت...",
+            "createButton": "ایجاد مشارکت",
+            "partner": "شریک",
         },
 
         legal_privacy: {
             title: 'سیاست حفظ حریم خصوصی',
             last_updated: 'آخرین بروزرسانی: ۲۵ آگوست ۲۰۲۵',
-            introduction: 'به هم‌قدم خوش آمدید! این سیاست حفظ حریم خصوصی توضیح می‌دهد که چگونه ما اطلاعات شما را هنگام استفاده از پلتفرم مدیریت کار مشارکتی ما ("سرویس") جمع‌آوری، استفاده و افشا می‌کنیم.',
+            introduction: 'به همقدم خوش آمدید! این سیاست حفظ حریم خصوصی توضیح می‌دهد که چگونه ما اطلاعات شما را هنگام استفاده از پلتفرم مدیریت کار مشارکتی ما ("سرویس") جمع‌آوری، استفاده و افشا می‌کنیم.',
             sections: {
                 1: {
                     title: '۱. اطلاعاتی که جمع‌آوری می‌کنیم',
@@ -696,7 +841,7 @@ export const translations: Record<string, Translations> = {
         legal_terms: {
             title: 'شرایط استفاده از خدمات',
             last_updated: 'آخرین بروزرسانی: ۲۵ آگوست ۲۰۲۵',
-            introduction: 'لطفاً این شرایط استفاده از خدمات ("شرایط") را قبل از استفاده از پلتفرم هم‌قدم ("سرویس") به دقت بخوانید. دسترسی و استفاده شما از سرویس منوط به پذیرش و رعایت این شرایط است.',
+            introduction: 'لطفاً این شرایط استفاده از خدمات ("شرایط") را قبل از استفاده از پلتفرم همقدم ("سرویس") به دقت بخوانید. دسترسی و استفاده شما از سرویس منوط به پذیرش و رعایت این شرایط است.',
             sections: {
                 1: {
                     title: '۱. حساب‌های کاربری',
@@ -733,42 +878,549 @@ export const translations: Record<string, Translations> = {
             }
         },
 
-        forms: {
-            registration_title: 'فرم ثبت‌نام هم‌قاز',
-            registration_desc: 'برای شروع ماجراجویی خود در هم‌قاز ثبت‌نام کنید.',
-            professionals_title: 'فرم درخواست متخصصین هم‌قاز',
-            professionals_desc: 'برای پیوستن به شبکه متخصصین ما، فرم زیر را تکمیل کنید.',
-            feedback_title: 'فرم بازخورد',
-            feedback_desc: 'نظرات شما به ما در بهبود هم‌قدم کمک می‌کند.',
-
-            fullName: 'نام و نام خانوادگی',
-            email: 'ایمیل',
-            phoneNumber: 'شماره تماس',
-            areaOfExpertise: 'حوزه تخصص',
-            yearsOfExperience: 'سال‌های تجربه',
-            portfolioLink: 'لینک نمونه کار (اختیاری)',
-            feedbackType: 'نوع بازخورد',
-            feedbackMessage: 'پیام شما',
-            submit: 'ارسال فرم',
-            submitSuccess: 'فرم شما با موفقیت ارسال شد!',
-
-            feedbackType_bug: 'گزارش خطا',
-            feedbackType_suggestion: 'پیشنهاد',
-            feedbackType_general: 'عمومی',
-
-            admin_title: 'نتایج فرم‌ها',
-            admin_select: 'یک فرم را برای مشاهده نتایج انتخاب کنید',
-            admin_noSubmissions: 'هیچ پاسخی برای این فرم ثبت نشده است.',
-            admin_submittedBy: 'ارسال توسط',
-            admin_anonymous: 'ناشناس',
-            admin_date: 'تاریخ ارسال'
+        "time": {
+            "days": "روز",
+            "hours": "ساعت",
+            "minutes": "دقیقه",
+            "seconds": "ثانیه"
         },
+        "forms": {
+            "registration_title": "فرم ثبت‌نام دوره هم‌آغاز",
+            "registration_desc": "برای شروع ماجراجویی خود در دوره هم‌آغاز ثبت‌نام کنید.",
+            "professionals_title": "فرم درخواست متخصصین همقدم",
+            "professionals_desc": "برای پیوستن به شبکه متخصصین ما، فرم زیر را تکمیل کنید.",
+            "feedback_title": "فرم بازخورد",
+            "feedback_desc": "نظرات شما به ما در بهبود پلتفرم همقدم کمک می‌کند.",
+            "fullName": "نام و نام خانوادگی",
+            "email": "ایمیل",
+            "phoneNumber": "شماره تماس",
+            "areaOfExpertise": "حوزه تخصص",
+            "yearsOfExperience": "سال‌های تجربه",
+            "portfolioLink": "لینک نمونه کار (اختیاری)",
+            "feedbackType": "نوع بازخورد",
+            "feedbackMessage": "پیام شما",
+            "submit": "ارسال فرم",
+            "submitSuccess": "فرم شما با موفقیت ارسال شد!",
+            "feedbackType_bug": "گزارش خطا",
+            "feedbackType_suggestion": "پیشنهاد",
+            "feedbackType_general": "عمومی",
+            "admin_title": "نتایج فرم‌ها",
+            "admin_select": "یک فرم را برای مشاهده نتایج انتخاب کنید",
+            "admin_noSubmissions": "هیچ پاسخی برای این فرم ثبت نشده است.",
+            "admin_submittedBy": "ارسال توسط",
+            "admin_anonymous": "ناشناس",
+            "admin_date": "تاریخ ارسال",
+            "back_to_course_page": "بازگشت به صفحه دوره",
+            "what_is_ham_aghaz": "دوره هم‌آغاز چیست؟",
+            "registration_not_started_title": "ثبت‌نام هنوز شروع نشده است",
+            "registration_not_started_desc": "زمان باقی‌مانده تا شروع ثبت‌نام:",
+
+            "password": "رمز عبور",
+
+
+            "chooseInterests": "علاقه‌مندی‌هات رو انتخاب کن",
+            "chooseInterests_desc": "می‌خوای بیشتر روی کدوم زمینه‌ها تمرکز کنی؟",
+            "fillInfo": "اطلاعات تماس",
+            "fillInfo_desc": "برای ادامه ثبت‌نام اطلاعاتت رو وارد کن. شماره تماس اختیاریه، ولی یه راه ارتباط نیاز داریم.",
+            "optional": "اختیاری",
+            "interest_frontend": "فرانت‌اند",
+            "interest_backend": "بک‌اند",
+            "interest_ml": "یادگیری ماشین",
+            "interest_infra": "زیرساخت"
+        },
+        "ham_aghaz": {
+            "title": "هم‌آغاز: دروازه ورود به هم‌قدم",
+            "subtitle": "این برنامه، دوره فصلی فعلی و اولین قدم برای ورود به اکوسیستم <a href='/ham-qadam' class='text-primary'>هم‌قدم</a> است. در اینجا، شما از طریق دوره‌های عملی و ماژولار که توسط متخصصان در صنعت هدایت می‌شود، مهارت‌های ضروری برای پروژه‌های دنیای واقعی را کسب خواهید کرد.",
+            "cta_register": "ثبت‌نام در دوره‌ها",
+            "cta_professionals": "همکاری به عنوان متخصص",
+            "learning_paths": {
+                "title": "دوره‌های این فصل",
+                "items": {
+                    "ai": {
+                        "title": "مقدمه‌ای بر یادگیری ماشین",
+                        "icon": "BrainCircuit",
+                        "description": "مدرسین: مهرشاد اسدی، امید امینی",
+                        "courses": {
+                            "0": { "title": "یادگیری نظارت‌شده (Supervised) با Scikit-Learn", "details": "طبقه‌بندی، رگرسیون، تنظیم دقیق، پیش‌پردازش و پایپ‌لاین‌ها." },
+                            "1": { "title": "یادگیری بدون نظارت (Unsupervised)", "details": "خوشه‌بندی داده‌ها (از K-Means تا الگوریتم‌های پیشرفته)، کاهش ابعاد (از PCA تا t-SNE)." },
+                            "2": { "title": "یادگیری نیمه‌نظارتی (Semi-Supervised)", "details": "متد Wrapper، پیش‌پردازش بدون نظارت و متدهای مبتنی بر خوشه‌بندی." },
+                            "3": { "title": "یادگیری عمیق (Deep Learning) با تمرکز بر شبکه‌های عصبی", "details": "مبانی شبکه‌های عصبی مصنوعی، معماری‌های کلیدی (MLP, CNN, RNN) و بهینه‌سازی." },
+                            "4": { "title": "یادگیری تقویتی (Reinforcement Learning) با Gymnasium", "details": "یادگیری مبتنی بر مدل، بدون مدل و استراتژی‌های پیشرفته در RL بدون مدل." },
+                            "5": { "title": "یادگیری ماشین در دنیای واقعی", "details": "کاربردها در بانکداری (تشخیص تقلب)، پزشکی (تشخیص بیماری) و کسب‌وکار (سیستم‌های پیشنهادگر)." }
+                        }
+                    },
+                    "devops": {
+                        "title": "مفاهیم سیستم‌عامل و ورود به دنیای لینوکس (LPIC-1)",
+                        "icon": "Container",
+                        "description": "مدرسین: امیرمحمد شاهمرادی، عرفان صفری",
+                        "courses": {
+                            "0": { "title": "مفاهیم اصلی سیستم‌عامل", "details": "درک اصول بنیادینی که تمام محاسبات مدرن را قدرت می‌بخشد." },
+                            "1": { "title": "مهارت‌های عملی لینوکس", "details": "ورود عمیق به محیط لینوکس، پوشش کامل سرفصل‌های LPIC-1 و فراتر از آن." }
+                        }
+                    },
+                    "web": {
+                        "title": "توسعه وب (Full-Stack)",
+                        "icon": "Globe",
+                        "description": "مدرس: مهدی قربانی",
+                        "courses": {
+                            "0": { "title": "آشنایی با ابزارهای توسعه وب (DevTools)", "details": "تسلط بر ابزارهای مرورگر برای توسعه و دیباگ کارآمد." },
+                            "1": { "title": "درک فریم‌ورک‌های مدرن وب", "details": "بررسی معماری و مزایای فریم‌ورک‌های مدرن فرانت‌اند و بک‌اند." },
+                            "2": { "title": "طراحی و پیاده‌سازی API", "details": "یادگیری طراحی، ساخت و استفاده از API‌های RESTful و GraphQL." },
+                            "3": { "title": "کار با دیتابیس‌ها و مدل‌سازی داده", "details": "مهارت‌های عملی برای طراحی دیتابیس، کوئری‌نویسی و استفاده از ORM." }
+                        }
+                    },
+                    "software_engineering": {
+                        "title": "مهندسی نرم‌افزار و سیستم",
+                        "icon": "Server",
+                        "description": "مدرس: مهدیار امیدمقدمی",
+                        "courses": {
+                            "0": { "title": "اصول طراحی سیستم‌های مقیاس‌پذیر", "details": "یادگیری مفاهیم اصلی پشت طراحی سیستم‌های نرم‌افزاری قوی و مقیاس‌پذیر." }
+                        }
+                    },
+                    "data": {
+                        "title": "مهندسی و تحلیل داده",
+                        "icon": "Database",
+                        "description": "مدرس: امیر فکاری | جزئیات دوره به‌زودی اعلام می‌شود...",
+                        "courses": {}
+                    },
+                    "product": {
+                        "title": "مدیریت محصول",
+                        "icon": "SquareKanban",
+                        "description": "مدرس: حسین نادری | جزئیات دوره به‌زودی اعلام می‌شود...",
+                        "courses": {}
+                    },
+                    "iot": {
+                        "title": "رباتیک و اینترنت اشیا (IoT)",
+                        "icon": "Bot",
+                        "description": "مدرس: پارسا مترجم‌زاده | جزئیات دوره به‌زودی اعلام می‌شود...",
+                        "courses": {}
+                    }
+                }
+            },
+            "instructors": {
+                "title": "مدرسین و منتورها",
+                "profiles": {
+                    "0": { "name": "مهرشاد اسدی", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
+                    "1": { "name": "امید امینی", "imageUrl": "https://ui-avatars.com/api/?name=omid&background=8b5cf6&color=fff&bold=true" },
+                    "2": { "name": "امیرمحمد شاهمرادی", "imageUrl": "https://ui-avatars.com/api/?name=amirmohammad&background=8b5cf6&color=fff&bold=true" },
+                    "3": { "name": "عرفان صفری", "imageUrl": "https://ui-avatars.com/api/?name=erfan&background=8b5cf6&color=fff&bold=true" },
+                    "4": { "name": "مهدی قربانی", "imageUrl": "https://ui-avatars.com/api/?name=mahdi&background=8b5cf6&color=fff&bold=true" },
+                    "5": { "name": "مهدیار امیدمقدمی", "imageUrl": "https://ui-avatars.com/api/?name=mahdiyar&background=8b5cf6&color=fff&bold=true" },
+                    "6": { "name": "امیر فکاری", "imageUrl": "https://ui-avatars.com/api/?name=amir+fakari&background=8b5cf6&color=fff&bold=true" },
+                    "7": { "name": "حسین نادری", "imageUrl": "https://ui-avatars.com/api/?name=hossein&background=8b5cf6&color=fff&bold=true" },
+                    "8": { "name": "پارسا مترجم‌زاده", "imageUrl": "https://ui-avatars.com/api/?name=parsa&background=8b5cf6&color=fff&bold=true" }
+                }
+            },
+            "faq": {
+                "title": "سوالات متداول",
+                "items": {
+                    "0": { "q": "جلسات چگونه برگزار می‌شوند؟", "a": "دوره‌ها به صورت مجازی و آنلاین (عمدتاً در Google Meet) برگزار شده و ممکن است ضبط شوند. در صورت امکان، جلسات و دیدارهای حضوری نیز ترتیب خواهیم داد." },
+                    "1": { "q": "هر ماژول دوره چقدر طول می‌کشد؟", "a": "مدت زمان هر ماژول متفاوت است. بسته به موضوع، یک جلسه می‌تواند از ۴۵ دقیقه تا ۳ ساعت طول بکشد." },
+                    "2": { "q": "آیا مدرکی ارائه می‌شود؟", "a": "ما مدرک رسمی ارائه نمی‌دهیم. هدف اصلی کسب مهارت‌های عملی و ساخت یک رزومه واقعی است. ممکن است گواهی شرکت در دوره به صورت نمادین به شرکت‌کنندگان فعال اهدا شود." },
+                    "3": { "q": "آیا پس از این برنامه می‌توانم به تیم‌های پروژه هم‌قدم بپیوندم؟", "a": "بله! برنامه هم‌آغاز مسیر اصلی برای پیوستن به تیم‌های مختلف پروژه در پلتفرم <a href='/ham-qadam' class='text-primary'>هم‌قدم</a> است. از افراد فعال و ماهر برای همکاری در پروژه‌های واقعی دعوت خواهد شد." },
+                    "4": { "q": "پشتیبانی چگونه ارائه می‌شود؟", "a": "پشتیبانی از طریق ارتباط مستقیم با مدرسین و منتورها و همچنین از طریق امکانات کامیونیتی در پلتفرم اصلی <a href='/ham-qadam' class='text-primary'>هم‌قدم</a> ارائه خواهد شد." }
+                }
+            }
+        },
+        "ham_qadam": {
+            "title": "هم‌قدم: بستری برای رشد و همکاری",
+            "subtitle": "مسیرت رو تنها پیش نرو،\nهمقدم در کشف، ساخت و حرکت در مسیر تخصصی.",
+            "vision": {
+                "title": "هم‌قدم چیست؟",
+                "description": "ما در هم‌قدم با طراحی و پیشبرد مسیرهای یادگیری در حوزه‌هایی چون Front-end، Back-end، DevOps، Machine Learning و Robotics به رشد تدریجی و کاربردی همدیگه کمک می‌کنیم. اینجا یک اکوسیستم آنلاین است که افراد را برای کار روی پروژه‌های واقعی و معنادار گرد هم می‌آورد، زیرا باور داریم بهترین راه یادگیری، ساختن است."
+            },
+            "programs": {
+                "title": "برنامه‌های ما",
+                "items": {
+                    "0": {
+                        "icon": "🔹",
+                        "title": "دوره‌های فصلی (حضوری و آنلاین)",
+                        "description": "هر فصل، دوره‌هایی با ساختار ماژولار و موضوعات مفهومی برگزار می‌کنیم که مسیرهای تخصصی و مهارتی را شکل می‌دهند."
+                    },
+                    "1": {
+                        "icon": "🔹",
+                        "title": "پروژه‌های واقعی با استک‌های متنوع",
+                        "description": "پروژه‌هایی با تکنولوژی‌ها و ایده‌های مختلف تعریف می‌کنیم تا شرکت‌کنندگان تجربه عملی و تیمی کسب کنند."
+                    },
+                    "2": {
+                        "icon": "🔹",
+                        "title": "زیرساخت و ابزار برای تیم‌ها",
+                        "description": "امکان مدیریت پروژه، تیم‌سازی و پیگیری مسیر شخصی از طریق ابزارها و اپلیکیشن اختصاصی هم‌قدم فراهم است."
+                    }
+                }
+            },
+            "cta": {
+                "title": "آماده پیوستن به ما هستی؟",
+                "description": "بهترین نقطه شروع برای ماجراجویی تو در هم‌قدم، شرکت در برنامه فصلی فعلی ما یعنی «هم‌آغاز» است.",
+                "button": "مشاهده برنامه فعلی"
+            }
+        },
+        "landing_page": {
+            "headline": "پلتفرم یکپارچه مدیریت و توسعه پروژه",
+            "description": "از ایده‌پردازی تا اجرا، تیم خود را هماهنگ نگه دارید و پروژه‌های خود را به بهترین شکل به سرانجام برسانید.",
+            "cta_start": "رایگان شروع کنید",
+            "cta_features": "مشاهده امکانات",
+
+            "features_title": "امکاناتی که شما را در مسیر نگه می‌دارند",
+
+            "feature1_title": "امنیت داده‌ها",
+            "feature1_desc": "ما با استفاده از جدیدترین پروتکل‌ها، امنیت اطلاعات شما و تیمتان را تضمین می‌کنیم.",
+
+            "feature2_title": "مدیریت گانت چارت",
+            "feature2_desc": "برنامه‌ریزی بصری و زمان‌بندی دقیق با ابزارهای قدرتمند گانت چارت.",
+
+            "feature3_title": "ارتباطات بی‌درنگ",
+            "feature3_desc": "سیستم چت داخلی با قابلیت اشتراک‌گذاری فایل و مدیریت اعلان‌ها.",
+
+            "feature4_title": "داشبورد شخصی‌سازی شده",
+            "feature4_desc": "نمایی کلی و سریع از وضعیت پروژه‌ها، وظایف و تیم شما.",
+
+            "how_it_works_title": "داستان یکپارچگی پروژه",
+            "how_it_works_description": "ما مسیر کار شما را از آشفتگی ایده تا تحقق نهایی، در یک فضا ساده و شفاف کرده‌ایم.",
+
+            "final_cta_title": "آینده پروژه‌های خود را هم‌اکنون بسازید",
+            "final_cta_description": "به هزاران تیمی بپیوندید که مسیر موفقیت را با Ham-Qadam ساده کرده‌اند.",
+
+            "pre_launch_title": "پلتفرم به زودی راه‌اندازی می‌شود!",
+            "auth_disabled_note": "پلتفرم در حال حاضر در مراحل پایانی توسعه قرار دارد. قابلیت ورود و ثبت‌نام همزمان با عرضه عمومی فعال خواهد شد."
+        },
+
+
+
+
+        "common": {
+            "close": "بستن",
+            "from": "از طرف",
+            "back": "بازگشت",
+            "continue": "ادامه",
+        },
+
+        "userMenu": {
+            "openMenu": "باز کردن منوی کاربری",
+            "userAvatarAlt": "آواتار کاربر",
+            "profile": "پروفایل شما",
+            "settings": "تنظیمات حساب"
+        },
+        "projects": {
+            "newProjectTitle": "ایجاد پروژه جدید",
+            "projectNameLabel": "نام پروژه",
+            "projectNamePlaceholder": "مثلاً: پروژه آلفا",
+            "descriptionLabel": "توضیحات (اختیاری)",
+            "descriptionPlaceholder": "توضیح مختصری درباره اهداف این پروژه...",
+            "selectProject": "ورود به پروژه",
+            "newProject": "پروژه جدید"
+        },
+        "teams": {
+            "newTeamTitle": "ایجاد تیم جدید",
+            "teamNameLabel": "نام تیم",
+            "teamNamePlaceholder": "مثلاً: تیم طراحی",
+            "descriptionLabel": "توضیحات (اختیاری)",
+            "descriptionPlaceholder": "هدف اصلی این تیم چیست؟",
+            "inviteLabel": "دعوت اعضای اولیه",
+            "newTeam": "تیم جدید"
+        },
+        "financials": {
+            "newExpenseTitle": "ثبت هزینه جدید",
+            "newExpense": "هزینه جدید",
+            "descriptionLabel": "شرح هزینه",
+            "descriptionPlaceholder": "مثلاً: هزینه خرید لایسنس...",
+            "amountLabel": "مبلغ (تومان)",
+            "amountPlaceholder": "مثلاً: 1,200,000",
+            "status": {
+                "pending": "در انتظار",
+                "approved": "تایید شده",
+                "rejected": "رد شده"
+            },
+            "totalBudget": "بودجه کل",
+            "totalSpent": "هزینه‌کرد",
+            "remaining": "باقیمانده",
+            "table": {
+                "description": "شرح",
+                "amount": "مبلغ",
+                "status": "وضعیت",
+                "actions": "اقدامات"
+            }
+        },
+        "feed": {
+            "joinedTeam": "به تیم «{teamName}» پیوست.",
+            "welcomeMessage": "بهشون خوش‌آمد بگید!",
+            "newPostBy": "پست جدیدی توسط {authorName} منتشر شد.",
+            "gaveKudos": "{giverName} از {receiverName} قدردانی کرد!",
+            "taskCompletedBy": "{assigneeName} تسک زیر را تکمیل کرد:"
+        },
+        "leaderboard": {
+            "description": "جایگاه خود و هم‌تیمی‌هایتان را در رقابت سالم مشاهده کنید.",
+            "badges": {
+                "pioneer": "پیشگام",
+                "contributor": "مشارکت‌کننده برتر",
+                "bugSlayer": "اشکال‌زدا"
+            }
+        },
+
+        "content": {
+            "newPost": "پست جدید",
+            "draft": "پیش‌نویس",
+            "published": "منتشر شده",
+            "statusLabel": "وضعیت",
+            "titlePlaceholder": "عنوان پست...",
+            "saveChanges": "ذخیره تغییرات",
+            "createPost": "ایجاد پست",
+            "publishStatus": "وضعیت انتشار",
+            "featuredImage": "تصویر شاخص",
+            "postTheme": "تم پست",
+            "table": {
+                "title": "عنوان",
+                "author": "نویسنده",
+                "status": "وضعیت",
+                "actions": "اقدامات"
+            }
+        },
+        "docsPage": {
+            "addNewSection": "افزودن بخش جدید"
+        },
+
+
+        "focus": {
+            "title": "هاب تمرکز",
+            "subtitle": "یک ابزار مدیریتی را برای شروع کار عمیق انتخاب کنید.",
+            "focusedOn": "در حال تمرکز بر",
+            "changeFocus": "تغییر حالت تمرکز",
+            "modules": {
+                "analysis": {
+                    "title": "تحلیل و گزارش‌ها",
+                    "description": "عملکرد تیم و پیشرفت پروژه را با نمودارهای پویا بررسی کنید."
+                },
+                "financials": {
+                    "title": "مدیریت مالی",
+                    "description": "بودجه‌ها را تعریف کرده، هزینه‌ها را ثبت و جریان مالی را مدیریت کنید."
+                },
+                "content": {
+                    "title": "مدیریت محتوا",
+                    "description": "پست‌های بلاگ، اسناد و مقالات دانش‌بنیان را ایجاد و ویرایش کنید."
+                },
+                "teams": {
+                    "title": "مدیریت اعضا",
+                    "description": "تیم‌های جدید بسازید، اعضا را دعوت کرده و عملکرد کلی آن‌ها را مشاهده کنید."
+                },
+                "partnerships": {
+                    "title": "مدیریت مشارکت‌ها",
+                    "description": "قراردادهای رسمی و همکاری‌های تجاری را پیشنهاد داده و مدیریت کنید."
+                },
+                "customers": {
+                    "title": "مدیریت مشتریان",
+                    "description": "درباره مشتریان خود بینش پیدا کنید و برنامه‌های خود را مدیریت کنید."
+                },
+                "infrastructure": {
+                    "title": "مدیریت زیرساخت",
+                    "description": "زیرساخت، دامنه‌ها و منابع را مشاهده و مدیریت کنید."
+                },
+                "staffs": {
+                    "title": "مدیریت اعضا",
+                    "description": "دسترسی‌ها، مجوزها و کارکنان را مدیریت کنید."
+                },
+                "planning": {
+                    "title": "برنامه‌ریزی",
+                    "description": "تسک‌ها، جریان کار، دغدغه‌ها،‌ دست آوردها، فازها و اسپرینت‌ها رو مدیریت کنید."
+                },
+                "product": {
+                    "title": "مدیریت محصول",
+                    "description": "سناریوها، فیچرها، قابلیت های محصول خود را تحلیل و طراحی کنید."
+                },
+            }
+        },
+
+
+
+
+        "courses": {
+            name: "دوره‌ها",
+            "title": "دوره‌ها و رویدادها",
+            "subtitle": "دوره‌های آموزشی و رویدادهای همقدم را مرور کنید. برای شرکت، روی دوره کلیک کنید.",
+            "register": "شرکت میکنم",
+            "deregister": "خروج از دوره",
+            "participants": "شرکت‌کنندگان: {count}",
+            "viewDetails": "مشاهده جزئیات",
+            "byInstructors": "مدرس: {instructors}",
+            "coursePaths": {
+                "title": "مسیرهای تخصصی",
+                "all": "همه مسیرها",
+                "frontend": "فرانت‌اند",
+                "backend": "بک‌اند",
+                "ml": "یادگیری ماشین",
+                "infra": "زیرساخت"
+            },
+            "card": {
+                "details": "جزئیات برگزاری",
+                "introText": "متن معرفی",
+                "instructorLabel": "مدرس",
+                "dateLabel": "تاریخ",
+                "locationLabel": "محل برگزاری",
+                "filesLabel": "فایل‌ها و پیوست‌ها",
+                "participants": "شرکت کنندگان"
+            },
+            "registerForm": {
+                "title": "ثبت‌نام در دوره",
+                "subtitle": "برای شرکت در این دوره، اطلاعات خود را ثبت کنید.",
+                "submitSuccess": "شما با موفقیت در دوره ثبت‌نام کردید!",
+                "alreadyRegistered": "شما قبلاً در این دوره ثبت‌نام کرده‌اید."
+            },
+            "courseForm": {
+                "title": "فرم ثبت دوره جدید",
+                "subtitle": "برای ثبت یک دوره جدید، اطلاعات زیر را وارد کنید.",
+                "courseName": "عنوان دوره",
+                "courseNamePlaceholder": "مثال: مقدمه‌ای بر Next.js",
+                "coursePath": "مسیر دوره",
+                "courseDate": "تاریخ و زمان برگزاری",
+                "courseDatePlaceholder": "مثال: پنجشنبه، ۲۵ شهریور ۱۴۰۴، ساعت ۱۸:۰۰",
+                "courseLocation": "محل برگزاری",
+                "courseLocationPlaceholder": "مثال: آنلاین (گوگل میت)",
+                "introText": "متن معرفی دوره",
+                "introVideo": "ویدئو یا پوستر معرفی",
+                "submit": "افزودن جلسه"
+            }
+        },
+
+
+
+        "roadmaps_page_title": "نقشه‌های راه",
+        "roadmaps_page_name": "نقشه",
+        "roadmaps_page_description": "راهنماهای تصویری و مسیرهای یادگیری برای توسعه‌دهندگان.",
+        "roadmap_frontend": "فرانت‌اند",
+        "roadmap_backend": "بک‌اند",
+        "roadmap_devops": "دواپس",
+        "roadmap_full_stack": "فول استک",
+        "roadmap_software_architect": "معمار نرم‌افزار",
+        "roadmap_cyber_security": "امنیت سایبری",
+        "roadmap_ai_agents": "مهندس عامل هوشمند",
+        "roadmap_machine_learning": "یادگیری ماشین",
+        "roadmap_javascript": "جاوااسکریپت",
+        "roadmap_python": "پایتون",
+        "roadmap_go": "گو",
+        "roadmap_java": "جاوا",
+        "roadmap_rust": "راست",
+        "roadmap_react": "ری‌اکت",
+        "roadmap_nodejs": "نود.جی‌اس",
+        "roadmap_vue": "ویو",
+        "roadmap_angular": "انگولار",
+        "roadmap_spring_boot": "اسپرینگ بوت",
+        "roadmap_game_developer": "توسعه‌دهنده بازی",
+        "roadmap_blockchain": "بلاکچین",
+
+
+
+
+
+
+
+        "onboarding": {
+            "hubReservedNotification": "نام مرکز شما رزرو شد! پس از یک بررسی کوتاه، برای عموم قابل دسترس خواهد بود.",
+            "step1": {
+                // "title": "آغاز ماجراجویی",
+                "subtitle": "چند قدم تا شروع یک مسیر تازه برای خلق کردن و رشد.",
+                // "cta": "آغاز",
+
+
+                "title": "سفر خود را آغاز کنید",
+                "cta": "شروع ماجراجویی"
+            },
+            "step2": {
+                // "title": "نقش شما چیست؟",
+                "title": "شما در این سفر چه نقشی دارید؟"
+
+            },
+            "identities": {
+                "builder": {
+                    "title": "سازنده",
+                    "desc": "خلق ایده‌ها و جان بخشیدن به آنها."
+                },
+                "solver": {
+                    "title": "حلّالِ مسئله",
+                    "desc": "لذت بردن از حل چالش‌های پیچیده."
+                },
+                "explorer": {
+                    "title": "کاوشگر",
+                    "desc": "یادگیری مداوم و کشف دنیاهای نو."
+                },
+                "designer": {
+                    "title": "طراح",
+                    "desc": "خلق تجربه‌های زیبا و کاربردی."
+                },
+                "writer": {
+                    "title": "نویسنده",
+                    "desc": "تنیدن کلمات برای روایت داستان‌ها."
+                },
+
+            },
+            "step3": {
+                // "title": "مسیر خود را انتخاب کنید"
+                "title": "کدام مسیر را برای پیشرفت انتخاب می‌کنید؟"
+            },
+            "paths": {
+                "github": {
+                    "title": "مسیر گیت‌هاب",
+                    "desc": "داستان پیشرفت در دنیای کدنویسی."
+                },
+                "chess": {
+                    "title": "مسیر شطرنج",
+                    "desc": "تحلیل رشد و استراتژی در صفحه نبرد."
+                },
+                "duolingo": {
+                    "title": "مسیر دولینگو",
+                    "desc": "نمایش بصری سفر یادگیری زبان."
+                },
+                "product": {
+                    "title": "مسیر خلق محصول",
+                    // "desc": "از ایده تا واقعیت. یاد بگیرید چطور یک محصول دیجیتال را از صفر بسازید و به دنیا عرضه کنید."
+                    "desc": "ساختن یک محصول از ایده تا عرضه نهایی."
+                },
+                "data": {
+                    "title": "مسیر تحلیل داده",
+                    // "desc": "قدرت پنهان در داده‌ها را کشف کنید. یاد بگیرید چطور الگوها را پیدا کرده و داستان‌ها را از دل اعداد بیرون بکشید."
+                    "desc": "کشف بینش‌ها و داستان‌های نهفته در داده‌ها."
+                },
+                "growth": {
+                    "title": "مسیر رشد فردی",
+                    // "desc": "عادت‌های جدید بسازید، مهارت‌های تازه بیاموزید و بهترین نسخه خود را خلق کنید."
+                    "desc": "تمرکز بر یادگیری یک مهارت یا عادت جدید."
+                },
+
+                "book": {
+                    "title": "مسیر نوشتن کتاب",
+                    "desc": "سفر نوشتن، از اولین کلمه تا انتشار."
+                },
+            },
+            "step4": {
+                "title": "نام مرکز پیشرفت شما",
+                // "subtitle": "این نام، آدرس منحصر به فرد شما خواهد بود. یک نام کوتاه و به یاد ماندنی انتخاب کنید.",
+                "subtitle": "یک نام منحصر به فرد و به‌یادماندنی برای خانه سفر خود انتخاب کنید.",
+
+                "cta": "رزرو و ادامه",
+                "explanation": "این نام یک صفحه وب عمومی برای سفر شما ایجاد می‌کند، مانند یک وب‌سایت کوچک. برای مثال: safar.cityscape.ir"
+
+            },
+            "step5": {
+                "title": "آخرین قدم",
+                "subtitle": "برای تکمیل ثبت نام، اطلاعات خود را وارد کنید.",
+                "cta": "آغاز مأموریت"
+            },
+
+            "handleAvailable": "این نام در دسترس است!",
+        },
+
+
+        "pwa": {
+            "install_title": "اپلیکیشن همقدم رو نصب کن",
+            "install_description": "برای تجربه بهتر و دسترسی سریع‌تر، اپلیکیشن ما رو به صفحه اصلی اضافه کن.",
+            "install_button": "نصب",
+            "dismiss_button": "بستن"
+        },
+
     },
     en: {
         dir: 'ltr',
         // General UI
         appName: 'Ham-Qadam',
-        appDescription: 'Your integrated platform for teamwork and project management.',
+        "appDescription": "Ham-Qadam is an online ecosystem that brings people together to work on real and meaningful projects.",
         loading: 'Loading...',
         error: 'An error occurred',
         save: 'Save',
@@ -1006,6 +1658,7 @@ export const translations: Record<string, Translations> = {
             myworkspace: 'My Workspace',
             project: 'Projects',
             team: 'Teams',
+            course: 'Courses',
             organizations: 'Organizations',
             selectContext: 'Select a context...',
         },
@@ -1040,6 +1693,13 @@ export const translations: Record<string, Translations> = {
             collaborationHub: 'Collaboration',
             workflowHub: 'Workflow',
             you: 'You',
+
+            "personal": "Personal",
+            management: "Management",
+            focus: "Focus",
+
+            "lock": "Lock sidebar",
+            "unlock": "Unlock sidebar",
         },
 
         // Authentication Pages
@@ -1099,13 +1759,22 @@ export const translations: Record<string, Translations> = {
                 passwordsDoNotMatch: "Passwords do not match.",
                 invalidResetToken: "The reset token is invalid or has expired.",
                 genericResetError: "An error occurred while resetting the password.",
-                oauthFailed: 'Authentication via external service failed. Please try again.' // For en
+                oauthFailed: 'Authentication via external service failed. Please try again.', // For en
+
+                "telegramConnectFailed": "Failed to connect Telegram account. The token might be invalid or expired. Please try again.",
+                "invalidCredentials": "Invalid email or password.",
+                "registrationFailed": "Registration failed. Please try again later.",
             },
 
             forgotPasswordInstruction: "Enter your account's email address.",
             joinSuccessTitle: "Request Sent!",
             joinSuccessDescription: "Your application has been submitted successfully. We will contact you after reviewing it.",
-            backToHome: "Back to Home Page"
+            backToHome: "Back to Home Page",
+
+            "connectTelegramTitle": "Login to Connect Your Telegram",
+            "telegramConnectSuccess": "Telegram account connected successfully!",
+
+            "pleaseLogin": "Please log in to continue."
         },
 
         // Header & User Menu
@@ -1164,7 +1833,14 @@ export const translations: Record<string, Translations> = {
                 ctaButton: "Go back to Dashboard"
             },
             "fetchDashboardFailed": "Could not load dashboard data. Please try again later.",
-            "fetchTasksFailed": "Failed to fetch tasks."
+            "fetchTasksFailed": "Failed to fetch tasks.",
+
+            "fieldRequired": "This field is required",
+            "handleTaken": "This name is already taken.",
+            "missingReservationToken": "Journey reservation token is missing. Please go back.",
+            "formSubmitFailed": "Form submission failed. Please try again.",
+            "passwordTooShort": "Password must be at least 8 characters"
+
         },
 
 
@@ -1191,10 +1867,25 @@ export const translations: Record<string, Translations> = {
             "weekly": "Weekly",
             "monthly": "Monthly",
             "goToToday": "Go to Today",
-            "weekEndingOn": "Week ending on {date}"
+            "weekEndingOn": "Week ending on {date}",
+
+            "description": "Time-travel through your tasks and achievements at a glance.",
+
+
+
+            "hubSubtitle": "Manage all your tasks, projects, and timelines in one place.",
+            "view": {
+                "board": "Board",
+                "list": "List",
+                "timeline": "Timeline",
+                "gantt": "Gantt",
+                "travel": "Time Travel"
+            },
+            "timeTravel": "Time Travel"
+
         },
         "collaboration": {
-            "hubSubtitle": "Your team's latest events, discussions, and activities at a glance.",
+            "hubSubtitle": "Feel the pulse of your team and stay updated with the latest activities.",
             "feed": {
                 "newMemberJoined": "{user} joined the «{teamName}» team.",
                 "welcome": "Welcome!",
@@ -1204,7 +1895,25 @@ export const translations: Record<string, Translations> = {
                     "teamActivities": "Team Activities",
                     "projectNews": "Project News"
                 }
-            }
+            },
+
+            "creator": {
+                "placeholder": "What's on your mind, Ham-Qadam?",
+                "addImage": "Add Image",
+                "addPoll": "Create Poll",
+                "mentionTeam": "Mention Team"
+            },
+            "filters": {
+                "title": "Filters",
+                "all": "All Activities",
+                "myTeam": "My Team",
+                "mentions": "My Mentions",
+                "posts": "Posts & Docs"
+            },
+            "events": {
+                "title": "Upcoming Events"
+            },
+
         },
         "placeholders": {
             "underConstructionTitle": "This space is under construction",
@@ -1218,7 +1927,17 @@ export const translations: Record<string, Translations> = {
             "view": "View",
             "updatePassword": "Update Password",
             "viewDetails": "View details",
-            "viewAll": "View All"
+            "viewAll": "View All",
+
+
+            "createProject": "Create Project",
+            "submitExpense": "Submit Expense",
+            "sendProposal": "Send Proposal",
+            "createTeam": "Create Team",
+            "search": "Search...",
+
+            "post": "Post"
+
         },
         "profilePage": {
             "noLinks": "No links have been added.",
@@ -1238,7 +1957,20 @@ export const translations: Record<string, Translations> = {
             "dangerZoneDesc": "Be careful, these actions are permanent and cannot be undone.",
             "deleteAccount": "Delete My Account",
             "updateSuccess": "Profile updated successfully!",
-            "updateError": "Failed to update profile."
+            "updateError": "Failed to update profile.",
+
+
+
+            "description": "Manage your public profile, account, and privacy settings.",
+
+
+            "bioPlaceholder": "Tell us a little about yourself...",
+            "avatarUpdateSuccess": "Avatar updated!",
+            "stats": {
+                "tasksCompleted": "Tasks Completed",
+                "projectContributions": "Project Contributions",
+                "kudosPoints": "Kudos Points"
+            }
         },
         "entity": {
             "user": "User",
@@ -1266,8 +1998,9 @@ export const translations: Record<string, Translations> = {
             "mock": {
                 "sprintPlanning": "Sprint Planning Meeting",
                 "weeklyDemo": "Weekly Demo to Client",
-                "alphaDeadline": "Alpha Version Release Deadline"
-            }
+                "alphaDeadline": "Alpha Version Release Deadline",
+                "clientMeeting": "Client Meeting"
+            },
         },
 
         "analysis": {
@@ -1291,7 +2024,19 @@ export const translations: Record<string, Translations> = {
                 "inProgress": "In Progress",
                 "done": "Done",
                 "backlog": "Backlog"
-            }
+            },
+
+
+            "titleLabel": "Task Title",
+            "titlePlaceholder": "e.g., Design the main page...",
+            "assigneeLabel": "Assignee",
+            "noAssignee": "Unassigned",
+            "unassign": "Unassign",
+            "priorityLabel": "Priority",
+            "createTask": "Create Task",
+            "statusLabel": "Status",
+            "all": "All",
+            "actionsLabel": "Actions"
         },
         "board": {
             "newTask": "New Task",
@@ -1308,7 +2053,8 @@ export const translations: Record<string, Translations> = {
                 "HIGH": "High",
                 "MEDIUM": "Medium",
                 "LOW": "Low"
-            }
+            },
+
         },
         "timelines": {
             "new": "New Timeline",
@@ -1338,46 +2084,94 @@ export const translations: Record<string, Translations> = {
                     "description": "For better security, it is recommended to change your password periodically.",
                     "current": "Current Password",
                     "new": "New Password",
-                    "confirm": "Confirm New Password"
+                    "confirm": "Confirm New Password",
                 },
                 "preferences": {
                     "title": "Preferences",
                     "description": "Change the language and appearance of the platform to your liking.",
                     "language": "Language",
-                    "theme": "Theme"
-                }
+                    "theme": "Theme",
+                },
+
+                "sectionTitle": "Account",
+                "profileDescription": "Manage your public presence, skills, and bio.",
+                "manageProfileButton": "Manage Profile"
             },
             "danger": {
                 "title": "Danger Zone",
                 "description": "Actions in this section are irreversible. Please proceed with extreme caution.",
                 "confirmationPrompt": "To confirm, please type your username",
                 "confirmationPrompt2": "in the box below.",
-                "deleteButton": "I permanently delete my account"
-            }
+                "deleteButton": "I permanently delete my account",
+            },
+
+
+
+            "description": "Customize your experience, manage notifications, and more.",
+            "appearance": {
+                "sectionTitle": "Appearance"
+            },
+            "theme": {
+                "title": "Theme",
+                "description": "Choose between light, dark, or system default.",
+                "customizeTitle": "Customize Theme",
+                "customizeDescription": "Fine-tune your color scheme to match your style.",
+                "customizeButton": "Customize"
+            },
+            "language": {
+                "sectionTitle": "Language & Region",
+                "title": "Interface Language",
+                "description": "Select your preferred language for the application."
+            },
+            "notifications": {
+                "sectionTitle": "Notifications",
+                "emailTitle": "Email Notifications",
+                "emailDescription": "Receive summaries and important updates via email.",
+                "inAppTitle": "In-App Notifications",
+                "inAppDescription": "Get real-time alerts within the HamQdam platform."
+            },
         },
         "dashboard": {
             "projectSummary": {
-                "title": "Project Summary"
+                "title": "Project Summary",
+                "noProjects": "No active projects found."
             },
             "greetings": {
-                "morning": "Good morning",
-                "afternoon": "Good afternoon",
-                "evening": "Good evening"
+                "morning": "Good morning,",
+                "afternoon": "Good afternoon,",
+                "evening": "Good evening,"
             },
-            "tagline": "Here's a summary of your activities for today.",
+            "tagline": "Welcome to your personal cockpit. Start your day with focus.",
+            "myDay": {
+                "title": "My Day",
+                "tasks": "Today's Tasks",
+                "events": "Today's Events",
+                "noTasks": "No tasks for today. Enjoy!",
+                "noEvents": "No events scheduled for today."
+            },
             "quickAccess": {
                 "newTask": "New Task",
                 "newPost": "New Post",
                 "timelines": "View Timelines"
             },
-            "myDay": {
-                "title": "My Day",
-                "tasks": "Upcoming Tasks",
-                "events": "Today's Events"
-            },
             "activityFeed": {
                 "title": "Activity Feed",
-                "placeholder": "The latest team activities will be displayed here."
+                "placeholder": "The latest team activities will be displayed here.",
+                "teamActivity": "Team Activities"
+
+            },
+
+            "actionItems": {
+                "title": "Awaiting Your Action",
+                "noItems": "No items require your action. You're all caught up!"
+            },
+            "myActivity": {
+                "title": "My Recent Activity",
+                "noActivity": "You have no recent activity to show."
+            },
+            "notifications": {
+                "title": "Latest Notifications",
+                "noNotifications": "You're all caught up. No unread notifications!"
             }
         },
 
@@ -1399,7 +2193,16 @@ export const translations: Record<string, Translations> = {
                 ACTIVE: 'Active',
                 COMPLETED: 'Completed',
                 REJECTED: 'Rejected'
-            }
+            },
+
+
+
+            "newPartnershipTitle": "Propose New Partnership",
+            "partnerNameLabel": "Partner Name (Team or Project)",
+            "partnerNamePlaceholder": "e.g., Gamma Team",
+            "proposalLabel": "Proposal Text (Optional)",
+            "proposalPlaceholder": "A brief description of the partnership goals...",
+
         },
 
 
@@ -1488,42 +2291,512 @@ export const translations: Record<string, Translations> = {
         },
 
 
-        forms: {
-            registration_title: 'Hamaqaz Registration Form',
-            registration_desc: 'Sign up to begin your adventure in Hamaqaz.',
-            professionals_title: 'Hamaqaz Professionals Application',
-            professionals_desc: 'Complete the form below to join our network of professionals.',
-            feedback_title: 'Feedback Form',
-            feedback_desc: 'Your feedback helps us improve Ham-Qadam.',
-
-            fullName: 'Full Name',
-            email: 'Email Address',
-            phoneNumber: 'Phone Number',
-            areaOfExpertise: 'Area of Expertise',
-            yearsOfExperience: 'Years of Experience',
-            portfolioLink: 'Portfolio Link (Optional)',
-            feedbackType: 'Feedback Type',
-            feedbackMessage: 'Your Message',
-            submit: 'Submit Form',
-            submitSuccess: 'Your form has been submitted successfully!',
-
-            feedbackType_bug: 'Bug Report',
-            feedbackType_suggestion: 'Suggestion',
-            feedbackType_general: 'General',
-
-            admin_title: 'Form Submissions',
-            admin_select: 'Select a form to view submissions',
-            admin_noSubmissions: 'No submissions found for this form.',
-            admin_submittedBy: 'Submitted By',
-            admin_anonymous: 'Anonymous',
-            admin_date: 'Submission Date'
+        "time": {
+            "days": "Days",
+            "hours": "Hours",
+            "minutes": "Minutes",
+            "seconds": "Seconds"
         },
+        "forms": {
+            "registration_title": "Ham-Aghaz Registration Form",
+            "registration_desc": "Register to start your adventure in the Ham-Aghaz course.",
+            "professionals_title": "Ham-Qadam Professionals Application",
+            "professionals_desc": "Complete the form below to join our network of professionals.",
+            "feedback_title": "Feedback Form",
+            "feedback_desc": "Your feedback helps us improve the Ham-Qadam platform.",
+            "fullName": "Full Name",
+            "email": "Email Address",
+            "phoneNumber": "Phone Number",
+            "areaOfExpertise": "Area of Expertise",
+            "yearsOfExperience": "Years of Experience",
+            "portfolioLink": "Portfolio Link (Optional)",
+            "feedbackType": "Feedback Type",
+            "feedbackMessage": "Your Message",
+            "submit": "Submit Form",
+            "submitSuccess": "Your form has been submitted successfully!",
+            "feedbackType_bug": "Bug Report",
+            "feedbackType_suggestion": "Suggestion",
+            "feedbackType_general": "General Feedback",
+            "admin_title": "Form Submissions",
+            "admin_select": "Select a form to view its submissions",
+            "admin_noSubmissions": "No submissions have been recorded for this form yet.",
+            "admin_submittedBy": "Submitted by",
+            "admin_anonymous": "Anonymous",
+            "admin_date": "Submission Date",
+            "back_to_course_page": "Back to Course Page",
+            "what_is_ham_aghaz": "What is the Ham-Aghaz course?",
+            "registration_not_started_title": "Registration Has Not Started Yet",
+            "registration_not_started_desc": "Time remaining until registration opens:",
+            "password": "Password",
+
+
+            "chooseInterests": "Choose Your Interests",
+            "chooseInterests_desc": "Which areas are you more interested in?",
+            "fillInfo": "Contact Information",
+            "fillInfo_desc": "To complete your registration, we need some basic info. Phone number is optional but a way to reach you is important.",
+            "optional": "Optional",
+            "interest_frontend": "Frontend Development",
+            "interest_backend": "Backend Development",
+            "interest_ml": "Machine Learning",
+            "interest_infra": "Infrastructure"
+        },
+        "ham_aghaz": {
+            "title": "Ham-Aghaz: The Gateway to Ham-Qadam",
+            "subtitle": "This is the current seasonal program and the first step to joining the <a href='/ham-qadam' class='text-primary'>Ham-Qadam</a> ecosystem. Here, you'll gain the essential skills for real-world projects through hands-on, modular courses led by industry experts.",
+            "cta_register": "Register for Courses",
+            "cta_professionals": "Collaborate as a Professional",
+            "learning_paths": {
+                "title": "Current Season's Courses",
+                "items": {
+                    "ai": {
+                        "title": "Introduction to Machine Learning",
+                        "icon": "BrainCircuit",
+                        "description": "Instructors: Mehrshad Asadi, Omid Amini",
+                        "courses": {
+                            "0": { "title": "Supervised Learning with Scikit-Learn", "details": "Classification, Regression, Fine-Tuning, Preprocessing, and Pipelines." },
+                            "1": { "title": "Unsupervised Learning", "details": "Data Clustering (K-Means to advanced), Dimensionality Reduction (PCA to t-SNE)." },
+                            "2": { "title": "Semi-Supervised Learning", "details": "Wrapper Method, Unsupervised Preprocessing, and Clustering-Based Methods." },
+                            "3": { "title": "Deep Learning with a Focus on Neural Networks", "details": "Fundamentals of ANNs, key architectures (MLP, CNN, RNN), and optimization." },
+                            "4": { "title": "Reinforcement Learning with Gymnasium", "details": "Model-Based, Model-Free, and advanced strategies in Model-Free RL." },
+                            "5": { "title": "Machine Learning in the Real World", "details": "Applications in banking (fraud detection), medicine (diagnosis), and business (recommender systems)." }
+                        }
+                    },
+                    "devops": {
+                        "title": "Operating System Concepts & The World of Linux (LPIC-1)",
+                        "icon": "Container",
+                        "description": "Instructors: Amirmohammad Shahmoradi, Erfan Safari",
+                        "courses": {
+                            "0": { "title": "Core Operating System Concepts", "details": "Understanding the fundamentals that power all modern computing." },
+                            "1": { "title": "Practical Linux Skills", "details": "A deep dive into the Linux environment, covering the full LPIC-1 curriculum and beyond." }
+                        }
+                    },
+                    "web": {
+                        "title": "Web Development (Full-Stack)",
+                        "icon": "Globe",
+                        "description": "Instructor: Mahdi Ghorbani",
+                        "courses": {
+                            "0": { "title": "Intro to Web Development Tools (DevTools)", "details": "Mastering browser tools for efficient development and debugging." },
+                            "1": { "title": "Understanding Modern Web Frameworks", "details": "Exploring the architecture and benefits of modern frontend and backend frameworks." },
+                            "2": { "title": "API Design and Implementation", "details": "Learning to design, build, and consume RESTful and GraphQL APIs." },
+                            "3": { "title": "Working with Databases and Data Modeling", "details": "Practical skills for database design, querying, and ORM usage." }
+                        }
+                    },
+                    "software_engineering": {
+                        "title": "Software & System Engineering",
+                        "icon": "Server",
+                        "description": "Instructor: Mahdiyar Omidmoghadami",
+                        "courses": {
+                            "0": { "title": "Principles of Scalable System Design", "details": "Learn the core concepts behind designing robust and scalable software systems." }
+                        }
+                    },
+                    "data": {
+                        "title": "Data Engineering & Analytics",
+                        "icon": "Database",
+                        "description": "Instructor: Amir Fakari | Course details coming soon...",
+                        "courses": {}
+                    },
+                    "product": {
+                        "title": "Product Management",
+                        "icon": "SquareKanban",
+                        "description": "Instructor: Hossein Naderi | Course details coming soon...",
+                        "courses": {}
+                    },
+                    "iot": {
+                        "title": "Robotics & Internet of Things (IoT)",
+                        "icon": "Bot",
+                        "description": "Instructor: Parsa Motarjemzadeh | Course details coming soon...",
+                        "courses": {}
+                    }
+                }
+            },
+            "instructors": {
+                "title": "Instructors & Mentors",
+                "profiles": {
+                    "0": { "name": "Mehrshad Asadi", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
+                    "1": { "name": "Omid Amini", "imageUrl": "https://ui-avatars.com/api/?name=omid&background=8b5cf6&color=fff&bold=true" },
+                    "2": { "name": "Amirmohammad Shahmoradi", "imageUrl": "https://ui-avatars.com/api/?name=amirmohammad&background=8b5cf6&color=fff&bold=true" },
+                    "3": { "name": "Erfan Safari", "imageUrl": "https://ui-avatars.com/api/?name=erfan&background=8b5cf6&color=fff&bold=true" },
+                    "4": { "name": "Mahdi Ghorbani", "imageUrl": "https://ui-avatars.com/api/?name=mahdi&background=8b5cf6&color=fff&bold=true" },
+                    "5": { "name": "Mahdiyar Omidmoghadami", "imageUrl": "https://ui-avatars.com/api/?name=mahdiyar&background=8b5cf6&color=fff&bold=true" },
+                    "6": { "name": "Amir Fakari", "imageUrl": "https://ui-avatars.com/api/?name=amir+fakari&background=8b5cf6&color=fff&bold=true" },
+                    "7": { "name": "Hossein Naderi", "imageUrl": "https://ui-avatars.com/api/?name=hossein&background=8b5cf6&color=fff&bold=true" },
+                    "8": { "name": "Parsa Motarjemzadeh", "imageUrl": "https://ui-avatars.com/api/?name=parsa&background=8b5cf6&color=fff&bold=true" }
+                }
+            },
+            "faq": {
+                "title": "Frequently Asked Questions",
+                "items": {
+                    "0": { "q": "How are the sessions conducted?", "a": "Courses are held virtually and online (mostly on Google Meet) and may be recorded. Whenever possible, we will also organize in-person meetups and sessions." },
+                    "1": { "q": "How long is each course module?", "a": "The duration of each module varies. Depending on the topic, a session can last from 45 minutes to 3 hours." },
+                    "2": { "q": "Is a certificate provided?", "a": "We do not provide an official certificate. The main goal is to gain practical skills and build a real portfolio for your resume. A symbolic certificate of participation may be awarded to active attendees." },
+                    "3": { "q": "Can I join the Ham-Qadam project teams after this program?", "a": "Yes! The Ham-Aghaz program is the primary pathway to joining the various project teams on the <a href='/ham-qadam' class='text-primary'>Ham-Qadam</a> platform. Active and skilled individuals will be invited to collaborate on real projects." },
+                    "4": { "q": "How is support provided?", "a": "Support is provided through direct communication with instructors and mentors, as well as through the community features on the main <a href='/ham-qadam' class='text-primary'>Ham-Qadam</a> platform." }
+                }
+            }
+        },
+        "ham_qadam": {
+            "title": "Ham-Qadam: Platform for Growth & Collaboration",
+            "subtitle": "A space to learn, build, and grow together. Ham-Qadam is a community for professionals and enthusiasts in the tech field.",
+            "what_is_it": {
+                "title": "What is Ham-Qadam?",
+                "description": "Ham-Qadam is an online ecosystem that brings people together to work on real and meaningful projects. We believe the best way to learn is by building. Here, various teams work on diverse projects, share their knowledge, and help new members grow through programs like 'Ham-Aghaz'. Ham-Qadam is a platform for project management, conducting training courses, and creating a powerful professional network."
+            },
+            "features": {
+                "title": "What can you do on Ham-Qadam?",
+                "items": {
+                    "0": {
+                        "icon": "School",
+                        "title": "Participate in Educational Programs",
+                        "description": "Join workshops and programs like 'Ham-Aghaz' to learn new skills and prepare to join our teams."
+                    },
+                    "1": {
+                        "icon": "Briefcase",
+                        "title": "Join Project Teams",
+                        "description": "Join our active teams and participate in the development of real projects to gain valuable work experience."
+                    },
+                    "2": {
+                        "icon": "Lightbulb",
+                        "title": "Collaborate and Share Knowledge",
+                        "description": "As a mentor, instructor, or expert, share your knowledge and experience with others and contribute to the community's growth."
+                    },
+                    "3": {
+                        "icon": "Network",
+                        "title": "Networking and Connections",
+                        "description": "Meet and connect with professionals in various fields and learn from each other."
+                    }
+                }
+            },
+            "cta": {
+                "title": "Join Us",
+                "description": "The best starting point for your adventure on Ham-Qadam is participating in the 'Ham-Aghaz' program. Are you ready?",
+                "button": "View the Ham-Aghaz Program"
+            }
+        },
+
+
+
+
+
+
+
+        "landing_page": {
+            "headline": "The Integrated Platform for Project Management and Development",
+            "description": "From ideation to execution, keep your team in sync and bring your projects to completion successfully.",
+            "cta_start": "Get Started",
+            "cta_features": "Explore Features",
+            "pre_launch_title": "The Platform is Launching Soon!",
+            "auth_disabled_note": "The platform is currently in the final stages of development. Login and registration will be enabled upon public launch."
+        },
+
+
+
+
+
+
+        "courses": {
+            name: "Courses",
+            "title": "Courses & Events",
+            "subtitle": "Browse Ham-Qadam courses and events. Click to participate.",
+            "register": "Register for Course",
+            "deregister": "Deregister",
+            "participants": "Participants: {count}",
+            "viewDetails": "View Details",
+            "byInstructors": "Instructor: {instructors}",
+            "coursePaths": {
+                "title": "Specialty Paths",
+                "all": "All Paths",
+                "frontend": "Front-end",
+                "backend": "Back-end",
+                "ml": "Machine Learning",
+                "infra": "Infrastructure"
+            },
+            "card": {
+                "details": "Event Details",
+                "introText": "Introduction Text",
+                "instructorLabel": "Instructor",
+                "dateLabel": "Date",
+                "locationLabel": "Location",
+                "filesLabel": "Files & Attachments",
+                "participants": "Participants"
+            },
+            "registerForm": {
+                "title": "Course Registration",
+                "subtitle": "Register for this course by submitting your information.",
+                "submitSuccess": "You have successfully registered for the course!",
+                "alreadyRegistered": "You are already registered for this course."
+            },
+            "courseForm": {
+                "title": "New Course Submission",
+                "subtitle": "Please enter the details to submit a new course.",
+                "courseName": "Course Title",
+                "courseNamePlaceholder": "Example: Introduction to Next.js",
+                "coursePath": "Course Path",
+                "courseDate": "Date & Time",
+                "courseDatePlaceholder": "Example: Thursday, Sep 16, 2024, 18:00",
+                "courseLocation": "Location",
+                "courseLocationPlaceholder": "Example: Online (Google Meet)",
+                "introText": "Course Introduction Text",
+                "introVideo": "Introductory Video or Poster",
+                "submit": "Submit Course"
+            }
+        },
+
+
+
+
+        "common": {
+            "close": "Close",
+            "from": "From",
+            "back": "Back",
+            "continue": "Continue",
+        },
+
+
+        "userMenu": {
+            "openMenu": "Open user menu",
+            "userAvatarAlt": "User avatar",
+            "profile": "Your Profile",
+            "settings": "Account Settings"
+        },
+
+        "projects": {
+            "newProjectTitle": "Create New Project",
+            "projectNameLabel": "Project Name",
+            "projectNamePlaceholder": "e.g., Project Alpha",
+            "descriptionLabel": "Description (Optional)",
+            "descriptionPlaceholder": "A brief description of this project's goals...",
+            "selectProject": "Enter Project",
+            "newProject": "New Project"
+        },
+        "teams": {
+            "newTeamTitle": "Create New Team",
+            "teamNameLabel": "Team Name",
+            "teamNamePlaceholder": "e.g., Design Team",
+            "descriptionLabel": "Description (Optional)",
+            "descriptionPlaceholder": "What is the main purpose of this team?",
+            "inviteLabel": "Invite initial members",
+            "newTeam": "New Team"
+        },
+        "financials": {
+            "newExpenseTitle": "Submit New Expense",
+            "newExpense": "New Expense",
+            "descriptionLabel": "Expense Description",
+            "descriptionPlaceholder": "e.g., Software license cost...",
+            "amountLabel": "Amount (USD)",
+            "amountPlaceholder": "e.g., 1,200.00",
+            "status": {
+                "pending": "Pending",
+                "approved": "Approved",
+                "rejected": "Rejected"
+            },
+            "totalBudget": "Total Budget",
+            "totalSpent": "Total Spent",
+            "remaining": "Remaining",
+            "table": {
+                "description": "Description",
+                "amount": "Amount",
+                "status": "Status",
+                "actions": "Actions"
+            }
+        },
+        "feed": {
+            "joinedTeam": "joined the team \"{teamName}\".",
+            "welcomeMessage": "Say welcome to them!",
+            "newPostBy": "A new post was published by {authorName}.",
+            "gaveKudos": "{giverName} gave kudos to {receiverName}!",
+            "taskCompletedBy": "{assigneeName} completed the task:"
+        },
+
+        "leaderboard": {
+            "description": "See where you and your teammates stand in a friendly competition.",
+            "badges": {
+                "pioneer": "Pioneer",
+                "contributor": "Top Contributor",
+                "bugSlayer": "Bug Slayer"
+            }
+        },
+
+        "content": {
+            "newPost": "New Post",
+            "draft": "Draft",
+            "published": "Published",
+            "statusLabel": "Status",
+            "titlePlaceholder": "Post Title...",
+            "saveChanges": "Save Changes",
+            "createPost": "Create Post",
+            "publishStatus": "Publish Status",
+            "featuredImage": "Featured Image",
+            "postTheme": "Post Theme",
+            "table": {
+                "title": "Title",
+                "author": "Author",
+                "status": "Status",
+                "actions": "Actions"
+            }
+        },
+        "docsPage": {
+            "addNewSection": "Add New Section"
+        },
+
+        "focus": {
+            "title": "Focus Hub",
+            "subtitle": "Select a management tool to begin a deep work session.",
+            "focusedOn": "Focused on",
+            "changeFocus": "Change Focus",
+            "modules": {
+                "analysis": {
+                    "title": "Analysis & Reports",
+                    "description": "Review team performance and project progress with dynamic charts."
+                },
+                "financials": {
+                    "title": "Financials",
+                    "description": "Define budgets, submit expenses, and manage financial flows."
+                },
+                "content": {
+                    "title": "Content Management",
+                    "description": "Create and edit blog posts, documentation, and knowledge-base articles."
+                },
+                "teams": {
+                    "title": "Teams Management",
+                    "description": "Build new teams, invite members, and view their overall performance."
+                },
+                "partnerships": {
+                    "title": "Partnerships",
+                    "description": "Propose and manage formal agreements and business ventures."
+                }
+            }
+        },
+
+
+        "roadmaps_page_title": "Roadmaps",
+        "roadmaps_page_name": "Roadmaps",
+        "roadmaps_page_description": "Visual guides and learning paths for developers.",
+        "roadmap_frontend": "Frontend",
+        "roadmap_backend": "Backend",
+        "roadmap_devops": "DevOps",
+        "roadmap_full_stack": "Full Stack",
+        "roadmap_software_architect": "Software Architect",
+        "roadmap_cyber_security": "Cyber Security",
+        "roadmap_ai_agents": "AI Agents Engineer",
+        "roadmap_machine_learning": "Machine Learning",
+        "roadmap_javascript": "JavaScript",
+        "roadmap_python": "Python",
+        "roadmap_go": "Go",
+        "roadmap_java": "Java",
+        "roadmap_rust": "Rust",
+        "roadmap_react": "React",
+        "roadmap_nodejs": "Node.js",
+        "roadmap_vue": "Vue",
+        "roadmap_angular": "Angular",
+        "roadmap_spring_boot": "Spring Boot",
+        "roadmap_game_developer": "Game Developer",
+        "roadmap_blockchain": "Blockchain",
+
+
+
+
+        "onboarding": {
+            "hubReservedNotification": "Your hub name is secured! It will be made public for everyone after a quick review.",
+            "step3": {
+                "title": "Choose a Path for Progress",
+            },
+            "paths": {
+                "product": {
+                    "title": "The Product Creation Path",
+                    "desc": "From idea to reality. Learn how to build a digital product from scratch and launch it to the world."
+                },
+                "data": {
+                    "title": "The Data Analysis Path",
+                    "desc": "Discover the hidden power in data. Learn how to find patterns and tell stories with numbers."
+                },
+                "growth": {
+                    "title": "The Personal Growth Path",
+                    "desc": "Build new habits, learn new skills, and create the best version of yourself."
+                },
+
+                "book": {
+                    "title": "Book Writing",
+                    "desc": "The journey of writing, from the first word to publication."
+                },
+
+                // "product": {
+                //     "title": "Product Creation",
+                //     "description": "Build a product from idea to launch."
+                // },
+                // "data": {
+                //     "title": "Data Analysis",
+                //     "description": "Uncover insights and stories from data."
+                // },
+                // "growth": {
+                //     "title": "Personal Growth",
+                //     "description": "Focus on learning a new skill or habit."
+                // }
+            },
+            "step4": {
+                "title": "Name Your Progress Hub",
+                "subtitle": "Choose a unique, memorable name for your journey's home.",
+                // "cta": "Continue",
+                "cta": "Reserve & Continue",
+                "explanation": "This creates a public web page for your journey, like a mini-website. For example: my-journey.cityscape.ir"
+            },
+
+
+
+
+
+            "step1": {
+                "title": "Embark on Your Journey",
+                "subtitle": "Let's begin a new chapter together. Tell us what you want to build.",
+                "cta": "Start the Adventure"
+            },
+            "step2": {
+                "title": "Who are you on this journey?"
+            },
+            "identities": {
+                "builder": {
+                    "title": "Builder",
+                    "desc": "You love to create, build, and bring ideas to life."
+                },
+                "solver": {
+                    "title": "Problem Solver",
+                    "desc": "You enjoy tackling challenges and finding unique solutions."
+                },
+                "explorer": {
+                    "title": "Explorer",
+                    "desc": "You are driven by curiosity and the thrill of discovery."
+                },
+
+                "designer": {
+                    "title": "Designer",
+                    "desc": "You craft beautiful and functional experiences."
+                },
+                "writer": {
+                    "title": "Writer",
+                    "desc": "You weave words to tell compelling stories."
+                },
+            },
+
+            "handleAvailable": "This name is available!",
+            "step5": {
+                "title": "Just a few more details",
+                "subtitle": "Create your account to save your journey and get started.",
+                "cta": "Complete Registration & Begin"
+            }
+        },
+
+
+        "pwa": {
+            "install_title": "Install the Ham-Qadam App",
+            "install_description": "Add our app to your home screen for a better experience and quick access.",
+            "install_button": "Install",
+            "dismiss_button": "Dismiss"
+        }
     },
     ar: {
         dir: 'rtl',
         // General UI
-        appName: 'هم‌قدم',
-        appDescription: 'منصتك المتكاملة للعمل الجماعي وإدارة المشاريع',
+        appName: 'همقدم',
+        "appDescription": "همقدم هو نظام بيئي عبر الإنترنت يجمع الناس للعمل على مشاريع حقيقية وذات معنى.",
         loading: 'جار التحميل...',
         error: 'حدث خطأ',
         save: 'حفظ',
@@ -1794,6 +3067,16 @@ export const translations: Record<string, Translations> = {
             collaborationHub: 'التعاون',
             workflowHub: 'سير العمل',
             you: 'أنت',
+
+            "personal": "شخصي",
+
+            management: "مدیریت",
+            focus: "تمرکز",
+
+            "lock": "قفل الشريط الجانبي",
+            "unlock": "إلغاء قفل الشريط الجانبي",
+
+
         },
 
         // Authentication Pages
@@ -1855,19 +3138,28 @@ export const translations: Record<string, Translations> = {
                 passwordsDoNotMatch: "كلمتا المرور غير متطابقتين.",
                 invalidResetToken: "رمز إعادة التعيين غير صالح أو انتهت صلاحيته.",
                 genericResetError: "حدث خطأ أثناء إعادة تعيين كلمة المرور.",
-                oauthFailed: 'فشل المصادقة عبر الخدمة الخارجية. يرجى المحاولة مرة أخرى.' // For ar
+                oauthFailed: 'فشل المصادقة عبر الخدمة الخارجية. يرجى المحاولة مرة أخرى.',// For ar
+                "telegramConnectFailed": "فشل ربط حساب التلجرام. قد يكون الرمز غير صالح أو منتهي الصلاحية. يرجى المحاولة مرة أخرى.",
+                "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صالحة.",
+                "registrationFailed": "فشل التسجيل. يرجى المحاولة مرة أخرى لاحقاً.",
             },
 
             forgotPasswordInstruction: "أدخل عنوان البريد الإلكتروني لحسابك.",
             joinSuccessTitle: "تم إرسال الطلب!",
             joinSuccessDescription: "لقد تم تقديم طلبك بنجاح. سوف نتصل بك بعد مراجعته.",
-            backToHome: "العودة إلى الصفحة الرئيسية"
+            backToHome: "العودة إلى الصفحة الرئيسية",
+
+
+            "connectTelegramTitle": "تسجيل الدخول لربط حساب التلجرام",
+            "telegramConnectSuccess": "تم ربط حساب التلجرام بنجاح!",
+
+            "pleaseLogin": "يرجى تسجيل الدخول للمتابعة."
         },
 
         // Header & User Menu
         header: {
             openMenu: "فتح القائمة الجانبية",
-            notifications: "عرض الإشعارات"
+            notifications: "عرض الإشعارات",
         },
 
         // Proposal & Docs Pages
@@ -1875,7 +3167,7 @@ export const translations: Record<string, Translations> = {
             addNewSection: 'إضافة قسم جديد',
             teamIntroTitle: 'تعرف على فريق المشروع',
             joinSectionTitle: 'هل أنت مهتم بالتعاون؟',
-            joinSectionDesc: 'نبحث دائمًا عن الموهوبين للانضمام إلى فرق هم‌قدم. إذا كانت رؤيتنا تروق لك، فقدم طلبك.',
+            joinSectionDesc: 'نبحث دائمًا عن الموهوبين للانضمام إلى فرق همقدم. إذا كانت رؤيتنا تروق لك، فقدم طلبك.',
             joinButton: 'انضم إلى فريقنا',
             editContent: 'تعديل المحتوى',
             saveContent: 'حفظ التغييرات',
@@ -1921,6 +3213,14 @@ export const translations: Record<string, Translations> = {
             },
             "fetchDashboardFailed": "تعذر تحميل بيانات لوحة التحكم. يرجى المحاولة مرة أخرى في وقت لاحق.",
             "fetchTasksFailed": "فشل في جلب المهام.",
+
+            "fieldRequired": "هذا الحقل مطلوب",
+            "handleTaken": "هذا الاسم محجوز بالفعل.",
+            "missingReservationToken": "رمز حجز الرحلة مفقود. يرجى الرجوع.",
+            "formSubmitFailed": "فشل إرسال النموذج. يرجى المحاولة مرة أخرى.",
+
+
+            "passwordTooShort": "يجب أن تكون كلمة المرور 8 أحرف على الأقل"
         },
 
         joinPage: {
@@ -1945,10 +3245,23 @@ export const translations: Record<string, Translations> = {
             "weekly": "أسبوعي",
             "monthly": "شهري",
             "goToToday": "اذهب إلى اليوم",
-            "weekEndingOn": "الأسبوع المنتهي في {date}"
+            "weekEndingOn": "الأسبوع المنتهي في {date}",
+
+            "description": "سافر عبر الزمن وشاهد مهامك وإنجازاتك في لمحة.",
+
+
+            "hubSubtitle": "أدر جميع مهامك ومشاريعك وجداولك الزمنية في مكان واحد.",
+            "view": {
+                "board": "اللوحة",
+                "list": "القائمة",
+                "timeline": "الخط الزمني",
+                "gantt": "جانت",
+                "travel": "السفر عبر الزمن"
+            },
+            "timeTravel": "السفر عبر الزمن"
         },
         "collaboration": {
-            "hubSubtitle": "آخر الأحداث والمناقشات وأنشطة فريقك في لمحة.",
+            "hubSubtitle": "اشعر بنبض فريقك وابق على اطلاع بآخر الأنشطة.",
             "feed": {
                 "newMemberJoined": "انضم {user} إلى فريق «{teamName}».",
                 "welcome": "أهلاً بك!",
@@ -1958,6 +3271,23 @@ export const translations: Record<string, Translations> = {
                     "teamActivities": "أنشطة الفريق",
                     "projectNews": "أخبار المشروع"
                 }
+            },
+
+            "creator": {
+                "placeholder": "ماذا يدور في ذهنك يا همقدم؟",
+                "addImage": "إضافة صورة",
+                "addPoll": "إنشاء استطلاع",
+                "mentionTeam": "إشارة إلى فريق"
+            },
+            "filters": {
+                "title": "الفلاتر",
+                "all": "كل الأنشطة",
+                "myTeam": "فريقي",
+                "mentions": "الإشارات إلي",
+                "posts": "المنشورات والمستندات"
+            },
+            "events": {
+                "title": "الأحداث القادمة"
             }
         },
         "placeholders": {
@@ -1973,7 +3303,16 @@ export const translations: Record<string, Translations> = {
             "view": "عرض",
             "updatePassword": "تحديث كلمة المرور",
             "viewDetails": "عرض التفاصيل",
-            "viewAll": "عرض الكل"
+            "viewAll": "عرض الكل",
+
+            "createProject": "إنشاء مشروع",
+            "submitExpense": "تسجيل نفقة",
+            "sendProposal": "إرسال الاقتراح",
+            "createTeam": "إنشاء فريق",
+            "search": "بحث...",
+
+            "post": "نشر"
+
         },
         "profilePage": {
             "noLinks": "لم تتم إضافة أي روابط.",
@@ -1993,7 +3332,18 @@ export const translations: Record<string, Translations> = {
             "dangerZoneDesc": "كن حذرًا، هذه الإجراءات دائمة ولا يمكن التراجع عنها.",
             "deleteAccount": "حذف حسابي",
             "updateSuccess": "تم تحديث الملف الشخصي بنجاح!",
-            "updateError": "فشل تحديث الملف الشخصي."
+            "updateError": "فشل تحديث الملف الشخصي.",
+
+            "description": "إدارة ملفك الشخصي العام وحسابك وإعدادات الخصوصية.",
+
+
+            "bioPlaceholder": "أخبرنا قليلاً عن نفسك...",
+            "avatarUpdateSuccess": "تم تحديث الصورة الرمزية بنجاح!",
+            "stats": {
+                "tasksCompleted": "المهام المنجزة",
+                "projectContributions": "مساهمات المشاريع",
+                "kudosPoints": "نقاط Kudos"
+            }
         },
         "entity": {
             "user": "مستخدم",
@@ -2022,8 +3372,9 @@ export const translations: Record<string, Translations> = {
             "mock": {
                 "sprintPlanning": "اجتماع تخطيط السباق",
                 "weeklyDemo": "العرض الأسبوعي للعميل",
-                "alphaDeadline": "الموعد النهائي لإصدار ألفا"
-            }
+                "alphaDeadline": "الموعد النهائي لإصدار ألفا",
+                "clientMeeting": "اجتماع العميل"
+            },
         },
         "analysis": {
             "completedTasks": "المهام المكتملة",
@@ -2046,7 +3397,19 @@ export const translations: Record<string, Translations> = {
                 "inProgress": "قيد التقدم",
                 "done": "مكتمل",
                 "backlog": "قائمة المهام"
-            }
+            },
+
+
+            "titleLabel": "عنوان المهمة",
+            "titlePlaceholder": "مثال: تصميم الصفحة الرئيسية...",
+            "assigneeLabel": "المسؤول",
+            "noAssignee": "غير معين",
+            "unassign": "إلغاء التعيين",
+            "priorityLabel": "الأولوية",
+            "createTask": "إنشاء مهمة",
+            "statusLabel": "الحالة",
+            "all": "الكل",
+            "actionsLabel": "الإجراءات"
         },
 
         "board": {
@@ -2064,7 +3427,7 @@ export const translations: Record<string, Translations> = {
                 "HIGH": "عالية",
                 "MEDIUM": "متوسطة",
                 "LOW": "منخفضة"
-            }
+            },
         },
 
         "timelines": {
@@ -2094,35 +3457,64 @@ export const translations: Record<string, Translations> = {
                     "description": "لأمان أفضل، يوصى بتغيير كلمة المرور بشكل دوري.",
                     "current": "كلمة المرور الحالية",
                     "new": "كلمة المرور الجديدة",
-                    "confirm": "تأكيد كلمة المرور الجديدة"
+                    "confirm": "تأكيد كلمة المرور الجديدة",
                 },
                 "preferences": {
                     "title": "التفضيلات",
                     "description": "غير لغة ومظهر المنصة حسب رغبتك.",
                     "language": "اللغة",
-                    "theme": "المظهر"
-                }
+                    "theme": "المظهر",
+                },
+
+                "sectionTitle": "الحساب",
+                "profileDescription": "قم بإدارة حضورك العام ومهاراتك وسيرتك الذاتية.",
+                "manageProfileButton": "إدارة الملف الشخصي"
             },
             "danger": {
                 "title": "منطقة الخطر",
                 "description": "الإجراءات في هذا القسم لا يمكن التراجع عنها. يرجى المتابعة بحذر شديد.",
                 "confirmationPrompt": "للتأكيد، يرجى كتابة اسم المستخدم الخاص بك",
                 "confirmationPrompt2": "في المربع أدناه.",
-                "deleteButton": "أنا أحذف حسابي بشكل دائم"
-            }
+                "deleteButton": "أنا أحذف حسابي بشكل دائم",
+            },
+
+            "description": "خصص تجربتك، وقم بإدارة الإشعارات، والمزيد.",
+            "appearance": {
+                "sectionTitle": "المظهر"
+            },
+            "theme": {
+                "title": "السمة",
+                "description": "اختر بين السمة الفاتحة، الداكنة، أو الافتراضية للنظام.",
+                "customizeTitle": "تخصيص السمة",
+                "customizeDescription": "اضبط نظام الألوان الخاص بك ليتناسب مع أسلوبك.",
+                "customizeButton": "تخصيص"
+            },
+            "language": {
+                "sectionTitle": "اللغة والمنطقة",
+                "title": "لغة الواجهة",
+                "description": "اختر لغتك المفضلة للتطبيق."
+            },
+            "notifications": {
+                "sectionTitle": "الإشعارات",
+                "emailTitle": "إشعارات البريد الإلكتروني",
+                "emailDescription": "استقبل الملخصات والتحديثات الهامة عبر البريد الإلكتروني.",
+                "inAppTitle": "الإشعارات داخل التطبيق",
+                "inAppDescription": "احصل على تنبيهات فورية داخل منصة همقدم."
+            },
         },
 
 
         "dashboard": {
             "projectSummary": {
-                "title": "ملخص المشاريع"
+                "title": "ملخص المشاريع",
+                "noProjects": "لم يتم العثور على مشاريع نشطة."
             },
             "greetings": {
-                "morning": "صباح الخير",
-                "afternoon": "مساء الخير",
-                "evening": "مساء الخير"
+                "morning": "صباح الخير،",
+                "afternoon": "مساء الخير،",
+                "evening": "مساء الخير،"
             },
-            "tagline": "إليك ملخص أنشطتك لهذا اليوم.",
+            "tagline": "أهلاً بك في قمرة القيادة الخاصة بك. ابدأ يومك بتركيز.",
             "quickAccess": {
                 "newTask": "مهمة جديدة",
                 "newPost": "منشور جديد",
@@ -2130,48 +3522,75 @@ export const translations: Record<string, Translations> = {
             },
             "myDay": {
                 "title": "يومي",
-                "tasks": "المهام القادمة",
-                "events": "فعاليات اليوم"
+                "tasks": "مهام اليوم",
+                "events": "أحداث اليوم",
+                "noTasks": "لا توجد مهام لهذا اليوم. استمتع!",
+                "noEvents": "لا توجد أحداث مجدولة لهذا اليوم."
             },
             "activityFeed": {
                 "title": "موجز الأنشطة",
-                "placeholder": "سيتم عرض أحدث أنشطة الفريق هنا."
+                "placeholder": "سيتم عرض أحدث أنشطة الفريق هنا.",
+                "teamActivity": "نشاطات الفريق"
+
+            },
+
+
+
+            "actionItems": {
+                "title": "في انتظار إجراء منك",
+                "noItems": "لا توجد بنود تتطلب إجراءً. كل شيء على ما يرام!"
+            },
+            "myActivity": {
+                "title": "نشاطي الأخير",
+                "noActivity": "ليس لديك أي نشاط حديث لعرضه."
+            },
+            "notifications": {
+                "title": "أحدث الإشعارات",
+                "noNotifications": "ليس لديك إشعارات غير مقروءة. أنت على اطلاع دائم!"
             }
-        }
-    },
 
-    // Inside the 'ar' object:
-    partnerships: {
-        title: 'الشراكات',
-        description: 'إدارة اتفاقياتك الرسمية ومشاريعك المشتركة.',
-        createButton: 'شراكة جديدة',
-        status: 'الحالة',
-        partner: 'الشريك',
-        venture: 'المشروع المشترك',
-        equity: 'الحصة',
-        viewDetails: 'عرض التفاصيل',
-        accept: 'قبول',
-        reject: 'رفض',
-        noPartnerships: 'لم يتم العثور على شراكات.',
-        statusValues: {
-            PENDING: 'قيد الانتظار',
-            ACTIVE: 'نشط',
-            COMPLETED: 'مكتمل',
-            REJECTED: 'مرفوض'
-        }
-    },
+        },
 
 
+        // Inside the 'ar' object:
+        partnerships: {
+            title: 'الشراكات',
+            description: 'إدارة اتفاقياتك الرسمية ومشاريعك المشتركة.',
+            createButton: 'شراكة جديدة',
+            status: 'الحالة',
+            partner: 'الشريك',
+            venture: 'المشروع المشترك',
+            equity: 'الحصة',
+            viewDetails: 'عرض التفاصيل',
+            accept: 'قبول',
+            reject: 'رفض',
+            noPartnerships: 'لم يتم العثور على شراكات.',
+            statusValues: {
+                PENDING: 'قيد الانتظار',
+                ACTIVE: 'نشط',
+                COMPLETED: 'مكتمل',
+                REJECTED: 'مرفوض'
+            },
 
 
-    legal_privacy: {
-        title: 'سياسة الخصوصية',
-        last_updated: 'آخر تحديث: ٢٥ أغسطس ٢٠٢٥',
-        introduction: 'مرحبًا بك في هم قدم! تشرح سياسة الخصوصية هذه كيف نقوم بجمع واستخدام والكشف عن معلوماتك عند استخدامك لمنصة إدارة العمل التعاوني الخاصة بنا ("الخدمة").',
-        sections: {
-            1: {
-                title: '١. المعلومات التي نجمعها',
-                content: `نقوم بجمع المعلومات التي تقدمها لنا مباشرة، ومعلومات من أطراف ثالثة، ومعلومات نجمعها تلقائيًا.
+            "newPartnershipTitle": "اقتراح شراكة جديدة",
+            "partnerNameLabel": "اسم الشريك (فريق أو مشروع)",
+            "partnerNamePlaceholder": "مثال: فريق جاما",
+            "proposalLabel": "نص الاقتراح (اختياري)",
+            "proposalPlaceholder": "وصف موجز لأهداف الشراكة...",
+        },
+
+
+
+
+        legal_privacy: {
+            title: 'سياسة الخصوصية',
+            last_updated: 'آخر تحديث: ٢٥ أغسطس ٢٠٢٥',
+            introduction: 'مرحبًا بك في هم قدم! تشرح سياسة الخصوصية هذه كيف نقوم بجمع واستخدام والكشف عن معلوماتك عند استخدامك لمنصة إدارة العمل التعاوني الخاصة بنا ("الخدمة").',
+            sections: {
+                1: {
+                    title: '١. المعلومات التي نجمعها',
+                    content: `نقوم بجمع المعلومات التي تقدمها لنا مباشرة، ومعلومات من أطراف ثالثة، ومعلومات نجمعها تلقائيًا.
             <br/><br/><strong>أ. المعلومات التي تقدمها لنا:</strong><br/>
             - <strong>معلومات الحساب:</strong> عند التسجيل، نجمع اسمك الكامل وعنوان بريدك الإلكتروني وكلمة المرور.<br/>
             - <strong>معلومات الملف الشخصي:</strong> يمكنك اختيار تقديم معلومات إضافية مثل السيرة الذاتية وصورة الملف الشخصي وقائمة المهارات.<br/>
@@ -2184,99 +3603,539 @@ export const translations: Record<string, Translations> = {
             <strong>ج. المعلومات التي نجمعها تلقائيًا:</strong><br/>
             - <strong>بيانات السجل والاستخدام:</strong> نجمع معلومات حول كيفية استخدامك للخدمة، بما في ذلك عنوان IP ونوع المتصفح والصفحات التي تمت زيارتها.<br/>
             - <strong>ملفات تعريف الارتباط:</strong> نستخدم ملفات تعريف الارتباط لتشغيل وتحسين تجربتك على الخدمة.`
-            },
-            2: {
-                title: '٢. كيف نستخدم معلوماتك',
-                content: 'نحن نستخدم المعلومات التي نجمعها لتوفير الخدمة وصيانتها وتحسينها، وإدارة حسابك، والتواصل معك، وتخصيص تجربتك، ومنع الأنشطة غير القانونية.'
-            },
-            3: {
-                title: '٣. كيف نشارك معلوماتك',
-                content: 'قد تتم مشاركة معلوماتك مع مستخدمين آخرين (في مساحات العمل المشتركة)، ومقدمي خدمات من جهات خارجية (مثل مضيفي السحابة)، إذا اقتضى القانون ذلك، أو أثناء نقل الأعمال.'
-            },
-            4: {
-                title: '٤. أمن البيانات',
-                content: 'نحن ننفذ تدابير أمنية معقولة لحماية معلوماتك. ومع ذلك، لا يوجد نظام أمني منيع.'
-            },
-            5: {
-                title: '٥. حقوقك وخياراتك',
-                content: 'قد يكون لديك حقوق مثل الوصول إلى بياناتك الشخصية أو تصحيحها أو حذفها. يمكنك إدارة معلومات ملفك الشخصي من إعدادات حسابك.'
-            },
-            6: {
-                title: '٦. اتصل بنا',
-                content: 'إذا كانت لديك أي أسئلة حول سياسة الخصوصية هذه، فيرجى الاتصال بنا على [البريد الإلكتروني للاتصال].'
+                },
+                2: {
+                    title: '٢. كيف نستخدم معلوماتك',
+                    content: 'نحن نستخدم المعلومات التي نجمعها لتوفير الخدمة وصيانتها وتحسينها، وإدارة حسابك، والتواصل معك، وتخصيص تجربتك، ومنع الأنشطة غير القانونية.'
+                },
+                3: {
+                    title: '٣. كيف نشارك معلوماتك',
+                    content: 'قد تتم مشاركة معلوماتك مع مستخدمين آخرين (في مساحات العمل المشتركة)، ومقدمي خدمات من جهات خارجية (مثل مضيفي السحابة)، إذا اقتضى القانون ذلك، أو أثناء نقل الأعمال.'
+                },
+                4: {
+                    title: '٤. أمن البيانات',
+                    content: 'نحن ننفذ تدابير أمنية معقولة لحماية معلوماتك. ومع ذلك، لا يوجد نظام أمني منيع.'
+                },
+                5: {
+                    title: '٥. حقوقك وخياراتك',
+                    content: 'قد يكون لديك حقوق مثل الوصول إلى بياناتك الشخصية أو تصحيحها أو حذفها. يمكنك إدارة معلومات ملفك الشخصي من إعدادات حسابك.'
+                },
+                6: {
+                    title: '٦. اتصل بنا',
+                    content: 'إذا كانت لديك أي أسئلة حول سياسة الخصوصية هذه، فيرجى الاتصال بنا على [البريد الإلكتروني للاتصال].'
+                }
             }
-        }
-    },
-    legal_terms: {
-        title: 'شروط الخدمة',
-        last_updated: 'آخر تحديث: ٢٥ أغسطس ٢٠٢٥',
-        introduction: 'يرجى قراءة شروط الخدمة هذه ("الشروط") بعناية قبل استخدام منصة هم قدم ("الخدمة"). إن وصولك إلى الخدمة واستخدامها مشروط بقبولك لهذه الشروط والامتثال لها.',
-        sections: {
-            1: {
-                title: '١. الحسابات',
-                content: 'عند إنشاء حساب، فإنك تضمن أن المعلومات التي تقدمها دقيقة وكاملة وحديثة. أنت مسؤول عن حماية كلمة المرور الخاصة بك وجميع الأنشطة التي تتم تحت حسابك.'
-            },
-            2: {
-                title: '٢. المحتوى الذي ينشئه المستخدم',
-                content: 'أنت تحتفظ بملكية كل المحتوى الذي تنشئه على الخدمة ("محتوى المستخدم"). من خلال توفير محتوى المستخدم، فإنك تمنحنا ترخيصًا عالميًا وغير حصري لاستضافة وتخزين وعرض هذا المحتوى لغرض تشغيل الخدمة وتحسينها. أنت مسؤول عن المحتوى الخاص بك ويجب ألا تنشر مواد غير قانونية أو منتهكة لحقوق الغير.'
-            },
-            3: {
-                title: '٣. الاستخدام المقبول',
-                content: 'أنت توافق على عدم استخدام الخدمة لانتهاك أي قوانين أو التعدي على حقوق الملكية الفكرية للآخرين أو تحميل فيروسات برامج.'
-            },
-            4: {
-                title: '٤. الملكية الفكرية',
-                content: 'الخدمة ومحتواها الأصلي (باستثناء محتوى المستخدم) وميزاتها ووظائفها هي وستظل ملكية حصرية لنا ولمرخصينا.'
-            },
-            5: {
-                title: '٥. الإنهاء',
-                content: 'يجوز لنا إنهاء حسابك أو تعليقه لأي سبب، بما في ذلك خرق هذه الشروط، دون إشعار مسبق.'
-            },
-            6: {
-                title: '٦. إخلاء المسؤولية وتحديدها',
-                content: 'يتم توفير الخدمة "كما هي" و "حسب توفرها". نحن لا نضمن أنها ستكون دون انقطاع أو خالية من الأخطاء. لن نكون مسؤولين عن أي أضرار غير مباشرة أو عرضية أو تبعية تنشأ عن استخدامك للخدمة.'
-            },
-            7: {
-                title: '٧. التغييرات على الشروط',
-                content: 'نحن نحتفظ بالحق في تعديل هذه الشروط في أي وقت. سنوفر إشعارًا قبل 30 يومًا على الأقل من أي تغييرات جوهرية.'
-            },
-            8: {
-                title: '٨. اتصل بنا',
-                content: 'إذا كانت لديك أي أسئلة حول هذه الشروط، فيرجى الاتصال بنا على [البريد الإلكتروني للاتصال].'
+        },
+        legal_terms: {
+            title: 'شروط الخدمة',
+            last_updated: 'آخر تحديث: ٢٥ أغسطس ٢٠٢٥',
+            introduction: 'يرجى قراءة شروط الخدمة هذه ("الشروط") بعناية قبل استخدام منصة هم قدم ("الخدمة"). إن وصولك إلى الخدمة واستخدامها مشروط بقبولك لهذه الشروط والامتثال لها.',
+            sections: {
+                1: {
+                    title: '١. الحسابات',
+                    content: 'عند إنشاء حساب، فإنك تضمن أن المعلومات التي تقدمها دقيقة وكاملة وحديثة. أنت مسؤول عن حماية كلمة المرور الخاصة بك وجميع الأنشطة التي تتم تحت حسابك.'
+                },
+                2: {
+                    title: '٢. المحتوى الذي ينشئه المستخدم',
+                    content: 'أنت تحتفظ بملكية كل المحتوى الذي تنشئه على الخدمة ("محتوى المستخدم"). من خلال توفير محتوى المستخدم، فإنك تمنحنا ترخيصًا عالميًا وغير حصري لاستضافة وتخزين وعرض هذا المحتوى لغرض تشغيل الخدمة وتحسينها. أنت مسؤول عن المحتوى الخاص بك ويجب ألا تنشر مواد غير قانونية أو منتهكة لحقوق الغير.'
+                },
+                3: {
+                    title: '٣. الاستخدام المقبول',
+                    content: 'أنت توافق على عدم استخدام الخدمة لانتهاك أي قوانين أو التعدي على حقوق الملكية الفكرية للآخرين أو تحميل فيروسات برامج.'
+                },
+                4: {
+                    title: '٤. الملكية الفكرية',
+                    content: 'الخدمة ومحتواها الأصلي (باستثناء محتوى المستخدم) وميزاتها ووظائفها هي وستظل ملكية حصرية لنا ولمرخصينا.'
+                },
+                5: {
+                    title: '٥. الإنهاء',
+                    content: 'يجوز لنا إنهاء حسابك أو تعليقه لأي سبب، بما في ذلك خرق هذه الشروط، دون إشعار مسبق.'
+                },
+                6: {
+                    title: '٦. إخلاء المسؤولية وتحديدها',
+                    content: 'يتم توفير الخدمة "كما هي" و "حسب توفرها". نحن لا نضمن أنها ستكون دون انقطاع أو خالية من الأخطاء. لن نكون مسؤولين عن أي أضرار غير مباشرة أو عرضية أو تبعية تنشأ عن استخدامك للخدمة.'
+                },
+                7: {
+                    title: '٧. التغييرات على الشروط',
+                    content: 'نحن نحتفظ بالحق في تعديل هذه الشروط في أي وقت. سنوفر إشعارًا قبل 30 يومًا على الأقل من أي تغييرات جوهرية.'
+                },
+                8: {
+                    title: '٨. اتصل بنا',
+                    content: 'إذا كانت لديك أي أسئلة حول هذه الشروط، فيرجى الاتصال بنا على [البريد الإلكتروني للاتصال].'
+                }
             }
-        }
+        },
+
+
+
+        "time": {
+            "days": "أيام",
+            "hours": "ساعات",
+            "minutes": "دقائق",
+            "seconds": "ثواني"
+        },
+        "forms": {
+            "registration_title": "نموذج التسجيل في دورة هم‌آغاز",
+            "registration_desc": "سجّل الآن لبدء مغامرتك في دورة هم‌آغاز.",
+            "professionals_title": "طلب انضمام المحترفين في همقدم",
+            "professionals_desc": " للانضمام إلى شبكة المحترفين لدينا، يرجى تعبئة النموذج أدناه.",
+            "feedback_title": "نموذج الملاحظات",
+            "feedback_desc": "تساعدنا ملاحظاتك على تحسين منصة همقدم.",
+            "fullName": "الاسم الكامل",
+            "email": "البريد الإلكتروني",
+            "phoneNumber": "رقم الهاتف",
+            "areaOfExpertise": "مجال التخصص",
+            "yearsOfExperience": "سنوات الخبرة",
+            "portfolioLink": "رابط معرض الأعمال (اختياري)",
+            "feedbackType": "نوع الملاحظة",
+            "feedbackMessage": "رسالتك",
+            "submit": "إرسال النموذج",
+            "submitSuccess": "تم إرسال النموذج بنجاح!",
+            "feedbackType_bug": "الإبلاغ عن خطأ",
+            "feedbackType_suggestion": "اقتراح",
+            "feedbackType_general": "ملاحظات عامة",
+            "admin_title": "النماذج المستلمة",
+            "admin_select": "اختر نموذجًا لعرض بياناته",
+            "admin_noSubmissions": "لم يتم تسجيل أي بيانات لهذا النموذج حتى الآن.",
+            "admin_submittedBy": "أرسل بواسطة",
+            "admin_anonymous": "مجهول",
+            "admin_date": "تاريخ الإرسال",
+            "back_to_course_page": "العودة إلى صفحة الدورة",
+            "what_is_ham_aghaz": "ما هي دورة هم‌آغاز؟",
+            "registration_not_started_title": "التسجيل لم يبدأ بعد",
+            "registration_not_started_desc": "الوقت المتبقي حتى فتح باب التسجيل:",
+
+
+            "password": "كلمة المرور",
+
+
+
+            "chooseInterests": "اختر اهتماماتك",
+            "chooseInterests_desc": "ما هي المجالات التي تهتم بها أكثر؟",
+            "fillInfo": "معلومات الاتصال",
+            "fillInfo_desc": "لإكمال التسجيل، نحتاج إلى بعض المعلومات الأساسية. رقم الهاتف اختياري ولكن نحتاج إلى وسيلة للتواصل معك.",
+            "optional": "اختياري",
+            "interest_frontend": "تطوير الواجهة الأمامية",
+            "interest_backend": "تطوير الواجهة الخلفية",
+            "interest_ml": "تعلم الآلة",
+            "interest_infra": "البنية التحتية"
+        },
+        "ham_aghaz": {
+            "title": "هم‌آغاز: بوابتك إلى عالم هم‌قدم",
+            "subtitle": "هذا هو البرنامج الموسمي الحالي والخطوة الأولى للانضمام إلى منظومة <a href='/ham-qadam' class='text-primary'>هم‌قدم</a>. هنا، ستكتسب المهارات الأساسية للمشاريع الواقعية من خلال دورات عملية ومقسمة يقودها خبراء في هذا المجال.",
+            "cta_register": "التسجيل في الدورات",
+            "cta_professionals": "التعاون كمتخصص",
+            "learning_paths": {
+                "title": "دورات الموسم الحالي",
+                "items": {
+                    "ai": {
+                        "title": "مقدمة في تعلم الآلة",
+                        "icon": "BrainCircuit",
+                        "description": "المدربون: مهرشاد أسدي، أميد أميني",
+                        "courses": {
+                            "0": { "title": "التعلم الخاضع للإشراف (Supervised) باستخدام Scikit-Learn", "details": "التصنيف، الانحدار، الضبط الدقيق، المعالجة المسبقة وخطوط الأنابيب." },
+                            "1": { "title": "التعلم غير الخاضع للإشراف (Unsupervised)", "details": "تجميع البيانات (من K-Means إلى الخوارزميات المتقدمة)، تقليص الأبعاد (من PCA إلى t-SNE)." },
+                            "2": { "title": "التعلم شبه الخاضع للإشراف (Semi-Supervised)", "details": "طريقة Wrapper، المعالجة المسبقة غير الخاضعة للإشراف، والطرق القائمة على التجميع." },
+                            "3": { "title": "التعلم العميق (Deep Learning) مع التركيز على الشبكات العصبية", "details": "أساسيات الشبكات العصبية الاصطناعية، البنى الرئيسية (MLP, CNN, RNN)، والتحسين." },
+                            "4": { "title": "التعلم المعزز (Reinforcement Learning) باستخدام Gymnasium", "details": "التعلم القائم على النموذج، والتعلم بدون نموذج، والاستراتيجيات المتقدمة." },
+                            "5": { "title": "تعلم الآلة في العالم الحقيقي", "details": "تطبيقات في الخدمات المصرفية (كشف الاحتيال)، والطب (تشخيص الأمراض)، والأعمال (أنظمة التوصية)." }
+                        }
+                    },
+                    "devops": {
+                        "title": "مفاهيم أنظمة التشغيل وعالم لينكس (LPIC-1)",
+                        "icon": "Container",
+                        "description": "المدربون: أمير محمد شاهمرادي، عرفان صفري",
+                        "courses": {
+                            "0": { "title": "مفاهيم أنظمة التشغيل الأساسية", "details": "فهم المبادئ الأساسية التي تشغل جميع الحوسبة الحديثة." },
+                            "1": { "title": "مهارات لينكس العملية", "details": "تعمق في بيئة لينكس، مع تغطية كاملة لمنهج LPIC-1 وما بعده." }
+                        }
+                    },
+                    "web": {
+                        "title": "تطوير الويب (Full-Stack)",
+                        "icon": "Globe",
+                        "description": "المدرب: مهدي قرباني",
+                        "courses": {
+                            "0": { "title": "مقدمة إلى أدوات تطوير الويب (DevTools)", "details": "إتقان أدوات المتصفح لتطوير وتصحيح أخطاء فعال." },
+                            "1": { "title": "فهم أطر عمل الويب الحديثة", "details": "استكشاف بنية ومزايا أطر عمل الواجهات الأمامية والخلفية الحديثة." },
+                            "2": { "title": "تصميم وتنفيذ واجهات برمجة التطبيقات (API)", "details": "تعلم تصميم وبناء واستهلاك واجهات برمجة التطبيقات من نوع RESTful و GraphQL." },
+                            "3": { "title": "العمل مع قواعد البيانات ونمذجة البيانات", "details": "مهارات عملية لتصميم قواعد البيانات، كتابة الاستعلامات، واستخدام ORM." }
+                        }
+                    },
+                    "software_engineering": {
+                        "title": "هندسة البرمجيات والنظم",
+                        "icon": "Server",
+                        "description": "المدرب: مهديار أميدمقدمي",
+                        "courses": {
+                            "0": { "title": "مبادئ تصميم النظم القابلة للتوسع", "details": "تعلم المفاهيم الأساسية وراء تصميم أنظمة برمجية قوية وقابلة للتوسع." }
+                        }
+                    },
+                    "data": {
+                        "title": "هندسة وتحليل البيانات",
+                        "icon": "Database",
+                        "description": "المدرب: أمير فكاري | تفاصيل الدورة قريباً...",
+                        "courses": {}
+                    },
+                    "product": {
+                        "title": "إدارة المنتجات",
+                        "icon": "SquareKanban",
+                        "description": "المدرب: حسين نادري | تفاصيل الدورة قريباً...",
+                        "courses": {}
+                    },
+                    "iot": {
+                        "title": "الروبوتات وإنترنت الأشياء (IoT)",
+                        "icon": "Bot",
+                        "description": "المدرب: بارسا مترجم‌زاده | تفاصيل الدورة قريباً...",
+                        "courses": {}
+                    }
+                }
+            },
+            "instructors": {
+                "title": "المدربون والموجهون",
+                "profiles": {
+                    "0": { "name": "مهرشاد أسدي", "imageUrl": "https://ui-avatars.com/api/?name=mehrshad&background=8b5cf6&color=fff&bold=true" },
+                    "1": { "name": "أميد أميني", "imageUrl": "https://ui-avatars.com/api/?name=omid&background=8b5cf6&color=fff&bold=true" },
+                    "2": { "name": "أمير محمد شاهمرادي", "imageUrl": "https://ui-avatars.com/api/?name=amirmohammad&background=8b5cf6&color=fff&bold=true" },
+                    "3": { "name": "عرفان صفري", "imageUrl": "https://ui-avatars.com/api/?name=erfan&background=8b5cf6&color=fff&bold=true" },
+                    "4": { "name": "مهدي قرباني", "imageUrl": "https://ui-avatars.com/api/?name=mahdi&background=8b5cf6&color=fff&bold=true" },
+                    "5": { "name": "مهديار أميدمقدمي", "imageUrl": "https://ui-avatars.com/api/?name=mahdiyar&background=8b5cf6&color=fff&bold=true" },
+                    "6": { "name": "أمير فكاري", "imageUrl": "https://ui-avatars.com/api/?name=amir+fakari&background=8b5cf6&color=fff&bold=true" },
+                    "7": { "name": "حسين نادري", "imageUrl": "https://ui-avatars.com/api/?name=hossein&background=8b5cf6&color=fff&bold=true" },
+                    "8": { "name": "بارسا مترجم‌زاده", "imageUrl": "https://ui-avatars.com/api/?name=parsa&background=8b5cf6&color=fff&bold=true" }
+                }
+            },
+            "faq": {
+                "title": "الأسئلة الشائعة",
+                "items": {
+                    "0": { "q": "كيف تُعقد الجلسات؟", "a": "تُعقد الدورات افتراضيًا وعبر الإنترنت (غالبًا على Google Meet) وقد يتم تسجيلها. كلما أمكن، سننظم أيضًا لقاءات وجلسات حضورية." },
+                    "1": { "q": "كم تستغرق كل وحدة دراسية؟", "a": "تختلف مدة كل وحدة. اعتمادًا على الموضوع، يمكن أن تستمر الجلسة من 45 دقيقة إلى 3 ساعات." },
+                    "2": { "q": "هل يتم تقديم شهادة؟", "a": "نحن لا نقدم شهادة رسمية. الهدف الرئيسي هو اكتساب المهارات العملية وبناء سيرة ذاتية حقيقية. قد يتم منح شهادة مشاركة رمزية للحاضرين النشطين." },
+                    "3": { "q": "هل يمكنني الانضمام إلى فرق مشاريع هم‌قدم بعد هذا البرنامج؟", "a": "نعم! برنامج هم‌آغاز هو المسار الأساسي للانضمام إلى فرق المشاريع المختلفة على منصة <a href='/ham-qadam' class='text-primary'>هم‌قدم</a>. سيتم دعوة الأفراد النشطين والمهرة للتعاون في مشاريع حقيقية." },
+                    "4": { "q": "كيف يتم تقديم الدعم؟", "a": "يتم تقديم الدعم من خلال التواصل المباشر مع المدربين والموجهين، وكذلك من خلال ميزات المجتمع على منصة <a href='/ham-qadam' class='text-primary'>هم‌قدم</a> الرئيسية." }
+                }
+            }
+        },
+        "ham_qadam": {
+            "title": "هم‌قدم: منصة للنمو والتعاون",
+            "subtitle": "لا تمشِ طريقك وحيداً،\nكن رفيقنا في اكتشاف وبناء والتقدم في مسارك التخصصي.",
+            "vision": {
+                "title": "ما هي منصة هم‌قدم؟",
+                "description": "في هم‌قدم، نساعد بعضنا البعض على النمو بشكل تدريجي وعملي من خلال تصميم وتطوير مسارات تعليمية في مجالات مثل Front-end، Back-end، DevOps، تعلم الآلة، والروبوتات. إنها منظومة إلكترونية تجمع الأفراد للعمل على مشاريع حقيقية وهادفة، لأننا نؤمن بأن أفضل طريقة للتعلم هي من خلال التطبيق العملي."
+            },
+            "programs": {
+                "title": "برامجنا",
+                "items": {
+                    "0": {
+                        "icon": "🔹",
+                        "title": "دورات موسمية (حضورياً وعبر الإنترنت)",
+                        "description": "في كل موسم، نقدم دورات ذات هيكل وحدات ومواضيع مفاهيمية تشكل مسارات تخصصية ومهارية."
+                    },
+                    "1": {
+                        "icon": "🔹",
+                        "title": "مشاريع حقيقية بتقنيات متنوعة",
+                        "description": "نحدد مشاريع يتم تنفيذها بتقنيات وأفكار متنوعة، مما يسمح للمشاركين باكتساب خبرة عملية وجماعية."
+                    },
+                    "2": {
+                        "icon": "🔹",
+                        "title": "بنية تحتية وأدوات للفرق",
+                        "description": "نوفر إدارة المشاريع، وبناء الفرق، وتتبع التقدم الشخصي من خلال أدوات وتطبيق هم‌قدم المخصص."
+                    }
+                }
+            },
+            "cta": {
+                "title": "هل أنت مستعد للانضمام إلينا؟",
+                "description": "أفضل نقطة بداية لمغامرتك في هم‌قدم هي المشاركة في برنامجنا الموسمي الحالي «هم‌آغاز».",
+                "button": "استعراض البرنامج الحالي"
+            }
+        },
+
+        "landing_page": {
+            "headline": "المنصة المتكاملة لإدارة وتطوير المشاريع",
+            "description": "من الفكرة إلى التنفيذ، حافظ على تزامن فريقك وأنجز مشاريعك بأفضل طريقة ممكنة.",
+            "cta_start": "ابدأ الآن",
+            "cta_features": "استكشف الميزات",
+            "pre_launch_title": "سيتم إطلاق المنصة قريبًا!",
+            "auth_disabled_note": "المنصة حاليًا في المراحل النهائية من التطوير. سيتم تفعيل ميزات تسجيل الدخول والتسجيل عند الإطلاق الرسمي."
+        },
+
+
+
+
+
+
+        "common": {
+            "close": "إغلاق",
+            "from": "من",
+
+            "back": "رجوع",
+            "continue": "استمرار",
+
+
+        },
+        "userMenu": {
+            "openMenu": "فتح قائمة المستخدم",
+            "userAvatarAlt": "الصورة الرمزية للمستخدم",
+            "profile": "ملفك الشخصي",
+            "settings": "إعدادات الحساب"
+        },
+
+        "projects": {
+            "newProjectTitle": "إنشاء مشروع جديد",
+            "projectNameLabel": "اسم المشروع",
+            "projectNamePlaceholder": "مثال: مشروع ألفا",
+            "descriptionLabel": "الوصف (اختياري)",
+            "descriptionPlaceholder": "وصف موجز لأهداف هذا المشروع...",
+            "selectProject": "دخول المشروع",
+            "newProject": "مشروع جديد"
+        },
+
+        "teams": {
+            "newTeamTitle": "إنشاء فريق جديد",
+            "teamNameLabel": "اسم الفريق",
+            "teamNamePlaceholder": "مثال: فريق التصميم",
+            "descriptionLabel": "الوصف (اختياري)",
+            "descriptionPlaceholder": "ما هو الهدف الرئيسي لهذا الفريق؟",
+            "inviteLabel": "دعوة الأعضاء الأوليين",
+            "newTeam": "فريق جديد"
+        },
+        "financials": {
+            "newExpenseTitle": "تسجيل نفقة جديدة",
+            "newExpense": "نفقة جديدة",
+            "descriptionLabel": "وصف النفقة",
+            "descriptionPlaceholder": "مثال: تكلفة رخصة البرنامج...",
+            "amountLabel": "المبلغ (بالدولار)",
+            "amountPlaceholder": "مثال: 1,200.00",
+            "status": {
+                "pending": "قيد الانتظار",
+                "approved": "موافق عليه",
+                "rejected": "مرفوض"
+            },
+            "totalBudget": "الميزانية الإجمالية",
+            "totalSpent": "إجمالي المصروفات",
+            "remaining": "المتبقي",
+            "table": {
+                "description": "الوصف",
+                "amount": "المبلغ",
+                "status": "الحالة",
+                "actions": "الإجراءات"
+            }
+        },
+        "feed": {
+            "joinedTeam": "انضم إلى فريق \"{teamName}\".",
+            "welcomeMessage": "رحبوا به!",
+            "newPostBy": "تم نشر منشور جديد بواسطة {authorName}.",
+            "gaveKudos": "قدم {giverName} الثناء لـ {receiverName}!",
+            "taskCompletedBy": "أكمل {assigneeName} المهمة:"
+        },
+
+        "leaderboard": {
+            "description": "شاهد ترتيبك وترتيب زملائك في منافسة ودية.",
+            "badges": {
+                "pioneer": "الرائد",
+                "contributor": "أفضل مساهم",
+                "bugSlayer": "صائد الأخطاء"
+            }
+        },
+
+        "content": {
+            "newPost": "منشور جديد",
+            "draft": "مسودة",
+            "published": "منشور",
+            "statusLabel": "الحالة",
+            "titlePlaceholder": "عنوان المنشور...",
+            "saveChanges": "حفظ التغييرات",
+            "createPost": "إنشاء منشور",
+            "publishStatus": "حالة النشر",
+            "featuredImage": "الصورة البارزة",
+            "postTheme": "سمة المنشور",
+            "table": {
+                "title": "العنوان",
+                "author": "المؤلف",
+                "status": "الحالة",
+                "actions": "الإجراءات"
+            }
+        },
+        "docsPage": {
+            "addNewSection": "إضافة قسم جديد"
+        },
+
+
+        "focus": {
+            "title": "مركز التركيز",
+            "subtitle": "حدد أداة إدارية لبدء جلسة عمل عميقة.",
+            "focusedOn": "التركيز على",
+            "changeFocus": "تغيير التركيز",
+            "modules": {
+                "analysis": {
+                    "title": "التحليل والتقارير",
+                    "description": "راجع أداء الفريق وتقدم المشروع باستخدام المخططات الديناميكية."
+                },
+                "financials": {
+                    "title": "الإدارة المالية",
+                    "description": "حدد الميزانيات وقدم النفقات وأدر التدفقات المالية."
+                },
+                "content": {
+                    "title": "إدارة المحتوى",
+                    "description": "أنشئ وحرر منشورات المدونة والوثائق ومقالات قاعدة المعرفة."
+                },
+                "teams": {
+                    "title": "إدارة الفرق",
+                    "description": "قم ببناء فرق جديدة، ودعوة الأعضاء، وعرض أدائهم العام."
+                },
+                "partnerships": {
+                    "title": "الشراكات",
+                    "description": "اقترح وأدر الاتفاقيات الرسمية والمشاريع التجارية."
+                },
+            }
+        },
+
+
+
+        "courses": {
+            name: 'الدورات',
+            "title": "الدورات والفعاليات",
+            "subtitle": "تصفح الدورات والفعاليات في همقدم. انقر للمشاركة.",
+            "register": "التسجيل في الدورة",
+            "deregister": "إلغاء التسجيل",
+            "participants": "المشاركون: {count}",
+            "viewDetails": "عرض التفاصيل",
+            "byInstructors": "المدرب: {instructors}",
+            "coursePaths": {
+                "title": "مسارات التخصص",
+                "all": "جميع المسارات",
+                "frontend": "الواجهة الأمامية",
+                "backend": "الواجهة الخلفية",
+                "ml": "تعلم الآلة",
+                "infra": "البنية التحتية"
+            },
+            "card": {
+                "details": "تفاصيل الفعالية",
+                "introText": "نص تقديمي",
+                "instructorLabel": "المدرب",
+                "dateLabel": "التاريخ",
+                "locationLabel": "الموقع",
+                "filesLabel": "الملفات والمرفقات",
+                "participants": "المشترکین"
+            },
+            "registerForm": {
+                "title": "تسجيل الدورة",
+                "subtitle": "قم بالتسجيل في هذه الدورة عن طريق إرسال معلوماتك.",
+                "submitSuccess": "لقد قمت بالتسجيل في الدورة بنجاح!",
+                "alreadyRegistered": "لقد سجلت بالفعل في هذه الدورة."
+            },
+            "courseForm": {
+                "title": "تقديم دورة جديدة",
+                "subtitle": "يرجى إدخال التفاصيل لتقديم دورة جديدة.",
+                "courseName": "عنوان الدورة",
+                "courseNamePlaceholder": "مثال: مقدمة إلى Next.js",
+                "coursePath": "مسار الدورة",
+                "courseDate": "التاريخ والوقت",
+                "courseDatePlaceholder": "مثال: الخميس، 16 سبتمبر 2024، 18:00",
+                "courseLocation": "الموقع",
+                "courseLocationPlaceholder": "مثال: عبر الإنترنت (Google Meet)",
+                "introText": "نص تقديمي للدورة",
+                "introVideo": "فيديو أو ملصق تقديمي",
+                "submit": "تقديم الدورة"
+            }
+        },
+
+
+
+        "roadmaps_page_title": "خرائط الطريق",
+        "roadmaps_page_name": "الطريق",
+        "roadmaps_page_description": "أدلة مرئية ومسارات تعليمية للمطورين.",
+        "roadmap_frontend": "الواجهة الأمامية (Frontend)",
+        "roadmap_backend": "الواجهة الخلفية (Backend)",
+        "roadmap_devops": "ديف أوبس (DevOps)",
+        "roadmap_full_stack": "مطور شامل (Full Stack)",
+        "roadmap_software_architect": "مهندس برمجيات",
+        "roadmap_cyber_security": "الأمن السيبراني",
+        "roadmap_ai_agents": "مهندس وكلاء الذكاء الاصطناعي",
+        "roadmap_machine_learning": "تعلم الآلة",
+        "roadmap_javascript": "جافاسكريبت",
+        "roadmap_python": "بايثون",
+        "roadmap_go": "غو",
+        "roadmap_java": "جافا",
+        "roadmap_rust": "راست",
+        "roadmap_react": "رياكت",
+        "roadmap_nodejs": "نود.جي.إس",
+        "roadmap_vue": "فيو",
+        "roadmap_angular": "أنجولار",
+        "roadmap_spring_boot": "سبرينج بوت",
+        "roadmap_game_developer": "مطور ألعاب",
+        "roadmap_blockchain": "بلوكتشين",
+
+
+
+        "onboarding": {
+            "hubReservedNotification": "تم تأمين اسم مركزك بنجاح! سيصبح متاحاً للجميع بعد مراجعة سريعة.",
+            "step1": {
+                "title": "انطلق في رحلتك",
+                "subtitle": "لنبدأ فصلاً جديدًا معًا. أخبرنا ماذا تريد أن تبني.",
+                "cta": "ابدأ المغامرة"
+            },
+            "step2": {
+                "title": "من أنت في هذه الرحلة؟"
+            },
+            "identities": {
+                "builder": {
+                    "title": "الباني",
+                    "desc": "أنت تحب الإبداع والبناء وتحويل الأفكار إلى حقيقة."
+                },
+                "solver": {
+                    "title": "حلّال المشاكل",
+                    "desc": "تستمتع بمواجهة التحديات وإيجاد حلول فريدة."
+                },
+                "explorer": {
+                    "title": "المستكشف",
+                    "desc": "أنت مدفوع بالفضول وإثارة الاكتشاف."
+                },
+
+                "designer": {
+                    "title": "المصمم",
+                    "desc": "أنت تصنع تجارب جميلة وعملية."
+                },
+                "writer": {
+                    "title": "الكاتب",
+                    "desc": "أنت تحيك الكلمات لتروي قصصًا مؤثرة."
+                }
+            },
+            "step3": {
+                "title": "أي مسار ستسلك؟"
+            },
+            "paths": {
+                "product": {
+                    "title": "إنشاء منتج",
+                    "description": "بناء منتج من الفكرة إلى الإطلاق."
+                },
+                "data": {
+                    "title": "تحليل البيانات",
+                    "description": "اكتشاف رؤى وقصص من البيانات."
+                },
+                "growth": {
+                    "title": "النمو الشخصي",
+                    "description": "التركيز على تعلم مهارة أو عادة جديدة."
+                },
+
+                "book": {
+                    "title": "مسار كتابة كتاب",
+                    "desc": "رحلة الكتابة، من الكلمة الأولى حتى النشر."
+                }
+            },
+            "step4": {
+                "title": "سمِّ مركزك",
+                "subtitle": "اختر اسمًا فريدًا لا يُنسى لمركز رحلتك.",
+                // "cta": "تأكيد ومتابعة"
+                "cta": "حجز ومتابعة",
+                "explanation": "سيؤدي هذا إلى إنشاء صفحة ويب عامة لرحلتك، مثل موقع ويب صغير. على سبيل المثال: rihlati.cityscape.ir"
+
+            },
+            "handleAvailable": "هذا الاسم متاح!",
+            "step5": {
+                "title": "فقط بعض التفاصيل الإضافية",
+                "subtitle": "أنشئ حسابك لحفظ رحلتك والبدء.",
+                "cta": "إكمال التسجيل والبدء"
+            }
+        },
+
     },
-
-
-
-    forms: {
-        registration_title: 'نموذج تسجيل هم‌قاز',
-        registration_desc: 'سجل لبدء مغامرتك في هم‌قاز.',
-        professionals_title: 'نموذج طلب متخصصي هم‌قاز',
-        professionals_desc: 'أكمل النموذج أدناه للانضمام إلى شبكة المتخصصين لدينا.',
-        feedback_title: 'نموذج الملاحظات',
-        feedback_desc: 'تساعدنا ملاحظاتك على تحسين هم‌قدم.',
-
-        fullName: 'الاسم الكامل',
-        email: 'البريد الإلكتروني',
-        phoneNumber: 'رقم الهاتف',
-        areaOfExpertise: 'مجال الخبرة',
-        yearsOfExperience: 'سنوات الخبرة',
-        portfolioLink: 'رابط معرض الأعمال (اختياري)',
-        feedbackType: 'نوع الملاحظات',
-        feedbackMessage: 'رسالتك',
-        submit: 'إرسال النموذج',
-        submitSuccess: 'تم إرسال النموذج بنجاح!',
-
-        feedbackType_bug: 'تقرير خطأ',
-        feedbackType_suggestion: 'اقتراح',
-        feedbackType_general: 'عام',
-
-        admin_title: 'إرسالات النماذج',
-        admin_select: 'حدد نموذجًا لعرض الإرسالات',
-        admin_noSubmissions: 'لم يتم العثور على إرسالات لهذا النموذج.',
-        admin_submittedBy: 'أرسلها',
-        admin_anonymous: 'مجهول',
-        admin_date: 'تاريخ الإرسال'
-    }
 };

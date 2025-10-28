@@ -7,7 +7,7 @@
 "use client";
 
 // import { useAppContext } from "@/context/AppContext";
-import SectionCard from "@/components/organisms/SectionCard";
+import SectionCard from "../../../components/organisms/cards/SectionCard";
 import Icon from "@/components/atoms/Icon";
 
 const StatCard = ({ title, value, icon, iconColor }: { title: string; value: string; icon: React.ComponentProps<typeof Icon>['name']; iconColor: string; }) => (
