@@ -29,7 +29,7 @@ export const MultiStepFlowModal = ({ onClose, userName }) => {
         >
             <motion.div
                 className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-xl p-8"
-                variants={contentVariants}
+                variants={contentVariants as any}
                 onClick={e => e.stopPropagation()} // جلوگیری از بسته شدن با کلیک روی محتوا
             >
                 {/* محتوای فلو چند مرحله‌ای در اینجا قرار می‌گیرد */}

@@ -34,6 +34,9 @@ const FocusCenter = () => {
     const [isSessionModalOpen, setSessionModalOpen] = useState(false);
     const [isReportModalOpen, setReportModalOpen] = useState(false);
 
+    useEffect(() => {
+        console.log(editingNote, isReportModalOpen, isSessionModalOpen);
+    }, []);
     // --- Session Management ---
 
     const createNewSession = useCallback((saveOld: boolean = true) => {
@@ -94,25 +97,25 @@ const FocusCenter = () => {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedSessions));
     }, [currentSession, sessions]);
 
-    const loadSession = (sessionId: string) => {
-        const sessionToLoad = sessions.find(s => s.id === sessionId);
-        if (sessionToLoad) {
-            setCurrentSession(sessionToLoad);
-            setSessionModalOpen(false);
-        }
-    };
-
-    const deleteSession = (sessionId: string) => {
-        const updatedSessions = sessions.filter(s => s.id !== sessionId);
-        setSessions(updatedSessions);
-        if (currentSession?.id === sessionId) {
-            if (updatedSessions.length > 0) {
-                setCurrentSession(updatedSessions[updatedSessions.length - 1]);
-            } else {
-                createNewSession(false);
-            }
-        }
-    };
+    // const loadSession = (sessionId: string) => {
+    //     const sessionToLoad = sessions.find(s => s.id === sessionId);
+    //     if (sessionToLoad) {
+    //         setCurrentSession(sessionToLoad);
+    //         setSessionModalOpen(false);
+    //     }
+    // };
+    //
+    // const deleteSession = (sessionId: string) => {
+    //     const updatedSessions = sessions.filter(s => s.id !== sessionId);
+    //     setSessions(updatedSessions);
+    //     if (currentSession?.id === sessionId) {
+    //         if (updatedSessions.length > 0) {
+    //             setCurrentSession(updatedSessions[updatedSessions.length - 1]);
+    //         } else {
+    //             createNewSession(false);
+    //         }
+    //     }
+    // };
 
     // --- Note & Cluster Handlers ---
 
@@ -134,14 +137,14 @@ const FocusCenter = () => {
         setNewNoteContent('');
     };
 
-    const handleUpdateNote = (noteId: string, newContent: string) => {
-        if (!currentSession) return;
-        const updatedNotes = currentSession.notes.map(n =>
-            n.id === noteId ? { ...n, content: newContent } : n
-        );
-        handleUpdateCurrentSession({ notes: updatedNotes });
-        setEditingNote(null);
-    };
+    // const handleUpdateNote = (noteId: string, newContent: string) => {
+    //     if (!currentSession) return;
+    //     const updatedNotes = currentSession.notes.map(n =>
+    //         n.id === noteId ? { ...n, content: newContent } : n
+    //     );
+    //     handleUpdateCurrentSession({ notes: updatedNotes });
+    //     setEditingNote(null);
+    // };
 
     const handleDeleteNote = (noteId: string) => {
         if (!currentSession) return;

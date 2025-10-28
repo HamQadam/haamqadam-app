@@ -20,14 +20,14 @@ import {Task} from "@/types/tasks";
 // Configuration
 const DAY_WIDTHS = { day: 80, week: 40, month: 20 };
 
-export const UniversalTimeline = ({ initialData, onTaskClick }: { initialData: TimelineData, onTaskClick: (task: Task) => void; }) => {
+export const UniversalTimeline = ({ initialData }: { initialData: TimelineData, onTaskClick: (task: Task) => void; }) => {
     const { state: { language } } = useAppContext();
     const t = useTranslator(language);
     const isRTL = t('dir') === 'rtl';
 
-    const [timelines, setTimelines] = useState(initialData.timelines);
+    const [timelines] = useState(initialData.timelines);
     const [items, setItems] = useState(initialData.items);
-    const [view, setView] = useState<TimelineView>('day');
+    const [view] = useState<TimelineView>('day');
     const [isModalOpen, setModalOpen] = useState(false);
     const [filters, setFilters] = useState<TimelineFilter>({
         source: 'all', // 'all' or a specific timeline ID

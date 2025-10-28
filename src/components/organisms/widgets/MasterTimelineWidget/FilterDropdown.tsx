@@ -1,8 +1,8 @@
 // src/components/widgets/UniversalTimeline/FilterDropdown.tsx
 import { Fragment } from 'react';
 import { Menu, MenuButton, MenuItem, MenuItems, Transition } from '@headlessui/react';
-import { useTranslator } from '@/lib/useTranslator';
-import { useAppContext } from '@/context/AppContext';
+// import { useTranslator } from '@/lib/useTranslator';
+// import { useAppContext } from '@/context/AppContext';
 import Icon from '@/components/atoms/Icon';
 import { cn } from '@/lib/utils';
 
@@ -18,9 +18,9 @@ interface FilterDropdownProps {
     onChange: (id: string) => void;
 }
 
-export const FilterDropdown = ({ label, options, selected, onChange }: FilterDropdownProps) => {
-    const { state: { language } } = useAppContext();
-    const t = useTranslator(language);
+export const FilterDropdown = ({ options, selected, onChange }: FilterDropdownProps) => {
+    // const { state: { language } } = useAppContext();
+    // const t = useTranslator(language);
 
     const selectedOption = options.find(opt => opt.id === selected) || options[0];
 

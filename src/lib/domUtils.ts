@@ -15,6 +15,7 @@ function waitForElement(selector: string): Promise<Element> {
 
         // اگر نبود، یک مشاهده‌گر برای تغییرات در کل صفحه می‌سازیم
         const observer = new MutationObserver(mutations => {
+            console.log(mutations);
             const targetElement = document.querySelector(selector);
             if (targetElement) {
                 // به محض پیدا شدن المان، مشاهده‌گر را متوقف کرده و پرامیس را resolve می‌کنیم

@@ -12,11 +12,11 @@ import {useState, useCallback, FC} from 'react'; // <--- ADDED: useState, useCal
 import { HomePageProps } from '@/types/dashboard';
 import LoadingComponent from '../../../../../components/organisms/share/LoadingComponent';
 import { ProjectSummaryWidget } from '@/components/organisms/widgets/ProjectSummaryWidget';
-import { MyDayWidget } from '../../../../../components/organisms/widgets/MyDayWidget';
+import { MyDayWidget } from '@/components/organisms/widgets/MyDayWidget';
 import { WelcomeHeader } from "../../workflow/components/WelcomeHeader";
-import { ActionItemsWidget } from "../../../../../components/organisms/widgets/ActionItemsWidget";
-import { NotificationsWidget } from "../../../../../components/organisms/widgets/NotificationsWidget";
-import { MyActivityWidget } from "../../../../../components/organisms/widgets/MyActivityWidget";
+import { ActionItemsWidget } from "@/components/organisms/widgets/ActionItemsWidget";
+import { NotificationsWidget } from "@/components/organisms/widgets/NotificationsWidget";
+import { MyActivityWidget } from "@/components/organisms/widgets/MyActivityWidget";
 import Button from "@/components/atoms/Button";
 import Icon from "@/components/atoms/Icon";
 import SectionCard from "../../../../../components/organisms/cards/SectionCard";
@@ -365,11 +365,11 @@ const Step4_ChooseTemplate: FC<StepProps> = ({ data, updateData }) => {
 // ============================================================================
 // 5. MAIN FLOW COMPONENT (کامپوننت اصلی فلو)
 // ============================================================================
-const flowVariants = {
-    hidden: { opacity: 0, scale: 0.98 },
-    visible: { opacity: 1, scale: 1, transition: { duration: 0.4, ease: "easeOut" } },
-    exit: { opacity: 0, scale: 0.98, transition: { duration: 0.2, ease: "easeIn" } },
-};
+// const flowVariants = {
+//     hidden: { opacity: 0, scale: 0.98 },
+//     visible: { opacity: 1, scale: 1, transition: { duration: 0.4, ease: "easeOut" } },
+//     exit: { opacity: 0, scale: 0.98, transition: { duration: 0.2, ease: "easeIn" } },
+// };
 const stepContentVariants = {
     hidden: { opacity: 0, x: 50 },
     visible: { opacity: 1, x: 0, transition: { duration: 0.3, ease: 'easeInOut' } },

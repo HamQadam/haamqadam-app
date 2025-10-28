@@ -9,8 +9,8 @@ import { useState } from 'react';
 import { useAppContext } from "@/context/AppContext";
 import Modal from '@/components/organisms/modals/Modal';
 import { Project } from '@/types';
-import Index from '@/components/atoms/Button';
-import {useTranslator} from "@/lib/useTranslator"; // <-- Import the new Button component
+import {useTranslator} from "@/lib/useTranslator";
+import Button from "@/components/atoms/Button"; // <-- Import the new Button component
 
 type CreateProjectModalProps = {
     isOpen: boolean;

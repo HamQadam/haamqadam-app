@@ -1,7 +1,7 @@
 // ThemeCustomizerPro.tsx
 'use client';
 
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 
 // =================================================================
 // توابع هسته و تبدیل رنگ
@@ -29,7 +29,8 @@ const hexToHslSpace = (hex: string): string => {
     const b: number = parseInt(result[3], 16) / 255;
 
     const max: number = Math.max(r, g, b), min: number = Math.min(r, g, b);
-    let h, s, l = (max + min) / 2;
+    let h, s
+    const l = (max + min) / 2;
 
     if (max === min) {
         h = s = 0; // Grayscale
