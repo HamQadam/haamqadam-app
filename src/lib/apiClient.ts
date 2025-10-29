@@ -544,7 +544,7 @@ export type SERVICES =
     "AUTH";
 
 export const api = createApiClient({
-    baseUrls: { CORE: process.env.BACKEND_CORE_API_BASE_URL + '/api/v1', AUTH: '/auth/api/v1' },
+    baseUrls: { CORE: '/core/api/v1', AUTH: '/auth/api/v1' },
     tokenStorageKey: 'authToken',
     defaultHeaders: { 'X-App-Name': 'Ham-Qadam' }
 });
