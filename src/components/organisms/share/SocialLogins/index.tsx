@@ -33,7 +33,6 @@ const SocialLogins = () => {
         ])
     }, []);
 
-
     return (
         <motion.div variants={itemVariants}>
             <div className="relative flex items-center my-4">
