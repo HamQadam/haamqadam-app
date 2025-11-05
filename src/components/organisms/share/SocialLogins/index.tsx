@@ -24,7 +24,7 @@ const SocialLogins = () => {
 
     useEffect(() => {
         const baseUrl = `https://${(process.env.NEXT_PUBLIC_APP_ENV === 'staging' 
-        || process.env.NEXT_PUBLIC_APP_ENV === 'development') ? 'stage.' : '' }core.cityscape.ir`
+        || process.env.NEXT_PUBLIC_APP_ENV === 'development') ? 'stage.' : '' }core.hmqdm.ir`
 
         setSocialPlatforms([
             { name: 'GitHub', icon: 'Github', href: baseUrl + '/oauth2/authorize/github' },
