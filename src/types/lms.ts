@@ -63,3 +63,61 @@ export interface CourseDetailResponseDTO {
     instructor: UserResponseDTO;
     participants: UserResponseDTO[];
 }
+
+
+
+
+
+
+export interface CourseLessonDTO {
+    id: string;
+    title: string;
+    durationMinutes: number;
+    isFree: boolean;
+}
+
+export interface CourseModuleDTO {
+    id: string;
+    title: string;
+    orderIndex: number;
+    lessons: CourseLessonDTO[];
+}
+
+export interface CourseListResponseDTO {
+    id: string;
+    title: string;
+    path: CoursePath;
+    introText: string;
+    location: string;
+    dateTime: string;
+    instructor: UserResponseDTO;
+    participantsCount: number;
+}
+
+export interface CourseDetailResponseDTO {
+    id: string;
+    title: string;
+    path: CoursePath;
+    introText: string;
+    introVideoUrl?: string; // [NEW]
+    posterUrl?: string; // [NEW]
+    location: string;
+    dateTime: string;
+    instructor: UserResponseDTO;
+    participants: UserResponseDTO[];
+    modules: CourseModuleDTO[]; // [NEW]
+}
+
+export interface CourseSubmitDTO {
+    title: string;
+    coursePath: CoursePath;
+    introText: string;
+    location: string;
+    dateTime: string;
+    introVideoUrl?: string;
+    posterUrl?: string;
+}
+
+export interface CourseRegistrationDTO {
+    courseId: string;
+}

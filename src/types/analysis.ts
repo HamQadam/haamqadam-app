@@ -45,3 +45,21 @@ export interface AnalysisPageProps {
     isLoading: boolean;
     error: string | null;
 }
+
+
+
+export interface ProjectAnalyticsDTO {
+    projectId: string;
+    totalTasks: number;
+    completedTasks: number;
+    progressPercentage: number;
+    totalBudgetSpent: number;
+    activeMembersCount: number;
+}
+
+export interface TeamPerformanceDTO {
+    teamId: string;
+    velocity: number;
+    averageMoodScore: number;
+    tasksCompletedThisMonth: number;
+}

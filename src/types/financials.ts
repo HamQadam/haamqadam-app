@@ -20,11 +20,16 @@ export type ExpenseStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
  */
 export interface Expense {
     id: string;
-    description: string;
+    parentEntityId: string;
+    parentEntityType: string;
     amount: number;
-    status: ExpenseStatus;
+    description: string;
+    category: ExpenseCategory; // [NEW]
+    status: 'PENDING' | 'APPROVED' | 'REJECTED';
+    transactionDate: string;
     submittedBy: UserSummary;
-    createdAt: string; // ISO Date String
+    shares: ExpenseShare[];
+    createdAt: string;
 }
 
 /**
@@ -49,4 +54,46 @@ export interface Budget {
     id: string;
     amount: number;
     contextId: string;
+}
+
+
+
+
+export enum ExpenseCategory {
+    SALARY = 'SALARY',
+    SERVER = 'SERVER',
+    MARKETING = 'MARKETING',
+    OFFICE = 'OFFICE',
+    TRAVEL = 'TRAVEL',
+    SOFTWARE = 'SOFTWARE',
+    OTHER = 'OTHER'
+}
+
+
+
+export interface ExpenseShare {
+    user: UserSummary;
+    shareAmount: number;
+    isPaid: boolean;
+}
+
+export interface BudgetCreationRequest {
+    name: string;
+    amount: number;
+    scope: 'SYSTEM' | 'TEAM' | 'PROJECT';
+    scopeId: string;
+    startDate: string;
+    endDate: string;
+}
+
+export interface BudgetResponseDTO {
+    id: string;
+    name: string;
+    totalAmount: number;
+    spentAmount: number;
+    remainingAmount: number;
+    scope: string;
+    scopeId: string;
+    startDate: string;
+    endDate: string;
 }

@@ -13,7 +13,7 @@ import HomePage from './components/HomePage.presentational';
 import { useDashboardData } from '@/hooks/features/useDashboardData'; // <-- Import the hook
 import LoadingComponent from '../../../../components/organisms/share/LoadingComponent';
 import {useState} from "react";
-import useJourneys from "@/hooks/features/useJourneys";
+import {useJourneys} from "@/hooks/features/useJourneys";
 
 const HomePageContainer = () => {
     const { state } = useAppContext();

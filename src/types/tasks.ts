@@ -20,13 +20,24 @@ export type TaskStatus = 'TODO' | 'IN_PROGRESS' | 'IN_REVIEW' | 'DONE';
 export interface Task {
     id: string;
     title: I18nString;
+    description?: string; // [NEW]
     status: TaskStatus;
-    project: { id: string, name: I18nString }; // Embedded project summary
-    priority: TaskPriority;
-    assignee: UserSummary | null;
-    createdAt: string; // ISO date string
-    updatedAt: string; // ISO Date String
-    description?: I18nString;
+    priority: TaskPriority; // [NEW]
+
+    project: { id: string; name: I18nString }; // ProjectSummary
+    assignee?: UserSummary;
+
+    tags: string[]; // [NEW]
+    orderIndex: number; // [NEW] For Kanban
+
+    estimatedMinutes?: number; // [NEW]
+    loggedMinutes: number; // [NEW]
+
+    dueDate?: string; // [NEW] ISO Date
+    isFocusForToday: boolean; // [NEW]
+
+    createdAt: string;
+    updatedAt: string;
 }
 
 /**
@@ -50,4 +61,31 @@ export interface TaskListPageProps {
     onFilterChange: (status: TaskFilterStatus) => void;
     onViewTask: (task: Task) => void;
     onNewTask: () => void;
+}
+
+
+
+
+
+// Request Types
+export interface CreateTaskPayload {
+    projectId: string;
+    title: I18nString;
+    assigneeId?: string;
+    priority?: TaskPriority;
+    tags?: string[];
+    estimatedMinutes?: number;
+    dueDate?: string;
+    description?: string;
+}
+
+export interface UpdateTaskPayload {
+    title?: I18nString;
+    status?: TaskStatus;
+    priority?: TaskPriority;
+    assigneeId?: string;
+    tags?: string[];
+    loggedMinutes?: number;
+    orderIndex?: number;
+    description?: string;
 }

@@ -35,3 +35,14 @@
 //         params: AtlasSimulationParams;
 //     };
 // }
+
+
+
+export type NodeType = 'SPACE' | 'FOLDER' | 'PAGE';
+
+export interface NodeDto {
+    id: string;
+    title: string;
+    type: NodeType;
+    hasChildren: boolean;
+}

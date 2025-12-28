@@ -1,55 +1,114 @@
-/**
- * @file useWorkflow Hook
- * @description A comprehensive hook to manage all aspects of workflow, including fetching,
- * creating, and managing items. It uses the declarative ApiDescriptor
- * pattern for making API calls.
- * @version 1.0.0
- */
+import {ApiResponse, Call} from "@/lib/apiClient";
+import {
+    CreateProjectAPI,
+    GetProjectAPI,
+    GetTasksForContextAPI,
+    CreateTaskAPI,
+    UpdateTaskAPI,
+    CreateTimelineAPI,
+    GetTimelinesAPI,
+    GetAggregateTimelineAPI,
+    AddTimelineEntryAPI,
+    StartPhaseAPI,
+    CreateSprintAPI
+} from "@/config/api/workflow";
+import { Project, Timeline, TimelineEntry } from "@/types";
+import { CreateTaskPayload, UpdateTaskPayload } from "@/types/tasks";
+import useSWR from "swr";
 
-import { useState } from 'react';
-import { useAppContext } from '@/context/AppContext';
-import {useNotifier} from "@/context/NotifierContext";
-import {useTranslator} from "@/lib/useTranslator";
-import {AppContextT} from "@/types";
-import {TimelineItem} from "@/types/workflow";
+const fetcher = (descriptor: any, params?: any) => Call(descriptor, params).then((res: ApiResponse<any>) => res.data);
 
+export const useWorkflow = () => {
+    const createProject = async (data: Partial<Project>) => {
+        return await Call(CreateProjectAPI, {body: data});
+    };
 
+    const createTimeline = async (data: Partial<Timeline>) => {
+        return await Call(CreateTimelineAPI, {body: data});
+    };
 
-/**
- * A custom hook for managing workflow data and actions.
- * @param {AppContextT} [context] - The Context of a specific workspace to operate on.
- */
-export const useWorkflow = (context?: AppContextT) => {
-    const { state: {language} } = useAppContext();
-    const t = useTranslator(language)
-    const notifier = useNotifier();
+    return { actions: { createProject, createTimeline } };
+};
 
-    // --- STATE MANAGEMENT ---
-    const [isLoading, setIsLoading] = useState<boolean>(false);
-    const [error, setError] = useState<string | null>(null);
-    const [timelines, setTimelines] = useState<TimelineItem[]>([]);
-    // --- ACTIONS ---
+export const useProject = (projectId: string) => {
+    const { data: project, error, isLoading, mutate } = useSWR(
+        projectId ? [`project`, projectId] : null,
+        () => fetcher(GetProjectAPI, { pathParams: { id: projectId } })
+    );
 
-    const test = () => {
-        setIsLoading(false);
-        setError(null);
-        setTimelines([])
-        notifier.show({message: t("some.things", {id: context.id})})
-    }
-
-    // Analyse
-    // Design
-    // Implementation
-    // Operation
-    // Promotion
-
+    const startPhase = async (name: string, endDate?: string) => {
+        return await Call(StartPhaseAPI, {body: { projectId, name, endDate }});
+    };
 
     return {
-        // State
+        project,
         isLoading,
-        error,
-        // Actions
-        test,
-        timelines,
+        isError: error,
+        mutate,
+        actions: { startPhase }
     };
+};
+
+export const useTasks = (contextId: string, contextType: string) => {
+    const { data: tasks, error, isLoading, mutate } = useSWR(
+        contextId ? [`tasks`, contextId, contextType] : null,
+        () => fetcher(GetTasksForContextAPI, { queryParams: { contextId, contextType } })
+    );
+
+    const createTask = async (data: CreateTaskPayload) => {
+        const res = await Call(CreateTaskAPI, {body: data});
+        await mutate();
+        return res;
+    };
+
+    const updateTask = async (taskId: string, data: UpdateTaskPayload) => {
+        const res = await Call(UpdateTaskAPI, { pathParams: { id: taskId }, body: data });
+        await mutate();
+        return res;
+    };
+
+    return {
+        tasks,
+        isLoading,
+        isError: error,
+        mutate,
+        actions: { createTask, updateTask }
+    };
+};
+
+export const useTimelines = (ownerId: string, ownerType: string) => {
+    const { data: timelines, error, isLoading, mutate } = useSWR(
+        ownerId ? [`timelines`, ownerId, ownerType] : null,
+        () => fetcher(GetTimelinesAPI, { queryParams: { ownerId, ownerType } })
+    );
+
+    const addEntry = async (data: Partial<TimelineEntry>) => {
+        const res = await Call(AddTimelineEntryAPI, {body: data});
+        await mutate();
+        return res;
+    };
+
+    return {
+        timelines,
+        isLoading,
+        isError: error,
+        mutate,
+        actions: { addEntry }
+    };
+};
+
+export const useAggregateTimeline = (contextId: string) => {
+    const { data: entries, error, isLoading } = useSWR(
+        contextId ? [`timeline-aggregate`, contextId] : null,
+        () => fetcher(GetAggregateTimelineAPI, { queryParams: { contextId } })
+    );
+
+    return { entries, isLoading, isError: error };
+};
+
+export const useSprints = () => {
+    const createSprint = async (phaseId: string, name: string, startDate: string, endDate: string) => {
+        return await Call(CreateSprintAPI, {body: { phaseId, name, startDate, endDate }});
+    };
+    return { actions: { createSprint } };
 };

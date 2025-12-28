@@ -38,3 +38,27 @@ export interface HomePageProps {
     onEventClick: (eventId: string) => void;
 
 }
+
+
+
+
+export interface UserDashboardResponseDTO {
+    greeting: string;
+    focusTasks: Task[]; // [NEW] My Day tasks
+    pendingTasks: Task[];
+    upcomingEvents: EventSummaryDTO[];
+    recentActivityFeed: Post[]; // Or generic FeedItem type
+    stats: DashboardStatsDTO;
+}
+
+export interface EventSummaryDTO {
+    id: string;
+    title: string;
+    startTime: string;
+}
+
+export interface DashboardStatsDTO {
+    totalProjects: number;
+    completedTasksThisWeek: number;
+    karmaPoints: number;
+}

@@ -67,3 +67,17 @@ export const RemoveCourseSessionAPI: ApiDescriptor<{ courseId: string; sessionId
     path: '/courses/:courseId/sessions/:sessionId',
     method: 'DELETE',
 };
+
+// [NEW] Add Module
+export const AddCourseModuleAPI: ApiDescriptor<{ courseId: string; title: string }, ApiResponse<string>> = {
+    service: 'CORE',
+    path: '/courses/:courseId/modules',
+    method: 'POST',
+};
+
+// [NEW] Add Lesson
+export const AddCourseLessonAPI: ApiDescriptor<{ moduleId: string; title: string; duration: number }, ApiResponse<string>> = {
+    service: 'CORE',
+    path: '/courses/modules/:moduleId/lessons',
+    method: 'POST',
+};

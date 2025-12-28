@@ -1,7 +1,7 @@
 // --- Financial Subsystem ---
 
 import {ApiDescriptor, ApiResponse} from "@/lib/apiClient";
-import {Budget, Expense} from "@/types/financials";
+import {Budget, BudgetCreationRequest, BudgetResponseDTO, Expense} from "@/types/financials";
 
 /**
  * @description Submits a new expense for approval.
@@ -45,4 +45,19 @@ export const RejectExpenseAPI: ApiDescriptor<{ id: string }, ApiResponse<void>> 
     service: 'CORE',
     path: '/financials/expenses/:id/reject',
     method: 'PATCH',
+};
+
+
+// [NEW] Create Budget
+export const CreateBudgetAPI: ApiDescriptor<BudgetCreationRequest, ApiResponse<BudgetResponseDTO>> = {
+    service: 'CORE',
+    path: '/financials/budgets',
+    method: 'POST',
+};
+
+// [NEW] Get Budget Status
+export const GetBudgetStatusAPI: ApiDescriptor<{ budgetId: string }, ApiResponse<BudgetResponseDTO>> = {
+    service: 'CORE',
+    path: '/financials/budgets/:budgetId',
+    method: 'GET',
 };

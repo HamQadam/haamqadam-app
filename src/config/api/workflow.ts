@@ -1,6 +1,6 @@
 // --- Workflow Subsystem ---
 
-import {ApiDescriptor, ApiResponse} from "@/lib/apiClient";
+import {ApiDescriptor, ApiResponse, PagedApiResponse} from "@/lib/apiClient";
 import {Project, Timeline, TimelineEntry} from "@/types";
 import {Task} from "@/types/tasks";
 
@@ -11,6 +11,15 @@ export const CreateProjectAPI: ApiDescriptor<Partial<Project>, ApiResponse<Proje
     service: 'CORE',
     path: '/workflow/projects',
     method: 'POST',
+};
+
+/**
+ * @description Fetches user's projects by.
+ */
+export const GetProjectsAPI: ApiDescriptor<void, PagedApiResponse<Project>> = {
+    service: 'CORE',
+    path: '/workflow/projects',
+    method: 'GET',
 };
 
 /**
@@ -44,7 +53,7 @@ export const CreateTaskAPI: ApiDescriptor<Partial<Task>, ApiResponse<Task>> = {
 /**
  * @description Updates an existing task.
  */
-export const UpdateTaskAPI: ApiDescriptor<{ id: string; data: Partial<Task> }, ApiResponse<Task>> = {
+export const UpdateTaskAPI: ApiDescriptor<Partial<Task>, ApiResponse<Task>> = {
     service: 'CORE',
     path: '/workflow/tasks/:id',
     method: 'PUT',
@@ -85,5 +94,19 @@ export const GetAggregateTimelineAPI: ApiDescriptor<{ contextId: string }, ApiRe
 export const AddTimelineEntryAPI: ApiDescriptor<Partial<TimelineEntry>, ApiResponse<TimelineEntry>> = {
     service: 'CORE',
     path: '/workflow/timeline-entries',
+    method: 'POST',
+};
+
+// [NEW] Start Phase
+export const StartPhaseAPI: ApiDescriptor<{ projectId: string; name: string; endDate?: string }, ApiResponse<any>> = {
+    service: 'CORE',
+    path: '/workflow/phases', // Backend route needs to match this or update backend
+    method: 'POST',
+};
+
+// [NEW] Create Sprint
+export const CreateSprintAPI: ApiDescriptor<{ phaseId: string; name: string; startDate: string; endDate: string }, ApiResponse<any>> = {
+    service: 'CORE',
+    path: '/workflow/sprints',
     method: 'POST',
 };

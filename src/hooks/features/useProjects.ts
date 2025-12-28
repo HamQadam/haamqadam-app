@@ -12,7 +12,7 @@ import { Project, I18nString } from '@/types';
 import {useTranslator} from "@/lib/useTranslator";
 import {useNotifier} from "@/context/NotifierContext";
 import {Call} from "@/lib/apiClient";
-import {CreateProjectAPI, GetProjectAPI} from "@/config/api/workflow";
+import {CreateProjectAPI, GetProjectAPI, GetProjectsAPI} from "@/config/api/workflow";
 
 // This interface should align with the CreateProjectRequest DTO in ProjectDtos.kt
 interface CreateProjectPayload {
@@ -41,16 +41,16 @@ export const useProjects = () => {
         try {
             // REAL API CALL:
             // This would likely be an endpoint that gets projects for the active context.
-            const response = await Call(GetProjectAPI, {body: { id: activeContext.id }});
-            console.log(response);
+            const response = await Call(GetProjectsAPI, {pathParams: { id: activeContext.id }});
+            // console.log(response);
             // setProjects(response.data);
 
             // Using mock data for now:
-            const mockProjects: Project[] = [
-                { id: 'proj-1', name: { fa: 'پروژه آلفا' } } as Project,
-                { id: 'proj-2', name: { fa: 'پروژه گاما' } } as Project,
-            ];
-            setProjects(mockProjects);
+            // const mockProjects: Project[] = [
+            //     { id: 'proj-1', name: { fa: 'پروژه آلفا' } } as Project,
+            //     { id: 'proj-2', name: { fa: 'پروژه گاما' } } as Project,
+            // ];
+            setProjects(response.data.content);
 
         } catch (err) {
             setError(t('errors.fetchProjectsFailed'));
@@ -63,11 +63,11 @@ export const useProjects = () => {
 
     useEffect(() => {
         fetchProjects();
-    }, [fetchProjects]);
+    }, []);
 
 
     // --- ACTIONS ---
-    const createProject = async (data: { name: I18nString }) => {
+    const createProject = async (data: Project) => {
         try {
             const payload: CreateProjectPayload = {
                 name: data.name,

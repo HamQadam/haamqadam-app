@@ -185,8 +185,11 @@ export interface MembershipRequest {
  */
 export interface Post {
     id: string;
+    slug?: string; // [NEW]
     title: I18nString;
     contentBody: string; // This might contain multiple sections in a serialized format like Markdown or HTML
+    coverImageUrl?: string; // [NEW]
+    tags: string[]; // [NEW]
     author: UserSummary;
     postType: 'ARTICLE' | 'PROJECT_PROPOSAL' | 'TEAM_INTRODUCTION' | 'EVENT_DETAILS' | 'ROUTINE_DEFINITION' | 'ANNOUNCEMENT';
     status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
@@ -236,6 +239,7 @@ export interface Document {
 export interface Project {
     id: string;
     name: I18nString;
+    description: I18nString;
     descriptivePostId: string; // ID of the Post entity describing the project
     status: 'PLANNING' | 'ACTIVE' | 'COMPLETED' | 'ON_HOLD' | 'CANCELED';
     createdAt: string; // ISO Date String

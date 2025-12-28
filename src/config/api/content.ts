@@ -1,7 +1,7 @@
 // --- Content Management Subsystem ---
 
 import {ApiDescriptor, ApiResponse} from "@/lib/apiClient";
-import {Post} from "@/types";
+import {Comment, Post} from "@/types";
 
 /**
  * @description Creates a new post.
@@ -34,7 +34,7 @@ export const GetPostAPI: ApiDescriptor<{ id: string }, ApiResponse<Post>> = {
 /**
  * @description Updates an existing post.
  */
-export const UpdatePostAPI: ApiDescriptor<{ id: string; data: Partial<Post> }, ApiResponse<Post>> = {
+export const UpdatePostAPI: ApiDescriptor<Partial<Post>, ApiResponse<Post>> = {
     service: 'CORE',
     path: '/content/posts/:id',
     method: 'PUT',
